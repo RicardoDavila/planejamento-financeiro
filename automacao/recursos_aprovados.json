@@ -185,7 +185,12 @@
       "function openInvestments",
       "function investmentSections",
       "data-pa-investments",
-      "scenarioConfirmed"
+      "scenarioConfirmed",
+      "pa-overview",
+      "data-pa-open",
+      "data-pa-close-section",
+      "pa-content-",
+      "pfAnalysisMobile"
     ],
     "pf-analysis-style": [
       ".pa-svg polyline,.pa-svg polygon{pointer-events:none}",

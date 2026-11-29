@@ -1,5 +1,5 @@
-/* pf-desktop-only-v511 */
-(function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
+/* Etapa39: relatórios existentes disponíveis também na Análise móvel. */
+(function(){
 /* Relatórios pessoais: leitura de instantâneos; nunca grava lançamentos. */
 (()=>{'use strict';const C=window.PFAnalysisMath;if(!C)return;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>n==null?'Não informado':(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),dt=s=>C.valid(s)?s.split('-').reverse().join('/'):'—',sum=a=>a.reduce((s,t)=>s+C.amount(t),0),names={dashboard:'Relatório Analítico — Dashboard Pessoal',analysis:'Relatório Analítico — Análise Financeira',cash:'Relatório de Fluxo de Caixa'};let panel=null,origin='',context=null,serial=0,report='',child=null;

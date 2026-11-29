@@ -1,5 +1,5 @@
-/* pf-desktop-only-v511 */
-(function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
+/* Etapa39: Análise compartilhada entre desktop e shell móvel. */
+(function(){
 /* Armazenamento separado dos lançamentos, transacional e isolado por dono. */
 (()=>{'use strict';
 const clone=v=>JSON.parse(JSON.stringify(v));

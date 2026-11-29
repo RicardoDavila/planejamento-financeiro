@@ -1,5 +1,5 @@
 /* pf-desktop-only-v511 */
-(function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
+(function(){
 /* Dashboard Pessoal: leitura dos lançamentos; cálculos em centavos. */
 (()=>{'use strict';
 const shortMonth=key=>['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][Number(key.slice(5,7))-1]+'/'+key.slice(2,4);
@@ -44,6 +44,7 @@ function chart(series,type){
  return finish('<svg class="pdp-svg" viewBox="0 0 '+W+' '+actualH+'" role="group" aria-label="Gráfico financeiro interativo">'+svg+'</svg>');
 }
 window.PFPersonalMath={model,chart};
+if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);const Review=window.PFPersonalReview;const newReview=()=>Review?.defaults()||{quick:[null,null,null],contribution:null,term:24,rate:.88};let reviewState=newReview();let root,opened=false,signature='',currentOwner=null,filtered=null,charts={},filter,types={1:'areas',2:'barras',3:'barras',4:'linhas',5:'colunas'},reserve=null,targetMonths=6;
 function allowed(){try{if(window.pfdAssert)window.pfdAssert();return typeof protecaoAutenticada!=='undefined'&&protecaoAutenticada===true&&!document.body.classList.contains('auth-pendente')}catch{return false}}

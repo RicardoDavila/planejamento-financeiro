@@ -1,5 +1,5 @@
-/* pf-desktop-only-v511 */
-(function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
+/* Etapa39: cálculos puros compartilhados; sem interface ou persistência. */
+(function(){
 /* Complementos da Etapa 02. Somente leitura; cenários ficam na sessão. */
 (()=>{'use strict';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

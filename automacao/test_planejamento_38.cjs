@@ -11,11 +11,11 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=req
  const saved=JSON.stringify(await store.read('fixture')),financial=JSON.stringify(env.transacoes);
  vm.runInContext(fs.readFileSync(path.join(__dirname,'analise_financeira.js'),'utf8'),env);
  const api=window.PFPersonalAnalysis;api.show();await new Promise(setImmediate);const root=nodes.pfAnalysisPage;
- assert(root.innerHTML.includes('data-pa-my-planning'));for(const id of ['wealth','debts','goals','savings'])assert(!root.innerHTML.includes('id="pa-'+id+'"'),id);
- assert(root.innerHTML.includes('id="pa-cash"'));assert(root.innerHTML.includes('data-pa-form="budgets"'));assert(!root.innerHTML.includes('data-pa-form="snapshots"'));
- api.showPlanning();for(const id of ['wealth','debts','goals','savings'])assert(root.innerHTML.includes('id="pa-'+id+'"'),id);assert(!root.innerHTML.includes('id="pa-cash"'));assert(root.innerHTML.includes('Meu Planejamento Financeiro'));assert(root.innerHTML.includes('Meta preservada'));assert(root.innerHTML.includes('4.000,00'));assert(root.innerHTML.includes('data-pa-analysis'));
- for(const n of ['01','02','03','04'])assert(root.innerHTML.includes('<b>'+n+'</b>'));assert(root.innerHTML.includes('data-pa-form="snapshots"'));assert(!root.innerHTML.includes('data-pa-form="budgets"'));
- api.showAnalysis();assert(!root.innerHTML.includes('id="pa-wealth"'));assert(root.innerHTML.includes('id="pa-cash"'));api.showPlanning();assert(root.innerHTML.includes('Meta preservada'));
+ assert(root.innerHTML.includes('data-pa-my-planning'));for(const id of ['wealth','debts','goals','savings'])assert(root.innerHTML.includes('id="pa-'+id+'"'),id);assert(root.innerHTML.includes('data-pa-panel="personal" role="region" aria-label="Meu Planejamento Financeiro" tabindex="-1" hidden'));
+ assert(root.innerHTML.includes('id="pa-cash"'));assert(root.innerHTML.includes('data-pa-form="budgets"'));assert(root.innerHTML.includes('data-pa-form="snapshots"'));
+ api.showPlanning();for(const id of ['wealth','debts','goals','savings'])assert(root.innerHTML.includes('id="pa-'+id+'"'),id);assert(root.innerHTML.includes('data-pa-panel="cash" role="region" aria-label="Fluxo de Caixa: Entradas, Saídas e Momento" tabindex="-1" hidden'));assert(root.innerHTML.includes('Meu Planejamento Financeiro'));assert(root.innerHTML.includes('Meta preservada'));assert(root.innerHTML.includes('4.000,00'));assert(root.innerHTML.includes('data-pa-analysis'));
+ for(const n of ['01','02','03','04'])assert(root.innerHTML.includes('<b>'+n+'</b>'));assert(root.innerHTML.includes('data-pa-form="snapshots"'));assert(root.innerHTML.includes('data-pa-form="budgets"'));
+ api.showAnalysis();assert(root.innerHTML.includes('data-pa-panel="personal" role="region" aria-label="Meu Planejamento Financeiro" tabindex="-1" hidden'));assert(root.innerHTML.includes('id="pa-cash"'));api.showPlanning();assert(root.innerHTML.includes('Meta preservada'));
  assert.equal(JSON.stringify(await store.read('fixture')),saved);assert.equal(JSON.stringify(env.transacoes),financial);
  env.protecaoAutenticada=false;timers[0]();assert(!root.innerHTML.includes('Meta preservada'));assert(!root.innerHTML.includes('4.000,00'));
  console.log('PASS Etapa38.1: navegação, quatro seções transferidas/renumeradas, formulários por página, fichas e banco intactos, limpeza no bloqueio.');

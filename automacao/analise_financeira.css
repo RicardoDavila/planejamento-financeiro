@@ -1,5 +1,5 @@
 /* pf-desktop-only-v511 */
-@media (min-width:901px) and (pointer:fine) {
+
 /* Etapa 07: Análise Financeira. O fluxo usa a rolagem externa da página. */
 #pfAnalysisPage{--pa-bg:#0a0c10;--pa-card:#181b21;--pa-ink:#e8edf2;--pa-muted:#a4aebb;--pa-line:#33434f;--pa-cyan:#00e5ff;color:var(--pa-ink);background:var(--pa-bg);font-family:'DM Sans',Arial,sans-serif;max-width:1440px;margin:0 auto;padding:24px 28px 100px;box-sizing:border-box;overflow:visible;min-width:0}
 #pfAnalysisPage[hidden]{display:none!important}
@@ -47,24 +47,24 @@ body:not(.dark-mode) #pfAnalysisPage .pa-metric.green strong{color:#00734d}body:
 #pfAnalysisPage option{background:var(--pa-card);color:var(--pa-ink)}
 .pa-legend>.green{border-color:#00de99}.pa-legend>.red{border-color:#ff4d6a}.pa-legend>.cyan{border-color:var(--pa-cyan)}
 
-}
-@media (min-width:901px) and (pointer:fine){
+
+
 #pfAnalysisPage .pa-planning-access{margin:24px 0}
 #pfAnalysisPage .pa-plan-access{display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:24px;cursor:pointer}
 #pfAnalysisPage .pa-plan-access>span:first-child{font-size:30px}
 #pfAnalysisPage .pa-plan-access strong{display:block;font-size:20px;margin-bottom:8px;color:var(--pa-ink)}
 #pfAnalysisPage .pa-plan-access small{display:block;color:var(--pa-cyan)}
 #pfAnalysisPage .pa-plan-access:hover,#pfAnalysisPage .pa-plan-access:focus-visible{border-color:var(--pa-cyan);box-shadow:0 0 14px #00e5ff33}
-}
 
-@media (min-width:901px) and (pointer:fine){
+
+
 #pfAnalysisPage .pa-fixed-premises{grid-column:1/-1;padding:16px;border:1px solid var(--pa-line);border-radius:12px;color:var(--pa-ink);line-height:1.6}
 #pfAnalysisPage .pa-fixed-premises ul{padding-left:22px;font-size:14px;color:var(--pa-muted)}
 #pa-fixed-results>p,#pa-fixed-income article>p{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 #pa-fixed-results .pa-tablewrap th,#pa-fixed-results .pa-tablewrap td{white-space:normal}
-}
 
-@media (min-width:901px) and (pointer:fine){
+
+
 #pa-guide .pa-guide-wide{grid-column:1/-1;line-height:1.6;font-size:14px}
 #pa-guide fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #pa-guide fieldset:has([name="product"]){display:flex}
@@ -75,4 +75,18 @@ body:not(.dark-mode) #pfAnalysisPage .pa-metric.green strong{color:#00734d}body:
 #pa-guide-report h4{font-size:18px;margin-top:32px;color:var(--pa-ink)}
 #pa-guide-report th,#pa-guide-report td{white-space:normal}
 #pa-guide textarea{min-height:100px;width:100%;resize:vertical}
-}
+
+
+/* Etapa39: navigation grid; SVG viewBox scales even when previously hidden. */
+#pfAnalysisPage .pa-section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0;scroll-margin-top:20px}
+#pfAnalysisPage .pa-section-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:22px;text-align:left;min-width:0;height:100%;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--pa-line);transition:border-color .18s,box-shadow .18s}
+#pfAnalysisPage .pa-section-icon{font-size:28px}#pfAnalysisPage .pa-section-card strong{font-size:16px;color:var(--pa-ink)}#pfAnalysisPage .pa-section-card small{color:var(--pa-muted);font-size:14px;line-height:1.5}
+#pfAnalysisPage .pa-section-card:is(:hover,:focus-visible,[aria-expanded="true"]){border-color:var(--pa-cyan);box-shadow:0 0 0 1px var(--pa-cyan),0 0 14px color-mix(in srgb,var(--pa-cyan) 25%,transparent)}
+#pfAnalysisPage .pa-section-panel[hidden]{display:none!important}#pfAnalysisPage .pa-section-panel{min-width:0;scroll-margin-top:16px}
+#pfAnalysisPage .pa-section-return{display:flex;justify-content:flex-end;margin:20px 0}
+@media(max-width:1000px){#pfAnalysisPage .pa-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#pfAnalysisPage{padding:16px 12px 90px;width:100%}#pfAnalysisPage .pa-section-grid{grid-template-columns:1fr}#pfAnalysisPage .pa-form-grid,#pfAnalysisPage .pa-grid2,#pfAnalysisPage .pa-grid3,#pa-guide fieldset,#pa-guide .pa-guide-facts{grid-template-columns:1fr}#pfAnalysisPage input,#pfAnalysisPage select,#pfAnalysisPage textarea{min-width:0;max-width:100%;box-sizing:border-box}#pfAnalysisPage .pa-svg{width:100%;height:auto}#pfAnalysisPage .pa-tablewrap{max-width:100%;overflow-x:auto}#pfAnalysisPage .pa-nav{margin-bottom:18px}#pfAnalysisPage .pa-period button{flex:0 0 auto}}
+body.pf-mobile-layout.pf-analysis-open #pfMobileShell>:is(main,.total,.ai,nav){display:none!important}
+body.pf-mobile-layout.pf-analysis-open #pfMobileShell{height:auto!important;min-height:0!important;padding-bottom:0!important}
+
+@media(max-width:600px){#pfAnalysisPage .pa-section-head h2{flex:1 0 100%;width:100%;min-width:0;line-height:1.6}#pfAnalysisPage .pa-section-head .pa-tools{margin-left:0}#pfAnalysisPage .pa-svg text{font-size:15px}}

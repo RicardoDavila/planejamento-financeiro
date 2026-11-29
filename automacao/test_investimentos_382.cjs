@@ -21,7 +21,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=req
  submit('pa-scenario-form',{initial:'0',deposit:'0',term:'12',rate:'0'});assert(root.innerHTML.includes('Valor futuro estimado'));assert(root.innerHTML.includes('R$ 0,00'));
  submit('pa-scenario-form',{initial:'100',deposit:'10',term:'12',rate:'0',incomeBasis:'selection'});assert(root.innerHTML.includes('R$ 220,00'));
  submit('pa-quick-savings-form',{quick0:'10',quick1:'',quick2:'0'});assert.equal(api.investmentSummary().annualSavings,12000);
- api.showPlanning();assert(root.innerHTML.includes('Abrir simulador compartilhado'));assert(!root.innerHTML.includes('id="pa-scenario-form"'));api.showInvestments({source:'planning'});assert(root.innerHTML.includes('R$ 220,00'));assert.equal(api.investmentSummary().annualSavings,12000);
+ api.showPlanning();assert(root.innerHTML.includes('Abrir simulador compartilhado'));assert(root.innerHTML.includes('data-pa-panel="investments" role="region" aria-label="Simulador de Investimentos" tabindex="-1" hidden'));api.showInvestments({source:'planning'});assert(root.innerHTML.includes('R$ 220,00'));assert.equal(api.investmentSummary().annualSavings,12000);
  const legacy={quick:[500,null,0],contribution:12300,term:24,rate:.88};
  api.showInvestments({source:'dashboard',owner:'fixture',filter:{year:2026,from:'2026-11-01',to:'2026-11-30',person:'Todas',search:'Alfa'},legacy,reserve:0});
  assert(root.innerHTML.includes('R$ 220,00'),'dashboard entry must not silently replace the shared scenario');assert(root.innerHTML.includes('Cenário anterior do Dashboard'));assert(/Base dos percentuais: R\$\s1\.000,00 por mês/.test(root.innerHTML));

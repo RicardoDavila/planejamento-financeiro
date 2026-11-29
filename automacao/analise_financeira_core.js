@@ -1,5 +1,5 @@
-/* pf-desktop-only-v511 */
-(function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
+/* Etapa39: Análise compartilhada entre desktop e shell móvel. */
+(function(){
 /* Análise pessoal: funções puras em centavos; não acessam banco, armazenamento ou rede. */
 (()=>{'use strict';
 const valid=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
