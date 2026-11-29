@@ -97,7 +97,48 @@ function expensePatterns({scope=[],rows=[],from,to,today,isPaid=paid,effective=d
  return out;
 }
 
-window.PFAnalysisMath={expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+/* IA-03: local scenarios only. Never registers forecasts as financial transactions. */
+function forecastReference(filter,today){if(!valid(filter.to)||!valid(today)||filter.auto?.to&&!valid(filter.auto.to))throw Error('Período inválido para a previsão.');const end=filter.auto?.to&&filter.auto.to<filter.to?filter.auto.to:filter.to;return end<today?end:today;}
+function cashForecast({scope=[],anchor,today,includeEstimates=false,opening=null,isPaid=paid,effective=day}={}){
+ if(!valid(anchor)||!valid(today)||anchor>today)throw Error('Data-base inválida para a previsão.');
+ if(opening!==null&&!Number.isSafeInteger(opening))throw Error('Saldo inicial inválido para a previsão.');
+ const from=add(anchor,1),to=add(anchor,90),historyTo=anchor===monthEnd(anchor)&&anchor<today?anchor:add(monthStart(anchor),-1),historyFrom=shiftMonths(monthStart(historyTo),-5),latestMonth=historyTo.slice(0,7);
+ const med=a=>{const v=[...a].sort((a,b)=>a-b),i=(v.length-1)>>1;return v.length?v[i]+(v[v.length>>1]-v[i])/2:null;},norm=s=>fold(s).replace(/\s+/g,' ').trim();
+ const key=t=>JSON.stringify([t.tipo,rubric(t),String(t.subItem||''),norm(t.descricao),account(t),person(t)]),bucket=t=>JSON.stringify([t.tipo,rubric(t),String(t.subItem||''),account(t),person(t)]);
+ const normalized=[],invalid=[],cancelled=[],seen=new Set();
+ for(const t of scope){if(!t||seen.has(t)||!['Receita','Despesa','Investimentos'].includes(t.tipo))continue;seen.add(t);
+  if(t.deleted===true||t.excluido===true||t.cancelado===true||['cancelado','cancelada','excluido','excluida'].includes(norm(t.status))){cancelled.push(t);continue;}
+  const settled=!!isPaid(t),date=settled?effective(t):t.vencimento,value=amount(t);
+  if(t.valor==null||String(t.valor).trim()===''||!Number.isFinite(Number(t.valor))||!Number.isSafeInteger(value)||!valid(date)){invalid.push(t);continue;}
+  normalized.push({row:t,type:t.tipo,value,date,settled,key:key(t),bucket:bucket(t),due:valid(t.vencimento)?t.vencimento:date});
+ }
+ const registered=normalized.filter(r=>r.date>=from&&r.date<=to).map(r=>({...r,origin:'registered'}));
+ const overdue=normalized.filter(r=>!r.settled&&r.date<=anchor),history=normalized.filter(r=>r.settled&&r.value>0&&r.date>=historyFrom&&r.date<=historyTo);
+ const groups=new Map();for(const r of history){if(!norm(r.row.descricao))continue;if(!groups.has(r.key))groups.set(r.key,[]);groups.get(r.key).push(r);}
+ const fullIndex=new Map(),bucketIndex=new Map();for(const r of normalized){const month=r.due.slice(0,7);for(const [index,k]of [[fullIndex,r.key],[bucketIndex,r.bucket]]){const id=k+'|'+month;if(!index.has(id))index.set(id,[]);index.get(id).push(r);}}
+ const patterns=[],excluded=[],estimates=[],replaced=[],ambiguous=[];
+ for(const [key,all]of groups){const byMonth=new Map();for(const r of all){const month=r.date.slice(0,7);if(!byMonth.has(month))byMonth.set(month,[]);byMonth.get(month).push(r);}const sample=all.map(r=>r.value),value=Math.round(med(sample)),mad=med(sample.map(n=>Math.abs(n-med(sample)))),days=all.map(r=>Number(r.date.slice(8))),dayOfMonth=Math.round(med(days));
+  const base={key,type:all[0].type,rubric:rubric(all[0].row),description:String(all[0].row.descricao),account:account(all[0].row),person:person(all[0].row),value,mad,months:byMonth.size,dayOfMonth,marked:all.some(r=>r.row.recorrente===true),history:all.map(r=>({date:r.date,value:r.value})),bucket:all[0].bucket};
+  let reason=byMonth.size<3?'short':!byMonth.has(latestMonth)?'stale':![1,2].every(n=>byMonth.has(shiftMonths(historyTo,-n).slice(0,7)))?'gaps':[...byMonth.values()].some(v=>v.length!==1)?'frequency':Math.max(...days)-Math.min(...days)>7||mad/value>.25?'variable':'';
+  if(reason){excluded.push({...base,reason});continue;}patterns.push(base);
+  if(!includeEstimates)continue;
+  for(let month=monthStart(from);month<=monthStart(to);month=shiftMonths(month,1)){
+   const date=month.slice(0,7)+'-'+String(Math.min(dayOfMonth,Number(monthEnd(month).slice(8)))).padStart(2,'0');if(date<from||date>to)continue;
+   const candidates=fullIndex.get(key+'|'+month.slice(0,7))||[],near=bucketIndex.get(base.bucket+'|'+month.slice(0,7))||[];
+   if(candidates.length===1){const r=candidates[0];if(Math.abs(diff(date,r.due))<=7&&r.value>0&&Math.abs(r.value-value)<=value*.25){replaced.push({...base,date,record:r.row,registeredDate:r.date,settledBefore:r.settled&&r.date<=anchor});continue;}}
+   if(candidates.length||near.length){ambiguous.push({...base,date,records:(candidates.length?candidates:near).map(r=>r.row)});continue;}
+   estimates.push({...base,date,origin:'history',confidence:'low'});
+  }
+ }
+ const asRows=events=>events.map(r=>{const t={tipo:r.type,valor:r.value/100,vencimento:r.date,dataPg:'',status:'Pendente'};if(amount(t)!==r.value)throw Error('Valor sem precisão segura para a previsão.');return t;});
+ const checkedTotals=events=>{const v=totals(asRows(events));if(!Number.isSafeInteger(v.expense+v.investment))throw Error('Saídas excedem o limite seguro da previsão.');for(const k of ['income','expense','investment','result'])if(!Number.isSafeInteger(v[k]))throw Error('Valores excedem o limite seguro da previsão.');return {income:v.income,expense:v.expense,investment:v.investment,outflow:v.expense+v.investment,result:v.result};};
+ const horizons=[30,60,90].map(days=>{const end=add(anchor,days),r=registered.filter(r=>r.date<=end),e=estimates.filter(r=>r.date<=end),known=checkedTotals(r),historical=checkedTotals(e),combined=checkedTotals([...r,...e]),cash=opening===null?null:opening+combined.result;if(cash!==null&&!Number.isSafeInteger(cash))throw Error('Saldo excede o limite seguro da previsão.');return {days,from,to:end,registered:known,estimated:historical,combined,cash,registeredCount:r.length,estimateCount:e.length};});
+ const all=[...registered,...estimates];const flow=cashFlow(asRows(all),{from,to,basis:'previsto',granularity:'weekly'},today,opening);
+ for(const p of flow)for(const key of ['income','expense','investment','result','cumulative','cash'])if(p[key]!==null&&!Number.isSafeInteger(p[key]))throw Error('Fluxo excede o limite seguro da previsão.');
+ return {anchor,from,to,historyFrom,historyTo,includeEstimates,opening,registered,estimates,patterns,excluded,replaced,ambiguous,overdue,invalidCount:invalid.length,cancelledCount:cancelled.length,negativeCount:registered.filter(r=>r.value<0).length,horizons,flow};
+}
+
+window.PFAnalysisMath={forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();

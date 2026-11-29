@@ -356,6 +356,15 @@
     "pf-expense-pattern-style": [
       ".pf-expense-panel",
       ".pf-expense-fields"
+    ],
+    "pf-cash-forecast-script": [
+      "PFCashForecast",
+      "data-cash-forecast-form",
+      "Previsão financeira de 30, 60 e 90 dias"
+    ],
+    "pf-cash-forecast-style": [
+      ".pf-forecast-panel",
+      ".pf-forecast-table"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",

@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "IA-02: detector local de aumentos de despesas, valores atípicos e possíveis duplicidades, com critérios ajustáveis.",
-    "Histórico, mediana/MAD e limitações explicados no Dashboard e na Análise Financeira. Não altera lançamentos nem depende de IA online."
+    "IA-03: previsão local de 30, 60 e 90 dias, com cadastros e estimativas históricas opcionais separados.",
+    "Saldo inicial compatível ou movimento líquido; conciliação de ocorrências para evitar dupla contagem, sem criar lançamentos."
   ],
   "distribuicao": [
-    "IA-02: detector local de aumentos de despesas, valores atípicos e possíveis duplicidades, com critérios ajustáveis.",
-    "Histórico, mediana/MAD e limitações explicados no Dashboard e na Análise Financeira. Não altera lançamentos nem depende de IA online."
+    "IA-03: previsão local de 30, 60 e 90 dias, com cadastros e estimativas históricas opcionais separados.",
+    "Saldo inicial compatível ou movimento líquido; conciliação de ocorrências para evitar dupla contagem, sem criar lançamentos."
   ]
 }
