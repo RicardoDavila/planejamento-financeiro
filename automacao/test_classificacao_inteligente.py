@@ -20,3 +20,6 @@ class EntryClassificationTests(unittest.TestCase):
    for note in notes:self.assertIn('"'+note+'"',catalogue)
  def test_identidade_canonica_respeita_autenticacao_e_dados_ocultos(self):
   subprocess.run(['node',str(ROOT/'automacao/test_classificacao_identidade.cjs')],check=True)
+
+ def test_sugestoes_de_descricao_prefixos_erros_e_imutabilidade(self):
+  subprocess.run(['node',str(ROOT/'automacao/test_descricoes_inteligentes.cjs')],check=True)

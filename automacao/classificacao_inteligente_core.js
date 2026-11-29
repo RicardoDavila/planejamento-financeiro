@@ -22,5 +22,26 @@ function suggest(rows,{description='',type='',editId='',categories=[],subItems=[
  const ranked=[...groups.values()].sort((a,b)=>b.score-a.score||b.count-a.count||a.category.localeCompare(b.category)||a.subItem.localeCompare(b.subItem));
  out.pairCount=ranked.length;out.ambiguous=ranked.length>1;out.omittedPairs=Math.max(0,ranked.length-3);out.suggestions=ranked.slice(0,3);return out;
 }
-window.PFEntryClassifier={suggest,normalize};
+// Description completion is independent of reference catalogues: reuse text only.
+function nearWord(a,b){
+ if(a===b||b.startsWith(a))return true;
+ if(a.length<4||Math.abs(a.length-b.length)>1)return false;
+ let i=0,j=0,edits=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++edits>1)return false;if(a.length>=b.length)i++;if(b.length>=a.length)j++;}
+ return edits+(a.length-i)+(b.length-j)<=1;
+}
+function descriptions(rows,{description='',type='',editId=''}={}){
+ const query=String(description),q=normalize(query),words=q.split(' ').filter(w=>w.length>=2&&!/^\d+$/.test(w)&&!stop.has(w));
+ const out={suggestions:[],omitted:0};if(query.length>500||q.length<2||!words.length||!['Despesa','Receita','Investimentos'].includes(type))return out;
+ const groups=new Map(),seen=new Set();
+ for(const row of rows||[]){
+  if(!row||seen.has(row)||row.tipo!==type||editId!==''&&editId!=null&&String(row.id)===String(editId))continue;seen.add(row);
+  if(row.deleted===true||row.excluido===true||row.cancelado===true||['cancelado','cancelada','excluido','excluida'].includes(normalize(row.status)))continue;
+  const d=String(row.descricao??'').trim(),n=normalize(d);if(d.length>500||!tokens(n).length||['sem descricao','sem rubrica','nao classificado'].includes(n))continue;
+  const rw=n.split(' ');let rank=q===n?4:n.startsWith(q)?3:n.includes(q)?2:words.every(w=>rw.some(r=>nearWord(w,r)))?1:0;if(!rank)continue;
+  if(!groups.has(d))groups.set(d,{description:d,count:0,rank});groups.get(d).count++;
+ }
+ const ranked=[...groups.values()].sort((a,b)=>b.rank-a.rank||b.count-a.count||a.description.localeCompare(b.description));
+ out.omitted=Math.max(0,ranked.length-6);out.suggestions=ranked.slice(0,6).map(({rank,...s})=>({...s,match:rank===4?'exact':rank===3?'prefix':rank===2?'contains':'similar'}));return out;
+}
+window.PFEntryClassifier={suggest,normalize,descriptions};
 })();

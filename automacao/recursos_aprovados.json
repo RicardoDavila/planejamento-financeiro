@@ -369,13 +369,19 @@
     "pf-entry-classifier-core": [
       "PFEntryClassifier",
       "function suggest",
-      "references"
+      "references",
+      "function descriptions",
+      "nearWord"
     ],
     "pf-entry-classifier-ui": [
       "PFEntryClassification",
       "Buscar sugestão",
       "Usar sugestão",
-      "sessionOwner"
+      "sessionOwner",
+      "Buscar descrições",
+      "Usar descrição",
+      "findDescriptions",
+      "useDescription"
     ],
     "pf-entry-classifier-style": [
       "#pfEntrySuggestion",

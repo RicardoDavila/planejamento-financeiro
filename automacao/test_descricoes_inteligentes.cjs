@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const env={window:{}};vm.createContext(env);vm.runInContext(fs.readFileSync(path.join(__dirname,'classificacao_inteligente_core.js'),'utf8'),env);const C=env.window.PFEntryClassifier;
+const rows=[{id:1,tipo:'Despesa',descricao:'Mercado Bairro',categoria:'ALIMENTAÇÃO'},{id:2,tipo:'Despesa',descricao:'Mercado Bairro',categoria:'SAÚDE'},{id:3,tipo:'Despesa',descricao:'Plano Saúde Alfa'},{id:4,tipo:'Receita',descricao:'Mercado cliente'},{id:5,tipo:'Investimentos',descricao:'Mercado investimento'},{id:6,tipo:'Despesa',descricao:'Mercado cancelado',status:'Cancelado'},{id:7,tipo:'Despesa',descricao:'Sem descrição'},{id:8,tipo:'Despesa',descricao:'Mercado excluído',deleted:true}];
+const snapshot=JSON.stringify(rows),get=(description,extra={})=>C.descriptions(rows,{description,type:'Despesa',...extra});
+assert.deepEqual(JSON.parse(JSON.stringify(get('me').suggestions.map(s=>s.description))),['Mercado Bairro']);assert.equal(get('mer').suggestions[0].count,2);assert.equal(get('MER').suggestions[0].match,'prefix');
+assert.equal(get('saude').suggestions[0].description,'Plano Saúde Alfa');assert.equal(get('saude').suggestions[0].match,'contains');
+assert.equal(get('mercdo bairro').suggestions[0].description,'Mercado Bairro');assert.equal(get('mercdo bairro').suggestions[0].match,'similar');assert.equal(get('mercado bairrro').suggestions[0].description,'Mercado Bairro');
+assert.equal(get('PLÁNO SAÚDE ALFA').suggestions[0].match,'exact');assert.equal(get('Plano Saúde Alfa').suggestions[0].description,'Plano Saúde Alfa');
+for(const q of ['','m','12','de','Descrição inédita','x'.repeat(501)])assert.equal(get(q).suggestions.length,0,q);
+assert.equal(get('mercado',{type:'Receita'}).suggestions[0].description,'Mercado cliente');assert.equal(get('mercado',{type:'Investimentos'}).suggestions[0].description,'Mercado investimento');assert.equal(get('mercado',{type:'Outro'}).suggestions.length,0);
+assert.equal(get('mercado',{editId:'1'}).suggestions[0].count,1);assert.equal(get('plano',{editId:'3'}).suggestions.length,0);
+assert.equal(get('cancelado').suggestions.length,0);assert.equal(get('excluído').suggestions.length,0);assert.equal(get('Sem descrição').suggestions.length,0);
+const many=Array.from({length:10},(_,i)=>({id:i,tipo:'Despesa',descricao:'Mercado opção '+i}));const capped=C.descriptions(many,{description:'mercado',type:'Despesa'});assert.equal(capped.suggestions.length,6);assert.equal(capped.omitted,4);
+assert.equal(JSON.stringify(rows),snapshot);for(const r of rows)Object.freeze(r);Object.freeze(rows);assert.doesNotThrow(()=>get('me'));assert.ok(!JSON.stringify(get('me')).includes('categoria'));
+console.log('PASS IA-04 r02: prefixo/trecho/erro de uma letra, acentos/caixa, descrição desconhecida, tipo, edição, cancelados, limite e imutabilidade.');

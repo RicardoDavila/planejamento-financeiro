@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "IA-04: sugestões locais de rubrica e subitem no formulário completo de lançamento, com origem e alternativas.",
-    "Usar, corrigir ou ignorar sem gravação automática; histórico da conta atual, validações originais e formulário móvel preservados."
+    "IA-04 revisão 02: sugestões de descrições já cadastradas durante a digitação, com busca aproximada e escolha explícita.",
+    "Descrição é preenchida separadamente de rubrica e subitem, sem gravação automática nem alteração do histórico."
   ],
   "distribuicao": [
-    "IA-04: sugestões locais de rubrica e subitem no formulário completo de lançamento, com origem e alternativas.",
-    "Usar, corrigir ou ignorar sem gravação automática; histórico da conta atual, validações originais e formulário móvel preservados."
+    "IA-04 revisão 02: sugestões de descrições já cadastradas durante a digitação, com busca aproximada e escolha explícita.",
+    "Descrição é preenchida separadamente de rubrica e subitem, sem gravação automática nem alteração do histórico."
   ]
 }
