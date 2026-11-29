@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "IA-04 revisão 02: sugestões de descrições já cadastradas durante a digitação, com busca aproximada e escolha explícita.",
-    "Descrição é preenchida separadamente de rubrica e subitem, sem gravação automática nem alteração do histórico."
+    "IA-05: análise automática opcional nos relatórios existentes, com comparações e participação por rubrica.",
+    "Comentários locais respeitam filtros e critérios do relatório; opção incluir ou ocultar na prévia, PDF e impressão."
   ],
   "distribuicao": [
-    "IA-04 revisão 02: sugestões de descrições já cadastradas durante a digitação, com busca aproximada e escolha explícita.",
-    "Descrição é preenchida separadamente de rubrica e subitem, sem gravação automática nem alteração do histórico."
+    "IA-05: análise automática opcional nos relatórios existentes, com comparações e participação por rubrica.",
+    "Comentários locais respeitam filtros e critérios do relatório; opção incluir ou ocultar na prévia, PDF e impressão."
   ]
 }

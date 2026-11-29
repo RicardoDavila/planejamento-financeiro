@@ -386,6 +386,12 @@
     "pf-entry-classifier-style": [
       "#pfEntrySuggestion",
       ".pf-entry-candidate"
+    ],
+    "pf-personal-reports-script": [
+      "automaticAnalysis",
+      "Incluir análise automática do período",
+      "opt.comments=v.has('comments')",
+      "reportRows"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",

@@ -5,3 +5,15 @@ body:not(.dark-mode) #pfPersonalReports{background:#fff;color:#17202a} body.dark
 
 
 @media(max-width:600px){#pfPersonalReports{min-width:0;max-width:100%;box-sizing:border-box}#pfPersonalReports .pfr-grid{grid-template-columns:1fr}#pfPersonalReports .pfr-document{max-width:100%;box-sizing:border-box;overflow-x:auto}#pfPersonalReports fieldset{min-width:0}}
+/* IA-05: the paper preview remains readable under global dark table rules. */
+html body #pfPersonalReports .pfr-document table :is(tbody,tr,td),html body.dark-mode #pfPersonalReports .pfr-document table :is(tbody,tr,td){background:#fff!important;color:#17202a!important}
+html body #pfPersonalReports .pfr-document table th,html body.dark-mode #pfPersonalReports .pfr-document table th{background:#eef8fa!important;color:#155e75!important}
+html body #pfPersonalReports .pfr-document :is(h1,h2,h3,h4),html body.dark-mode #pfPersonalReports .pfr-document :is(h1,h2,h3,h4){color:#17202a!important}
+#pfPersonalReports .pfr-cell-label{display:none}
+@media screen and (max-width:600px){
+ #pfPersonalReports .pfr-automatic table,#pfPersonalReports .pfr-automatic tbody{display:block;width:100%;min-width:0}
+ #pfPersonalReports .pfr-automatic thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #pfPersonalReports .pfr-automatic tbody tr{display:block;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin:10px 0}
+ #pfPersonalReports .pfr-automatic tbody td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 0;overflow-wrap:anywhere}
+ #pfPersonalReports .pfr-automatic .pfr-cell-label{display:block;font-weight:600;color:#155e75}
+}
