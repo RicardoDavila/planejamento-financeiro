@@ -365,6 +365,21 @@
     "pf-cash-forecast-style": [
       ".pf-forecast-panel",
       ".pf-forecast-table"
+    ],
+    "pf-entry-classifier-core": [
+      "PFEntryClassifier",
+      "function suggest",
+      "references"
+    ],
+    "pf-entry-classifier-ui": [
+      "PFEntryClassification",
+      "Buscar sugestão",
+      "Usar sugestão",
+      "sessionOwner"
+    ],
+    "pf-entry-classifier-style": [
+      "#pfEntrySuggestion",
+      ".pf-entry-candidate"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",

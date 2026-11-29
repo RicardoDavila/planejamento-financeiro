@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "IA-03: previsão local de 30, 60 e 90 dias, com cadastros e estimativas históricas opcionais separados.",
-    "Saldo inicial compatível ou movimento líquido; conciliação de ocorrências para evitar dupla contagem, sem criar lançamentos."
+    "IA-04: sugestões locais de rubrica e subitem no formulário completo de lançamento, com origem e alternativas.",
+    "Usar, corrigir ou ignorar sem gravação automática; histórico da conta atual, validações originais e formulário móvel preservados."
   ],
   "distribuicao": [
-    "IA-03: previsão local de 30, 60 e 90 dias, com cadastros e estimativas históricas opcionais separados.",
-    "Saldo inicial compatível ou movimento líquido; conciliação de ocorrências para evitar dupla contagem, sem criar lançamentos."
+    "IA-04: sugestões locais de rubrica e subitem no formulário completo de lançamento, com origem e alternativas.",
+    "Usar, corrigir ou ignorar sem gravação automática; histórico da conta atual, validações originais e formulário móvel preservados."
   ]
 }
