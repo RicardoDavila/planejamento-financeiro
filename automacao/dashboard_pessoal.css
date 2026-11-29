@@ -37,3 +37,14 @@ html body .pf-inline-detail:not([open]),html body .pf-inline-detail[hidden]{disp
 #pfPersonalDashboard .pdp-period{gap:5px;padding:10px 12px}#pfPersonalDashboard .pdp-period button{padding:7px 10px;font-size:11px;white-space:nowrap}.pf-full-year-periods{gap:5px}.pf-full-year-periods button{padding:7px 9px;white-space:nowrap}
 
 }
+/* Etapa40: navigation, scoped to desktop Dashboard; existing KPI styles are untouched. */
+@media(min-width:901px) and (pointer:fine){
+#pfPersonalDashboard .pdp-navigation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0;scroll-margin-top:20px}
+#pfPersonalDashboard .pdp-navigation-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;padding:22px;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#pfPersonalDashboard .pdp-navigation-icon{font-size:28px}#pfPersonalDashboard .pdp-navigation-card strong{font-family:'DM Sans',Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--dash-ink)}#pfPersonalDashboard .pdp-navigation-card small{font-family:'DM Sans',Arial,sans-serif;font-size:14px;line-height:1.5;color:var(--dash-muted)}
+#pfPersonalDashboard .pdp-navigation-card:is(:hover,:focus-visible,[aria-expanded="true"]){border-color:var(--dash-accent);box-shadow:0 0 0 1px var(--dash-accent),0 0 14px color-mix(in srgb,var(--dash-accent) 25%,transparent);outline:2px solid transparent}
+#pfPersonalDashboard .pdp-section-panel[hidden]{display:none!important}#pfPersonalDashboard .pdp-section-panel{min-width:0;scroll-margin-top:18px}#pfPersonalDashboard .pdp-section-return{display:flex;justify-content:flex-end;margin:20px 0}
+#pfPersonalDashboard .pdp-section:focus{outline:2px solid var(--dash-accent);outline-offset:5px}
+@media(max-width:1100px){#pfPersonalDashboard .pdp-navigation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+}
+@media print{#pdp-overview,.pdp-section-return{display:none!important}}

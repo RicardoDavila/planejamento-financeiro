@@ -98,7 +98,13 @@
       "Valores protegidos",
       "function printChart",
       "data-pdp-point",
-      "from:month+'-01',to:end"
+      "from:month+'-01',to:end",
+      "dashboardGrid",
+      "data-pdp-open",
+      "data-pdp-panel",
+      "aria-controls=\"pdp-section-",
+      "selectDashboardSection",
+      "dashboardKeys"
     ],
     "pf-dashboard-personal-style": [
       "#pfPersonalDashboard[hidden]",
