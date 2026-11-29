@@ -347,6 +347,15 @@
       "sem IA remota",
       "Confirme as informações e premissas",
       "não substitui orientação profissional individualizada"
+    ],
+    "pf-expense-pattern-script": [
+      "PFExpenseReview",
+      "data-expense-settings",
+      "Nenhum lançamento é alterado."
+    ],
+    "pf-expense-pattern-style": [
+      ".pf-expense-panel",
+      ".pf-expense-fields"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",

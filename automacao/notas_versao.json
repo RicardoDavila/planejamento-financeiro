@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "Etapa 40: Dashboard Pessoal organizado em nove cards, com uma seção por vez abaixo da grade.",
-    "Filtros, alertas superiores, cálculos, gráficos e relatórios preservados. Navegação por teclado e foco; resumo móvel mantido conforme autorização."
+    "IA-02: detector local de aumentos de despesas, valores atípicos e possíveis duplicidades, com critérios ajustáveis.",
+    "Histórico, mediana/MAD e limitações explicados no Dashboard e na Análise Financeira. Não altera lançamentos nem depende de IA online."
   ],
   "distribuicao": [
-    "Etapa 40: Dashboard Pessoal organizado em nove cards, com uma seção por vez abaixo da grade.",
-    "Filtros, alertas superiores, cálculos, gráficos e relatórios preservados. Navegação por teclado e foco; resumo móvel mantido conforme autorização."
+    "IA-02: detector local de aumentos de despesas, valores atípicos e possíveis duplicidades, com critérios ajustáveis.",
+    "Histórico, mediana/MAD e limitações explicados no Dashboard e na Análise Financeira. Não altera lançamentos nem depende de IA online."
   ]
 }
