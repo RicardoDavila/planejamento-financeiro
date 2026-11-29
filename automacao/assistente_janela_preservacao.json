@@ -1,0 +1,14 @@
+{
+  "index.html": {
+    "pf-assistente-local-core": "2aa1e00f4a410b506169c6adc8b117333a03a143bcaba66bb11d7551abd8af06",
+    "pf-assistente-local-ui": "b7ac2bd17584c759566f4f2f265131378e8628589b7db74466fd6e32c737c7ab"
+  },
+  "distribuicao/app.html": {
+    "pf-assistente-local-core": "2aa1e00f4a410b506169c6adc8b117333a03a143bcaba66bb11d7551abd8af06",
+    "pf-assistente-local-ui": "b7ac2bd17584c759566f4f2f265131378e8628589b7db74466fd6e32c737c7ab"
+  },
+  "teste-gemini/app.html": {
+    "pf-assistente-local-core": "2aa1e00f4a410b506169c6adc8b117333a03a143bcaba66bb11d7551abd8af06",
+    "pf-assistente-local-ui": "b7ac2bd17584c759566f4f2f265131378e8628589b7db74466fd6e32c737c7ab"
+  }
+}

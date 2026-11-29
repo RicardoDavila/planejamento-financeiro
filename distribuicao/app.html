@@ -23204,6 +23204,8 @@ catalogue.push(...[["Análise automática do período", "Automatic period analys
 
 catalogue.push(...[["Registros:", "Records:", "Registros:"], ["N/A", "N/A", "N/A"]]);
 catalogue.push(...[["Receitas realizadas", "Realized income", "Ingresos realizados"], ["Atual", "Current", "Actual"], ["Anterior", "Previous", "Anterior"], ["Trimestre atual", "Current quarter", "Trimestre actual"], ["Semestre atual", "Current half-year", "Semestre actual"], ["Ano atual", "Current year", "Año actual"], ["Personalizado", "Custom", "Personalizado"], ["Liquidadas", "Settled", "Liquidadas"], ["Pendentes", "Pending", "Pendientes"], ["Vencidas", "Overdue", "Vencidas"]]);
+catalogue.push(...[["Maximizar assistente", "Maximize assistant", "Maximizar asistente"], ["Restaurar assistente", "Restore assistant", "Restaurar asistente"], ["Área de consultas e respostas", "Questions and answers area", "Área de consultas y respuestas"], ["IA-06.1: janela do assistente ampliada, com maximizar/restaurar e área central de rolagem.", "IA-06.1: wider assistant window, with maximize/restore and a central scrolling area.", "IA-06.1: ventana ampliada del asistente, con maximizar/restaurar y área central de desplazamiento."], ["Preserva conversa, filtros, consentimento e consultas existentes; adapta o layout à área visível e ao teclado móvel.", "Preserves the conversation, filters, consent and existing queries; adapts the layout to the visible area and mobile keyboard.", "Conserva la conversación, filtros, consentimiento y consultas existentes; adapta el diseño al área visible y al teclado móvil."]]);
+
 bootFinancialLanguage(catalogue);
 })();
 
@@ -26777,6 +26779,112 @@ window.PFPersonalReports={renderDocument,discarded,automaticAnalysis};})();
 #pfSecondScreenDialog footer{display:flex;justify-content:flex-end}
 }
 </style>
+<style id="pf-assistant-window-style">/* IA-06.1: one central scroll area; original controls and themes retained. */
+html body #pfIaDialog{position:fixed;inset:auto;margin:0;padding:0;left:var(--pf-ia-layout-left,16px);top:var(--pf-ia-layout-top,16px);width:var(--pf-ia-layout-width,900px);max-width:var(--pf-ia-layout-width,calc(100vw - 32px));height:var(--pf-ia-layout-height,90dvh);max-height:var(--pf-ia-layout-height,90dvh);overflow:hidden;min-width:0;min-height:0}
+html body #pfIaDialog .ia-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:0;overflow:hidden}
+html body #pfIaDialog header{min-width:0;padding:12px 18px;gap:12px}
+html body #pfIaDialog header>div:first-child{min-width:0}
+html body #pfIaDialog .ia-header-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+html body #pfIaDialog .ia-header-actions button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:9px;font-size:22px}
+html body #pfIaDialog .ia-size-toggle{background:transparent;color:inherit;border:1px solid currentColor;cursor:pointer}
+html body #pfIaDialog .ia-size-toggle:hover,html body #pfIaDialog .ia-size-toggle[aria-pressed=true]{box-shadow:0 0 12px #00e5ff66;border-color:#00e5ff}
+html body #pfIaContent{min-width:0;min-height:0;overflow-y:auto;overflow-x:auto;overscroll-behavior:contain;scroll-padding-bottom:12px}
+html body #pfIaContent:focus-visible{outline:2px solid #0891b2;outline-offset:-2px}
+html body #pfIaDialog .ia-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 12px;align-items:end;padding:10px 18px;position:sticky;top:0;z-index:2}
+html body #pfIaDialog .ia-controls>label{min-width:0;grid-column:span 2}
+html body #pfIaDialog .ia-controls>:is(#pfIaStartLabel,#pfIaEndLabel){grid-column:span 1}
+html body #pfIaDialog .ia-controls>label :is(input,select){width:100%;min-width:0;max-width:100%;min-height:40px}
+html body #pfIaDialog .ia-controls .ia-period-summary{grid-column:1/-1;min-width:0;margin:0;overflow-wrap:anywhere}
+html body #pfIaDialog :is(.ia-notice,#pfIaConsent,.ia-chips,#pfIaMessages){min-height:0;max-height:none;flex:none;overflow:visible}
+html body #pfIaDialog :is(.ia-notice,#pfIaConsent){overflow-wrap:anywhere}
+html body #pfIaDialog .ia-chips{display:flex;flex-wrap:wrap;padding:10px 18px 0}
+html body #pfIaDialog .ia-chips button{white-space:normal;min-height:40px;max-width:100%;flex-shrink:1}
+html body #pfIaMessages{padding:12px 18px;overflow-wrap:anywhere}
+html body #pfIaMessages .ia-records-scroll{max-height:none}
+html body #pfIaDialog .ia-footer{position:static;min-width:0;padding:10px 18px 12px;z-index:auto}
+html body #pfIaForm{min-width:0}
+html body #pfIaQuestion{min-width:0;max-width:100%}
+html body #pfIaDialog[data-compact=true]{border-radius:14px}
+html body #pfIaDialog[data-compact=true] header,html body #pfIaDialog[data-compact=true] .ia-footer{padding:8px 12px}
+html body #pfIaDialog[data-compact=true] .ia-footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+html body #pfIaDialog[data-compact=true] header{padding-top:max(8px,env(safe-area-inset-top))}
+html body #pfIaDialog[data-compact=true] .ia-controls{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 12px}
+html body #pfIaDialog[data-compact=true] .ia-controls>label{grid-column:span 1}
+html body #pfIaDialog[data-compact=true] .ia-controls>label:last-of-type{grid-column:1/-1}
+html body #pfIaDialog[data-compact=true] :is(.ia-notice,#pfIaConsent,.ia-chips,#pfIaMessages){padding-left:12px;padding-right:12px}
+html body #pfIaDialog[data-compact=true] :is(header,.ia-footer,.ia-controls,.ia-notice,#pfIaConsent,.ia-chips,#pfIaMessages){padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+html body #pfIaDialog[data-short=true] .ia-controls{position:static}
+@media print{html body #pfIaDialog{display:none!important}}
+
+/* Reuse the approved assistant dark palette beyond its desktop-only wrapper. */
+@media screen and (max-width:900px),screen and (pointer:coarse){
+html body.dark-mode #pfIaDialog{background:#181B21!important;color:#F8FAFC!important;border:2px solid #22D3EE!important;border-radius:18px;box-shadow:0 0 0 1px #22d3ee55,0 24px 90px #000e!important;color-scheme:dark;font-family:'Space Grotesk',system-ui,sans-serif!important;opacity:1}
+html body.dark-mode #pfIaDialog::backdrop{background:rgba(0,0,0,.82)!important;backdrop-filter:blur(5px)}
+html body.dark-mode #pfIaDialog :is(.ia-shell,.ia-controls,.ia-chips,.ia-footer){background:#181B21!important;background-image:none!important;color:#F8FAFC!important;border-color:#334155!important}
+html body.dark-mode #pfIaDialog header{background:#102630!important;background-image:none!important;color:#F8FAFC!important;border-bottom:1px solid #22D3EE!important}
+html body.dark-mode #pfIaDialog :is(h2,h3,h4,label,strong){color:#F8FAFC!important;font-family:inherit!important}
+html body.dark-mode #pfIaDialog :is(p,li,.ia-period-summary,.ia-question-help,#pfIaStatus,.ia-basis,.ia-response-source,small){color:#CBD5E1!important;opacity:1!important}
+html body.dark-mode #pfIaDialog header p{color:#67E8F9!important}
+html body.dark-mode #pfIaDialog .ia-notice{background:#102630!important;color:#CFFAFE!important;border-color:#0891B2!important}
+html body.dark-mode #pfIaDialog #pfIaConsent{background:#2B2110!important;color:#FEF3C7!important;border-block:1px solid #A16207!important}
+html body.dark-mode #pfIaDialog #pfIaConsent label{color:#FEF3C7!important}
+html body.dark-mode #pfIaDialog :is(.ia-welcome,#pfIaMessages article:not(.user)){background:#101319!important;color:#F8FAFC!important;border-color:#475569!important}
+html body.dark-mode #pfIaDialog #pfIaMessages{background:#0B0E13!important;scrollbar-color:#64748B #101319}
+html body.dark-mode #pfIaDialog #pfIaMessages article.user{background:#102630!important;color:#F8FAFC!important;border:1px solid #0891B2!important}
+html body.dark-mode #pfIaDialog :is(input,select,textarea){background:#101319!important;color:#F8FAFC!important;border-color:#64748B!important;font-family:inherit!important}
+html body.dark-mode #pfIaDialog input::placeholder{color:#A7B4C7!important;opacity:1!important}
+html body.dark-mode #pfIaDialog :is(.ia-chips button,.ia-examples button,#pfIaClear,#pfIaClose){background:#202731!important;color:#67E8F9!important;border:1px solid #0891B2!important}
+html body.dark-mode #pfIaDialog #pfIaSend{background:#22D3EE!important;color:#04131A!important;border:1px solid #67E8F9!important}
+html body.dark-mode #pfIaDialog :is(.ia-records th,.ia-records td){background:#101319!important;color:#F8FAFC!important;border-color:#475569!important}
+html body.dark-mode #pfIaDialog .ia-records th{background:#202731!important;color:#67E8F9!important}
+html body.dark-mode #pfIaDialog :focus-visible{outline:2px solid #67E8F9!important;outline-offset:3px}
+}
+html body #pfIaDialog .ia-records summary{color:#3730a3}
+html body.dark-mode #pfIaDialog .ia-records summary{color:#67E8F9!important}
+html body #pfIaDialog[data-compact=true] .ia-controls:has(#pfIaMonthLabel[hidden])>label:last-of-type{grid-column:span 1}
+@media(max-width:500px){html body #pfIaDialog[data-compact=true] .ia-controls:has(#pfIaMonthLabel:not([hidden])){grid-template-columns:minmax(0,1fr)}}
+
+@media screen and (max-width:900px),screen and (pointer:coarse){
+html body.dark-mode #pfIaDialog #pfIaQuestion{background:#101319!important;color:#F8FAFC!important;border-color:#64748B!important}
+html body.dark-mode #pfIaDialog #pfIaQuestion::placeholder{color:#A7B4C7!important;opacity:1!important}
+}
+</style>
+<script id="pf-assistant-window-script">/* IA-06.1: rearrange the existing dialog, without recreating fields or conversation. */
+(()=>{'use strict';
+function install(){
+ const $=id=>document.getElementById(id),dialog=$('pfIaDialog'),messages=$('pfIaMessages'),close=$('pfIaClose');
+ if(!dialog||!messages||!close||$('pfIaContent'))return;
+ const shell=dialog.querySelector('.ia-shell'),header=dialog.querySelector('header'),footer=dialog.querySelector('.ia-footer');
+ const controls=dialog.querySelector('.ia-controls'),notice=$('pfIaNotice'),consent=$('pfIaConsent'),chips=dialog.querySelector('.ia-chips');
+ if(!shell||!header||!footer||!controls||!notice||!consent||!chips)return;
+ const content=document.createElement('div');content.id='pfIaContent';content.tabIndex=0;content.setAttribute('role','region');
+ shell.insertBefore(content,footer);content.append(controls,notice,consent,chips,messages);
+ const actions=document.createElement('div');actions.className='ia-header-actions';
+ const maximize=document.createElement('button');maximize.id='pfIaMaximize';maximize.type='button';maximize.className='ia-size-toggle';
+ header.append(actions);actions.append(maximize,close);
+ let expanded=false;
+ const tr=s=>window.PFI18n?.translate?.(s)||s;
+ function labels(){const label=expanded?'Restaurar assistente':'Maximizar assistente';maximize.textContent=expanded?'▣':'⛶';maximize.setAttribute('aria-label',tr(label));maximize.title=tr(label);maximize.setAttribute('aria-pressed',String(expanded));content.setAttribute('aria-label',tr('Área de consultas e respostas'));}
+ function fit(){
+  const v=window.visualViewport,w=Math.max(1,v?.width||window.innerWidth),h=Math.max(1,v?.height||window.innerHeight);
+  const compact=w<=820||Boolean(window.matchMedia?.('(pointer:coarse)')?.matches),gap=expanded?(compact?4:8):(compact?8:16);
+  const width=Math.max(1,compact||expanded?w-gap*2:Math.min(900,w-gap*2));
+  const height=Math.max(1,compact?h-gap*2:Math.min(expanded?Infinity:780,h*.9));
+  for(const [key,value] of Object.entries({width,height,left:(v?.offsetLeft||0)+(w-width)/2,top:(v?.offsetTop||0)+(h-height)/2}))dialog.style.setProperty('--pf-ia-layout-'+key,value+'px');
+  dialog.dataset.compact=String(compact);dialog.dataset.short=String(h<560);dialog.dataset.maximized=String(expanded);
+ }
+ maximize.addEventListener('click',()=>{expanded=!expanded;labels();fit();});
+ // Existing handlers still own sending, consent, close, cancellation and account changes.
+ new MutationObserver(records=>{
+  if(dialog.open&&records.some(r=>Array.from(r.addedNodes||[]).some(n=>n.nodeType===1&&n.tagName==='ARTICLE')))requestAnimationFrame(()=>{if(dialog.open)content.scrollTop=content.scrollHeight;});
+ }).observe(messages,{childList:true});
+ window.visualViewport?.addEventListener('resize',fit);window.visualViewport?.addEventListener('scroll',fit);window.addEventListener('resize',fit);
+ window.addEventListener('pf-language-change',labels);dialog.addEventListener('toggle',fit);
+ labels();fit();window.PFAssistantWindow={fit,isMaximized:()=>expanded};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
+</script>
 <script id="pf-second-screen-script">/* pf-desktop-only-v511 */
 (function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
 (()=>{'use strict';

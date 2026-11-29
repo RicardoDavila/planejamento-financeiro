@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "IA-05: análise automática opcional nos relatórios existentes, com comparações e participação por rubrica.",
-    "Comentários locais respeitam filtros e critérios do relatório; opção incluir ou ocultar na prévia, PDF e impressão."
+    "IA-06.1: janela do assistente ampliada, com maximizar/restaurar e área central de rolagem.",
+    "Preserva conversa, filtros, consentimento e consultas existentes; adapta o layout à área visível e ao teclado móvel."
   ],
   "distribuicao": [
-    "IA-05: análise automática opcional nos relatórios existentes, com comparações e participação por rubrica.",
-    "Comentários locais respeitam filtros e critérios do relatório; opção incluir ou ocultar na prévia, PDF e impressão."
+    "IA-06.1: janela do assistente ampliada, com maximizar/restaurar e área central de rolagem.",
+    "Preserva conversa, filtros, consentimento e consultas existentes; adapta o layout à área visível e ao teclado móvel."
   ]
 }

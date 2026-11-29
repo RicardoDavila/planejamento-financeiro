@@ -392,6 +392,18 @@
       "Incluir análise automática do período",
       "opt.comments=v.has('comments')",
       "reportRows"
+    ],
+    "pf-assistant-window-style": [
+      "#pfIaContent",
+      "grid-template-rows:auto minmax(0,1fr) auto",
+      "data-short=true"
+    ],
+    "pf-assistant-window-script": [
+      "PFAssistantWindow",
+      "pfIaMaximize",
+      "Maximizar assistente",
+      "Restaurar assistente",
+      "content.append(controls,notice,consent,chips,messages)"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
