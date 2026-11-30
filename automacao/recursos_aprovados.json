@@ -414,7 +414,19 @@
       "Revogar autorização",
       "Privacidade e limites",
       "syncPrivacy",
-      "consentChanged"
+      "consentChanged",
+      "renderQueries",
+      "pfIaQuickGrid"
+    ],
+    "pf-assistant-queries-script": [
+      "PFAssistantQueries",
+      "core.summarize",
+      "original(question,rows,period,now)"
+    ],
+    "pf-assistant-queries-style": [
+      "#pfIaQuickGrid",
+      "grid-template-columns:repeat(3",
+      "focus-visible"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",

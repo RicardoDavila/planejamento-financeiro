@@ -1,0 +1,16 @@
+/* One accessible query grid; the original central region owns vertical scrolling. */
+html body #pfIaDialog #pfIaQuickQueries{display:block;margin:0;padding:14px 18px;min-width:0}
+html body #pfIaDialog #pfIaQuickTitle{font-size:16px;margin:0 0 6px;color:inherit}
+html body #pfIaDialog #pfIaQuickHint{font-size:12px;line-height:1.5;margin:0 0 12px;color:inherit}
+html body #pfIaDialog #pfIaQuickGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+html body #pfIaDialog .ia-query-card{display:grid;grid-template-columns:26px minmax(0,1fr);align-content:start;gap:6px 8px;white-space:normal;text-align:left;min-width:0;min-height:106px;padding:12px;border-radius:12px;border:1px solid #a5b4fc;background:#f8fafc;color:#17212b;font:inherit;cursor:pointer}
+html body #pfIaDialog .ia-query-card strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+html body #pfIaDialog .ia-query-icon{grid-row:span 2;font-size:23px;line-height:1.2;color:#2563eb;text-align:center}
+html body #pfIaDialog .ia-query-description{grid-column:2;font-size:12px;line-height:1.45;color:#475569;overflow-wrap:anywhere}
+html body.dark-mode #pfIaDialog .ia-query-card{background:#202832;color:#fff;border-color:#367480}
+html body.dark-mode #pfIaDialog .ia-query-description{color:#c6edf3}
+html body.dark-mode #pfIaDialog .ia-query-icon{color:#67e8f9}
+html body #pfIaDialog .ia-query-card:hover{border-color:#06b6d4;box-shadow:0 0 10px #22d3ee66}
+html body #pfIaDialog .ia-query-card:focus-visible{outline:3px solid #0891b2;outline-offset:2px}
+@media(max-width:640px){html body #pfIaDialog #pfIaQuickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}html body #pfIaDialog #pfIaQuickQueries{padding:12px}}
+@media(max-width:420px){html body #pfIaDialog #pfIaQuickGrid{grid-template-columns:minmax(0,1fr)}html body #pfIaDialog .ia-query-card{min-height:82px}}

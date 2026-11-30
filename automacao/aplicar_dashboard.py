@@ -56,6 +56,11 @@ def aplicar_dashboard(html):
         html=re.sub(r'<'+tag+r' id="'+ident+r'">[\s\S]*?</'+tag+'>\n?','',html)
         head,tail=html.rsplit('</body>',1)
         html=head+'<'+tag+' id="'+ident+'">'+(ROOT/'automacao'/name).read_text(encoding='utf-8')+'</'+tag+'>\n</body>'+tail
+    # Query helpers must be available before the original assistant builds its UI.
+    for tag,name,ident in [('script','assistente_consultas.js','pf-assistant-queries-script'),('style','assistente_consultas.css','pf-assistant-queries-style')]:
+        html=re.sub(r'<'+tag+r' id="'+ident+r'">[\s\S]*?</'+tag+'>\n?','',html)
+        block='<'+tag+' id="'+ident+'">'+(ROOT/'automacao'/name).read_text(encoding='utf-8')+'</'+tag+'>\n'
+        html=html.replace('<script id="pf-assistente-local-ui">',block+'<script id="pf-assistente-local-ui">',1)
     return aplicar_botoes(html)
 if __name__=='__main__':
     for name in ['index.html','distribuicao/app.html','teste-gemini/app.html']:

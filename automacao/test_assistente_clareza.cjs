@@ -17,16 +17,16 @@ function setup(file){
  const rows=[{tipo:'Despesa',valor:50,vencimento:'2026-11-05',categoria:'Mercado',descricao:'<img src=x onerror=alert(1)>',status:'Pago'},{tipo:'Receita',valor:100,vencimento:'2026-11-06',categoria:'Renda',descricao:'Salário',status:'Recebido'},{tipo:'Despesa',valor:10,vencimento:'2026-10-05',categoria:'Mercado',descricao:'Anterior'}];
  const window={innerWidth:900,innerHeight:850,addEventListener(){},PFGemini:{query:async args=>{queryCount++;return query(args)}},supabaseCliente:{auth:{onAuthStateChange:fn=>authCallback=fn}}};window.parent=window;
  const ctx={window,document:doc,Date:FixedDate,URL,URLSearchParams,Intl,AbortController,DOMException,setTimeout,clearTimeout,requestAnimationFrame:fn=>fn(),MutationObserver:class{constructor(fn){observers.push(fn)}observe(){}},location:{origin:'https://ricardodavila.github.io',search:''},protecaoAutenticada:true,transacoes:rows,obterSessaoNuvem:async()=>({user:{id:'teste'},access_token:'token-ficticio'}),SUPABASE_URL:'https://example.invalid',SUPABASE_PUBLISHABLE_KEY:'ficticio'};
- vm.createContext(ctx);vm.runInContext(script('pf-assistente-local-core'),ctx);vm.runInContext(script('pf-assistente-local-ui'),ctx);
- return {nodes,chips,ctx,rows,source,queries:()=>queryCount,setQuery:fn=>query=fn,auth:(e,s)=>authCallback(e,s),submit:()=>nodes.get('pfIaForm').onsubmit({preventDefault(){}})};
+ vm.createContext(ctx);vm.runInContext(script('pf-assistente-local-core'),ctx);vm.runInContext(script('pf-assistant-queries-script'),ctx);vm.runInContext(script('pf-assistente-local-ui'),ctx);
+ return {nodes,get chips(){return nodes.get('pfIaQuickGrid').children},ctx,rows,source,queries:()=>queryCount,setQuery:fn=>query=fn,auth:(e,s)=>authCallback(e,s),submit:()=>nodes.get('pfIaForm').onsubmit({preventDefault(){}})};
 }
 const flush=()=>new Promise(setImmediate);
 (async()=>{
 for(const file of ['index.html','distribuicao/app.html','teste-gemini/app.html']){
  const t=setup(file),$=id=>t.nodes.get(id),messages=$('pfIaMessages'),before=JSON.stringify(t.rows);
  assert($('pfIaPeriodSummary').textContent.includes('1 de novembro de 2026 a 30 de novembro de 2026'));
- let welcome=messages.querySelector('.ia-welcome');assert(welcome);assert.equal(welcome.find(n=>n.className==='ia-examples').children.length,6);
- welcome.find(n=>n.className==='ia-examples').children[1].onclick();assert.equal($('pfIaQuestion').value,'Quanto gastei?');assert.equal(t.queries(),0);assert.equal(messages.children.length,1);
+ let welcome=messages.querySelector('.ia-welcome');assert(welcome);assert.equal($('pfIaQuickGrid').children.length,14);assert(!welcome.find(n=>n.className==='ia-examples'));
+ t.chips[1].onclick();assert.equal($('pfIaQuestion').value,'Quanto gastei?');assert.equal(t.queries(),0);assert.equal(messages.children.length,1);
  t.submit();await flush();assert.equal(t.queries(),0);assert(!messages.querySelector('.ia-welcome'));assert(messages.textContent.includes('R$'));assert.equal(JSON.stringify(t.rows),before);
  const records=messages.find(n=>n.className==='ia-records');assert(records);assert(records.textContent.includes('(2)'));records.open=true;records.events.toggle();assert(records.textContent.includes('<img src=x onerror=alert(1)>'));assert(!records.textContent.includes('Anterior'));
  $('pfIaClear').onclick();assert(messages.querySelector('.ia-welcome'));assert.equal($('pfIaQuestion').value,'');assert(!$('pfIaAccept').checked);
