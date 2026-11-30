@@ -416,7 +416,10 @@
       "syncPrivacy",
       "consentChanged",
       "renderQueries",
-      "pfIaQuickGrid"
+      "pfIaQuickGrid",
+      "usageEntry",
+      "syncUsage",
+      "pfIaUsage"
     ],
     "pf-assistant-queries-script": [
       "PFAssistantQueries",
@@ -427,6 +430,17 @@
       "#pfIaQuickGrid",
       "grid-template-columns:repeat(3",
       "focus-visible"
+    ],
+    "pf-assistant-responses-script": [
+      "PFAssistantResponses",
+      "core.summarize",
+      "Copiar resposta",
+      "Exportar PDF / Imprimir"
+    ],
+    "pf-assistant-responses-style": [
+      "ia-answer-kpis",
+      "ia-answer-text",
+      "ia-answer-actions"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",

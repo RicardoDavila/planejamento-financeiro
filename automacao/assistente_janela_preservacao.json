@@ -1,14 +1,14 @@
 {
   "index.html": {
     "pf-assistente-local-core": "2aa1e00f4a410b506169c6adc8b117333a03a143bcaba66bb11d7551abd8af06",
-    "pf-assistente-local-ui": "71ff74c9028c16eb49141b52266fca6406e5d55270c4912b236ff4ebf39748d3"
+    "pf-assistente-local-ui": "794103735ecc1c51ccefd004804221321e78128e607b577738a0f38ccf41a337"
   },
   "distribuicao/app.html": {
     "pf-assistente-local-core": "2aa1e00f4a410b506169c6adc8b117333a03a143bcaba66bb11d7551abd8af06",
-    "pf-assistente-local-ui": "71ff74c9028c16eb49141b52266fca6406e5d55270c4912b236ff4ebf39748d3"
+    "pf-assistente-local-ui": "794103735ecc1c51ccefd004804221321e78128e607b577738a0f38ccf41a337"
   },
   "teste-gemini/app.html": {
     "pf-assistente-local-core": "2aa1e00f4a410b506169c6adc8b117333a03a143bcaba66bb11d7551abd8af06",
-    "pf-assistente-local-ui": "71ff74c9028c16eb49141b52266fca6406e5d55270c4912b236ff4ebf39748d3"
+    "pf-assistente-local-ui": "794103735ecc1c51ccefd004804221321e78128e607b577738a0f38ccf41a337"
   }
 }

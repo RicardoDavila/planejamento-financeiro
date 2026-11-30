@@ -1,0 +1,43 @@
+html body #pfIaDialog .ia-answer-heading{display:block;position:static;background:none;border:0;padding:0;margin:8px 0;color:inherit}
+html body #pfIaDialog .ia-answer-heading h3{margin:0 0 6px;font-size:18px}
+html body #pfIaDialog .ia-answer-heading p{margin:0;font-size:12px}
+html body #pfIaDialog>.ia-shell>header h2{color:#fff!important}
+html body #pfIaDialog>.ia-shell>header p{color:#e2e8f0!important}
+html body #pfIaDialog .ia-answer-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+html body #pfIaDialog .ia-answer-kpi{padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;min-width:0}
+html body #pfIaDialog .ia-answer-kpi span{display:block;font-size:12px;color:#334155}
+html body #pfIaDialog .ia-answer-kpi strong{display:block;font-size:18px;overflow-wrap:anywhere;color:#15803d}
+html body #pfIaDialog .ia-answer-kpi[data-kind=expense] strong{color:#b91c1c}
+html body #pfIaDialog :is(.ia-answer-basis,.ia-answer-action-status){font-size:12px;line-height:1.5;white-space:normal}
+html body #pfIaDialog .ia-answer-text{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px}
+html body #pfIaDialog .ia-answer-attention h4{font-size:14px;margin:12px 0 5px}
+html body #pfIaDialog .ia-answer-attention ul{padding-left:20px;font-size:13px;line-height:1.5;white-space:normal}
+html body #pfIaDialog .ia-answer-categories{margin:14px 0;white-space:normal}
+html body #pfIaDialog .ia-answer-categories figcaption{font-size:14px;font-weight:bold}
+html body #pfIaDialog .ia-answer-categories ul{padding:0;list-style:none}
+html body #pfIaDialog .ia-answer-categories li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin:12px 0;font-size:12px;overflow-wrap:anywhere}
+html body #pfIaDialog .ia-answer-bar{grid-column:1/-1;height:8px;background:linear-gradient(to right,#06b6d4 var(--ia-share),#cbd5e1 var(--ia-share));border-radius:6px}
+html body #pfIaDialog .ia-answer-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+html body #pfIaDialog .ia-answer-actions button{min-height:42px;padding:9px 13px;font:inherit;font-size:13px;border:1px solid #0891b2;border-radius:8px;background:#f8fafc;color:#155e75;cursor:pointer}
+html body #pfIaDialog .ia-answer-actions button:focus-visible{outline:3px solid #0891b2;outline-offset:2px}
+html body #pfIaDialog .ia-answer-actions button:hover{box-shadow:0 0 10px #22d3ee66}
+html body #pfIaDialog .ia-answer-copy{box-sizing:border-box;width:100%;min-height:180px;background:inherit;color:inherit}
+html body.dark-mode #pfIaDialog .ia-answer-kpi{background:#202832;border-color:#367480}
+html body.dark-mode #pfIaDialog .ia-answer-kpi span{color:#fff}
+html body.dark-mode #pfIaDialog .ia-answer-kpi strong{color:#4ade80}
+html body.dark-mode #pfIaDialog .ia-answer-kpi[data-kind=expense] strong{color:#fb7185}
+html body.dark-mode #pfIaDialog .ia-answer-actions button{background:#202832;color:#67e8f9}
+html body #pfIaDialog #pfIaUsage{font-size:12px;white-space:normal;margin:8px 0;padding:0 18px;line-height:1.5}
+html body #pfIaDialog #pfIaLocalFallback{min-height:40px;font:inherit;padding:8px;margin:0 5px 8px 18px;border-radius:8px;border:1px solid #0891b2;background:transparent;color:inherit}
+html body #pfIaDialog #pfIaUsageRetry{font:inherit;min-height:40px;margin:5px;padding:8px;border:1px solid #0891b2;border-radius:8px;background:transparent;color:inherit}
+html body #pfIaDialog [aria-busy=true]{cursor:progress}
+/* The legacy dialog applies important text colors; restrict semantic overrides to these new KPI values. */
+html body #pfIaDialog #pfIaMessages .ia-answer-kpi strong{color:#15803d!important}
+html body #pfIaDialog #pfIaMessages .ia-answer-heading p{color:#475569!important}
+html body.dark-mode #pfIaDialog #pfIaMessages .ia-answer-heading p{color:#c6edf3!important}
+html body #pfIaDialog #pfIaMessages .ia-answer-kpi[data-kind=expense] strong{color:#b91c1c!important}
+html body.dark-mode #pfIaDialog #pfIaMessages .ia-answer-kpi strong{color:#4ade80!important}
+html body.dark-mode #pfIaDialog #pfIaMessages .ia-answer-kpi[data-kind=expense] strong{color:#fb7185!important}
+html body #pfIaDialog #pfIaMessages .ia-answer-kpi[data-kind=unknown] strong{color:#7c3aed!important}
+html body.dark-mode #pfIaDialog #pfIaMessages .ia-answer-kpi[data-kind=unknown] strong{color:#c4b5fd!important}
+@media(max-width:580px){html body #pfIaDialog .ia-answer-kpis{grid-template-columns:minmax(0,1fr)}html body #pfIaDialog .ia-answer-categories li{grid-template-columns:minmax(0,1fr)}html body #pfIaDialog .ia-answer-categories b{grid-column:1}}

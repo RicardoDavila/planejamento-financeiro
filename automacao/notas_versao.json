@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "IA-06.3: consultas rápidas em grade única, com opções distintas para cálculo local e Gemini.",
-    "Amplia análises locais por rubrica, maiores despesas, meses negativos, evolução anual e cenários de economia; sem alterar lançamentos."
+    "IA-06.4: respostas com indicadores locais, rubricas, avisos explicáveis, cópia e PDF/impressão.",
+    "Trata processamento, falhas de rede e bloqueio após limite; cota diária depende de confirmação do servidor e não é presumida."
   ],
   "distribuicao": [
-    "IA-06.3: consultas rápidas em grade única, com opções distintas para cálculo local e Gemini.",
-    "Amplia análises locais por rubrica, maiores despesas, meses negativos, evolução anual e cenários de economia; sem alterar lançamentos."
+    "IA-06.4: respostas com indicadores locais, rubricas, avisos explicáveis, cópia e PDF/impressão.",
+    "Trata processamento, falhas de rede e bloqueio após limite; cota diária depende de confirmação do servidor e não é presumida."
   ]
 }
