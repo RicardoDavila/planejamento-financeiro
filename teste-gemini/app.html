@@ -8684,8 +8684,10 @@ body.auth-pendente #pfIaLaunch{display:none!important}
  <dialog id="pfIaDialog" aria-labelledby="pfIaTitle"><div class="ia-shell">
  <header><div><h2 id="pfIaTitle">Assistente financeiro</h2><p>Consulte seus números localmente ou peça uma análise à IA online.</p></div><button id="pfIaClose" type="button" aria-label="Fechar assistente">×</button></header>
  <div class="ia-controls"><label>Período de análise<br><select id="pfIaPeriodMode"><option value="month">Por mês</option><option value="range">Intervalo de datas</option></select></label><label id="pfIaMonthLabel">Mês e ano<br><input type="month" id="pfIaMonth" required></label><label id="pfIaStartLabel" hidden>Data inicial<br><input type="date" id="pfIaStart" disabled></label><label id="pfIaEndLabel" hidden>Data final<br><input type="date" id="pfIaEnd" disabled></label><label>Modo de resposta<br><select id="pfIaMode"><option value="local">Cálculo local · sem envio à IA</option><option value="gemini">Gemini · IA online</option></select></label><p id="pfIaPeriodSummary" class="ia-period-summary" role="status"></p></div>
+ <section id="pfIaPrivacy" aria-label="Privacidade do assistente"><div class="ia-privacy-strip"><span id="pfIaPrivacyStatus" role="status" aria-live="polite"></span><button id="pfIaRevoke" type="button" hidden>Revogar autorização</button></div><details id="pfIaPrivacyDetails"><summary>Privacidade e limites</summary>
  <div class="ia-notice" id="pfIaNotice" role="note"></div>
  <div id="pfIaConsent"><label><input type="checkbox" id="pfIaAccept">Autorizo enviar minha pergunta e totais financeiros ao Gemini via Supabase. Categorias vão como códigos, sem enviar automaticamente descrições, nomes ou observações. Na faixa gratuita, o Google pode usar o conteúdo para melhorar seus produtos. Não incluirei dados pessoais na pergunta.</label></div>
+ <p id="pfIaRevocationInfo">Revogar bloqueia novos envios e interrompe a espera pela resposta. Dados já enviados ao provedor não podem ser recolhidos por este botão.</p></details></section>
  <div class="ia-chips"><button type="button" data-q="Faça um resumo do período" title="Preenche uma pergunta de resumo; clique em Enviar para consultar.">Ver resumo do período</button><button type="button" data-q="Quanto gastei?" title="Preenche uma pergunta sobre despesas previstas e pagas.">Consultar gastos</button><button type="button" data-q="Compare com o mês anterior" title="Compara as despesas com o mês anterior.">Comparar períodos</button><button type="button" data-q="Quais são as maiores categorias?" title="Preenche uma consulta sobre as maiores categorias de despesas.">Ver categorias</button><button type="button" data-q="Quanto falta pagar?" title="Consulta valores de despesas em aberto no período.">Consultar valores a pagar</button></div>
  <div id="pfIaMessages" role="log" aria-label="Conversa com o assistente" aria-live="polite" aria-relevant="additions"></div>
  <div class="ia-footer"><form id="pfIaForm"><input id="pfIaQuestion" aria-label="Sua pergunta" placeholder="Pergunte sobre seus gastos neste período…" aria-describedby="pfIaQuestionHelp" lang="pt-BR" spellcheck="true" maxlength="600" autocomplete="off" required><button id="pfIaSend" type="submit">Enviar</button></form><p id="pfIaQuestionHelp" class="ia-question-help">Escolha um exemplo ou escreva sua pergunta. Enter ou Enviar realiza a consulta.</p><div class="ia-footer-actions"><p id="pfIaStatus" role="status">Somente leitura · Conversa apenas nesta aba</p><button id="pfIaClear" type="button" aria-label="Limpar pesquisa e conversa para fazer uma nova pergunta" title="Apaga a pergunta e a conversa desta aba; não altera os registros financeiros.">Limpar conversa</button></div></div>
@@ -8697,7 +8699,7 @@ body.auth-pendente #pfIaLaunch{display:none!important}
  $('pfIaStart').value=$('pfIaMonth').value+'-01';
  $('pfIaEnd').value=core.periodBounds($('pfIaMonth').value).end;
  function selectedPeriod(){return $('pfIaPeriodMode').value==='range'?{start:$('pfIaStart').value,end:$('pfIaEnd').value}:$('pfIaMonth').value;}
- let controller=null,revision=0,cloudOwner=null;
+ let controller=null,revision=0,cloudOwner=null,privacyState="";
  function distributed(){return window.parent!==window&&typeof window.pfdAssert==='function';}
  function owner(){try{if(distributed()){window.pfdAssert();return window.parent.pfdUser?.id||null;}return cloudOwner;}catch{return null;}}
  function allowed(){try{if(distributed())window.pfdAssert();return typeof protecaoAutenticada!=='undefined'&&protecaoAutenticada&&!document.body.classList.contains('auth-pendente');}catch{return false;}}
@@ -8734,8 +8736,19 @@ body.auth-pendente #pfIaLaunch{display:none!important}
   }
  }
  function add(text,by='Cálculo local',reference){const article=document.createElement('article'),label=document.createElement('small');if(by==='Você')article.className='user';label.textContent=by;article.append(label,document.createTextNode(text));if(by==='Cálculo local'||by==='Gemini'){const source=document.createElement('p');source.className='ia-response-source';source.textContent=by==='Gemini'?'Resposta de IA baseada no resumo autorizado. Confira os valores nos registros financeiros.':'Fonte: cadastro financeiro · cálculo por vencimento · nenhum registro alterado.';article.append(source);}if(reference&&by==='Cálculo local')appendReferences(article,reference);messages.querySelector('.ia-welcome')?.remove();messages.appendChild(article);while(messages.children.length>60)messages.firstElementChild.remove();messages.scrollTop=messages.scrollHeight;}
+ function syncPrivacy(){
+  const live=$('pfIaMode').value==='gemini',accepted=live&&$('pfIaAccept').checked,state=live?(accepted?'authorized':'pending'):'local';
+  const tr=text=>window.PFI18n?.translate?.(text)||text;
+  $('pfIaPrivacyStatus').textContent=tr(live?(accepted?'Gemini autorizado':'Gemini não autorizado'):'Cálculo local · sem envio à IA');
+  $('pfIaRevoke').hidden=!accepted;$('pfIaRevocationInfo').hidden=!live;
+  if(state!==privacyState)$('pfIaPrivacyDetails').open=state==='pending';privacyState=state;
+ }
+ function consentChanged(){if(!$('pfIaAccept').checked)cancel();syncPrivacy();}
+ $('pfIaAccept').addEventListener('change',consentChanged);
+ $('pfIaRevoke').onclick=()=>{$('pfIaAccept').checked=false;syncPrivacy();consentChanged();$('pfIaPrivacyDetails').open=true;$('pfIaAccept').focus();};
+ window.addEventListener('pf-language-change',syncPrivacy);
  function cancel(){revision++;controller?.abort();controller=null;$('pfIaSend').disabled=false;$('pfIaStatus').textContent='Somente leitura · Conversa apenas nesta aba';}
- function note(){const live=$('pfIaMode').value==='gemini';$('pfIaConsent').style.display=live?'block':'none';$('pfIaAccept').checked=false;$('pfIaNotice').textContent=live?(config.demo?'Prévia com dados fictícios: o Gemini real não pode ser consultado aqui.':'Gemini recebe sua pergunta e totais do período via Supabase; categorias são codificadas. Revise a autorização abaixo antes de enviar. Limite inicial: 10 consultas por conta e 30 no total por dia UTC, sujeito também à cota gratuita do Google. Nenhuma consulta é enviada sem sua autorização.'):'Cálculo local no navegador: esta consulta não envia perguntas ou totais à IA. A sincronização em nuvem do sistema continua independente deste modo.';}
+ function note(){const live=$('pfIaMode').value==='gemini';$('pfIaConsent').style.display=live?'block':'none';$('pfIaAccept').checked=false;syncPrivacy();$('pfIaNotice').textContent=live?(config.demo?'Prévia com dados fictícios: o Gemini real não pode ser consultado aqui.':'Gemini recebe sua pergunta e totais do período via Supabase; categorias são codificadas. Revise a autorização abaixo antes de enviar. Limite inicial: 10 consultas por conta e 30 no total por dia UTC, sujeito também à cota gratuita do Google. Nenhuma consulta é enviada sem sua autorização.'):'Cálculo local no navegador: esta consulta não envia perguntas ou totais à IA. A sincronização em nuvem do sistema continua independente deste modo.';}
  function periodText(){
   const bounds=core.periodBounds(selectedPeriod());
   const date=value=>new Date(value+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
@@ -8779,11 +8792,11 @@ body.auth-pendente #pfIaLaunch{display:none!important}
  window.visualViewport?.addEventListener('scroll',fitViewport);
  window.addEventListener('resize',fitViewport);
  $('pfIaLaunch').onclick=()=>{if(!allowed())return;fitViewport();dialog.showModal();$('pfIaClose').focus({preventScroll:true});requestAnimationFrame(fitViewport);};
- $('pfIaClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{cancel();$('pfIaAccept').checked=false;$('pfIaLaunch').focus();});
- $('pfIaClear').onclick=()=>{cancel();messages.replaceChildren();$('pfIaQuestion').value='';$('pfIaAccept').checked=false;welcome();$('pfIaQuestion').focus({preventScroll:true});requestAnimationFrame(fitViewport);};
+ $('pfIaClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{cancel();$('pfIaAccept').checked=false;syncPrivacy();$('pfIaLaunch').focus();});
+ $('pfIaClear').onclick=()=>{cancel();messages.replaceChildren();$('pfIaQuestion').value='';$('pfIaAccept').checked=false;syncPrivacy();welcome();$('pfIaQuestion').focus({preventScroll:true});requestAnimationFrame(fitViewport);};
  $('pfIaMode').onchange=()=>{cancel();note();messages.replaceChildren();welcome();};
  function periodChanged(){
-  cancel();messages.replaceChildren();$('pfIaAccept').checked=false;
+  cancel();messages.replaceChildren();$('pfIaAccept').checked=false;syncPrivacy();
   const range=$('pfIaPeriodMode').value==='range';
   $('pfIaQuestion').maxLength=range?300:600;
   $('pfIaMonthLabel').hidden=range;$('pfIaMonth').disabled=range;$('pfIaMonth').required=!range;
@@ -8797,7 +8810,7 @@ body.auth-pendente #pfIaLaunch{display:none!important}
  $('pfIaPeriodMode').onchange=periodChanged;
  $('pfIaMonth').onchange=()=>{$('pfIaStart').value=$('pfIaMonth').value+'-01';$('pfIaEnd').value=core.periodBounds($('pfIaMonth').value).end;periodChanged();};
  $('pfIaStart').onchange=periodChanged;$('pfIaEnd').onchange=periodChanged;
- new MutationObserver(()=>{if(!allowed()){cancel();messages.replaceChildren();$('pfIaQuestion').value='';$('pfIaAccept').checked=false;if(dialog.open)dialog.close();}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{if(!allowed()){cancel();messages.replaceChildren();$('pfIaQuestion').value='';$('pfIaAccept').checked=false;syncPrivacy();if(dialog.open)dialog.close();}}).observe(document.body,{attributes:true,attributeFilter:['class']});
  async function send(raw){
   const question=String(raw||'').trim();if(!question||controller||!allowed())return;
   const month=selectedPeriod();
@@ -8818,13 +8831,13 @@ body.auth-pendente #pfIaLaunch{display:none!important}
    const summary=core.summarize(rows,month);
    timer=setTimeout(()=>currentController.abort(),30000);
    const session=await Promise.race([getSession(),new Promise((_,reject)=>{currentController.signal.addEventListener('abort',()=>reject(new DOMException('Consulta interrompida','AbortError')),{once:true});})]);
-   if(run!==revision||!allowed())return;
+   if(run!==revision||!allowed()||!$('pfIaAccept').checked)return;
    if(!session?.access_token||!session.user?.id)throw Error('Entre na sua conta em Nuvem para usar o Gemini. O modo local continua disponível.');
    capturedOwner=session.user.id;
    if((distributed()&&owner()!==capturedOwner)||(cloudOwner&&cloudOwner!==capturedOwner))throw Error('A conta conectada mudou. Faça uma nova consulta.');
    cloudOwner=capturedOwner;
    const answer=await window.PFGemini.query({question,summary,session,ownerId:capturedOwner,baseUrl:SUPABASE_URL,publicKey:SUPABASE_PUBLISHABLE_KEY,signal:currentController.signal});
-   if(run===revision&&allowed()&&owner()===capturedOwner)add(answer,'Gemini');
+   if(run===revision&&allowed()&&owner()===capturedOwner&&$('pfIaAccept').checked)add(answer,'Gemini');
   }catch(error){if(run===revision&&allowed()&&(!capturedOwner||owner()===capturedOwner))add(error.name==='AbortError'?'O tempo de consulta esgotou. Tente novamente ou use o modo local.':error.message,'Aviso');}
   finally{clearTimeout(timer);if(run===revision){controller=null;$('pfIaSend').disabled=false;$('pfIaStatus').textContent='Somente leitura · Conversa apenas nesta aba';}}
  }
@@ -8833,7 +8846,7 @@ body.auth-pendente #pfIaLaunch{display:none!important}
   const client=typeof supabaseCliente!=='undefined'?supabaseCliente:window.supabaseCliente;
   client?.auth?.onAuthStateChange((event,session)=>{
    const next=session?.user?.id||null;
-   if(event==='SIGNED_OUT'||(next&&cloudOwner&&next!==cloudOwner)){cancel();messages.replaceChildren();$('pfIaAccept').checked=false;$('pfIaQuestion').value='';}
+   if(event==='SIGNED_OUT'||(next&&cloudOwner&&next!==cloudOwner)){cancel();messages.replaceChildren();$('pfIaAccept').checked=false;syncPrivacy();$('pfIaQuestion').value='';}
    if(event==='SIGNED_OUT')cloudOwner=null;else if(next)cloudOwner=next;
   });
  }catch{}
@@ -22459,6 +22472,8 @@ catalogue.push(...[["Registros:", "Records:", "Registros:"], ["N/A", "N/A", "N/A
 catalogue.push(...[["Receitas realizadas", "Realized income", "Ingresos realizados"], ["Atual", "Current", "Actual"], ["Anterior", "Previous", "Anterior"], ["Trimestre atual", "Current quarter", "Trimestre actual"], ["Semestre atual", "Current half-year", "Semestre actual"], ["Ano atual", "Current year", "Año actual"], ["Personalizado", "Custom", "Personalizado"], ["Liquidadas", "Settled", "Liquidadas"], ["Pendentes", "Pending", "Pendientes"], ["Vencidas", "Overdue", "Vencidas"]]);
 catalogue.push(...[["Maximizar assistente", "Maximize assistant", "Maximizar asistente"], ["Restaurar assistente", "Restore assistant", "Restaurar asistente"], ["Área de consultas e respostas", "Questions and answers area", "Área de consultas y respuestas"], ["IA-06.1: janela do assistente ampliada, com maximizar/restaurar e área central de rolagem.", "IA-06.1: wider assistant window, with maximize/restore and a central scrolling area.", "IA-06.1: ventana ampliada del asistente, con maximizar/restaurar y área central de desplazamiento."], ["Preserva conversa, filtros, consentimento e consultas existentes; adapta o layout à área visível e ao teclado móvel.", "Preserves the conversation, filters, consent and existing queries; adapts the layout to the visible area and mobile keyboard.", "Conserva la conversación, filtros, consentimiento y consultas existentes; adapta el diseño al área visible y al teclado móvil."]]);
 
+catalogue.push(...[["Privacidade do assistente", "Assistant privacy", "Privacidad del asistente"], ["Gemini autorizado", "Gemini authorized", "Gemini autorizado"], ["Gemini não autorizado", "Gemini not authorized", "Gemini no autorizado"], ["Revogar autorização", "Revoke authorization", "Revocar autorización"], ["Privacidade e limites", "Privacy and limits", "Privacidad y límites"], ["Revogar bloqueia novos envios e interrompe a espera pela resposta. Dados já enviados ao provedor não podem ser recolhidos por este botão.", "Revoking blocks new submissions and stops waiting for the response. Data already sent to the provider cannot be recalled by this button.", "Revocar bloquea nuevos envíos y detiene la espera de la respuesta. Los datos ya enviados al proveedor no pueden recuperarse con este botón."], ["IA-06.2: avisos compactos do assistente com termos completos acessíveis e autorização explícita.", "IA-06.2: compact assistant notices with accessible full terms and explicit authorization.", "IA-06.2: avisos compactos del asistente con términos completos accesibles y autorización explícita."], ["Revogação bloqueia novos envios e cancela a espera; cálculo local, dados enviados e escopo de consentimento preservados.", "Revocation blocks new submissions and cancels waiting; local calculation, submitted data and consent scope are preserved.", "La revocación bloquea nuevos envíos y cancela la espera; se conservan el cálculo local, los datos enviados y el alcance del consentimiento."]]);
+
 bootFinancialLanguage(catalogue);
 })();
 
@@ -26110,7 +26125,7 @@ function install(){
  const controls=dialog.querySelector('.ia-controls'),notice=$('pfIaNotice'),consent=$('pfIaConsent'),chips=dialog.querySelector('.ia-chips');
  if(!shell||!header||!footer||!controls||!notice||!consent||!chips)return;
  const content=document.createElement('div');content.id='pfIaContent';content.tabIndex=0;content.setAttribute('role','region');
- shell.insertBefore(content,footer);content.append(controls,notice,consent,chips,messages);
+ shell.insertBefore(content,footer);content.append(controls,...($('pfIaPrivacy')?[$('pfIaPrivacy')]:[notice,consent]),chips,messages);
  const actions=document.createElement('div');actions.className='ia-header-actions';
  const maximize=document.createElement('button');maximize.id='pfIaMaximize';maximize.type='button';maximize.className='ia-size-toggle';
  header.append(actions);actions.append(maximize,close);
@@ -26137,6 +26152,21 @@ function install(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
 </script>
+<style id="pf-assistant-privacy-style">html body #pfIaDialog #pfIaPrivacy{min-width:0;border-bottom:1px solid #cbd5e1;background:#eef2ff;color:#312e81}
+html body #pfIaDialog .ia-privacy-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 18px 0}
+html body #pfIaDialog #pfIaPrivacyStatus{font-size:13px;font-weight:600}
+html body #pfIaDialog #pfIaRevoke{font:inherit;font-size:12px;min-height:40px;padding:8px 12px;border:1px solid #64748b;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+html body #pfIaDialog #pfIaPrivacyDetails>summary{cursor:pointer;font-size:13px;font-weight:600;padding:8px 18px;min-height:36px}
+html body #pfIaDialog #pfIaPrivacyDetails:not([open])>summary{padding-top:4px}
+html body #pfIaDialog #pfIaRevocationInfo{font-size:12px;line-height:1.5;margin:0;padding:8px 18px 12px;overflow-wrap:anywhere}
+html body #pfIaDialog #pfIaPrivacyDetails :is(.ia-notice,#pfIaConsent){max-height:none;overflow:visible}
+html body.dark-mode #pfIaDialog #pfIaPrivacy{background:#102630;color:#CFFAFE;border-color:#0891b2}
+html body #pfIaDialog #pfIaRevoke:hover{border-color:#0891b2;box-shadow:0 0 10px #22d3ee66}
+html body #pfIaDialog #pfIaPrivacy :is(button,summary):focus-visible{outline:2px solid #0891b2;outline-offset:-3px}
+html body.dark-mode #pfIaDialog #pfIaPrivacy :is(button,summary):focus-visible{outline-color:#67e8f9}
+html body #pfIaDialog[data-compact=true] :is(.ia-privacy-strip,#pfIaPrivacyDetails>summary,#pfIaRevocationInfo){padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+html body #pfIaDialog #pfIaPrivacy [hidden]{display:none!important}
+</style>
 <script id="pf-second-screen-script">/* pf-desktop-only-v511 */
 (function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
 (()=>{'use strict';

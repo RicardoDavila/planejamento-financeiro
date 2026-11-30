@@ -1,0 +1,14 @@
+html body #pfIaDialog #pfIaPrivacy{min-width:0;border-bottom:1px solid #cbd5e1;background:#eef2ff;color:#312e81}
+html body #pfIaDialog .ia-privacy-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 18px 0}
+html body #pfIaDialog #pfIaPrivacyStatus{font-size:13px;font-weight:600}
+html body #pfIaDialog #pfIaRevoke{font:inherit;font-size:12px;min-height:40px;padding:8px 12px;border:1px solid #64748b;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+html body #pfIaDialog #pfIaPrivacyDetails>summary{cursor:pointer;font-size:13px;font-weight:600;padding:8px 18px;min-height:36px}
+html body #pfIaDialog #pfIaPrivacyDetails:not([open])>summary{padding-top:4px}
+html body #pfIaDialog #pfIaRevocationInfo{font-size:12px;line-height:1.5;margin:0;padding:8px 18px 12px;overflow-wrap:anywhere}
+html body #pfIaDialog #pfIaPrivacyDetails :is(.ia-notice,#pfIaConsent){max-height:none;overflow:visible}
+html body.dark-mode #pfIaDialog #pfIaPrivacy{background:#102630;color:#CFFAFE;border-color:#0891b2}
+html body #pfIaDialog #pfIaRevoke:hover{border-color:#0891b2;box-shadow:0 0 10px #22d3ee66}
+html body #pfIaDialog #pfIaPrivacy :is(button,summary):focus-visible{outline:2px solid #0891b2;outline-offset:-3px}
+html body.dark-mode #pfIaDialog #pfIaPrivacy :is(button,summary):focus-visible{outline-color:#67e8f9}
+html body #pfIaDialog[data-compact=true] :is(.ia-privacy-strip,#pfIaPrivacyDetails>summary,#pfIaRevocationInfo){padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+html body #pfIaDialog #pfIaPrivacy [hidden]{display:none!important}

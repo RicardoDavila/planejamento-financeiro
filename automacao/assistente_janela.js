@@ -7,7 +7,7 @@ function install(){
  const controls=dialog.querySelector('.ia-controls'),notice=$('pfIaNotice'),consent=$('pfIaConsent'),chips=dialog.querySelector('.ia-chips');
  if(!shell||!header||!footer||!controls||!notice||!consent||!chips)return;
  const content=document.createElement('div');content.id='pfIaContent';content.tabIndex=0;content.setAttribute('role','region');
- shell.insertBefore(content,footer);content.append(controls,notice,consent,chips,messages);
+ shell.insertBefore(content,footer);content.append(controls,...($('pfIaPrivacy')?[$('pfIaPrivacy')]:[notice,consent]),chips,messages);
  const actions=document.createElement('div');actions.className='ia-header-actions';
  const maximize=document.createElement('button');maximize.id='pfIaMaximize';maximize.type='button';maximize.className='ia-size-toggle';
  header.append(actions);actions.append(maximize,close);

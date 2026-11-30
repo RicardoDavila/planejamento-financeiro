@@ -403,7 +403,18 @@
       "pfIaMaximize",
       "Maximizar assistente",
       "Restaurar assistente",
-      "content.append(controls,notice,consent,chips,messages)"
+      "$('pfIaPrivacy')"
+    ],
+    "pf-assistant-privacy-style": [
+      "#pfIaPrivacy",
+      ".ia-privacy-strip"
+    ],
+    "pf-assistente-local-ui": [
+      "Gemini autorizado",
+      "Revogar autorização",
+      "Privacidade e limites",
+      "syncPrivacy",
+      "consentChanged"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",

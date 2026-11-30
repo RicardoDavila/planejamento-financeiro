@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "IA-06.1: janela do assistente ampliada, com maximizar/restaurar e área central de rolagem.",
-    "Preserva conversa, filtros, consentimento e consultas existentes; adapta o layout à área visível e ao teclado móvel."
+    "IA-06.2: avisos compactos do assistente com termos completos acessíveis e autorização explícita.",
+    "Revogação bloqueia novos envios e cancela a espera; cálculo local, dados enviados e escopo de consentimento preservados."
   ],
   "distribuicao": [
-    "IA-06.1: janela do assistente ampliada, com maximizar/restaurar e área central de rolagem.",
-    "Preserva conversa, filtros, consentimento e consultas existentes; adapta o layout à área visível e ao teclado móvel."
+    "IA-06.2: avisos compactos do assistente com termos completos acessíveis e autorização explícita.",
+    "Revogação bloqueia novos envios e cancela a espera; cálculo local, dados enviados e escopo de consentimento preservados."
   ]
 }
