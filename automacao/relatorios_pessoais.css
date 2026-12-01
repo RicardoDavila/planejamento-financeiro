@@ -17,3 +17,53 @@ html body #pfPersonalReports .pfr-document :is(h1,h2,h3,h4),html body.dark-mode 
  #pfPersonalReports .pfr-automatic tbody td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 0;overflow-wrap:anywhere}
  #pfPersonalReports .pfr-automatic .pfr-cell-label{display:block;font-weight:600;color:#155e75}
 }
+
+/* 44.2: compact managerial cards and print grouping, scoped to this report. */
+.pfr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.pfr-kpi{border:1px solid #cbd5e1;border-radius:9px;padding:12px;background:#f8fafc;break-inside:avoid}.pfr-kpi span{display:block;font-size:11px;color:#334155}.pfr-kpi strong{display:block;font-size:19px;margin-top:8px;color:#17202a}.pfr-kpi.pfr-income strong{color:#087443}.pfr-kpi.pfr-expense strong{color:#b4233a}.pfr-kpi.pfr-investment strong{color:#1d4ed8}.pfr-managerial-charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pfr-managerial-charts figure{margin:8px 0}.pfr-managerial h2{margin:14px 0 8px}.pfr-managerial table{margin:8px 0}.pfr-managerial li{margin:5px 0}.pfr-managerial-page{min-width:0}
+@media screen and (max-width:600px){.pfr-kpis{grid-template-columns:1fr 1fr}.pfr-managerial-charts{grid-template-columns:1fr}.pfr-kpi strong{font-size:16px}}
+@media print{.pfr-managerial{font-size:10px}.pfr-managerial-page+ .pfr-managerial-page{break-before:page}.pfr-managerial .pfr-kpi{padding:10px}.pfr-managerial svg{max-height:130px}.pfr-managerial td,.pfr-managerial th{padding:6px}.pfr-managerial h2{font-size:15px;padding-top:4px}}
+
+/* 44.3: operational cash report and ephemeral scenario controls. */
+.pfr-cash-section{margin:18px 0;min-width:0}.pfr-cash-plot{margin:12px 0;break-inside:avoid}.pfr-cash-plot svg{height:215px!important;max-height:240px!important}.pfr-cash-plot figcaption{font-weight:700}.pfr-cash-choice{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #64748b}.pfr-cash p{line-height:1.4}
+@media(max-width:600px){.pfr-cash-choice{grid-template-columns:1fr}.pfr-cash-plot svg{height:auto!important}}
+@media print{.pfr-cash{font-size:10px}.pfr-cash-section h2{padding-top:6px;font-size:15px}.pfr-cash td,.pfr-cash th{padding:5px}.pfr-cash-plot svg{height:180px!important}.pfr-cash-section:nth-of-type(3),.pfr-cash-section:nth-of-type(5),.pfr-cash-section:nth-of-type(6){break-before:page}}
+
+/* 44.4: strategic report only; shared paper/table styles remain in force. */
+.pfr-strategy-section{margin:18px 0;min-width:0}.pfr-strategy p{line-height:1.4}.pfr-strategy th{vertical-align:top}.pfr-strategy td{vertical-align:top}.pfr-strategy li{margin:7px 0}
+@media print{.pfr-strategy{font-size:10px}.pfr-strategy td,.pfr-strategy th{padding:5px}.pfr-strategy h2{font-size:15px;padding-top:6px}.pfr-strategy-section:nth-of-type(3),.pfr-strategy-section:nth-of-type(5),.pfr-strategy-section:nth-of-type(6),.pfr-strategy-section:nth-of-type(7),.pfr-strategy-section:nth-of-type(8){break-before:page}}
+
+/* Etapa 44.5 — common paper, accessible small-screen tables and print identity. */
+.pfr-paper{color:#17202a;background:#fff;line-height:1.4;min-width:0;font-variant-numeric:tabular-nums}
+.pfr-paper header{border-bottom:2px solid #0891b2;padding-bottom:10px;margin-bottom:12px}
+.pfr-paper h1{font-size:23px;line-height:1.2;margin:7px 0}.pfr-paper h2{font-size:17px;line-height:1.25}
+.pfr-paper table{table-layout:auto;width:100%;border-collapse:collapse}.pfr-paper th{color:#155e75;background:#eef8fa;vertical-align:top}.pfr-paper td{vertical-align:top}
+.pfr-paper .pfr-cell-label{display:none}.pfr-paper .pfr-money{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pfr-paper [data-pfr-tone="income"] .pfr-cell-content{color:#087443!important}.pfr-paper [data-pfr-tone="expense"] .pfr-cell-content,.pfr-paper [data-pfr-tone="negative"] .pfr-cell-content{color:#b4233a!important}.pfr-paper [data-pfr-tone="investment"] .pfr-cell-content{color:#1d4ed8!important}
+.pfr-paper figure{min-width:0}.pfr-paper svg{display:block;width:100%;height:auto}.pfr-paper figcaption{font-weight:700;margin-bottom:5px}
+.pfr-paper .pfr-kpi strong{font-variant-numeric:tabular-nums}.pfr-paper footer{border-top:1px solid #cbd5e1;padding-top:8px}
+.pfr-paper .pfr-kpi .pfr-negative{color:#b4233a}
+@media screen and (max-width:600px){
+ #pfPersonalReports .pfr-document{padding:12px;overflow-x:visible}.pfr-paper{font-size:13px}.pfr-paper h1{font-size:20px}
+ .pfr-paper table,.pfr-paper tbody,.pfr-paper tr,.pfr-paper td{display:block;width:auto}
+ .pfr-paper thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .pfr-paper tbody tr{border:1px solid #cbd5e1;border-radius:7px;margin:10px 0;padding:7px}
+ .pfr-paper td{border:0;padding:5px;overflow-wrap:anywhere}.pfr-paper .pfr-cell-label{display:block;font-weight:700;font-size:11px;color:#155e75;margin-bottom:2px}
+ .pfr-paper .pfr-cell-content{display:block;min-width:0}.pfr-paper .pfr-money{white-space:normal;overflow-wrap:normal}
+ .pfr-paper .pfr-managerial-charts,.pfr-paper .pfr-kpis{grid-template-columns:1fr}
+}
+@media print{
+ @page{size:A4 landscape;margin:12mm 11mm 13mm;font:10px Arial,sans-serif}
+ body{margin:0;background:#fff;color:#17202a;font:11px/1.35 Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .pfr-paper{font-size:11px;line-height:1.35}.pfr-paper header{padding-bottom:5px;margin-bottom:6px}.pfr-paper h1{font-size:20px}.pfr-paper h2{font-size:15px;margin:10px 0 6px;padding-top:4px}
+ .pfr-paper p{margin:7px 0}.pfr-paper table{margin:8px 0}.pfr-paper td,.pfr-paper th{padding:5px;overflow-wrap:anywhere}
+ .pfr-paper thead{display:table-header-group}.pfr-paper tr{break-inside:avoid;page-break-inside:avoid}
+ .pfr-paper h1,.pfr-paper h2,.pfr-paper h3,.pfr-paper figcaption{break-after:avoid;page-break-after:avoid}
+ .pfr-paper figure,.pfr-paper .pfr-kpi{break-inside:avoid}.pfr-paper .pfr-brief-section{break-before:auto!important}
+ .pfr-paper .pfr-cash-section,.pfr-paper .pfr-strategy-section{break-before:auto!important}
+ .pfr-paper .pfr-kpis{gap:7px;margin:8px 0}.pfr-paper .pfr-kpi{padding:7px}.pfr-paper .pfr-kpi strong{font-size:17px;margin-top:4px}
+ .pfr-paper .pfr-kpi span{font-size:10px}.pfr-paper .pfr-cash-section,.pfr-paper .pfr-strategy-section{margin:12px 0}
+ .pfr-paper svg text{font:12px Arial;fill:#17202a}.pfr-paper footer{font-size:10px;margin-top:12px}
+}
+
+body.light-mode #pfPersonalReports :is(input,select),body:not(.dark-mode) #pfPersonalReports :is(input,select){background:#fff;color:#17202a;border-color:#64748b}body.light-mode #pfPersonalReports button,body:not(.dark-mode) #pfPersonalReports button{color:#155e75;border-color:#64748b}
+@media screen and (max-width:600px){#pfPersonalReports .pfr-paper .pfr-cell-label{display:block}#pfPersonalReports .pfr-paper .pfr-automatic tbody td{display:block}}

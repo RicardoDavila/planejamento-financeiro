@@ -391,7 +391,20 @@
       "automaticAnalysis",
       "Incluir análise automática do período",
       "opt.comments=v.has('comments')",
-      "reportRows"
+      "reportRows",
+      "function reportContext(ctx)",
+      "function resolveContext(page)",
+      "Conferência dos critérios",
+      "Data efetiva",
+      "function managerialData(ctx,opt,s)",
+      "function managerialSummary(ctx,opt,s)",
+      "Relatório Gerencial — Dashboard Pessoal",
+      "function cashData(ctx,opt,s)",
+      "function cashReport(ctx,opt,s)",
+      "function cashScenarioControls(ctx,opt)",
+      "function analysisData(ctx,opt,s)",
+      "function strategicReport(ctx,opt,s)",
+      "function analysisControls()"
     ],
     "pf-assistant-window-style": [
       "#pfIaContent",
