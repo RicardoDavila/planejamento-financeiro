@@ -346,7 +346,11 @@
       "function report",
       "sem IA remota",
       "Confirme as informações e premissas",
-      "não substitui orientação profissional individualizada"
+      "não substitui orientação profissional individualizada",
+      "function economyGoals(p,surplus,allocated,core)",
+      "Economia acumulada simulada",
+      "overSimulated",
+      "savingRate"
     ],
     "pf-expense-pattern-script": [
       "PFExpenseReview",
