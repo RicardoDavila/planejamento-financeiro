@@ -404,7 +404,20 @@
       "function cashScenarioControls(ctx,opt)",
       "function analysisData(ctx,opt,s)",
       "function strategicReport(ctx,opt,s)",
-      "function analysisControls()"
+      "function analysisControls()",
+      "function dashboardSummaryData(ctx,opt,s)",
+      "Vencem hoje: ",
+      "Cinco maiores rubricas de despesas previstas",
+      "Cinco maiores rubricas de despesas realizadas",
+      "Saldos de planejamento",
+      "function cashWeeklyBars(weekly)",
+      "Menor saldo projetado datado",
+      "missingAccountReal",
+      "receipts.slice(0,3)",
+      "function reportPossibleDuplicates(rows)",
+      "analysisCutBasis",
+      "forecastCommitment",
+      "unbudgetedPlanned"
     ],
     "pf-assistant-window-style": [
       "#pfIaContent",

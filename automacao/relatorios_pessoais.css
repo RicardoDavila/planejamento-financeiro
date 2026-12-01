@@ -67,3 +67,21 @@ html body #pfPersonalReports .pfr-document :is(h1,h2,h3,h4),html body.dark-mode 
 
 body.light-mode #pfPersonalReports :is(input,select),body:not(.dark-mode) #pfPersonalReports :is(input,select){background:#fff;color:#17202a;border-color:#64748b}body.light-mode #pfPersonalReports button,body:not(.dark-mode) #pfPersonalReports button{color:#155e75;border-color:#64748b}
 @media screen and (max-width:600px){#pfPersonalReports .pfr-paper .pfr-cell-label{display:block}#pfPersonalReports .pfr-paper .pfr-automatic tbody td{display:block}}
+
+/* 44.8.1: semantic result colors and compact planning balances, Dashboard only. */
+.pfr-managerial .pfr-kpi.pfr-positive-result strong{color:#087443}
+.pfr-managerial .pfr-kpi.pfr-negative-result strong{color:#b4233a}
+.pfr-managerial .pfr-kpi.pfr-neutral-result strong{color:#17202a}
+.pfr-dashboard-balances .pfr-kpi{padding:8px}.pfr-dashboard-balances .pfr-kpi strong{font-size:17px;margin-top:4px}
+
+/* 44.8.2: Cash-only compact closing notes and dated balance emphasis. */
+.pfr-cash-minimum{border:1px solid #94a3b8;border-radius:8px;padding:10px}.pfr-cash-minimum strong{font-size:20px}.pfr-cash-shortfall{color:#b4233a}.pfr-cash-available{color:#087443}
+@media print{.pfr-cash-closing-notes{break-inside:avoid;page-break-inside:avoid}.pfr-cash-closing-notes .pfr-cash-section,.pfr-cash-closing-notes .pfr-evidence{margin:6px 0}.pfr-cash-closing-notes p{margin:5px 0}}
+
+/* 44.8 final: keep headings with content; allow long sections to flow naturally. */
+.pfr-duplicate-notice{border-left:3px solid #a16207;padding-left:10px;margin:10px 0}
+@media print{.pfr-paper :is(h2,h3,figcaption){break-after:avoid;page-break-after:avoid}.pfr-paper :is(p,li){orphans:2;widows:2}.pfr-paper .pfr-duplicate-notice{break-inside:avoid}.pfr-paper .pfr-cash-closing-notes{break-inside:auto;page-break-inside:auto}.pfr-paper .pfr-cash-closing-notes:has(.pfr-cash-section p:only-child){break-inside:avoid;page-break-inside:avoid}}
+
+@media print{.pfr-paper .pfr-empty-statement{break-inside:avoid;page-break-inside:avoid}}
+
+@media print{.pfr-paper .pfr-managerial-page+.pfr-managerial-page{break-before:auto!important;page-break-before:auto!important}}
