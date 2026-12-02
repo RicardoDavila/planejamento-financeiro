@@ -196,7 +196,11 @@
       "data-pa-open",
       "data-pa-close-section",
       "pa-content-",
-      "pfAnalysisMobile"
+      "pfAnalysisMobile",
+      "function innerCards(area,items)",
+      "function personalCards(m)",
+      "function investmentCards(m)",
+      "data-pa-inner-close"
     ],
     "pf-analysis-style": [
       ".pa-svg polyline,.pa-svg polygon{pointer-events:none}",

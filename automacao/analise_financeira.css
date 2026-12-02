@@ -90,3 +90,6 @@ body.pf-mobile-layout.pf-analysis-open #pfMobileShell>:is(main,.total,.ai,nav){d
 body.pf-mobile-layout.pf-analysis-open #pfMobileShell{height:auto!important;min-height:0!important;padding-bottom:0!important}
 
 @media(max-width:600px){#pfAnalysisPage .pa-section-head h2{flex:1 0 100%;width:100%;min-width:0;line-height:1.6}#pfAnalysisPage .pa-section-head .pa-tools{margin-left:0}#pfAnalysisPage .pa-svg text{font-size:15px}}
+
+/* Extra01: nested cards reuse approved grids, themes and hover states. */
+#pfAnalysisPage .pa-inner-panel{min-width:0;scroll-margin-top:16px}#pfAnalysisPage .pa-inner-panel[hidden]{display:none!important}#pfAnalysisPage .pa-inner-return{display:flex;justify-content:flex-end;margin:16px 0}#pfAnalysisPage .pa-inner-panel>[data-pa-kind]>summary{display:none}#pfAnalysisPage .pa-inner-grid{margin-top:16px}@media print{.pa-inner-grid,.pa-inner-return{display:none!important}}
