@@ -1,0 +1,5 @@
+#pfMobileShell #pm-person-label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;margin:16px 0;width:100%;font-size:14px;font-weight:600;color:inherit}
+#pfMobileShell #pm-person-label select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid var(--border,#64748b);border-radius:10px;padding:10px;background:var(--card,#1e293b);color:inherit;font:inherit}
+#pfMobileShell #pm-person-label select:focus-visible{outline:2px solid #00cfe8;outline-offset:2px}
+body:not(.dark-mode) #pfMobileShell #pm-person-label select{background:#fff;color:#17212b;border-color:#d7dee8}
+body.dark-mode #pfMobileShell #pm-person-label select{background:#1c293b;color:#fff;border-color:#5693a5}

@@ -14,7 +14,7 @@ for(const name of ['index.html','teste-gemini/app.html']){
  // Execute the exact snapshot/notice handlers, ensuring the banner never restores the previous list.
  const fields={a:{value:'Receita'},b:{value:'2026-10-01'},q:{value:'água'},notices:{setAttribute(){},scrollIntoView(){}},list:{getBoundingClientRect:()=>({top:100})}},originalNodes={a:fields.a,b:fields.b};
  const button={getAttribute:()=>"aplicarFiltroRapido('esteMes')",classList:{toggle(){}}};
- const env={select:{value:'pago'},window:{scrollY:50,scrollTo(){}},document:{querySelector:selector=>selector.includes('button.ativo')?button:{offsetHeight:100},querySelectorAll:()=>[button]},original:id=>originalNodes[id],el:id=>fields[id]??(fields[id]={value:'',setAttribute(){},scrollIntoView(){}}),requestAnimationFrame(){},render(){},renderTable(){},limparFiltros(){fields.a.value='Todos';fields.b.value='';},aplicarFiltroRapido(){}};
+ const env={personSelect:{value:'Todas'},select:{value:'pago'},window:{scrollY:50,scrollTo(){}},document:{querySelector:selector=>selector.includes('button.ativo')?button:{offsetHeight:100},querySelectorAll:()=>[button]},original:id=>originalNodes[id],el:id=>fields[id]??(fields[id]={value:'',setAttribute(){},scrollIntoView(){}}),requestAnimationFrame(){},render(){},renderTable(){},limparFiltros(){fields.a.value='Todos';fields.b.value='';},aplicarFiltroRapido(){}};
  vm.createContext(env);
  let snippet=js.slice(js.indexOf('function snapshot(){'),js.indexOf("el('openFilters').onclick="));
  snippet+=js.slice(js.indexOf('function showNotices(){'),js.indexOf("el('toggleValues').onclick="));
