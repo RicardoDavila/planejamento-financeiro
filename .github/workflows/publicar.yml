@@ -12,6 +12,7 @@ on:
       - 'icon-*.png'
       - 'CNAME'
       - 'distribuicao/**'
+      - 'teste-gemini/**'
       - 'automacao/**'
       - '.github/workflows/publicar.yml'
   workflow_dispatch:
