@@ -1,8 +1,10 @@
 {
   "pessoal": [
-    "Etapa Extra05: seleção múltipla de meses nos filtros mensais, com meses separados e relatórios no mesmo recorte."
+    "Etapa Extra06: CDI, Selic efetiva, IPCA e Poupança consultados no Banco Central ao abrir o simulador a cada dia. Datas e ajustes manuais preservados.",
+    "IPCA+ e Prefixado continuam manuais, com acesso à fonte oficial por título e vencimento; consulta direta do Tesouro indisponível."
   ],
   "distribuicao": [
-    "Etapa Extra05: seleção múltipla de meses nos filtros mensais, com meses separados e relatórios no mesmo recorte."
+    "Etapa Extra06: CDI, Selic efetiva, IPCA e Poupança consultados no Banco Central ao abrir o simulador a cada dia. Datas e ajustes manuais preservados.",
+    "IPCA+ e Prefixado continuam manuais, com acesso à fonte oficial por título e vencimento; consulta direta do Tesouro indisponível."
   ]
 }

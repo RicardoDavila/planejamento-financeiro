@@ -93,3 +93,8 @@ body.pf-mobile-layout.pf-analysis-open #pfMobileShell{height:auto!important;min-
 
 /* Extra01: nested cards reuse approved grids, themes and hover states. */
 #pfAnalysisPage .pa-inner-panel{min-width:0;scroll-margin-top:16px}#pfAnalysisPage .pa-inner-panel[hidden]{display:none!important}#pfAnalysisPage .pa-inner-return{display:flex;justify-content:flex-end;margin:16px 0}#pfAnalysisPage .pa-inner-panel>[data-pa-kind]>summary{display:none}#pfAnalysisPage .pa-inner-grid{margin-top:16px}@media print{.pa-inner-grid,.pa-inner-return{display:none!important}}
+
+/* Extra06: public reference metadata follows existing theme variables. */
+#pa-fixed-income .pa-rate-reference{display:grid;gap:6px;margin-top:8px;overflow-wrap:anywhere;font-size:.85em;color:var(--pa-muted)}
+#pa-fixed-income .pa-rate-reference button{justify-self:start;font-size:.85em;padding:5px 8px}
+#pa-fixed-income .pa-rate-tools{flex-wrap:wrap}#pa-fixed-income .pa-rate-field{min-width:0}#pa-fixed-income a{color:var(--pa-cyan)}

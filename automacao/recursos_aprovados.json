@@ -475,6 +475,11 @@
       "ia-answer-kpis",
       "ia-answer-text",
       "ia-answer-actions"
+    ],
+    "pf-official-rates-script": [
+      "PFOfficialRates",
+      "credentials:'omit'",
+      "createController"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
