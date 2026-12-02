@@ -71,6 +71,7 @@ function surfaces(){
  for(const n of document.querySelectorAll('table td')){tree(n);bg(n,'transparent');border(n,'line');}
 }
 function buttons(){for(const b of document.querySelectorAll('button,input[type="button"],input[type="submit"],input[type="reset"],a.pf-help-primary,.pf-help-manuals a')){
+ if(b.id==='pfBackToTop')continue;
  if(b.closest('table th,table td')&&!b.matches('button,input'))continue;
  if(b.matches('.pf-dash-card,.pf-area-card,.pdp-kpi,.pa-metric,.pfgo-metric,.pa-click,.dashboard-v40-card'))continue;
  const label=(typeof window!=='undefined'&&window.PFI18n?.originalText(b))||b.textContent||b.value||b.getAttribute('aria-label')||b.title||'',meta=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'')+' '+b.title;

@@ -1,0 +1,8 @@
+html body #pfBackToTop{position:fixed!important;box-sizing:border-box!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;padding:0!important;margin:0!important;border:1px solid #c5cbd3!important;border-radius:50%!important;background:#eef0f3!important;background-image:none!important;color:#475569!important;box-shadow:none!important;font:22px/1 Arial,sans-serif!important;display:grid!important;place-items:center!important;z-index:2147483100;cursor:pointer;opacity:.94;touch-action:manipulation;transform:none!important;transition:background-color .15s,border-color .15s}
+html body.dark-mode #pfBackToTop,html.dark #pfBackToTop,html[data-theme="dark"] #pfBackToTop,body[data-theme="dark"] #pfBackToTop{background:#2a3039!important;color:#d1d5db!important;border-color:#59616d!important}
+html body #pfBackToTop:hover{background:#e2e6eb!important;border-color:#9aa4b2!important;box-shadow:none!important}
+html body.dark-mode #pfBackToTop:hover,html.dark #pfBackToTop:hover,html[data-theme="dark"] #pfBackToTop:hover,body[data-theme="dark"] #pfBackToTop:hover{background:#39414c!important;border-color:#8993a0!important}
+html body #pfBackToTop:focus-visible{outline:2px solid #94a3b8!important;outline-offset:3px!important}
+html body #pfBackToTop[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html body #pfBackToTop{transition:none!important}}
+@media print{html body #pfBackToTop{display:none!important}}

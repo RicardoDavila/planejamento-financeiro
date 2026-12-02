@@ -25,6 +25,7 @@ function entryDataInk(button,dark){
 function refresh(){if(window.PFProjectTheme){for(const b of document.querySelectorAll('button,[role="button"]'))if(b.tagName!=='TD')rename(b);window.PFProjectTheme.refresh();return;}const dark=document.body.classList.contains('dark-mode'),color=dark?'rgb(0, 229, 255)':'rgb(0, 125, 145)';
  window.PFSemanticPalette?.beforeRefresh(dark);
  for(const button of document.querySelectorAll('button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]')){
+  if(button.id==='pfBackToTop')continue;
   if(button.tagName!=='TD')rename(button);
   if(dark&&window.PFSemanticPalette?.owns(button))continue;
   const home=button.closest?.('#pfDashboardHome .pf-dash-card')||(dark&&button.closest?.('#pfCadastroPage .pf-dash-card'));

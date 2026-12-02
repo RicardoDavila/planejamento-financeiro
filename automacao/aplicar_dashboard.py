@@ -2,6 +2,7 @@ from pathlib import Path
 import re
 from cadastro_aparencia import aplicar_cadastro_aparencia
 from aplicar_mobile_pessoa import aplicar_mobile_pessoa
+from aplicar_voltar_topo import aplicar_voltar_topo
 ROOT=Path(__file__).resolve().parents[1]
 
 def aplicar_percentuais(html):
@@ -20,7 +21,7 @@ def aplicar_botoes(html):
         html=re.sub(r'<'+tag+r' id="'+ident+r'">[\s\S]*?</'+tag+'>\n?','',html)
         head,tail=html.rsplit('</body>',1)
         html=head+'<'+tag+' id="'+ident+'">'+(ROOT/'automacao'/file).read_text(encoding='utf-8')+'</'+tag+'>\n</body>'+tail
-    return html
+    return aplicar_voltar_topo(html)
 def aplicar_segunda_tela_boot(html):
     head=re.search(r'<head\b[^>]*>',html,re.I)
     body=re.search(r'<body\b',html,re.I)
