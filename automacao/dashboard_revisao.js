@@ -7,7 +7,7 @@ const money=v=>v==null?'Não informado':(v/100).toLocaleString('pt-BR',{style:'c
 const valid=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
 const settled=t=>Boolean(t.dataPg)||['Pago','Recebido','Paga','Recebida','Liquidado','feito'].includes(t.status),cents=t=>Math.round(Number(t.valor||0)*100);
 function analyze(m,f,today){
- const scope=m.scope||m.active,candidates=scope.filter(t=>{const dates=[t.vencimento,t.dataPg].filter(valid);return !dates.length||dates.some(d=>d>=f.from&&d<=f.to)});
+ const scope=m.scope||m.active,candidates=scope.filter(t=>{const dates=[t.vencimento,t.dataPg].filter(valid);return !dates.length||dates.some(d=>d>=f.from&&d<=f.to&&(window.PFMonthSelection?.contains(f,d)??true))});
  const sum=a=>a.reduce((v,t)=>v+cents(t),0),overdue=m.pending.filter(t=>t.vencimento<today),dueToday=m.pending.filter(t=>t.vencimento===today),future=m.pending.filter(t=>t.vencimento>today);
  const ids=new Map();scope.forEach(t=>{if(t.id!=null&&String(t.id).trim()){const id=String(t.id);ids.set(id,(ids.get(id)||0)+1)}});
  const missingPayment=candidates.filter(t=>settled(t)&&!valid(t.dataPg)),conflicts=candidates.filter(t=>Boolean(t.dataPg)&&['Vencido','Não Recebido','Não recebido','A Vencer','A vencer','Pendente','A receber'].includes(t.status)),invalidDates=candidates.filter(t=>(t.dataPg&&!valid(t.dataPg))||(t.vencimento&&!valid(t.vencimento))),missingDates=candidates.filter(t=>!valid(t.vencimento)&&!valid(t.dataPg)),missingIds=candidates.filter(t=>t.id==null||String(t.id).trim()==='');

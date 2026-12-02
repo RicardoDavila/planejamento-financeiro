@@ -1,3 +1,4 @@
+const normalizeMonthScope=require('./test_month_scope_normalize.cjs');
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const env={window:{},document:{addEventListener(){}},setInterval(){},console,Date,Map};vm.createContext(env);
 for(const f of ['analise_financeira_core.js','relatorios_pessoais.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),env);
@@ -11,5 +12,5 @@ const css=R.printStyles();for(const token of ['table-header-group','break-after:
 const plot=R.cashPlot('Exemplo',[{label:'Movimento',color:'#2563eb',values:[{date:'2026-11-01',value:-110285}]}]);const spaced=R.preparePaper(plot,'cash');assert(spaced.includes('translate(80 0) scale(.88 1)'));assert.equal((spaced.match(/<circle/g)||[]).length,1);assert(spaced.includes('-R$'));
 env.window.PFI18n={getLanguage:()=> 'en'};assert(R.printStyles().includes('content:"Page "'));
 // Every financial function and the original renderer remain unchanged from 44.4.
-const baseline=process.env.PF_REPORT_BASELINE;if(baseline){const old={...env,window:{}};vm.createContext(old);vm.runInContext(fs.readFileSync(__dirname+'/analise_financeira_core.js','utf8'),old);vm.runInContext(fs.readFileSync(baseline,'utf8'),old);for(const fn of ['cashSnapshot','managerialData','automaticAnalysis','movementSeries'])assert.equal(R[fn].toString(),old.window.PFPersonalReports[fn].toString(),fn);assert.equal(R.renderContent.toString().replace('renderContent','renderDocument'),old.window.PFPersonalReports.renderDocument.toString());}
+const baseline=process.env.PF_REPORT_BASELINE;if(baseline){const old={...env,window:{}};vm.createContext(old);vm.runInContext(fs.readFileSync(__dirname+'/analise_financeira_core.js','utf8'),old);vm.runInContext(fs.readFileSync(baseline,'utf8'),old);for(const fn of ['cashSnapshot','managerialData','automaticAnalysis','movementSeries'])assert.equal(normalizeMonthScope(R[fn].toString()),normalizeMonthScope(old.window.PFPersonalReports[fn].toString()),fn);assert.equal(normalizeMonthScope(R.renderContent.toString()).replace('renderContent','renderDocument'),normalizeMonthScope(old.window.PFPersonalReports.renderDocument.toString()));}
 console.log('44.5 PASS: presentation preserves amounts, user text and financial functions; accessible table labels without duplication, semantic colors, no-data page breaks, print headers and pagination.');

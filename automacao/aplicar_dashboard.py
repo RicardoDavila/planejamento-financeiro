@@ -3,6 +3,7 @@ import re
 from cadastro_aparencia import aplicar_cadastro_aparencia
 from aplicar_mobile_pessoa import aplicar_mobile_pessoa
 from aplicar_voltar_topo import aplicar_voltar_topo
+from aplicar_meses_multiplos import aplicar_meses_multiplos
 ROOT=Path(__file__).resolve().parents[1]
 
 def aplicar_percentuais(html):
@@ -63,7 +64,7 @@ def aplicar_dashboard(html):
         html=re.sub(r'<'+tag+r' id="'+ident+r'">[\s\S]*?</'+tag+'>\n?','',html)
         block='<'+tag+' id="'+ident+'">'+(ROOT/'automacao'/name).read_text(encoding='utf-8')+'</'+tag+'>\n'
         html=html.replace('<script id="pf-assistente-local-ui">',block+'<script id="pf-assistente-local-ui">',1)
-    return aplicar_mobile_pessoa(aplicar_botoes(html))
+    return aplicar_mobile_pessoa(aplicar_botoes(aplicar_meses_multiplos(html)))
 if __name__=='__main__':
     for name in ['index.html','distribuicao/app.html','teste-gemini/app.html']:
         path=ROOT/name;path.write_text(aplicar_dashboard(path.read_text(encoding='utf-8-sig')),encoding='utf-8')
