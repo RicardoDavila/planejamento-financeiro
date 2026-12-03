@@ -492,7 +492,10 @@
       "pfHtmlManuals",
       "allow-scripts allow-modals",
       "SHA-256",
-      "pfLegacySearch"
+      "pfLegacySearch",
+      "async function pfHtmlAuth()",
+      "pfHtmlViewer",
+      "pfHtmlLegacyClose"
     ],
     "pf-html-manuals-style": [
       ".pf-html-manual-frame",

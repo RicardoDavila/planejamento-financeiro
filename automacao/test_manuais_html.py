@@ -16,9 +16,9 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),{webcryp
 const data=Buffer.from('<html>fixture</html>'),hash=require('crypto').createHash('sha256').update(data).digest('hex');
 const manifest=[{file:'user.html',label:'User',admin:false,sha:hash,index:'user.json',indexSha:hash},{file:'admin.html',label:'Admin',admin:true,sha:hash,index:'admin.json',indexSha:hash}];
 async function run({admin=false,ok=true,corrupt=false,changed=false}={}){
- let calls=0;const c={window:{pfOpenManuals(){},pfPesquisarManuais(){}},MANUAIS_BUCKET:'private',SUPABASE_URL:'https://example.invalid',crypto:webcrypto,TextDecoder,
+ let calls=0;const c={window:{pfOpenManuals(){},pfPesquisarManuais(){},pfCloseHelpModal(){}},show(){},MANUAIS_BUCKET:'private',SUPABASE_URL:'https://example.invalid',crypto:webcrypto,TextDecoder,
  pfAdministradorManuais:async()=>true,obterSessaoNuvem:async()=>({user:{id:changed?'other':'owner'},access_token:'TEST'}),
- fetch:async()=>{calls++;const b=corrupt?Buffer.from('wrong'):data;return {ok,status:403,arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};},args:null};
+ fetch:async()=>{calls++;const b=corrupt?Buffer.from('wrong'):data;return {ok,status:403,json:async()=>[{user_id:'owner'}],arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};},args:null};
  vm.createContext(c);vm.runInContext(fs.readFileSync('automacao/manuais_html.js','utf8').replace('__MANIFEST__',JSON.stringify(manifest)),c);
  c.args={user:{id:'owner',email:admin?'ricardodavila08@gmail.com':'common@example.invalid'},headers:{Authorization:'Bearer TEST'}};
  c.item=admin?1:0;

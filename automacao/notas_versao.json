@@ -1,10 +1,12 @@
 {
   "pessoal": [
+    "Corrige a autenticação e o fechamento do leitor e da pesquisa HTML na versão distribuída do usuário.",
     "Manuais HTML V5.1.3 com leitura autenticada e isolamento do aplicativo.",
     "Pesquisa nos manuais autorizados abre o capítulo ou a página; texto do guia reconhecido das imagens é identificado.",
     "PDFs, leitor e pesquisa anteriores preservados durante a validação. Dados financeiros, senhas e sincronização preservados."
   ],
   "distribuicao": [
+    "Corrige a autenticação e o fechamento do leitor e da pesquisa HTML na versão distribuída do usuário.",
     "Manuais HTML V5.1.3 com leitura autenticada e isolamento do aplicativo.",
     "Pesquisa nos manuais autorizados abre o capítulo ou a página; texto do guia reconhecido das imagens é identificado.",
     "PDFs, leitor e pesquisa anteriores preservados durante a validação. Dados financeiros, senhas e sincronização preservados."

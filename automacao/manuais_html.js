@@ -2,10 +2,28 @@
 const pfHtmlManuals=__MANIFEST__;
 const pfLegacyManuals=window.pfOpenManuals,pfLegacySearch=window.pfPesquisarManuais;
 const pfManualT=s=>window.PFI18n?.translate(s)||s;
+let pfHtmlViewer=null;
+function pfHtmlClose(){const viewer=pfHtmlViewer;pfHtmlViewer=null;if(viewer)viewer.close();}
+const pfHtmlLegacyShow=show,pfHtmlLegacyClose=window.pfCloseHelpModal;
+show=function(...args){pfHtmlClose();return pfHtmlLegacyShow(...args);};
+window.pfCloseHelpModal=function(){pfPesquisaExecucao++;pfHtmlClose();return pfHtmlLegacyClose();};
+async function pfHtmlAuth(){
+ if(!inicializarSupabaseCliente()||!supabaseCliente)throw Error(pfManualT('O serviço de autenticação não está disponível.'));
+ const session=await obterSessaoNuvem();
+ if(!session?.access_token||!session?.user?.id)throw Error(pfManualT('Entre na conta de sincronização do Supabase antes de abrir os manuais.'));
+ const headers=await obterHeadersRestNuvem(session);
+ const response=await fetch(SUPABASE_URL+'/auth/v1/user',{headers,cache:'no-store'});
+ if(!response.ok)throw Error(pfManualT('A sessão não foi validada pelo Supabase. Entre novamente em Nuvem.'));
+ const user=await response.json();
+ if(user.id!==session.user.id)throw Error(pfManualT('A conta da sessão não corresponde à conta validada. Entre novamente.'));
+ return {session,headers,user};
+}
 function pfManualButton(label,action){const b=document.createElement('button');b.type='button';b.className='botao-acao';b.textContent=pfManualT(label);b.onclick=action;return b;}
 async function pfHtmlAdmin(auth){
- // Identidade validada em /auth/v1/user; a regra efetiva do Storage usa UUIDs.
- return ['ricardodavila08@gmail.com','brunomorseg@gmail.com'].includes(String(auth.user.email||'').toLowerCase())&&await pfAdministradorManuais(auth);
+ if(!['ricardodavila08@gmail.com','brunomorseg@gmail.com'].includes(String(auth.user.email||'').toLowerCase()))return false;
+ const response=await fetch(SUPABASE_URL+'/rest/v1/manuais_administradores?select=user_id&user_id=eq.'+encodeURIComponent(auth.user.id)+'&limit=1',{headers:auth.headers,cache:'no-store'});
+ if(!response.ok)throw Error(pfManualT('Não foi possível verificar a autorização administrativa.'));
+ const rows=await response.json();return Array.isArray(rows)&&rows.some(row=>row.user_id===auth.user.id);
 }
 async function pfHtmlAsset(item,auth,index=false,signal){
  if(!pfHtmlManuals.includes(item))throw Error(pfManualT('Documento não reconhecido.'));
@@ -24,7 +42,7 @@ async function pfHtmlAsset(item,auth,index=false,signal){
 function pfManualLifecycle(body){
  let closed=false,busy=false,timer=null;const urls=[],controller=new AbortController();
  const state={controller,get closed(){return closed;},url(blob){const u=URL.createObjectURL(blob);urls.push(u);return u;},close(){if(closed)return;closed=true;controller.abort();clearInterval(timer);urls.forEach(u=>URL.revokeObjectURL(u));body.replaceChildren();},watch(id){clearInterval(timer);timer=setInterval(async()=>{if(busy||closed)return;busy=true;try{const s=await obterSessaoNuvem();if(s?.user?.id!==id||!s?.access_token)state.close();}catch(_){state.close();}finally{busy=false;}},2000);}};
- pfLeitorManual=state;return state;
+ pfHtmlViewer=state;return state;
 }
 window.pfOpenManuals=function(){
  pfPesquisaExecucao++;
@@ -41,7 +59,7 @@ async function pfAbrirManualHtml(index,route=''){
  const body=document.getElementById('pfHelpModalBody'),status=document.createElement('p');status.setAttribute('role','status');status.textContent=pfManualT('Verificando autorização e carregando manual…');body.append(status);
  const state=pfManualLifecycle(body);
  try{
-  const auth=await pfAutenticacaoManuais();if(state.closed)return;state.watch(auth.user.id);
+  const auth=await pfHtmlAuth();if(state.closed)return;state.watch(auth.user.id);
   const html=await pfHtmlAsset(item,auth,false,state.controller.signal);if(state.closed)return;
   const parsed=new DOMParser().parseFromString(html,'text/html');
   parsed.querySelectorAll('meta[http-equiv],base').forEach(el=>el.remove());
@@ -70,7 +88,7 @@ window.pfPesquisarManuais=function(){
   if(!terms.length){status.textContent=pfManualT('Digite uma dúvida com palavras relacionadas ao aplicativo.');return;}
   submit.disabled=true;status.textContent=pfManualT('Verificando o acesso e pesquisando os documentos autorizados…');
   try{
-   const auth=await pfAutenticacaoManuais(),admin=await pfHtmlAdmin(auth),hits=[];if(state.closed)return;state.watch(auth.user.id);
+   const auth=await pfHtmlAuth(),admin=await pfHtmlAdmin(auth),hits=[];if(state.closed)return;state.watch(auth.user.id);
    for(let i=0;i<pfHtmlManuals.length;i++){
     const item=pfHtmlManuals[i];if(item.admin&&!admin)continue;
     const data=JSON.parse(await pfHtmlAsset(item,auth,true,state.controller.signal));
@@ -81,7 +99,7 @@ window.pfPesquisarManuais=function(){
      for(let at=0;at<rec.text.length;at+=850){const text=rec.text.slice(at,at+1000),score=pontuarTrecho(text,terms);if(score)hits.push({i,route:rec.route,title:rec.title,text,score,ocr:rec.ocr===true});}
     }
    }
-   const fresh=await pfAutenticacaoManuais();if(fresh.user.id!==auth.user.id||await pfHtmlAdmin(fresh)!==admin)throw Error(pfManualT('A conta ou o perfil mudou. Faça uma nova pesquisa.'));
+   const fresh=await pfHtmlAuth();if(fresh.user.id!==auth.user.id||await pfHtmlAdmin(fresh)!==admin)throw Error(pfManualT('A conta ou o perfil mudou. Faça uma nova pesquisa.'));
    if(state.closed||run!==pfPesquisaExecucao)return;
    const best=hits.sort((a,b)=>b.score-a.score).filter((r,i,a)=>a.findIndex(x=>x.i===r.i&&x.route===r.route)===i).slice(0,5);
    status.textContent=pfManualT(best.length?'Trechos encontrados. Confira o contexto no manual antes de seguir a orientação.':'Não encontrei uma orientação relacionada nos manuais disponíveis. Tente outras palavras.');
