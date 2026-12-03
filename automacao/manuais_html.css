@@ -1,0 +1,8 @@
+.pf-html-manual-menu,.pf-html-manual-controls{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.pf-html-manual-frame{display:block;width:100%;height:65dvh;min-height:300px;border:1px solid var(--border,#64748b);border-radius:10px;background:#fff}
+.pf-html-manual-query{display:block;box-sizing:border-box;width:100%;padding:12px;margin:10px 0;font:inherit;border:1px solid #94a3b8;border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#172033)}
+.pf-html-manual-results article{padding:14px;margin:14px 0;border:1px solid #94a3b8;border-radius:10px;overflow-wrap:anywhere}
+#pfHelpModal .pf-help-modal-card:has(.pf-html-manual-frame){width:min(96vw,1200px);text-align:left;padding:20px;max-height:94dvh}
+#pfHelpModal .pf-help-modal-card:has(.pf-html-manual-frame) #pfHelpModalBody{min-height:0;overflow:auto}
+body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
+@media(max-width:600px){.pf-html-manual-frame{height:60dvh;min-height:280px}.pf-html-manual-menu>*{width:100%}}

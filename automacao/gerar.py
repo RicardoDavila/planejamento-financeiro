@@ -1,3 +1,4 @@
+from aplicar_manuais_html import aplicar_manuais_html, retirar_manuais_html
 from aplicar_dashboard import aplicar_dashboard, aplicar_botoes, aplicar_segunda_tela_boot
 """Gera as duas versões públicas sem ler bancos, sessões ou senhas de usuários."""
 from correcao_distribuicao import corrigir_distribuicao
@@ -50,6 +51,7 @@ def validate_distribution_entry(html):
         raise ValueError('Publicação bloqueada: a tela de entrada da distribuição não carrega conta.js.')
 
 def generate(source, config, version):
+    source=retirar_manuais_html(source)
     source = normalize(aplicar_dashboard(aplicar_notas_pessoais(aplicar_dimensoes(aplicar_modo_claro(aplicar_moedas(aplicar_idiomas(source)))))))
     # A adaptação de acesso confere o head histórico byte a byte. A transição
     # visual é reaplicada após os patches, sem alterar ou dispensar essas guardas.
@@ -78,7 +80,7 @@ def generate(source, config, version):
     for required in ['<script src="./isolamento.js"></script>', 'window.parent.pfdConfirmPassword(senha)', 'window.parent.pfdUser', 'pfdLocal.getItem', 'user_id=eq.', "setTimeout(() => { if(typeof window.pfCheckUpdates"]:
         if required not in source:
             raise ValueError('Verificação de distribuição falhou: '+required)
-    return aplicar_segunda_tela_boot(source)
+    return aplicar_manuais_html(aplicar_segunda_tela_boot(source))
 
 class InlineScripts(HTMLParser):
     def __init__(self):
@@ -115,7 +117,7 @@ def build(output, version):
             if path.exists(): shutil.copy2(path,staging/name)
         pessoal=aplicar_notas_pessoais(aplicar_dimensoes(aplicar_modo_claro(corrigir_rodape(corrigir_atualizacoes(corrigir_sincronizacao(aplicar_moedas(aplicar_idiomas(read(ROOT/'index.html')))))))))
         pessoal=re.sub(r"const CURRENT_VERSION='V[0-9.]+';","const CURRENT_VERSION='"+version+"';",pessoal)
-        (staging/'index.html').write_text(aplicar_dashboard(pessoal),encoding='utf-8')
+        (staging/'index.html').write_text(aplicar_manuais_html(aplicar_dashboard(pessoal)),encoding='utf-8')
         (staging/'version.json').write_text(json.dumps({'version':version,'name':version,'channel':'pessoal','notes':notes['pessoal']},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         for worker_name in ['service-worker.js','sw.js']:
             worker_path=staging/worker_name
@@ -149,6 +151,10 @@ def build(output, version):
             (gemini_target/'app.html').write_text(re.sub(r"const CURRENT_VERSION='V[0-9.]+';","const CURRENT_VERSION='"+version+"';",read(gemini_target/'app.html')),encoding='utf-8')
             (gemini_target/'graficos.html').write_text(aplicar_idiomas(read(gemini_target/'graficos.html'),graficos=True),encoding='utf-8')
             check_scripts(read(gemini_target/'app.html'),dist)
+
+        if gemini_source.exists():
+            gp=gemini_target/'app.html'
+            gp.write_text(aplicar_manuais_html(read(gp)),encoding='utf-8')
 
         # Do not replace the published site if an approved feature disappeared.
         # A aparência de botões inclui as páginas de entrada e HTMLs auxiliares.

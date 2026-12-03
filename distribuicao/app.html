@@ -2109,6 +2109,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #pfGraphLiquidity{border-left:4px solid #bd2b20}#pfGraphPending{margin-top:12px}#pfGraphPending h5{color:#203c64;font-weight:700}.pf-history-nd{border:1px dashed #d7e1ee;background:repeating-linear-gradient(135deg,#fff,#fff 5px,#edf2f8 5px,#edf2f8 6px);padding:12px 3px;color:#526176}
 @media print{body.imprimir-graficos #modalGraficos .grafico-print-bloco+ .grafico-print-bloco{break-before:auto!important;page-break-before:auto!important}body.imprimir-graficos #painelExecutivoGraficos .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}body.imprimir-graficos #painelExecutivoGraficos{break-inside:avoid!important}body.imprimir-graficos #painelAvancadoGraficos>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}body.imprimir-graficos #painelAvancadoGraficos .pf-chart-card{break-inside:avoid!important}body.imprimir-graficos #painelAvancadoGraficos .pf-chart-card:has(#pfDrilldown){break-inside:auto!important}body.imprimir-graficos #pfDrilldown{overflow:visible!important;max-height:none!important}body.imprimir-graficos #pfDrilldown tr{break-inside:avoid!important}body.imprimir-graficos #pfDrilldown thead{display:table-header-group}body.imprimir-graficos #pfDozeMeses>.grid{padding:0!important;row-gap:10px!important}body.imprimir-graficos #pfDozeMeses>.grid>div{padding-top:42px!important}body.imprimir-graficos #pfGraphQuality,body.imprimir-graficos #pfGraphLiquidity{font-size:8pt;break-inside:avoid}body.imprimir-graficos #modalGraficos>.grafico-print-bloco{margin-bottom:12px!important}}
 </style>
+<style id="pf-html-manuals-style">.pf-html-manual-menu,.pf-html-manual-controls{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.pf-html-manual-frame{display:block;width:100%;height:65dvh;min-height:300px;border:1px solid var(--border,#64748b);border-radius:10px;background:#fff}
+.pf-html-manual-query{display:block;box-sizing:border-box;width:100%;padding:12px;margin:10px 0;font:inherit;border:1px solid #94a3b8;border-radius:8px;background:var(--bg-card,#fff);color:var(--text,#172033)}
+.pf-html-manual-results article{padding:14px;margin:14px 0;border:1px solid #94a3b8;border-radius:10px;overflow-wrap:anywhere}
+#pfHelpModal .pf-help-modal-card:has(.pf-html-manual-frame){width:min(96vw,1200px);text-align:left;padding:20px;max-height:94dvh}
+#pfHelpModal .pf-help-modal-card:has(.pf-html-manual-frame) #pfHelpModalBody{min-height:0;overflow:auto}
+body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
+@media(max-width:600px){.pf-html-manual-frame{height:60dvh;min-height:280px}.pf-html-manual-menu>*{width:100%}}
+</style>
 </head>
 <aside id="pfSaasSidebar" aria-label="Navegação principal"><div class="pf-brand"><div class="pf-brand-icon"><img class="pf-project-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEFElEQVR4nO3d0XHaQBSGUcikBGqgMpflylyDeyAPMROHsRMk7WpX9z/nObGJuJ/uEjP4fLvdTpDqx+gHACMJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoP0c/gP+5vrx7r8bBvb1ezqMfw3fOs70XyMDXN1MQUwRg6HONjmFYAIaeRyNiGPIi2PDzlRFzsesGMPg8a69tsNsGMPwssde8dN8ABp+tem6DrhvA8NNCzznqFoDhp6Ve89QlAMNPDz3mqnkAhp+eWs9X0wAMP3toOWfNAjD87KnVvHk7NNGaBODuzwgt5m5zAIafkbbOnyMQ0TYF4O7PDLbM4eoADD8zWTuPjkBEEwDRVgXg+MOM1sylDUA0ARBtcQCOP8xs6XzaAEQTANEEQLRFATj/cwRL5tQGIJoAiCYAogmAaAIg2vS/Immrt9fL6IfQxPXlfdGfb/nvXvq9j6TsBnh7vcQO/9q/851K1/JRyQCqPlmjVbyupY5AFZ+g2dyvcZVjUckNAM8qE4C7/76qXO8SAVR5Mo6mwnUvEQCsdfgAKtyFjuzo1//wAcAWAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKKV+lSImYz8ICueZwN0MPqDrHieAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCI5mNRPvgYk0w2wMnHmCQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEE8Bp3W97+dffmf3r8YdfkfSh9cDM/vX4zQYgmgCIJgCiCYBoAiCaAIgmAKIJgGiHD+D68j76IUQ7+vU/fACwRYkAjn4XOqoK171EAKdTjSfjSKpc7zIBwBql3g16vyt552Q/Ve78dyU3QLUnaRYVr2upDfCZbdBOxcG/KxvAXeUnj+1KHoHgWQIgmgCIJgCiCYBoAiDaogDeXi/nXg8EWlkypzYA0QRANAEQbXEAXgcws6XzaQMQTQBEWxWAYxAzWjOXNgDRBEC01QE4BjGTtfO4aQOIgBlsmUNHIKJtDsAWYKSt89dkA4iAEVrMnSMQ0ZoFYAuwp1bz1nQDiIA9tJyz5kcgEdBT6/nq8hpABPTQY666vQgWAS31mqeu/wskAlroOUfn2+3W62v/5fryvs83oow9bqC7/RzANmCJveZltw3wmW3Ad/a+UQ75SbBtwFdGzMWQDfDIRsg1+mY4RQCfiaG+0UP/2XQBPBLE8c008I+mDwB68nZoogmAaAIgmgCIJgCiCYBoAiCaAIgmAKL9Ak4GGSSo34cHAAAAAElFTkSuQmCC" alt="Logotipo do Planejamento Financeiro" width="28" height="28"></div><div><strong>Planejamento<br>Financeiro</strong><small>GESTÃO FINANCEIRA</small></div></div><div class="pf-nav-label">Menu principal</div><nav class="pf-nav"><a class="active" href="#painelGerencial"><i class="fa-solid fa-house"></i>Dashboard</a><a href="#tabelaLancamentosWrapper"><i class="fa-solid fa-arrow-right-arrow-left"></i>Lançamentos</a><a href="#tabelaLancamentosWrapper" onclick="setTimeout(()=>document.getElementById('filtroTipo')?.focus(),80)"><i class="fa-solid fa-circle-arrow-up"></i>Receitas e despesas</a><a href="#tabelaLancamentosWrapper" onclick="setTimeout(()=>document.getElementById('filtroRubrica')?.focus(),80)"><i class="fa-solid fa-layer-group"></i>Cadastros e rubricas</a><a href="#painelGerencial"><i class="fa-solid fa-chart-column"></i>Relatórios</a></nav>
 <div class="pf-nav-label pf-help-section-label">Ajuda e informações</div>
@@ -8289,6 +8298,104 @@ body.dark-mode .pf-filtro-item > label {
 
  document.addEventListener('click',e=>{const m=document.getElementById('pfHelpModal');if(e.target===m)window.pfCloseHelpModal();const d=document.getElementById('pfHelpMenu');if(d&&!d.contains(e.target)&&!e.target.closest('#pfHelpModal'))d.open=false;});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')window.pfCloseHelpModal();});
+/* PF_HTML_MANUALS_BEGIN */
+/* Manuais privados: credenciais ficam no aplicativo; documentos isolados. */
+const pfHtmlManuals=[{"file": "Manual_do_Usuario_V5.1.3.html", "label": "Manual do Usuário", "admin": false, "sha": "c6cd83e8dd1ed142a360c0233332a3e6fdd81775ab42534f7c4c49900f11c6cd", "index": "Manual_do_Usuario_V5.1.3_busca.json", "indexSha": "2820c7780ea2f8e3119af7a458f05a261bc8e419f88777a9bdcd3a748c5ac2a5", "guide": false}, {"file": "Manual_do_Administrador_V5.1.3.html", "label": "Manual do Administrador", "admin": true, "sha": "3df72094c3987be0377a3ad978fad44d679e909d1470da59eb0fb4c84bc69655", "index": "Manual_do_Administrador_V5.1.3_busca.json", "indexSha": "309da70c20b70b86f855b8f1ba38aa03d0c3e98ae98b1b836ec0e3c219430ef6", "guide": false}, {"file": "Guia_Instalacao_V5.1.3.html", "label": "Guia de Instalação dos Serviços Online", "admin": true, "sha": "97dc446d43777034eadae27d59b4d928b4fd37321e7cafeb41d6107912f6a9d9", "index": "Guia_Instalacao_V5.1.3_busca.json", "indexSha": "f45c7592d410a6def64d04f0df3cf120b5b5d61990d4947ac620f197405db862", "guide": true}];
+const pfLegacyManuals=window.pfOpenManuals,pfLegacySearch=window.pfPesquisarManuais;
+const pfManualT=s=>window.PFI18n?.translate(s)||s;
+function pfManualButton(label,action){const b=document.createElement('button');b.type='button';b.className='botao-acao';b.textContent=pfManualT(label);b.onclick=action;return b;}
+async function pfHtmlAdmin(auth){
+ // Identidade validada em /auth/v1/user; a regra efetiva do Storage usa UUIDs.
+ return ['ricardodavila08@gmail.com','brunomorseg@gmail.com'].includes(String(auth.user.email||'').toLowerCase())&&await pfAdministradorManuais(auth);
+}
+async function pfHtmlAsset(item,auth,index=false,signal){
+ if(!pfHtmlManuals.includes(item))throw Error(pfManualT('Documento não reconhecido.'));
+ if(item.admin&&!(await pfHtmlAdmin(auth)))throw Error(pfManualT('Acesso restrito: esta conta não está autorizada como administradora.'));
+ const file=index?item.index:item.file;
+ const response=await fetch(SUPABASE_URL+'/storage/v1/object/authenticated/'+encodeURIComponent(MANUAIS_BUCKET)+'/'+encodeURIComponent(file),{headers:auth.headers,cache:'no-store',signal});
+ if(!response.ok)throw Error(pfManualT('O servidor não autorizou o documento ou ele ainda não está disponível.')+' ('+response.status+')');
+ const bytes=await response.arrayBuffer();
+ if(bytes.byteLength>(index?1024*1024:12*1024*1024))throw Error(pfManualT('O documento recebido excede o tamanho permitido.'));
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(hash!==(index?item.indexSha:item.sha))throw Error(pfManualT('O arquivo recebido não corresponde à versão aprovada.'));
+ const current=await obterSessaoNuvem();
+ if(current?.user?.id!==auth.user.id||!current?.access_token)throw Error(pfManualT('A conta mudou. Abra o manual novamente.'));
+ return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+function pfManualLifecycle(body){
+ let closed=false,busy=false,timer=null;const urls=[],controller=new AbortController();
+ const state={controller,get closed(){return closed;},url(blob){const u=URL.createObjectURL(blob);urls.push(u);return u;},close(){if(closed)return;closed=true;controller.abort();clearInterval(timer);urls.forEach(u=>URL.revokeObjectURL(u));body.replaceChildren();},watch(id){clearInterval(timer);timer=setInterval(async()=>{if(busy||closed)return;busy=true;try{const s=await obterSessaoNuvem();if(s?.user?.id!==id||!s?.access_token)state.close();}catch(_){state.close();}finally{busy=false;}},2000);}};
+ pfLeitorManual=state;return state;
+}
+window.pfOpenManuals=function(){
+ pfPesquisaExecucao++;
+ show('Manuais e documentação','');closeMenu();
+ const body=document.getElementById('pfHelpModalBody'),intro=document.createElement('p'),list=document.createElement('div');list.className='pf-html-manual-menu';
+ intro.textContent=pfManualT('Manuais HTML V5.1.3. O acesso é verificado pelo servidor.');
+ pfHtmlManuals.forEach((item,i)=>list.append(pfManualButton(item.label,()=>pfAbrirManualHtml(i))));
+ const legacy=pfManualButton('Consultar PDFs anteriores',()=>pfLegacyManuals());
+ body.append(intro,list,legacy);
+};
+async function pfAbrirManualHtml(index,route=''){
+ const item=pfHtmlManuals[index];if(!item)return;
+ pfPesquisaExecucao++;show(item.label,'');closeMenu();
+ const body=document.getElementById('pfHelpModalBody'),status=document.createElement('p');status.setAttribute('role','status');status.textContent=pfManualT('Verificando autorização e carregando manual…');body.append(status);
+ const state=pfManualLifecycle(body);
+ try{
+  const auth=await pfAutenticacaoManuais();if(state.closed)return;state.watch(auth.user.id);
+  const html=await pfHtmlAsset(item,auth,false,state.controller.signal);if(state.closed)return;
+  const parsed=new DOMParser().parseFromString(html,'text/html');
+  parsed.querySelectorAll('meta[http-equiv],base').forEach(el=>el.remove());
+  const csp=parsed.createElement('meta');csp.httpEquiv='Content-Security-Policy';csp.content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'";parsed.head.prepend(csp);
+  const navigation=parsed.createElement('script');
+  let initial='';
+  if(item.guide&&/^p-(?:[1-9]|1[0-3])$/.test(route))initial='show('+String(Number(route.slice(2))-1)+');';
+  else if(!item.guide&&/^cap-\d+(?:-\d+)?$/.test(route))initial='location.hash='+JSON.stringify('#'+route)+';';
+  navigation.textContent="document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(a&&/^#[a-zA-Z0-9_-]+$/.test(a.getAttribute('href'))){e.preventDefault();location.hash=a.getAttribute('href');}});"+initial;
+  parsed.body.append(navigation);
+  const frame=document.createElement('iframe');frame.className='pf-html-manual-frame';frame.title=pfManualT(item.label)+' V5.1.3';frame.setAttribute('sandbox','allow-scripts allow-modals');frame.referrerPolicy='no-referrer';frame.srcdoc='<!doctype html>'+parsed.documentElement.outerHTML;
+  const download=document.createElement('a');download.className='botao-acao';download.textContent=pfManualT('Baixar HTML para consulta offline');download.href=state.url(new Blob([html],{type:'text/html'}));download.download=item.file;
+  const controls=document.createElement('div');controls.className='pf-html-manual-controls';controls.append(pfManualButton('Voltar aos manuais',()=>window.pfOpenManuals()),download);
+  status.textContent=pfManualT('Documento autorizado. Consulta offline disponível pelo botão Baixar HTML.');body.append(controls,frame);frame.focus();
+ }catch(error){if(!state.closed)status.textContent=error.message||pfManualT('Não foi possível abrir o manual.');}
+}
+window.pfPesquisarManuais=function(){
+ pfPesquisaExecucao++;show('Pesquisar dúvidas nos manuais','');closeMenu();
+ const body=document.getElementById('pfHelpModalBody'),intro=document.createElement('p'),form=document.createElement('form'),label=document.createElement('label'),input=document.createElement('input'),status=document.createElement('p'),out=document.createElement('div');
+ intro.textContent=pfManualT('Pesquise nos manuais HTML V5.1.3 disponíveis para sua conta. Confira a orientação no documento antes de aplicá-la.');
+ input.id='pfHtmlManualQuestion';input.type='search';input.maxLength=250;input.required=true;input.className='pf-html-manual-query';input.placeholder=pfManualT('Ex.: Como restaurar um backup?');label.htmlFor=input.id;label.textContent=pfManualT('Qual é sua dúvida?');
+ const submit=pfManualButton('Pesquisar',null);submit.type='submit';status.setAttribute('role','status');out.className='pf-html-manual-results';form.append(label,input,submit);
+ const state=pfManualLifecycle(body);body.append(intro,form,status,out,pfManualButton('Pesquisar nos PDFs anteriores',()=>pfLegacySearch()));
+ form.onsubmit=async e=>{
+  e.preventDefault();const run=++pfPesquisaExecucao,terms=termosPesquisa(input.value);out.replaceChildren();
+  if(!terms.length){status.textContent=pfManualT('Digite uma dúvida com palavras relacionadas ao aplicativo.');return;}
+  submit.disabled=true;status.textContent=pfManualT('Verificando o acesso e pesquisando os documentos autorizados…');
+  try{
+   const auth=await pfAutenticacaoManuais(),admin=await pfHtmlAdmin(auth),hits=[];if(state.closed)return;state.watch(auth.user.id);
+   for(let i=0;i<pfHtmlManuals.length;i++){
+    const item=pfHtmlManuals[i];if(item.admin&&!admin)continue;
+    const data=JSON.parse(await pfHtmlAsset(item,auth,true,state.controller.signal));
+    if(state.closed||run!==pfPesquisaExecucao)return;
+    if(data.version!=='V5.1.3'||data.manual!==item.file||!Array.isArray(data.records))throw Error(pfManualT('O índice de pesquisa não corresponde ao manual aprovado.'));
+    for(const rec of data.records){
+     if(typeof rec.text!=='string'||typeof rec.title!=='string'||!/^((cap-\d+(-\d+)?)|(p-\d+))$/.test(rec.route))continue;
+     for(let at=0;at<rec.text.length;at+=850){const text=rec.text.slice(at,at+1000),score=pontuarTrecho(text,terms);if(score)hits.push({i,route:rec.route,title:rec.title,text,score,ocr:rec.ocr===true});}
+    }
+   }
+   const fresh=await pfAutenticacaoManuais();if(fresh.user.id!==auth.user.id||await pfHtmlAdmin(fresh)!==admin)throw Error(pfManualT('A conta ou o perfil mudou. Faça uma nova pesquisa.'));
+   if(state.closed||run!==pfPesquisaExecucao)return;
+   const best=hits.sort((a,b)=>b.score-a.score).filter((r,i,a)=>a.findIndex(x=>x.i===r.i&&x.route===r.route)===i).slice(0,5);
+   status.textContent=pfManualT(best.length?'Trechos encontrados. Confira o contexto no manual antes de seguir a orientação.':'Não encontrei uma orientação relacionada nos manuais disponíveis. Tente outras palavras.');
+   for(const hit of best){const card=document.createElement('article'),title=document.createElement('strong'),text=document.createElement('p');title.textContent=pfManualT(pfHtmlManuals[hit.i].label)+' — '+hit.title;text.textContent=hit.text;card.append(title,text);
+    if(hit.ocr){const note=document.createElement('p');note.textContent=pfManualT('Texto reconhecido da imagem; confira os detalhes na página original.');card.append(note);}
+    card.append(pfManualButton('Abrir no manual',()=>pfAbrirManualHtml(hit.i,hit.route)));out.append(card);
+   }
+  }catch(error){if(!state.closed&&run===pfPesquisaExecucao){out.replaceChildren();status.textContent=error.message||pfManualT('Não foi possível pesquisar os manuais. Tente novamente.');}}finally{submit.disabled=false;}
+ };
+ input.focus();
+};
+
+/* PF_HTML_MANUALS_END */
 })();
 </script>
 
@@ -23536,6 +23643,8 @@ catalogue.push(...[["Dívidas e compromissos", "Debts and commitments", "Deudas 
 catalogue.push(["Etapa Extra02: filtro Tipo de pessoa no celular, com Todas, PF, PJ e Não classificado; mantém busca e período.", "Extra Step02: person type filter on mobile, with All, PF, PJ and Unclassified; preserves search and period.", "Etapa Extra02: filtro de tipo de persona en el móvil, con Todas, PF, PJ y Sin clasificar; mantiene búsqueda y período."]);
 catalogue.push(...[["Voltar ao topo", "Back to top", "Volver arriba"], ["Etapa Extra03: botão discreto Voltar ao topo nas páginas e seções com rolagem.", "Extra Step03: discreet Back to top button on scrollable pages and sections.", "Etapa Extra03: botón discreto Volver arriba en páginas y secciones desplazables."]]);
 catalogue.push(...[["Meses selecionados:", "Selected months:", "Meses seleccionados:"], ["Nenhum mês selecionado.", "No month selected.", "Ningún mes seleccionado."], ["Seleção de mês inválida.", "Invalid month selection.", "Selección de mes no válida."], ["Etapa Extra05: seleção múltipla de meses nos filtros mensais, com meses separados e relatórios no mesmo recorte.", "Extra Step05: multi-month selection in monthly filters, including separate months and reports using the same scope.", "Etapa Extra05: selección múltiple en filtros mensuales, incluidos meses separados e informes con el mismo alcance."]]);
+catalogue.push(...[["Manuais HTML V5.1.3. O acesso é verificado pelo servidor.", "HTML manuals V5.1.3. Access is checked by the server.", "Manuales HTML V5.1.3. El servidor verifica el acceso."], ["Consultar PDFs anteriores", "View previous PDFs", "Consultar PDF anteriores"], ["Pesquisar nos PDFs anteriores", "Search previous PDFs", "Buscar en PDF anteriores"], ["Verificando autorização e carregando manual…", "Checking authorization and loading manual…", "Verificando autorización y cargando manual…"], ["Baixar HTML para consulta offline", "Download HTML for offline reference", "Descargar HTML para consulta sin conexión"], ["Voltar aos manuais", "Back to manuals", "Volver a los manuales"], ["Documento autorizado. Consulta offline disponível pelo botão Baixar HTML.", "Document authorized. Use Download HTML for offline reference.", "Documento autorizado. Use Descargar HTML para consultar sin conexión."], ["Pesquise nos manuais HTML V5.1.3 disponíveis para sua conta. Confira a orientação no documento antes de aplicá-la.", "Search the HTML manuals V5.1.3 available to your account. Check the document before following its guidance.", "Busque en los manuales HTML V5.1.3 disponibles para su cuenta. Consulte el documento antes de seguir sus indicaciones."], ["O servidor não autorizou o documento ou ele ainda não está disponível.", "The server denied access or the document is not available yet.", "El servidor denegó el acceso o el documento aún no está disponible."], ["O arquivo recebido não corresponde à versão aprovada.", "The received file does not match the approved version.", "El archivo recibido no coincide con la versión aprobada."], ["O documento recebido excede o tamanho permitido.", "The received document exceeds the size limit.", "El documento recibido supera el tamaño permitido."], ["A conta mudou. Abra o manual novamente.", "The account changed. Open the manual again.", "La cuenta cambió. Abra el manual de nuevo."], ["O índice de pesquisa não corresponde ao manual aprovado.", "The search index does not match the approved manual.", "El índice de búsqueda no coincide con el manual aprobado."], ["Não encontrei uma orientação relacionada nos manuais disponíveis. Tente outras palavras.", "No related guidance was found in the available manuals. Try different words.", "No se encontraron indicaciones relacionadas en los manuales disponibles. Pruebe otras palabras."], ["Texto reconhecido da imagem; confira os detalhes na página original.", "Text recognized from an image; check the original page for details.", "Texto reconocido de una imagen; consulte los detalles en la página original."], ["Abrir no manual", "Open in manual", "Abrir en el manual"]]);
+catalogue.push(...[["Manuais HTML V5.1.3 com leitura autenticada e isolamento do aplicativo.", "HTML manuals V5.1.3 with authenticated reading and isolation from the application.", "Manuales HTML V5.1.3 con lectura autenticada y aislamiento de la aplicación."], ["Pesquisa nos manuais autorizados abre o capítulo ou a página; texto do guia reconhecido das imagens é identificado.", "Search in authorized manuals opens the chapter or page; text recognized from guide images is identified.", "La búsqueda en manuales autorizados abre el capítulo o la página; se identifica el texto reconocido de las imágenes."], ["PDFs, leitor e pesquisa anteriores preservados durante a validação. Dados financeiros, senhas e sincronização preservados.", "Previous PDFs, reader and search preserved during validation. Financial data, passwords and synchronization preserved.", "PDF, lector y búsqueda anteriores preservados durante la validación. Datos financieros, contraseñas y sincronización preservados."]]);
 bootFinancialLanguage(catalogue);
 })();
 

@@ -486,6 +486,17 @@
       "function priorRange",
       "dataPg",
       "plannedBalance"
+    ],
+    "pf-help-menu-logic": [
+      "pfHtmlAsset",
+      "pfHtmlManuals",
+      "allow-scripts allow-modals",
+      "SHA-256",
+      "pfLegacySearch"
+    ],
+    "pf-html-manuals-style": [
+      ".pf-html-manual-frame",
+      ".pf-html-manual-query"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
