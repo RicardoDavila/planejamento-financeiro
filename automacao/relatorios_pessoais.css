@@ -85,3 +85,6 @@ body.light-mode #pfPersonalReports :is(input,select),body:not(.dark-mode) #pfPer
 @media print{.pfr-paper .pfr-empty-statement{break-inside:avoid;page-break-inside:avoid}}
 
 @media print{.pfr-paper .pfr-managerial-page+.pfr-managerial-page{break-before:auto!important;page-break-before:auto!important}}
+
+/* Etapa41: existing paper/table layout, scoped new report only. */
+#pfPersonalReports .pfr-kind-period .pfr-period-section{margin:18px 0;min-width:0}#pfPersonalReports .pfr-kind-period .pfr-positive-result strong{color:#087443}#pfPersonalReports .pfr-kind-period .pfr-negative-result strong{color:#b4233a}

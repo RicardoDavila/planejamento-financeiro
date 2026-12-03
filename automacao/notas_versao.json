@@ -1,10 +1,8 @@
 {
   "pessoal": [
-    "Etapa Extra06: CDI, Selic efetiva, IPCA e Poupança consultados no Banco Central ao abrir o simulador a cada dia. Datas e ajustes manuais preservados.",
-    "IPCA+ e Prefixado continuam manuais, com acesso à fonte oficial por título e vencimento; consulta direta do Tesouro indisponível."
+    "Etapa41: novo Resumo Financeiro por Período no Dashboard, com vencimento e realização separados, comparação, gráficos e exportação."
   ],
   "distribuicao": [
-    "Etapa Extra06: CDI, Selic efetiva, IPCA e Poupança consultados no Banco Central ao abrir o simulador a cada dia. Datas e ajustes manuais preservados.",
-    "IPCA+ e Prefixado continuam manuais, com acesso à fonte oficial por título e vencimento; consulta direta do Tesouro indisponível."
+    "Etapa41: novo Resumo Financeiro por Período no Dashboard, com vencimento e realização separados, comparação, gráficos e exportação."
   ]
 }

@@ -480,6 +480,12 @@
       "PFOfficialRates",
       "credentials:'omit'",
       "createController"
+    ],
+    "pf-period-report-script": [
+      "PFPeriodReport",
+      "function priorRange",
+      "dataPg",
+      "plannedBalance"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
