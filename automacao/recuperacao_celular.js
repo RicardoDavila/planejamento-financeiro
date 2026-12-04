@@ -5,8 +5,8 @@
         }
         function pfSalvarBaseFinanceiraConfirmada(payload,userId,version){
             if(!userId||!version||String(userId)!==pfIdContaSync())return false;
-            const fields=['transacoes','rubricas_ocultas','subitens_ocultos','rubricas_extras','subitens_extras','lixeira','data_abertura_projeto'];
-            const financeiro=Object.fromEntries(fields.map(k=>[k,payload?.[k]??(k==='data_abertura_projeto'?'':[])]));
+            const fields=['transacoes','rubricas_ocultas','subitens_ocultos','rubricas_extras','subitens_extras','lixeira','data_abertura_projeto','reserva_emergencia'];
+            const financeiro=Object.fromEntries(fields.map(k=>[k,payload?.[k]??(k==='data_abertura_projeto'?'':k==='reserva_emergencia'?null:[])]));
             try{localStorage.setItem('pf_base_financeira_confirmada_'+userId,JSON.stringify({user_id:String(userId),version,financeiro}));return true;}catch(error){console.warn('Não foi possível guardar a referência de sincronização; mantendo a proteção por versão.',error);return false;}
         }
         function pfLerBaseFinanceiraConfirmada(){

@@ -41,7 +41,7 @@ def aplicar_dashboard(html):
     html=aplicar_segunda_tela_boot(html)
     if 'function adicionarNovaRubricaPrompt' in html:
         html=aplicar_cadastro_aparencia(html)
-    for tag,name in [('style','dashboard_referencia.css'),('script','dashboard_referencia.js'),('style-personal','dashboard_pessoal.css'),('script-review','dashboard_revisao.js'),('script-source','dashboard_fonte.js'),('script-personal','dashboard_pessoal.js'),('script-inline','dashboard_interacoes.js')]:
+    for tag,name in [('script-reserve','reserva_emergencia.js'),('style','dashboard_referencia.css'),('script','dashboard_referencia.js'),('style-personal','dashboard_pessoal.css'),('script-review','dashboard_revisao.js'),('script-source','dashboard_fonte.js'),('script-personal','dashboard_pessoal.js'),('script-inline','dashboard_interacoes.js')]:
         ident='pf-dashboard-source-script' if tag=='script-source' else 'pf-dashboard-inline-script' if tag=='script-inline' else 'pf-dashboard-review-script' if tag=='script-review' else ('pf-dashboard-'+tag if '-personal' not in tag else 'pf-dashboard-personal-'+tag.split('-')[0])
         tag=tag.split('-')[0]
         html=re.sub(r'<'+tag+r' id="'+ident+r'">[\s\S]*?</'+tag+'>\n?','',html)

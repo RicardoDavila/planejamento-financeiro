@@ -500,6 +500,12 @@
     "pf-html-manuals-style": [
       ".pf-html-manual-frame",
       ".pf-html-manual-query"
+    ],
+    "pf-dashboard-script-reserve": [
+      "PFEmergencyReserve",
+      "reserva_emergencia",
+      "pf_reserva_emergencia_v1",
+      "agendarSincronizacaoNuvem"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
