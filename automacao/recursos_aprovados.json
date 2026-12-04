@@ -104,7 +104,10 @@
       "data-pdp-panel",
       "aria-controls=\"pdp-section-",
       "selectDashboardSection",
-      "dashboardKeys"
+      "dashboardKeys",
+      "pdp-comparison-summary",
+      "comparisonReading",
+      "pdp-column-value"
     ],
     "pf-dashboard-personal-style": [
       "#pfPersonalDashboard[hidden]",

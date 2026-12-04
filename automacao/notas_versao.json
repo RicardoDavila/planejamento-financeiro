@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "Integra a reserva informada na seção 08 ao indicador da seção 02, inclusive sem base de gastos essenciais.",
-    "Preserva reserva e meta em meses na conta e na sincronização existente, sem gerar lançamentos ou alterar o saldo."
+    "Melhora a leitura de Receitas vs Despesas com totais, valores nas colunas, cores por sinal e interpretação local.",
+    "Na seção 03, resultado financeiro corresponde a receitas recebidas menos despesas pagas; preserva os demais indicadores e a sincronização."
   ],
   "distribuicao": [
-    "Integra a reserva informada na seção 08 ao indicador da seção 02, inclusive sem base de gastos essenciais.",
-    "Preserva reserva e meta em meses na conta e na sincronização existente, sem gerar lançamentos ou alterar o saldo."
+    "Melhora a leitura de Receitas vs Despesas com totais, valores nas colunas, cores por sinal e interpretação local.",
+    "Na seção 03, resultado financeiro corresponde a receitas recebidas menos despesas pagas; preserva os demais indicadores e a sincronização."
   ]
 }
