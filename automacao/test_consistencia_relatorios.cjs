@@ -9,10 +9,10 @@ const plan=C.defaultPlan();plan.openings=[{id:'o',date:'2026-11-01',balance:5000
 const ctx={page:'analysis',owner:'fixture',today:'2026-11-15',rows,filter:f,plan,source:'Dados fictícios',calculate(){throw Error('Modelo antigo não deve ser chamado')},date:C.day,isPaid:C.paid};
 const opts={kind:'cash',from:f.from,to:f.to,accounts:[],type:'',status:'all',graphs:true,details:true,comments:true,granularity:'monthly'};
 const before=JSON.stringify(ctx),m=R.reportContext(ctx).calculate(rows.filter(t=>!R.discarded(t)),f,plan);
-assert.equal(m.real.income,109000);assert.equal(m.real.expense,37500);assert.equal(m.real.result,71500);assert.equal(m.pending.length,1);
+assert.equal(m.real.income,109000);assert.equal(m.real.expense,27500);assert.equal(m.real.result,81500);assert.equal(m.pending.length,1);assert.equal(m.contracts.inferredTotals.expense,10000);
 assert.equal(R.reportContext({...ctx,filter:{...f,account:'A'}}).calculate(rows,{...f,account:'A'},plan).real.income,100000);
 const docs=['dashboard','analysis','cash'].map(kind=>R.renderDocument({...ctx,page:kind==='dashboard'?'dashboard':'analysis'},{...opts,kind}));
-for(const [index,h] of docs.entries()){assert(h.includes('715,00'));assert(h.includes('1.090,00'));assert(h.includes('375,00'));if(index!==0){assert(h.includes('Vencimento'));assert(h.includes('Data efetiva'));assert(h.includes(index===2?'Movimento líquido acumulado':'Comparação com o período anterior'));}else assert(h.includes('Resumo gerencial do período'));assert(h.includes('Não calculável'));assert(!h.includes('NaN'));assert(!h.includes('Infinity'));}
+for(const [index,h] of docs.entries()){assert(h.includes('815,00'));assert(h.includes('1.090,00'));assert(h.includes('275,00'));if(index!==0){assert(h.includes('Vencimento'));assert(h.includes('Data efetiva'));assert(h.includes(index===2?'Movimento líquido acumulado':'Comparação com o período anterior'));}else assert(h.includes('Resumo gerencial do período'));assert(h.includes('Não calculável'));assert(!h.includes('NaN'));assert(!h.includes('Infinity'));}
 assert.equal(JSON.stringify(ctx),before);
 const evidence=R.reportEvidence(ctx,opts,rows,f,m,m.realized,m.pending,m.opening);assert.equal(evidence.transfers.length,2);assert.equal(evidence.unconfirmed.length,1);assert.equal(evidence.fallback,1);assert.equal(evidence.future,1);assert.equal(evidence.invalidValue,1);
 // Balance only appears when planning and scope are compatible; a real zero is preserved.

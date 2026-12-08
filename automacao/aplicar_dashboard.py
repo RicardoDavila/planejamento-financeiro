@@ -1,3 +1,4 @@
+from aplicar_valores_validos import aplicar_valores_validos
 from pathlib import Path
 import re
 from cadastro_aparencia import aplicar_cadastro_aparencia
@@ -38,6 +39,7 @@ def aplicar_segunda_tela_boot(html):
     return html
 
 def aplicar_dashboard(html):
+    html=aplicar_valores_validos(html)
     html=aplicar_segunda_tela_boot(html)
     if 'function adicionarNovaRubricaPrompt' in html:
         html=aplicar_cadastro_aparencia(html)

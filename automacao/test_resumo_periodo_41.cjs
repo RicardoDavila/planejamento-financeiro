@@ -8,7 +8,7 @@ const ctx={page:'dashboard',owner:'fixture',today:'2026-11-30',source:'Dados fic
 const before=JSON.stringify(ctx),x=P.data(ctx,opt),expected={plannedIncome:85000,received:50000,receivable:40000,plannedExpense:21000,paidExpense:12000,payable:8000,plannedInvestment:3000,paidInvestment:3000,plannedBalance:64000,actualBalance:38000};
 for(const [k,v]of Object.entries(expected))assert.equal(x.metrics[k],v,k);
 assert(x.planned.includes(rows[0]));assert(!x.real.includes(rows[0]));assert(!x.planned.includes(rows[1]));assert(x.real.includes(rows[1]));assert.equal(x.missing.length,1);assert.equal(x.future.length,1);assert.equal(x.invalid.length,1);
-assert(!C.chosen(rows,{...ctx.filter,basis:'previsto'},ctx.today).includes(rows[0]),'existing chosen() uses settlement for paid rows; do not use for due forecast');
+assert(C.chosen(rows,{...ctx.filter,basis:'previsto'},ctx.today).includes(rows[0]),'B05: previsto usa vencimento');assert(!C.chosen(rows,{...ctx.filter,basis:'fluxo'},ctx.today).includes(rows[0]),'Fluxo híbrido preservado com nome próprio');
 for(const k of Object.keys(expected))assert.equal(x.series.reduce((s,b)=>s+b.metrics[k],0),expected[k],k+' buckets');
 assert.equal(P.data(ctx,{...opt,type:'Investimentos'}).metrics.plannedExpense,0);assert.equal(P.data(ctx,{...opt,type:'Investimentos'}).metrics.paidInvestment,3000);assert.equal(P.data(ctx,{...opt,type:'Despesa'}).metrics.received,0);
 const pending=P.data(ctx,{...opt,status:'pending'});assert.equal(pending.metrics.plannedIncome,40000);assert.equal(pending.metrics.received,0);assert.equal(P.data(ctx,{...opt,status:'paid'}).metrics.plannedIncome,45000);

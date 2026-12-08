@@ -519,5 +519,147 @@
     "data-mode=\"full\"",
     "pf-report-selection-bootstrap",
     "lastIndexOf('</body>')"
-  ]
+  ],
+  "contratos_calculo": {
+    "recebimentos_ate_referencia": {
+      "etapa": "01-D/D-01",
+      "regra": "Excluir somente Receita com dataPg válida posterior à referência do realizado; preservar previsão e fallback legado.",
+      "funcao": "PFAnalysisMath.isFutureSettlement",
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/graficos_visao_geral.js"
+      ],
+      "teste": "automacao/test_recebimentos_referencia.cjs",
+      "wrapper": "automacao/test_recebimentos_referencia.py",
+      "htmls": "Aplicar na geração oficial ao encerramento; nesta rodada verificar fontes e composição em memória.",
+      "evolucao_D08": "B04: realizado datado para todos os tipos; status sem data em subtotal inferido. Previsão por vencimento e fluxo híbrido separados por B05."
+    },
+    "atualizacao_recebimentos_por_dia": {
+      "etapa": "01-D/D-02",
+      "regra": "Referência diária participa da assinatura de render dos dois consumidores; consulta usa a mesma referência; sem timer adicional, escrita ou redefinição do período.",
+      "fontes": [
+        "automacao/dashboard_pessoal.js",
+        "automacao/graficos_visao_geral.js"
+      ],
+      "teste": "automacao/test_virada_dia_recebimentos.cjs",
+      "wrapper": "automacao/test_virada_dia_recebimentos.py"
+    },
+    "receita_com_data_invalida": {
+      "etapa": "01-D/D-03",
+      "regra": "Data inválida não comprova liquidação. B04/D08 evolui a regra: todos os tipos sem data efetiva válida ficam fora do confirmado; status liquidado preserva valor no subtotal inferido.",
+      "fontes": [
+        "automacao/dashboard_pessoal.js",
+        "automacao/dashboard_revisao.js"
+      ],
+      "validacao_compartilhada": "PFAnalysisMath.valid",
+      "teste": "automacao/test_recebimentos_data_invalida.cjs",
+      "wrapper": "automacao/test_recebimentos_data_invalida.py"
+    },
+    "registros_ativos": {
+      "etapa": "01-D/D-04",
+      "regra": "Somente registros ativos nos seletores financeiros: reaproveitar exatamente flags booleanos e status de cancelamento/exclusao reconhecidos pelo relatorio por periodo, sem modificar a base.",
+      "funcao": "PFAnalysisMath.isActiveRecord",
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/graficos_visao_geral.js",
+        "automacao/resumo_periodo.js"
+      ],
+      "teste": "automacao/test_registros_ativos.cjs",
+      "wrapper": "automacao/test_registros_ativos.py",
+      "limite": "Validacao nos seletores; totals permanece agregador dos conjuntos ja selecionados. Auditoria de base completa e fluxos de exclusao/restauracao nao sao alterados."
+    },
+    "valores_ausentes": {
+      "etapa": "01-D/D-05",
+      "funcao": "PFAnalysisMath.hasKnownAmount",
+      "regra": "Valor ausente/invalido nao vira zero; seletores excluem e diagnosticam; zero explicito permanece valido. Normalizacao na geracao preserva ausencia como null e formulario rejeita vazio. Zeros historicos nao sao reinterpretados.",
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/dashboard_revisao.js",
+        "automacao/graficos_visao_geral.js",
+        "automacao/resumo_periodo.js",
+        "automacao/analise_financeira.js",
+        "automacao/aplicar_valores_validos.py",
+        "automacao/aplicar_dashboard.py",
+        "automacao/idiomas.js"
+      ],
+      "teste": "automacao/test_valores_ausentes.cjs",
+      "wrapper": "automacao/test_valores_ausentes.py",
+      "limite": "Diagnosticos de invalidos contam base ativa antes de filtros; sem migracao ou recuperacao presumida de zeros historicos."
+    },
+    "identidade_conflitante": {
+      "etapa": "01-D/D-06",
+      "regra": "Preservar todas as versoes; agregados ligados a IDs repetidos sao Nao confirmado, sem deduplicar ou escolher valor oficial; numeros internos sao soma das linhas para conferencia.",
+      "funcoes": [
+        "PFAnalysisMath.recordIdentity",
+        "PFAnalysisMath.identityTotals",
+        "PFAnalysisMath.identityNotice"
+      ],
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/dashboard_revisao.js",
+        "automacao/analise_financeira.js",
+        "automacao/graficos_visao_geral.js",
+        "automacao/graficos_comparativos.js",
+        "automacao/graficos_evolucoes.js",
+        "automacao/resumo_periodo.js",
+        "automacao/relatorios_pessoais.js",
+        "automacao/idiomas.js"
+      ],
+      "teste": "automacao/test_identidade_conflitante.cjs",
+      "wrapper": "automacao/test_identidade_conflitante.py",
+      "limites": "Base autorizada da conta; inativos ignorados; ausencia de ID continua no diagnostico anterior, sem nova politica de geracao; consumidores devem respeitar metadados, nao usar soma como oficial."
+    },
+    "poupanca_identidades": {
+      "etapa": "01-D/D-07",
+      "regra": "Dashboard: taxa após aportes; análise: taxa antes de aportes. Rótulos explícitos, fórmulas legadas preservadas. Não comparar as duas identidades como se fossem equivalentes.",
+      "fontes": [
+        "automacao/dashboard_pessoal.js",
+        "automacao/analise_financeira.js",
+        "automacao/idiomas.js"
+      ],
+      "teste": "automacao/test_dashboard_pessoal.cjs",
+      "exemplo": "Receitas 10000, despesas 8500, aportes 1000: antes 15%, após 5%, resultado após aportes 500 em ambos.",
+      "limite": "Recorte de nomenclatura B06; regras de datas/status, C27 completo e dados não alterados."
+    },
+    "sete_decisoes_finais": {
+      "etapa": "01-D/D-08",
+      "decisoes": [
+        "B04",
+        "B05",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14"
+      ],
+      "funcoes": [
+        "PFAnalysisMath.settlement",
+        "PFAnalysisMath.basisDate",
+        "PFAnalysisMath.excludesTransfer",
+        "PFAnalysisMath.classification",
+        "PFAnalysisMath.essentialStats",
+        "PFAnalysisMath.reserveState",
+        "PFAnalysisMath.searchMatches"
+      ],
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/dashboard_revisao.js",
+        "automacao/analise_financeira.js",
+        "automacao/graficos_visao_geral.js",
+        "automacao/resumo_periodo.js",
+        "automacao/relatorios_pessoais.js",
+        "automacao/idiomas.js"
+      ],
+      "teste": "automacao/test_contratos_finais.cjs",
+      "wrapper": "automacao/test_contratos_finais.py",
+      "persistencia": "Critérios referenciam Rubrica/Sub-Item no settings do planejamento e escopo exato: classifications, coveredMonths, reserveGoalId. PFPlanningStore transacional e validação/importação existentes, sem outro banco.",
+      "seguranca": "Nenhuma migração ou alteração de lançamentos. Leitura tardia do planejamento não cruza donos. Reserva legada preservada e conflito explícito. Helpers puros dependem de parâmetros, sem rede ou armazenamento.",
+      "limites": "Saldo manual de reserva não fabrica depósitos; campos mensais C20/C21 continuam pendentes. Sem publicação ou dados reais."
+    }
+  }
 }

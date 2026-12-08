@@ -1,0 +1,72 @@
+const assert=require('assert/strict'),fs=require('fs'),path=require('path'),vm=require('vm');
+const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
+const deny=()=>{throw Error('Rede/armazenamento fora do teste de cálculo');};
+const env={window:{},fetch:deny,localStorage:{getItem:deny,setItem:deny}};
+vm.createContext(env);
+// Mesma ordem relativa de embutimento do app: módulos exportam antes do núcleo;
+// a consulta ocorre após o carregamento, sem capturar dependência indefinida.
+for(const name of ['meses_multiplos.js','dashboard_pessoal.js','graficos_visao_geral.js','analise_financeira_core.js'])
+  vm.runInContext(read(name),env,{filename:name,timeout:3000});
+const C=env.window.PFAnalysisMath,D=env.window.PFPersonalMath,G=env.window.PFGraphicsMath;
+const today='2026-12-08',baseFilter={from:'2026-12-01',to:'2026-12-31',person:'Todas',type:'',rubric:'',subItem:'',search:'',basis:'realizado',dateMode:'efetiva',auto:{}};
+const row=(id,pay,extra={})=>({id,tipo:'Receita',valor:100,vencimento:'2026-12-02',dataPg:pay,status:'Recebido',categoria:'Trabalho',subItem:'Salário',descricao:'Receita fictícia',tipoPessoa:'PF',...extra});
+let scenarios=0;
+function compare(rows,expected,changes={},reference=today){
+  const f={...baseFilter,...changes},before=JSON.stringify({rows,f});
+  const d=D.model(rows,f,reference),g=G.model(rows,f,reference);
+  assert.equal(d.r,expected,'Dashboard');assert.equal(g.revenue,expected,'Gráficos');
+  assert.equal(g.referenceRevenue,expected,'Denominador com mesmos filtros');
+  assert.equal(d.monthly.reduce((s,m)=>s+m.r,0),expected,'Série Dashboard');
+  assert.equal(g.monthly.reduce((s,m)=>s+m.income,0),expected,'Série Gráficos');
+  const sum=a=>a.reduce((s,t)=>s+Math.round(t.valor*100),0);
+  assert.equal(sum(d.income),expected,'Composição Dashboard');
+  assert.equal(sum(g.income),expected,'Composição Gráficos');
+  assert(!d.active.some(t=>t.tipo==='Receita'&&C.isFutureSettlement(t,reference)),'Lista realizada Dashboard');
+  assert(!g.active.some(t=>t.tipo==='Receita'&&C.isFutureSettlement(t,reference)),'Lista realizada Gráficos');
+  assert.equal(JSON.stringify({rows,f}),before,'Entradas imutáveis');scenarios++;
+  return {d,g};
+}
+const future=row(1,'2026-12-20',{vencimento:'2026-12-20'});
+const first=compare([future],0);assert.equal(first.d.plannedIncome,10000);assert.equal(first.d.registered.length,1);assert.equal(first.g.registered.length,1);
+compare([row(1,'2026-12-08')],10000);compare([row(1,'2026-12-07')],10000);
+compare([row(1,'2026-12-20')],0,{dateMode:'vencimento'});
+compare([row(1,'2026-12-07',{vencimento:'2026-12-20'})],10000,{dateMode:'vencimento'});
+compare([row(1,'2026-12-20')],10000,{},'2026-12-20');
+const pending=row(1,'',{status:'Pendente',vencimento:'2026-12-20'});
+const p=compare([pending],0);assert.equal(p.d.plannedIncome,10000);assert.equal(p.d.pendingTotal,10000);
+assert.equal(G.model([future],{...baseFilter,basis:'previsto'},today).revenue,10000);
+assert.equal(G.model([pending],{...baseFilter,basis:'previsto'},today).revenue,10000);
+// O fallback legado B04 e outras categorias são preservados; B03 foi corrigido no D-03.
+compare([row(1,'')],0);assert.equal(D.model([row(1,'')],baseFilter,today).contracts.inferredTotals.income,10000);
+compare([row(1,'inválida')],0);
+const invalidPending=row(1,'inválida',{status:'Pendente'});
+assert.equal(D.model([invalidPending],baseFilter,today).r,0);
+assert.equal(D.model([invalidPending],baseFilter,today).pendingTotal,10000);
+assert.equal(G.model([invalidPending],baseFilter,today).revenue,0);
+const choices=[row(1,'2026-12-07'),row(2,'2026-12-20'),row(3,'2026-12-07',{categoria:'Outra',tipoPessoa:'PJ',subItem:'Bônus',descricao:'Outra fonte'})];
+compare(choices,10000,{person:'PF',rubric:'Trabalho',subItem:'Salário',search:'fictícia',type:'Receita'});
+compare(choices,10000,{person:'PJ'});
+compare(choices,0,{rubric:'Inexistente'});
+compare([row(1,'2026-12-07'),row(2,'2026-12-20'),row(3,'2026-11-02',{vencimento:'2026-11-02'})],20000,{from:'2026-11-01',to:'2026-12-31',months:['2026-11','2026-12']});
+const expense=row(4,'2026-12-02',{tipo:'Despesa',valor:50,status:'Pago'});
+const mix=compare([row(1,'2026-12-07'),row(2,'2026-12-20',{valor:200}),expense],10000);
+assert.equal(mix.d.result,5000);assert.equal(mix.d.saving,50);assert.equal(mix.d.clients[0].value,10000);
+assert.equal(mix.g.monthly[11].categories[0].percent,50);
+const noIncome=compare([future,expense],0);assert.equal(noIncome.g.monthly[11].categories[0].percent,null);
+const byExpense=G.model([future,expense],{...baseFilter,auto:{rubric:'Trabalho'}},today);
+assert.equal(byExpense.revenue,0);assert.equal(byExpense.referenceRevenue,0);
+const otherFuture=row(9,'2026-12-20',{tipo:'Despesa',status:'Pago'});
+assert.equal(D.model([otherFuture],baseFilter,today).d,0);
+assert.equal(G.model([otherFuture],baseFilter,today).total,0);
+assert.equal(C.isFutureSettlement({dataPg:'2026-02-30'},today),false);
+assert.equal(C.isFutureSettlement({dataPg:''},today),false);
+assert.equal(C.isFutureSettlement({dataPg:'2026-12-08'},today),false);
+// Não comparar a regra de fallback dos modelos; só referências com datas válidas.
+const validRows=[row(1,'2026-12-07'),future];
+assert.equal(C.model(validRows,{...baseFilter,account:'Todas'},C.defaultPlan(),today).real.income,D.model(validRows,baseFilter,today).r);
+const contract=JSON.parse(read('recursos_aprovados.json')).contratos_calculo.recebimentos_ate_referencia;
+assert.equal(contract.funcao,'PFAnalysisMath.isFutureSettlement');
+assert.equal(contract.teste,'automacao/test_recebimentos_referencia.cjs');
+assert(read('dashboard_pessoal.js').includes('PFAnalysisMath.isFutureSettlement'));
+assert(read('graficos_visao_geral.js').includes("PFAnalysisMath.settlement(t,today)==='confirmed'"));
+console.log(`PASS D-01: ${scenarios} cenários entre dois modelos; composição, séries, denominador, previsto, antecipação, filtros, fallback, ordem de carga e imutabilidade.`);

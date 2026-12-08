@@ -8,36 +8,36 @@ const ctx={page:'analysis',owner:'fixture',today:'2026-11-15',rows,filter,plan,s
 function snapshot(raw=ctx,o=opt){const q=R.cashSnapshot(raw,o),v=C.totals(q.real),opening=o.status==='all'&&!o.type&&o.accounts.length<=1&&!q.f.overdue?q.m.opening:null,s={...q,r:v.income,d:v.expense,inv:v.investment,net:v.result,opening,categories:C.groups(q.real.filter(t=>t.tipo==='Despesa')).map(g=>[g.label,g.total]),evidence:R.reportEvidence(q.ctx,o,q.selected,q.f,q.m,q.real,q.pending,opening)};return {s,manager:R.managerialData(q.ctx,o,s),cash:R.cashData(q.ctx,o,s),analysis:R.analysisData(q.ctx,o,s)};}
 // Expected IDs are hand-selected from the fixture, not selected using the production filters.
 const cases=[
- ['mensal',[1,2,3,4,5,10,12,16,18,19],[6,7,8],{},{}],
+ ['mensal',[1,2,3,4,5,12,16,18,19],[6,7,8],{},{}],
  ['diario',[1,12],[],{from:'2026-11-01',to:'2026-11-01',granularity:'daily'},{}],
- ['semanal',[1,2,3,4,5,10,12],[],{from:'2026-11-01',to:'2026-11-07',granularity:'weekly'},{}],
- ['anual',[1,2,3,4,5,10,12,16,18,19,21,22,23,25,26],[6,7,8,20],{from:'2026-01-01',to:'2026-12-31'},{}],
- ['personalizado',[4,5,10,16,18,19],[7],{from:'2026-11-04',to:'2026-11-10'},{}],
+ ['semanal',[1,2,3,4,5,12],[],{from:'2026-11-01',to:'2026-11-07',granularity:'weekly'},{}],
+ ['anual',[1,2,3,4,5,12,16,18,19,21,22,23,25,26],[6,7,8,20],{from:'2026-01-01',to:'2026-12-31'},{}],
+ ['personalizado',[4,5,16,18,19],[7],{from:'2026-11-04',to:'2026-11-10'},{}],
  ['vazio',[],[],{from:'2024-01-01',to:'2024-01-31'},{}],
  ['futuro',[],[20],{from:'2026-12-01',to:'2026-12-31'},{}],
- ['conta A',[1,2,3,10,12,16,19],[6,7],{accounts:['A']},{}],
+ ['conta A',[1,2,3,12,16,19],[6,7],{accounts:['A']},{}],
  ['conta B',[4,5],[8],{accounts:['B']},{}],
- ['duas contas',[1,2,3,4,5,10,12,16,19],[6,7,8],{accounts:['A','B']},{}],
+ ['duas contas',[1,2,3,4,5,12,16,19],[6,7,8],{accounts:['A','B']},{}],
  ['conta ausente',[],[],{accounts:['C']},{}],
- ['pessoa PF',[1,2,3,10,12,16,18,19],[6,7],{},{person:'PF'}],
+ ['pessoa PF',[1,2,3,12,16,18,19],[6,7],{},{person:'PF'}],
  ['pessoa PJ',[4,5],[8],{},{person:'PJ'}],
- ['rubrica',[2,10],[7],{},{rubric:'Moradia'}],
- ['subitem',[2,10],[],{},{subItem:'Água'}],
+ ['rubrica',[2],[7],{},{rubric:'Moradia'}],
+ ['subitem',[2],[],{},{subItem:'Água'}],
  ['rubrica e subitem',[],[7],{},{rubric:'Moradia',subItem:'Aluguel'}],
  ['receitas',[1,4,12,18,19],[6],{type:'Receita'},{}],
- ['despesas',[2,5,10,16],[7],{type:'Despesa'},{}],
+ ['despesas',[2,5,16],[7],{type:'Despesa'},{}],
  ['aportes',[3],[8],{type:'Investimentos'},{}],
- ['liquidados',[1,2,3,4,5,10,12,16,18,19],[],{status:'paid'},{}],
+ ['liquidados',[1,2,3,4,5,12,16,18,19],[],{status:'paid'},{}],
  ['pendentes',[],[6,7,8],{status:'pending'},{}],
  ['vencidos',[],[7],{status:'overdue'},{}],
- ['status literal',[10],[],{},{status:'Pagamento'}],
- ['busca sem acento',[2,10],[],{},{search:'agua'}],
+ ['status literal',[],[],{},{status:'Pagamento'}],
+ ['busca sem acento',[2],[],{},{search:'agua'}],
  ['limites de valor',[2,4,12],[],{},{min:100,max:300}],
- ['inclui transferencias',[1,2,3,4,5,10,12,14,15,16,18,19],[6,7,8],{},{excludeTransfers:false}],
+ ['inclui transferencias',[1,2,3,4,5,12,14,15,16,18,19],[6,7,8],{},{excludeTransfers:false}],
  ['autofiltro rubrica',[1,4,12,19],[6],{},{auto:{rubric:'Serviços'}}],
- ['autofiltro tipo',[2,5,10,16],[7],{},{auto:{type:'Despesa'}}],
- ['autofiltro tipos',[1,2,4,5,10,12,16,18,19],[6,7],{},{auto:{types:['Receita','Despesa']}}],
- ['autofiltro datas',[5,10,16,18,19],[7],{},{auto:{from:'2026-11-05',to:'2026-11-10'}}],
+ ['autofiltro tipo',[2,5,16],[7],{},{auto:{type:'Despesa'}}],
+ ['autofiltro tipos',[1,2,4,5,12,16,18,19],[6,7],{},{auto:{types:['Receita','Despesa']}}],
+ ['autofiltro datas',[5,16,18,19],[7],{},{auto:{from:'2026-11-05',to:'2026-11-10'}}],
  ['intersecao vazia',[],[],{type:'Receita'},{rubric:'Moradia'}],
  ['vencimento versus pagamento',[12,1],[],{from:'2026-11-01',to:'2026-11-01'},{}],
  ['vencem hoje',[],[8],{from:'2026-11-15',to:'2026-11-15'},{}]
@@ -49,12 +49,12 @@ for(const [name,real,pending,options,filters] of cases){const raw={...ctx,filter
  for(const kind of ['dashboard','cash','analysis'])for(const page of ['dashboard','analysis']){const h=R.renderDocument({...raw,page},{...o,kind});assert(!/NaN|Infinity|undefined/.test(h),name+' finite '+kind);assert(!/<input|<button|<select/.test(h),name+' static '+kind);assert(h.includes('pfr-kind-'+kind));}
  assert.equal(JSON.stringify({rows,plan,filter}),frozen,name+' immutable');results.push({case:name,real:real.length,pending:pending.length,income:r[0],expense:r[1],investment:r[2],net,conditional:x.cash.movement});
 }
-assert.equal(snapshot().s.r,143000);assert.equal(snapshot().s.d,31500);assert.equal(snapshot().s.inv,5000);assert.equal(snapshot().manager.forecast.result,135500);
+assert.equal(snapshot().s.r,143000);assert.equal(snapshot().s.d,29000);assert.equal(snapshot().s.inv,5000);assert.equal(snapshot().manager.forecast.result,138000);
 // Excluding identified transfers makes an opening incompatible; do not presume it.
 assert.equal(snapshot().cash.closing,null);assert.equal(snapshot().cash.conditional,null);
-const compatible={...ctx,rows:rows.filter(t=>![14,15].includes(t.id))};assert.equal(snapshot(compatible).cash.closing,156500);assert.equal(snapshot(compatible).cash.conditional,185500);
-assert.equal(snapshot({...ctx,plan:C.defaultPlan()}).cash.closing,null);assert.equal(snapshot(ctx,{...opt,accounts:['A','B']}).cash.closing,null);assert.equal(snapshot(compatible,{...opt,accounts:['A']}).cash.closing,109500);assert.equal(snapshot(compatible,{...opt,accounts:['B']}).cash.closing,42000);
-const zeroPlan=C.defaultPlan();zeroPlan.openings=[{id:'zero',account:'Todas',person:'Todas',date:'2026-11-01',balance:0}];assert.equal(snapshot({...compatible,plan:zeroPlan}).cash.closing,106500);
+const compatible={...ctx,rows:rows.filter(t=>![14,15].includes(t.id))};assert.equal(snapshot(compatible).cash.closing,159000);assert.equal(snapshot(compatible).cash.conditional,188000);
+assert.equal(snapshot({...ctx,plan:C.defaultPlan()}).cash.closing,null);assert.equal(snapshot(ctx,{...opt,accounts:['A','B']}).cash.closing,null);assert.equal(snapshot(compatible,{...opt,accounts:['A']}).cash.closing,112000);assert.equal(snapshot(compatible,{...opt,accounts:['B']}).cash.closing,42000);
+const zeroPlan=C.defaultPlan();zeroPlan.openings=[{id:'zero',account:'Todas',person:'Todas',date:'2026-11-01',balance:0}];assert.equal(snapshot({...compatible,plan:zeroPlan}).cash.closing,109000);
 const a=snapshot().analysis.auto;assert.equal(a.priorRange.from,'2026-10-01');assert.equal(a.priorRange.to,'2026-10-15');assert.equal(a.priorRange.partial,true);assert.equal(a.metrics[0].previous,70000);assert.equal(a.metrics[0].percent,(143000-70000)/70000*100);
 // Missing previous data must differ from an observed zero and a negative base.
 const tiny=(old,kind='Receita')=>[make(100,kind,old,'2026-10-01'),make(101,'Receita',100,'2026-11-01')];
@@ -64,6 +64,6 @@ for(const [from,to,pf,pt] of [['2026-11-01','2026-11-01','2026-10-31','2026-10-3
 assert.throws(()=>R.renderDocument(ctx,{...opt,from:'2026-11-31'}),/período/i);assert.throws(()=>R.renderDocument(ctx,{...opt,from:'2026-12-01',to:'2026-11-01'}),/período/i);assert.throws(()=>R.renderDocument({...ctx,filter:{...filter,auto:{from:'2026-12-01'}}},opt),/autofiltro/i);
 const leap={...ctx,today:'2024-03-01',rows:[make(201,'Receita',123.45,'2024-02-29')],plan:C.defaultPlan(),filter:{...filter,from:'2024-02-29',to:'2024-02-29'}};assert.equal(snapshot(leap,{...opt,from:'2024-02-29',to:'2024-02-29'}).s.r,12345);
 const longMissing={...ctx,rows:[make(301,'Receita',100,'2026-11-01'),make(302,'Despesa',null,'2026-11-02'),make(303,'Receita',Infinity,'2026-11-03')]};assert.equal(snapshot(longMissing).s.r,10000);assert.equal(snapshot(longMissing).s.d,0);
-for(const granularity of ['daily','weekly','monthly']){const flow=snapshot(ctx,{...opt,granularity}).cash.flow;assert.equal(flow.at(-1).cumulative,106500);assert.equal(flow.reduce((n,p)=>n+p.result,0),106500);assert.equal(flow[0].from,'2026-11-01');assert.equal(flow.at(-1).to,'2026-11-15');assert.equal(flow.length,granularity==='daily'?15:granularity==='weekly'?3:1);}
+for(const granularity of ['daily','weekly','monthly']){const flow=snapshot(ctx,{...opt,granularity}).cash.flow;assert.equal(flow.at(-1).cumulative,109000);assert.equal(flow.reduce((n,p)=>n+p.result,0),109000);assert.equal(flow[0].from,'2026-11-01');assert.equal(flow.at(-1).to,'2026-11-15');assert.equal(flow.length,granularity==='daily'?15:granularity==='weekly'?3:1);}
 console.log('44.6 PASS: '+cases.length+' independent ID cases × three models × two origins; time windows, filters, transfers, forecast, balances, comparison bases, leap day, invalid dates and immutable data.');
 if(process.env.PF_REPORT_MATRIX_OUTPUT)fs.writeFileSync(process.env.PF_REPORT_MATRIX_OUTPUT,JSON.stringify({fixture:'deterministic fictitious',unit:'BRL cents',cases:results},null,2));

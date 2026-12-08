@@ -1,19 +1,19 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const ctx=vm.createContext({window:{}});
-for(const f of ['graficos_visao_geral.js','graficos_comparativos.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx);
+for(const f of ['analise_financeira_core.js','graficos_visao_geral.js','graficos_comparativos.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx);
 const G=ctx.window.PFGraphicsComparison,M=ctx.window.PFGraphicsMath;
 const row=(id,tipo,valor,date,extra={})=>({id,tipo,valor,vencimento:date,dataPg:date,status:tipo==='Receita'?'Recebido':'Pago',categoria:'Casa',subItem:'Principal',tipoPessoa:'PF',descricao:'Registro '+id,...extra});
 const rows=[row(1,'Receita',1000.11,'2025-12-10'),row(2,'Despesa',300.05,'2025-12-10'),row(3,'Receita',1200.22,'2026-01-10'),row(4,'Despesa',400.10,'2026-01-10'),row(5,'Despesa',-20,'2026-01-11'),row(6,'Despesa',50,'2026-01-20',{dataPg:'',status:'Pendente'}),row(7,'Receita',25,'2025-12-20',{dataPg:'2026-01-20'}),row(8,'Investimentos',500,'2026-01-15'),row(9,'Despesa',200,'2026-01-12',{tipoPessoa:'PJ',categoria:'Empresa'})];
 const filter={year:2026,from:'2026-01-10',to:'2026-01-15',person:'Todas',type:'',rubric:'',subItem:'',status:'',search:'',min:null,max:null,basis:'realizado',dateMode:'efetiva',auto:{month:'2026-01'}};
 const original=JSON.stringify([rows,filter]);
 const make=(f=filter,month='2026-01',today='2026-01-15')=>G.model(rows,f,month,today,M);
-let m=make();assert.equal(m.periods[0].key,'2025-12');assert.equal(m.periods[0].income,100011);assert.equal(m.periods[1].income,122522);assert.equal(m.periods[1].expense,58010);assert.equal(m.expenses.difference,28005);assert(m.inProgress);assert.equal(m.periods[1].incomeRows.length,2);assert.equal(m.periods[1].expenseRows.length,3);
+let m=make();assert.equal(m.periods[0].key,'2025-12');assert.equal(m.periods[0].income,100011);assert.equal(m.periods[1].income,120022);assert.equal(m.periods[1].expense,58010);assert.equal(m.expenses.difference,28005);assert(m.inProgress);assert.equal(m.periods[1].incomeRows.length,1);assert.equal(m.periods[1].expenseRows.length,3);
 assert.equal(make({...filter,person:'PF'}).periods[1].expense,38010);
 assert.equal(make({...filter,type:'Despesa'}).periods[1].income,0);
 assert.equal(make({...filter,rubric:'Casa',subItem:'Principal',status:'Pago',search:'Registro 4',min:400,max:401}).periods[1].expense,40010);
 assert.equal(make({...filter,auto:{month:'2026-01',rubric:'Empresa'}}).periods[1].expense,20000);
 assert.equal(make({...filter,basis:'previsto'}).periods[1].expense,63010);
-assert.equal(make({...filter,dateMode:'vencimento'}).periods[0].income,102511);
+assert.equal(make({...filter,dateMode:'vencimento'}).periods[0].income,100011);
 assert.equal(make({...filter,dateMode:'vencimento'}).periods[1].income,120022);
 assert.equal(G.bounds('2024-02').to,'2024-02-29');assert.equal(G.bounds('2025-02').to,'2025-02-28');assert.throws(()=>G.bounds('2026-13'));
 assert.equal(G.change(0,10).percent,null);assert.equal(G.change(-10,10).percent,null);assert.equal(G.change(100,150).percent,50);assert.equal(G.change(100,0).percent,-100);
@@ -29,3 +29,7 @@ assert(G.render([],filter,{mode:'balance',month:'2026-01'},'2026-01-15',u).inclu
 assert(G.render(rows,filter,{mode:'income',month:'<img>'},'2026-01-15',u).includes('&lt;img&gt;'));assert(!G.render(rows,filter,{mode:'income',month:'<img>'},'2026-01-15',u).includes('<img>'));
 assert.equal(JSON.stringify([rows,filter]),original);
 console.log('PASS: comparação em centavos, dezembro/janeiro, ano bissexto, filtros preservados, bases/data, seis tipos, detalhes conciliados, negativos/zero/vazios, escape e banco intacto.');
+
+// D-01: a receita de 25 só é realizada ao atingir dataPg, inclusive agrupada por vencimento.
+assert(!make().periods[1].incomeRows.some(t=>t.id===7));
+assert.equal(make(filter,'2026-01','2026-01-20').periods[1].income,122522);

@@ -1,0 +1,101 @@
+{
+  "data": "2026-12-08",
+  "autorizacao": "Usuário delegou as sete decisões sem novas aprovações.",
+  "estado": "implementado_nos_fontes",
+  "documento": "docs/DECISOES_FINAIS_ETAPA_01.md",
+  "decisoes": [
+    {
+      "id": "B04",
+      "dominio": "evidencia_liquidacao",
+      "regra": "Confirmado por data efetiva; inferido por status separado",
+      "estado": "implementado_nos_fontes",
+      "implementado_nesta_rodada": true,
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/resumo_periodo.js"
+      ]
+    },
+    {
+      "id": "B05",
+      "dominio": "eixos_temporais",
+      "regra": "Vencimento, realizado datado e fluxo híbrido explicitamente distintos",
+      "estado": "implementado_nos_fontes",
+      "implementado_nesta_rodada": true,
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/graficos_visao_geral.js",
+        "automacao/resumo_periodo.js"
+      ]
+    },
+    {
+      "id": "B10",
+      "dominio": "transferencias",
+      "regra": "Excluir explícitas do consolidado externo; separar fluxo por conta",
+      "estado": "implementado_nos_fontes",
+      "implementado_nesta_rodada": true,
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_revisao.js"
+      ]
+    },
+    {
+      "id": "B11",
+      "dominio": "natureza_financeira",
+      "regra": "Classificação explícita por Sub-Item/Rubrica; desconhecido preservado",
+      "estado": "implementado_nos_fontes",
+      "implementado_nesta_rodada": true,
+      "fontes": [
+        "automacao/dashboard_pessoal.js",
+        "automacao/analise_financeira_core.js"
+      ]
+    },
+    {
+      "id": "B12",
+      "dominio": "essencialidade",
+      "regra": "Classificação explícita compartilhada; média e cobertura identificadas",
+      "estado": "implementado_nos_fontes",
+      "implementado_nesta_rodada": true,
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js"
+      ]
+    },
+    {
+      "id": "B13",
+      "dominio": "reserva",
+      "regra": "Ficha selecionada do planejamento canônica; legado separado e conflito sinalizado",
+      "estado": "implementado_nos_fontes",
+      "implementado_nesta_rodada": true,
+      "fontes": [
+        "automacao/planejamento_pessoal_store.js",
+        "automacao/reserva_emergencia.js",
+        "automacao/analise_financeira_core.js"
+      ]
+    },
+    {
+      "id": "B14",
+      "dominio": "busca",
+      "regra": "Substring literal em qualquer dos seis campos com normalização só de leitura",
+      "estado": "implementado_nos_fontes",
+      "implementado_nesta_rodada": true,
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/graficos_visao_geral.js"
+      ]
+    }
+  ],
+  "campos_busca": [
+    "descricao",
+    "categoria",
+    "subItem",
+    "observacao",
+    "cliente",
+    "fonteReceita"
+  ],
+  "aprovacoes_semanticas_pendentes_neste_conjunto": 0,
+  "etapa_01_concluida": false,
+  "implementacao": "01-D/D-08",
+  "teste": "automacao/test_contratos_finais.cjs"
+}

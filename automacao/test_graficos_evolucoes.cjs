@@ -1,5 +1,5 @@
 const assert=require('assert/strict'),fs=require('fs'),vm=require('vm'),path=require('path');
-const ctx=vm.createContext({window:{},console});for(const file of ['graficos_visao_geral.js','graficos_evolucoes.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),ctx);
+const ctx=vm.createContext({window:{},console});for(const file of ['analise_financeira_core.js','graficos_visao_geral.js','graficos_evolucoes.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),ctx);
 const M=ctx.window.PFGraphicsMath,E=ctx.window.PFGraphicsEvolution,filter={year:2026,from:'2026-01-01',to:'2026-12-31',person:'Todas',basis:'realizado',dateMode:'efetiva',auto:{}};
 const rows=[{id:1,tipo:'Receita',categoria:'EMPRESA',descricao:'Cliente A',valor:1000.11,vencimento:'2026-01-05',dataPg:'2026-02-05',status:'Recebido',tipoPessoa:'PF'},
  {id:2,tipo:'Receita',categoria:'SERVIÇOS',descricao:'Cliente B',valor:500,vencimento:'2026-11-05',dataPg:'2026-11-05',status:'Recebido',tipoPessoa:'PJ'},

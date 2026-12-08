@@ -1,0 +1,173 @@
+# Progresso Codex — integração primordial
+
+Base: ZIP fornecido em08/12/2026; SHA-256 bcac9125cba5567023048469ab540e66717fdd2d6343831f1f3343443daba308.
+Plano: Plano_Codex_Integracao_Primordial_13_Etapas.pdf fornecido pelo usuário.
+
+## 01-A — concluída e autorizada para avançar
+
+- Leitura estática e inventário dos nove grupos, módulos, fontes, filtros, persistência e sincronização.
+- Mapa: docs/mapa_integracao.md. Os 423 arquivos originais preservados.
+- Nenhum dado real ou Supabase acessado; nenhum código alterado ou HTML gerado.
+- Usuário aprovou seguir para 01-B na conversa.
+
+## 01-B — concluída; avanço para 01-C aprovado
+
+- Escopo: triagem preliminar somente leitura, com funções existentes em VM e massas fictícias.
+- 18 verificações focadas: 5 comportamentos corretos, 5 defeitos reproduzidos nos modelos, 8 decisões de contrato. Todas as 18 observações esperadas foram reproduzidas; isso inclui falhas, não significa aplicativo aprovado.
+- Defeitos: realização futura, data de pagamento inválida aceita no Dashboard, cancelados aceitos por alguns modelos, ausentes convertidos em zero e IDs repetidos somados. Casos dependentes da entrada estão explicitados no mapa; ocorrência real não investigada.
+- Decisões: fallback de data, previsto por vencimento versus fluxo efetivo, poupança antes/depois de aportes, transferências, classificação financeira/essencial, reservas/metas e campos de busca.
+- Inspeção: seis blocos financeiros idênticos às fontes em três HTMLs recebidos (18 comparações). Metadados de versão diferem; publicação e commit remoto não verificados.
+- Arquivos do projeto: somente docs/mapa_integracao.md e este diário. Checkpoint do mapa anterior em work/checkpoints/01b/.
+- Evidências: seção “Triagem 01-B” do mapa; script e resultados intermediários em work/triagem_01b.cjs e work/triagem_01b_resultados.json.
+- Sem correções, escolhas de fonte oficial, migração, dados reais, navegador, Supabase, publicação, suíte completa ou geração de HTMLs.
+
+## 01-C — proposta documental concluída; decisões pendentes
+
+- Usuário autorizou preparar 01-C. Nenhum código implementado ou fonte conflitante escolhida.
+- Mapa acrescido de 36 contratos completos, glossário G01–G18, fontes recomendadas, cobertura dos nove grupos, lacunas e critérios de segurança antes de escritas.
+- Reserva/meta conflitantes preservadas. Após esclarecimento do usuário, fonte de aporte mensal à reserva e capital livre definida como Receita Recebida; montantes informados manualmente por mês, conforme disponibilidade e decisão do usuário. Adicionais realizados e mensal para investir permanecem separados e não confirmados.
+- Preservada distinção confirmado/inferido, previsto por vencimento/fluxo efetivo, poupança antes/depois de aportes e simulado/real. Propostas semânticas exigem aprovação por ID/lote.
+- Proposto D-01: só receitas com dataPg válida futura fora do realizado no Dashboard/gráficos; previsto e fallback histórico preservados. Disponibilidade da função compartilhada e composições devem ser conferidas antes da edição.
+- Verificação documental de contratos/caminhos/cobertura, integridade dos 423 arquivos originais e igualdade das cópias. Sem repetir os 18 testes da 01-B, suíte completa ou geração oficial.
+- Alterados só mapa e diário. Checkpoint em work/checkpoints/01c/; entregas em outputs/docs/.
+
+## Registro histórico — proposta do D-01 antes da aprovação
+
+Aprovação pontual do D-01 aplica somente a parcela C02/G03 referente à data efetiva futura; não aprova demais contratos, migração, reserva, publicação ou dados reais. Após autorização: checkpoint, solução compartilhada mínima, regressão entre dois modelos e atualização documental. Despesas/aportes futuros e demais achados ficam para outros lotes. A 01-D não foi iniciada.
+
+## Esclarecimento posterior à01-C — fonte definida pelo usuário
+
+- Receita Recebida é a origem do aporte mensal destinado à reserva e do capital livre para investir; C20/C21 e quadro de fontes atualizados.
+- Pendente perguntar regra de destinação (valor/percentual/saldo após despesas ou outra), período/acumulação e prevenção de dupla disponibilidade. Nenhum percentual, dedução ou aporte total presumido.
+- Não estender essa confirmação ao terceiro indicador, mensal destinado a investimentos, nem a movimentos realizados da reserva.
+- D-01 ainda não aprovado; nenhum código implementado. Checkpoint documental: work/checkpoints/01c_fonte_recebida/.
+
+## Definição complementar — dois valores manuais mensais
+
+- Usuário definiu aporte mensal à reserva e capital livre para investir como entradas manuais mensais, conforme disponibilidade financeira; origem Receita Recebida.
+- Pendência de fórmula resolvida: sem percentual, valor recorrente, rateio ou saldo após despesas automáticos; a pessoa decide o montante em cada mês.
+- C20/C21 e tabela de fontes atualizados. Proposta de registro único no planejamento e consulta compartilhada; persistência específica ainda precisa ser confirmada em lote autorizado.
+- Não gerar nova receita, transferência, investimento, aumento de reserva ou repetição automática por dedução. D-01 permanece sem aprovação; somente documentos alterados.
+- Checkpoint: work/checkpoints/01c_destinacao_manual/.
+
+## 01-D / D-01 — aprovado e concluído nos fontes; aguardando revisão
+
+- Usuário aprovou prosseguir após esclarecer os campos manuais. Escopo implementado: excluir só receitas com dataPg válida futura do realizado no Dashboard/gráficos, preservando previsto/fallback.
+- Helper único PFAnalysisMath.isFutureSettlement; ambos os consumidores e denominador dos gráficos usam a regra; composições e séries acompanham o corte.
+- Alterados3 fontes+recursos_aprovados.json+9 fixtures de dependência. Novos test_recebimentos_referencia.cjs/.py. Sem alteração de HTMLs, gerador, reserva ou dados reais.
+- Passaram15 cenários do contrato novo, wrapper Python,11 testes Node relacionados e verificação de recursos aprovados. Comparativo existente teve esperado ajustado para excluir25 ainda não recebidos, com asserções antes/depois da data.
+- Teste de reserva contra pasta recebida falha em premissa de canais gerados; mesma falha reproduzida no teste original do ZIP. Pendente para geração no encerramento, sem enfraquecer asserção.
+- Nenhuma suíte completa, geração oficial, publicação, navegador ou sincronização real. HTMLs existentes continuam sem implantação do D-01.
+- Checkpoint: work/checkpoints/01d_01/. Código revisável e diff: outputs/01-D-D01/; documentos: outputs/docs/.
+- Próxima ação: revisão do lote. Não iniciar01-E/novo lote sem aprovação. Os requisitos manuais mensais C20/C21 estão registrados, não implementados nesta correção.
+
+## Verificação complementar — pendência de reserva encerrada
+
+- Usuário pediu resolver o teste dependente de canais gerados.
+- Executado python -B -m unittest discover -s automacao -p 'test_reserva_emergencia.py' -v: PASSOU,1 teste em aproximadamente15 segundos.
+- Wrapper existente gera canais em pasta temporária com versão de teste V5.1.57 e chama o .cjs com argumento correto; pessoal/distribuição/teste-gemini e formulário do Dashboard aprovados nas asserções simuladas.
+- Não houve correção de código: a execução direta anterior não preparava os canais exigidos. Pendência de reserva do D-01 encerrada; registros anteriores são históricos.
+- Sem alteração dos HTMLs/fontes do projeto, suíte completa, dados reais, sincronização real, publicação ou pacote final. Pasta temporária removida automaticamente. Próxima subetapa/lote não iniciado.
+
+## 01-E — conferência realizada; lacuna E01 aberta
+
+- Usuário aprovou a conferência anterior e passar à próxima tarefa; executada01-E em VM isolada com dados fictícios.
+- Passaram14 estados de inclusão, edição, baixa/remoção de baixa, exclusão, lixeira/restauração, recarga e aplicação/repetição de pacote. Modelos Dashboard/gráficos/análise conciliados; UI simulada do Dashboard acompanhou mutações e render dos gráficos reagiu à base.
+- Quatro testes existentes passaram: sincronizacao_automatica, sync_celular, cloud_refresh e analise_estabilidade (arquivos test_*.cjs correspondentes).
+- Descoberta E01: só avançar o dia não invalida o cache do Dashboard/gráficos. Cálculo300 correto no dia do recebimento, tela automática ainda0; refresh forçado resolve. Sem perda de dados demonstrada.
+- D-02 proposto: incluir referência diária nas duas assinaturas de render, sem novo timer/fuso/filtro e com regressão de virada do dia. Ainda não autorizado nem implementado.
+- Nenhuma alteração adicional de código ou dados reais. Evidências em work/verificar_01e.cjs e outputs/01-E/resultado_01E.json; mapa atualizado.01-E conferida com lacuna, sem declarar integração automática integralmente aprovada.
+- Próxima ação: pedir aprovação do D-02 conforme parada para revisão prevista no plano. Não iniciar etapa02 ou novos campos manuais nesta rodada.
+
+## D-02 — aprovado, implementado e conferido; E01 encerrada
+
+- Usuário aprovou atualização por dia no Dashboard/gráficos sem timers novos ou alteração de dados.
+- Ambos os renders capturam referência diária, incluem no cache e usam a mesma data na consulta. Período selecionado, fuso e regras de recebimento preservados.
+- Alterados só os dois fontes e recursos_aprovados.json; adicionados testes test_virada_dia_recebimentos.cjs/.py. Checkpoint em work/checkpoints/01d_02/.
+- Novo teste passou:14 estados, virada diária e mensal/anual,30 chamadas estáveis, filtros/storage/timers intactos. Teste aplicado aos renders anteriores falha, provando a regressão coberta.
+- Passaram wrapper Python,6 testes Node relacionados e verificador de recursos. Não repetidos testes de reserva/sincronização sem mudança nesses mecanismos.
+- E01 encerrada em VM simulada; navegador real/offline/servidor não atestados. HTMLs continuam originais; sem geração final ou publicação.
+- Entrega incremental: outputs/01-D-D02/; mapa/diário: outputs/docs/. D-01 permanece preservado. Demais achados e campos manuais mensais pendentes em lotes separados; não avançado automaticamente.
+
+## D-03 — concluído; B03 corrigido para Receita
+
+- Usuário aprovou continuar após D-02. Anunciado/executado B03: texto/data inválida não comprova recebimento de Receita sem status liquidado.
+- Dashboard e revisão usam PFAnalysisMath.valid; receita100 pendente com data inválida fica recebido0/pendente100/previsto100, e data inválida continua no diagnóstico. Entrada original não é alterada.
+- Preservados status liquidados/fallback B04, outras categorias, corte futuro D-01 e atualização diária D-02.
+- Alterados2 fontes, teste D-01 no esperado substituído e recursos_aprovados.json. Novos test_recebimentos_data_invalida.cjs/.py.
+- Passaram40 combinações pendentes e48 fallbacks legados,6 testes Node relacionados, wrapper Python e verificador de recursos. Teste novo rejeita fontes anteriores por falso recebimento.
+- Checkpoint: work/checkpoints/01d_03/. Entrega incremental: outputs/01-D-D03/; mapa/diário em outputs/docs/.
+- Sem mudança de HTMLs/dados reais, geração final/publicação ou suíte completa. Demais achados e campos manuais mensais seguem pendentes; próximo lote não iniciado.
+
+## D-04 — concluído; regra compartilhada de registros ativos
+
+- Usuário aprovou continuar após D-03. Anunciado/executado B07: cancelados/excluídos explícitos fora dos indicadores dos quatro seletores.
+- Regra anterior do relatório por período movida para PFAnalysisMath.isActiveRecord e reutilizada em accepts da análise/gráficos, model do Dashboard e seleção do relatório. Sem nova interpretação de status ou alteração de registros.
+- Alterados4 fontes+recursos_aprovados.json; novos test_registros_ativos.cjs/.py. Checkpoint em work/checkpoints/01d_04/.
+- Passaram66 combinações,9 testes Node relacionados, wrapper Python e verificador. Regressão reprova os fontes anteriores por soma de cancelado. D-01/D-02/D-03 preservados.
+- Entrega incremental: outputs/01-D-D04/; mapa/diário: outputs/docs/. Nenhum HTML, dado real ou servidor alterado; sem geração final/publicação ou suíte completa.
+- B07 encerrado no escopo de seletores; B08/B09 e decisões semânticas continuam pendentes. Próximo lote não iniciado; campos manuais mensais não implementados nesta rodada.
+
+## D-05 — concluído nos fontes; B08 tratado no recorte
+
+- Usuário aprovou seguir com etapas posteriores. Corrigida distinção entre ausência/inválido e zero explícito nos quatro seletores, com PFAnalysisMath.hasKnownAmount e diagnóstico antes dos filtros.
+- Novo aplicar_valores_validos.py integrado ao pipeline: normalização mantém desconhecido como null; formulário recusa vazio antes de gravar; formatador nativo mostra Não informado. Zero já salvo não é reinterpretado; nenhum dado real migrado.
+- Testados60 casos, fronteiras nativas nos3 canais, handlers sem gravação em falha, idempotência/proteções,230 scripts compilados e distribuição em memória.3 testes Python focados,12 testes Node relacionados e verificador passaram; regressão detecta o defeito nos fontes anteriores.
+- Alterados9 arquivos e adicionados adaptador+2 testes. Checkpoint work/checkpoints/01d_05/; entrega outputs/01-D-D05/; documentos outputs/docs/. HTMLs originais preservados, sem publicação/geração final ou suíte completa.
+- Limites: não recuperar ausências de zeros históricos por presunção; consumidores independentes antigos seguem para conferência transversal. Campos manuais mensais ainda não implementados.
+
+## Próxima decisão — B09 / D-06 não iniciado
+
+- IDs repetidos não permitem escolher automaticamente versão/valor oficial. Preparada proposta no mapa: preservar linhas, sinalizar conflito e marcar totais afetados Não confirmado até conciliação, sem deduplicar/excluir.
+- Necessária confirmação dessa política semântica antes de implementar; continuidade geral não resolve a escolha entre valores divergentes. Demais lotes sem conflito decisório podem seguir dentro do plano, sem dados reais/publicação.
+
+## D-06 — política B09 aprovada e implementada nos fontes
+
+- Aprovação do usuário: preservar todas as linhas e indicar Não confirmado até conciliação de IDs repetidos, sem selecionar versão, deduplicar ou excluir.
+- PFAnalysisMath.recordIdentity/identityTotals/identityNotice compartilham a detecção. A comparação normaliza somente a chave consultada (texto e espaços externos); não altera IDs gravados. Considera registros ativos da base autorizada; filtrar uma versão não confirma a outra. IDs ausentes mantêm o diagnóstico anterior.
+- Dashboard, análise, gráficos e relatório por período qualificam os grupos afetados; os grupos independentes continuam disponíveis. Detalhes exibem IDs e todas as versões conflitantes. Os três relatórios legados recebem aviso no documento; o relatório por período também qualifica células e comparações.
+- Números internos permanecem somas de linhas para conferência, acompanhadas de metadados de confirmação; não são valores oficiais quando houver conflito. Consumidores devem respeitar esses metadados. Contagens distinguem linhas e IDs distintos, sem presumir quantidade de obrigações conciliadas.
+- Conteúdo das versões é escapado e protegido de tradução automática; mensagens fixas incluídas no catálogo de idiomas. Não há gravação, exclusão, novo timer ou acesso a dados reais.
+- Validação: 36 combinações do teste novo, dez testes Node relacionados, wrapper Python novo, três testes de valores ausentes (60 combinações, três canais e 230 scripts compilados em memória) e verificador de recursos aprovados passaram. O teste novo reprova os fontes do checkpoint por falta da indicação de confirmação.
+- Checkpoint: work/checkpoints/01d_06/. Entrega incremental: outputs/01-D-D06/. Documentos: outputs/docs/. Fontes/testes para revisão, sem pacote de instalação ou publicação.
+- HTMLs oficiais continuam originais. Suíte completa, geração oficial e conferência transversal 01-E permanecem para encerramento. Não se declara concluída a Etapa 01 nem implantada a correção.
+- B09 tratado nesse recorte. Permanecem oito decisões de contrato: B04, B05, B06, B10, B11, B12, B13 e B14. C20/C21 (campos manuais mensais provenientes da Receita Recebida) continuam documentados e ainda não implementados.
+
+## D-07 — B06: identidades de poupança explicitadas
+
+- Usuário aprovou continuar após D-06. Executado o recorte de nomenclatura proposto em B06/C27: Dashboard passa a mostrar “Taxa de poupança após aportes” e a fórmula (Receita recebida − despesa paga − aportes pagos) ÷ receita recebida. A análise já identifica “antes de aportes”.
+- Nenhuma fórmula, classificação, filtro, status, data ou registro foi alterado. O valor do Dashboard continua após aportes; o da análise continua antes. Não são indicadores equivalentes e não se deve impor igualdade entre eles. C27 completo, inclusive qualificação confirmado/inferido, depende das decisões restantes.
+- Acrescentadas traduções EN/ES e contrato de preservação. Teste existente passa a proteger o exemplo receitas10000/despesas8500/aportes1000: Dashboard5%, análise15%, resultado após aportes500 em ambos, entrada imutável e rótulos explícitos.
+- Passaram testes Node de Dashboard, análise, identidade conflitante e idiomas, além do verificador de recursos. Aplicação do catálogo idempotente nos oito HTMLs em memória, sem gravá-los.
+- O wrapper Python de idiomas passou na parte Node, mas falhou ao exigir igualdade dos HTMLs existentes com as fontes atualizadas. A divergência também foi verificada com o catálogo anterior ao D-07. A asserção foi preservada: requer geração oficial no encerramento; não é teste integral aprovado.
+- Checkpoint: work/checkpoints/01d_07/. Entrega incremental: outputs/01-D-D07/ (quatro arquivos de código/contrato/teste e diff incluindo os dois documentos). Não é pacote instalável. HTMLs, dados reais, servidor e publicação não alterados; suíte completa e geração final não executadas.
+- B06 resolvido no recorte de nomenclatura. Restam sete decisões semânticas: B04, B05, B10, B11, B12, B13 e B14. A Etapa 01 e a conferência transversal 01-E não estão concluídas. Campos manuais mensais C20/C21 seguem documentados, ainda não implementados.
+
+## Sete decisões finais — delegadas pelo usuário e encerradas documentalmente
+
+- Autorização posterior: “favor fazer todas as sete decisões que faltam sem pedir aprovação”. Substitui a necessidade anterior de reapresentar B04/B05/B10/B11/B12/B13/B14 para decisão, sem autorizar migração de dados reais ou publicação.
+- Contratos completos em docs/DECISOES_FINAIS_ETAPA_01.md e índice docs/decisoes_finais_etapa_01.json. Decididos evidência confirmado/inferido, eixos temporais, transferências, natureza financeira, essencialidade/média, reserva canônica com legado separado e busca textual comum.
+- Cada contrato define precedência, casos ausentes/conflitantes, compatibilidade, exemplos de aceitação e fontes candidatas. Nenhuma escolha de valor real, migração ou soma de reservas conflitantes foi executada.
+- Zero aprovações semânticas pendentes neste conjunto de sete. Isso não significa zero tarefas de programação: a implementação dos sete contratos continua pendente, na ordem registrada; D-01 a D-07 permanecem como antes.
+- Rodada documental: código, testes, contratos de recursos implantados e HTMLs não alterados. Validação documental de sete IDs únicos, seções/regras/casos/fontes existentes, igualdade das cópias e integridade dos fontes originais contra entregas anteriores e dos arquivos preservados contra o ZIP. Não executados testes do app, suíte completa, geração oficial, publicação ou acesso a dados reais.
+- Checkpoint: work/checkpoints/01d_decisoes_finais/. Documentos e diff: outputs/docs/ e outputs/01-D-Decisoes-Finais/. 01-E e encerramento da Etapa01 ainda pendentes, assim como campos manuais mensais C20/C21.
+
+## D-08 — implementação das sete decisões delegadas
+
+- Autorização: o usuário pediu implementar as sete decisões, dispensando novas aprovações. Implementados B04/B05/B10/B11/B12/B13/B14 em fontes canônicos e consumidores, preservando D-01 a D-07.
+- B04: PFAnalysisMath.settlement separa confirmed/future/inferred/pending. Realizado dos quatro seletores exige data efetiva válida até hoje; status sem data continua consultável em subtotal inferido e no Total informado, com valores/detalhes preservados. Datas inválidas e divergências de status continuam no diagnóstico. Despesas e aportes futuros também ficam fora do confirmado.
+- B05: previsto usa vencimento; fluxo previsto por liquidação preserva o modo híbrido com nome próprio; realizado confirmado usa evidência datada; Total informado é modo explícito separado. Séries usam o mesmo eixo da base, sem alterar datas gravadas.
+- B14: helper único searchMatches consulta por substring literal os seis campos descricao/categoria/subItem/observacao/cliente/fonteReceita, com normalização somente na consulta. Não concatena campos para fabricar correspondência. Dashboard, análise, gráficos e relatórios usam a regra.
+- B10: transferências próprias explicitamente identificadas ficam fora do consolidado externo por padrão; inclusão é movimentação explicitamente identificada e fluxo por conta segue controles próprios. Candidatos por descrição continuam para conferência; nenhuma contrapartida é criada. Notas mostram as linhas excluídas e a soma bruta, sem chamá-la de saldo transferido.
+- B11/B12: classifications referencia Rubrica/Sub-Item no settings do planejamento da conta/pessoa exatos. Sub-Item prevalece sobre Rubrica; essentialRubrics existente continua como evidência positiva, não como lista de não essenciais. Ausência/conflito mantém estado desconhecido; regex não classifica oficialmente. Natureza financeira e essencialidade são independentes; custo é subconjunto, sem nova soma às despesas.
+- Escolha técnica de persistência: o catálogo existente fornece nomes de Rubricas/Sub-Itens; as escolhas por escopo ficam no planejamento já existente, junto dos critérios essenciais, sem novo banco. Formulário oferece seletores por Rubrica/Sub-Item; validatePlan/importação/exportação/PFPlanningStore preservam e validam classifications, coveredMonths e reserveGoalId. Conflitos de revisão continuam protegidos pelo store transacional existente.
+- B12: média essencial só é confirmada em meses encerrados integralmente incluídos, com cobertura atestada, classificação completa e IDs sem conflito. Meses sem linhas não geram zero automaticamente; cobertura explicitamente atestada permite zero. Estimativa dos meses com registros permanece separada no modelo; falta de evidência impede meta/cobertura oficial da reserva. Formulário permite atestar os meses sem presumir completude.
+- B13: uma ficha de reserva elegível pode ser usada; múltiplas exigem seleção de ficha primária no formulário. Seleção indisponível fica sinalizada. Meta monetária cadastrada e meta calculada em meses são separadas. Legado é exibido com origem própria; divergência impede reserva integrada confirmada, cobertura e progresso. Não houve migração nem soma de fontes. O formulário legado conserva sua função, com nome explícito.
+- Dashboard lê planejamento de forma assíncrona por API protegida, aproveitando o ciclo existente; resposta tardia não cruza donos, troca de conta limpa o cache, leitura não grava. Nenhum timer adicionado. Planejamento continua no armazenamento local existente; não foi criada sincronização em nuvem ou alegada equivalência entre dispositivos.
+- Análise, Dashboard, gráficos e os quatro relatórios exibem critérios e subtotais inferidos; alertas dos relatórios preservam a falta de data, sem pôr esses valores no caixa confirmado. Textos principais adicionados ao catálogo PT/EN/ES; conteúdo cadastrado é escapado/protegido.
+- Teste novo test_contratos_finais.cjs/.py cobre 60 casos de evidência, quatro seletores, eixos/séries, seis campos de busca, transferências, precedência/validação da classificação, cobertura, seleção/conflito de reserva, formulário real, persistência, resposta tardia e Dashboard renderizado em DOM simulado. Regressões antigas tiveram expectativas substituídas quando a decisão mudou o comportamento, mantendo proteção do subtotal inferido; fixtures de contextos inalterados continuam verificadas.
+- Validação completa e evidências finais registradas no relatório docs/VALIDACAO_D08.md. Não confundir inspeção automatizada/DOM simulado com conferência visual em navegador ou dados reais.
+- Checkpoint e hashes: work/checkpoints/01d_08/. Entrega inclui fontes cumulativos e HTMLs gerados para conferência, sem publicação, GitHub, Supabase, SQL ou dados reais. Os HTMLs recebidos no projeto de trabalho permanecem preservados; geração e sincronização de validação ocorreram em pastas isoladas.
+- As sete decisões estão implementadas nos fontes. Isso não declara encerrada toda a integração de 13 etapas. Campos manuais mensais C20/C21 continuam requisito separado e não foram implementados neste lote. Conferência visual, experiência completa e fechamento transversal da Etapa01 permanecem atividades próprias.
+
+Validação final D-08: suíte completa 205/205 e rechecagem final 34/34 aprovadas; geração oficial V5.1.58 concluída em pasta isolada. Ver docs/VALIDACAO_D08.md para escopo, pacotes e limites.
