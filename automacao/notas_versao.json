@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "Melhora a leitura de Receitas vs Despesas com totais, valores nas colunas, cores por sinal e interpretação local.",
-    "Na seção 03, resultado financeiro corresponde a receitas recebidas menos despesas pagas; preserva os demais indicadores e a sincronização."
+    "Adiciona o item 02 — Quadro Completo de Lançamentos ao Dashboard Pessoal, preservando os cards existentes.",
+    "Integra receitas, despesas e investimentos com critérios de vencimento e realização explícitos, contagens por ID e identificação de dados não confirmados."
   ],
   "distribuicao": [
-    "Melhora a leitura de Receitas vs Despesas com totais, valores nas colunas, cores por sinal e interpretação local.",
-    "Na seção 03, resultado financeiro corresponde a receitas recebidas menos despesas pagas; preserva os demais indicadores e a sincronização."
+    "Adiciona o item 02 — Quadro Completo de Lançamentos ao Dashboard Pessoal, preservando os cards existentes.",
+    "Integra receitas, despesas e investimentos com critérios de vencimento e realização explícitos, contagens por ID e identificação de dados não confirmados."
   ]
 }

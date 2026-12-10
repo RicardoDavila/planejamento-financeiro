@@ -660,6 +660,18 @@
       "persistencia": "Critérios referenciam Rubrica/Sub-Item no settings do planejamento e escopo exato: classifications, coveredMonths, reserveGoalId. PFPlanningStore transacional e validação/importação existentes, sem outro banco.",
       "seguranca": "Nenhuma migração ou alteração de lançamentos. Leitura tardia do planejamento não cruza donos. Reserva legada preservada e conflito explícito. Helpers puros dependem de parâmetros, sem rede ou armazenamento.",
       "limites": "Saldo manual de reserva não fabrica depósitos; campos mensais C20/C21 continuam pendentes. Sem publicação ou dados reais."
+    },
+    "quadro_02a": {
+      "etapa": "02-A",
+      "funcao": "PFAnalysisMath.integratedLedger",
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js"
+      ],
+      "teste": "automacao/test_quadro_02a.cjs",
+      "wrapper": "automacao/test_quadro_02a.py",
+      "regra": "Quadro de consulta em item02 após Resumo Executivo; grupos02.1–02.3 compartilham chosen/sum/paid/recordIdentity. Previsto por vencimento; realizado datado até referência; pendências em partições exclusivas; IDs distintos e totais conflitantes qualificados.",
+      "limite": "02.4–02.9 ainda não integrados. Sem novo cadastro, escrita, migração ou timer; detalhamento/filtros próprios e PDF específico seguem na 02-C."
     }
   }
 }
