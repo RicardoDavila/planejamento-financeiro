@@ -6,7 +6,7 @@ const sync=file.slice(file.indexOf('function sync(){'),file.indexOf('function in
 for(const initiallyOpen of [false,true]){
  let mutations=0,pending=0,present=initiallyOpen;
  const body={classList:{contains:()=>present,remove:()=>{mutations++;pending++;present=false;}},dataset:{}};
- const context=vm.createContext({root:{hidden:false},document:{body},mount(){},bindAuth(){},allowed:()=>false,privateClear(){},opened:initiallyOpen});
+ const context=vm.createContext({root:{hidden:false},window:{PFLedgerConsult:{clear(){}}},revealed:()=>false,document:{body},mount(){},bindAuth(){},allowed:()=>false,privateClear(){},opened:initiallyOpen});
  vm.runInContext(sync,context);vm.runInContext('sync()',context);
  for(let i=0;pending&&i<20;i++){pending--;vm.runInContext('sync()',context);}
  assert.equal(pending,0,'O observador entrou em repetição e bloqueou a digitação');

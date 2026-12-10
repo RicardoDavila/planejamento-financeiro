@@ -1,9 +1,13 @@
 {
   "pessoal": [
+    "Acrescenta consulta por indicador, lista completa do escopo, Banco completo e controles de expansão no Quadro Completo.",
+    "Inclui impressão/PDF do quadro e acesso pela Análise Financeira no celular, sem alterar lançamentos nem filtros globais.",
     "Integra os nove grupos do Quadro Completo, incluindo custo financeiro, reserva, perspectiva, resumo, fluxo de caixa e próximos passos.",
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
+    "Acrescenta consulta por indicador, lista completa do escopo, Banco completo e controles de expansão no Quadro Completo.",
+    "Inclui impressão/PDF do quadro e acesso pela Análise Financeira no celular, sem alterar lançamentos nem filtros globais.",
     "Integra os nove grupos do Quadro Completo, incluindo custo financeiro, reserva, perspectiva, resumo, fluxo de caixa e próximos passos.",
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ]

@@ -514,6 +514,17 @@
       "PFIntegratedOverview",
       "02.9",
       "Não informado"
+    ],
+    "pf-ledger-consult-script": [
+      "PFLedgerConsult",
+      "data-ledger-mode",
+      "data-ledger-pick",
+      "data-ledger-print"
+    ],
+    "pf-ledger-consult-style": [
+      ".pf-ledger",
+      "@media print",
+      "pointer:coarse"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
@@ -690,6 +701,19 @@
       "wrapper": "automacao/test_quadro_02b.py",
       "regra": "02.4–02.9 usam classificação, reserva, totais, orçamento, regras locais e projeção do relatório existentes. Sem escrita ou fonte paralela; não informado distinto de zero.",
       "limite": "Movimentos individuais da reserva, C20/C21 e economia automática do Card01 ainda sem fonte integrada ficam indisponíveis. Renderização e fontes são de consulta; 02-C/02-D seguem próprias."
+    },
+    "quadro_02c": {
+      "etapa": "02-C",
+      "fontes": [
+        "automacao/quadro_consulta.js",
+        "automacao/quadro_consulta.css",
+        "automacao/dashboard_pessoal.js",
+        "automacao/analise_financeira.js"
+      ],
+      "teste": "automacao/test_quadro_02c.cjs",
+      "wrapper": "automacao/test_quadro_02c.py",
+      "regra": "Consulta somente leitura; escopo independente de datas, todos os registros ativos do conteúdo, detalhes por indicador/fonte, nove grupos, PDF com critérios e detalhes selecionados. Mesmos seletores e modelos, sem novos cálculos financeiros ou timers periódicos.",
+      "limites": "C20/C21 e adicionais individuais da reserva adiados expressamente pelo usuário; conferência integrada final na 02-D."
     }
   }
 }
