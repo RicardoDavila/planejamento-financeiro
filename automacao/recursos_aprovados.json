@@ -509,6 +509,11 @@
       "reserva_emergencia",
       "pf_reserva_emergencia_v1",
       "agendarSincronizacaoNuvem"
+    ],
+    "pf-integrated-overview-script": [
+      "PFIntegratedOverview",
+      "02.9",
+      "Não informado"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
@@ -671,7 +676,20 @@
       "teste": "automacao/test_quadro_02a.cjs",
       "wrapper": "automacao/test_quadro_02a.py",
       "regra": "Quadro de consulta em item02 após Resumo Executivo; grupos02.1–02.3 compartilham chosen/sum/paid/recordIdentity. Previsto por vencimento; realizado datado até referência; pendências em partições exclusivas; IDs distintos e totais conflitantes qualificados.",
-      "limite": "02.4–02.9 ainda não integrados. Sem novo cadastro, escrita, migração ou timer; detalhamento/filtros próprios e PDF específico seguem na 02-C."
+      "limite": "02.1–02.3 preservados; os seis grupos seguintes foram integrados na 02-B. Detalhamento e controles próprios seguem na 02-C."
+    },
+    "quadro_02b": {
+      "etapa": "02-B",
+      "fontes": [
+        "automacao/quadro_integrado.js",
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/relatorios_pessoais.js"
+      ],
+      "teste": "automacao/test_quadro_02b.cjs",
+      "wrapper": "automacao/test_quadro_02b.py",
+      "regra": "02.4–02.9 usam classificação, reserva, totais, orçamento, regras locais e projeção do relatório existentes. Sem escrita ou fonte paralela; não informado distinto de zero.",
+      "limite": "Movimentos individuais da reserva, C20/C21 e economia automática do Card01 ainda sem fonte integrada ficam indisponíveis. Renderização e fontes são de consulta; 02-C/02-D seguem próprias."
     }
   }
 }

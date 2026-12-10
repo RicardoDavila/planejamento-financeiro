@@ -1,10 +1,10 @@
 {
   "pessoal": [
-    "Adiciona o item 02 — Quadro Completo de Lançamentos ao Dashboard Pessoal, preservando os cards existentes.",
-    "Integra receitas, despesas e investimentos com critérios de vencimento e realização explícitos, contagens por ID e identificação de dados não confirmados."
+    "Integra os nove grupos do Quadro Completo, incluindo custo financeiro, reserva, perspectiva, resumo, fluxo de caixa e próximos passos.",
+    "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
-    "Adiciona o item 02 — Quadro Completo de Lançamentos ao Dashboard Pessoal, preservando os cards existentes.",
-    "Integra receitas, despesas e investimentos com critérios de vencimento e realização explícitos, contagens por ID e identificação de dados não confirmados."
+    "Integra os nove grupos do Quadro Completo, incluindo custo financeiro, reserva, perspectiva, resumo, fluxo de caixa e próximos passos.",
+    "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ]
 }
