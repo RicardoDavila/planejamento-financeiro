@@ -714,6 +714,15 @@
       "wrapper": "automacao/test_quadro_02c.py",
       "regra": "Consulta somente leitura; escopo independente de datas, todos os registros ativos do conteúdo, detalhes por indicador/fonte, nove grupos, PDF com critérios e detalhes selecionados. Mesmos seletores e modelos, sem novos cálculos financeiros ou timers periódicos.",
       "limites": "C20/C21 e adicionais individuais da reserva adiados expressamente pelo usuário; conferência integrada final na 02-D."
+    },
+    "quadro_sessao": {
+      "regra": "Identidade do Dashboard, consulta, planejamento e relatório compartilha sessionOwner da Análise; fallback explícito local/iframe. Guardas de autenticação e igualdade de dono permanecem estritas. Contexto inválido não mostra dados e apresenta aviso.",
+      "fontes": [
+        "automacao/dashboard_pessoal.js",
+        "automacao/quadro_consulta.js"
+      ],
+      "teste": "automacao/test_quadro_sessao.cjs",
+      "wrapper": "automacao/test_quadro_sessao.py"
     }
   }
 }

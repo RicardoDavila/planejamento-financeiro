@@ -1,6 +1,10 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.", "Fixes the empty overview when using controls with a cloud account by unifying query and report identity.", "Corrige el cuadro vacío al usar controles con una cuenta en la nube, unificando la identidad de la consulta y del informe."],
+["Mantém a proteção contra troca de conta e mostra uma mensagem quando a sessão da consulta não puder ser confirmada.", "Preserves account-switch protection and shows a message when the query session cannot be confirmed.", "Mantiene la protección ante cambios de cuenta y muestra un mensaje cuando no se puede confirmar la sesión de la consulta."],
+["Não foi possível confirmar a sessão desta consulta. Feche e abra o quadro novamente.", "Could not confirm this query session. Close and reopen the overview.", "No se pudo confirmar la sesión de esta consulta. Cierre y vuelva a abrir el cuadro."],
+
 ["Na lista completa, registros sem data ou tipo reconhecido permanecem para conferência; não entram automaticamente nos indicadores que exigem esses dados.", "In the full list, records without a date or recognized type remain available for review; they do not automatically enter indicators that require those details.", "En la lista completa, los registros sin fecha o tipo reconocido siguen disponibles para revisión; no entran automáticamente en los indicadores que requieren esos datos."],
 
 ["Intervalo maior que dez anos: os registros completos continuam disponíveis; indicadores exigem um período menor.", "Range exceeds ten years: full records remain available; indicators require a shorter period.", "Intervalo superior a diez años: los registros completos siguen disponibles; los indicadores requieren un período menor."],

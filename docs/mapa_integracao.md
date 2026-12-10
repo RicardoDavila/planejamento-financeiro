@@ -1,6 +1,6 @@
 # Mapa de integração — Etapas 01-A, 01-B e proposta 01-C
 
-Data: 10/12/2026. Estado atual: 02-C concluída — consulta, controles, detalhes e PDF do quadro; acesso móvel pela Análise Financeira. V5.1.61 gerada, sem publicação. Próxima: 02-D. Cobertura/meta em meses, adicionais e C20/C21 adiados pelo usuário.
+Data: 10/12/2026. Estado atual: correção da 02-C concluída — identidade canônica nos controles do quadro. V5.1.62 gerada, sem publicação. Próxima: 02-D. Campos da reserva adiados preservados.
 
 ## Registro histórico da 01-A
 
@@ -1067,3 +1067,14 @@ Em 10/12/2026, o usuário apresentou os grupos da 02-B funcionando e autorizou a
 - Fontes alteradas: dashboard_pessoal.js, analise_financeira.js, aplicar_dashboard.py, idiomas.js, recursos_aprovados.json e metadados/testes de versão. Novos quadro_consulta.js/.css e test_quadro_02c.cjs/.py. Oito templates sincronizados, composição estável e regiões protegidas intactas. PT/EN/ES preservados.
 - Validação: 208 testes completos aprovados, com hashes de execução congelados durante a suíte e reconferidos antes de empacotar. Testes focados exercitaram instalação do Dashboard com módulo novo, renderização móvel real em DOM simulado, expansão, detalhes, banco completo, impressão/PDF, preservação do PDF geral, mudanças de escopo, privacidade, leitura tardia e imutabilidade. Após proteção pontual de nomes de alertas contendo tokens de substituição, os contratos 02-A/02-B/02-C foram repetidos, com cinco arquivos afetados identificados e os demais hashes preservados. Verificador de recursos e geração oficial em pasta vazia aprovados.
 - Limites: testes de interface usam VM/DOM simulado; não constituem inspeção visual em navegador ou impressão física. Sem acesso à conta real, Supabase, publicação, SQL ou alteração de dados pessoais. C20/C21 e adicionais individuais continuam adiados. A conferência integrada final da Etapa 02 é a próxima subetapa, 02-D. Parada após 02-C.
+
+## Correção da 02-C — controles apagavam o quadro, V5.1.62
+
+O usuário relatou e apresentou imagem do quadro vazio após clicar nos controles. A falha foi reproduzida antes da correção, com Dashboard/controlador reais em VM e uma conta fictícia conectada sem iframe: o Dashboard identificava o dono como local por ausência de parent.pfdUser, enquanto reportContext usava sessionOwner da Análise. A guarda estrita rejeitava a divergência e limpava o conteúdo.
+
+- Base V5.1.61 conferida contra os 22 hashes da entrega anterior. Checkpoint em work/checkpoints/correcao_02c. Esta é uma correção da 02-C, não a execução da 02-D.
+- owner() do Dashboard agora utiliza a identificação canônica da sessão da Análise e mantém fallback explícito para janela incorporada/local. reportContext reutiliza essa mesma função; composição, leitura tardia do planejamento, simulação e validação da consulta passam a concordar sobre o dono.
+- A validação de igualdade de dono/autenticação não foi removida. Troca de conta continua invalidando a consulta. Quando não é possível confirmar uma sessão, os dados não são mostrados e um aviso substitui a área vazia, em PT/EN/ES.
+- Novo teste test_quadro_sessao.cjs/.py executa os módulos reais do Dashboard e controlador com identidade de nuvem sem iframe, local e iframe. Exercita Banco completo, Expandir todos, indicador, lista completa, troca de conta, bloqueio e ausência de timers novos. O teste falhava antes e passou depois. O contrato prévio de contexto inválido foi ajustado para exigir o aviso e ausência de dados, preservando proteção e fechamento da janela de impressão.
+- Versão V5.1.62, notas PT/EN/ES e contrato registrados. Oito templates sincronizados com composição estável e regiões protegidas intactas. 209 testes completos passaram com hashes de execução congelados e reconferidos para entrega. Verificador e geração oficial em pasta vazia aprovados; três aplicativos gerados contêm a correção e a versão correspondente.
+- Sem alteração de lançamentos, migração, limpeza de armazenamento, nova persistência ou publicação. Valores e fórmulas financeiras não foram alterados. Testes de interface usam VM/DOM simulado; não se declara acesso à sessão real do usuário ou inspeção visual em navegador. Reserva/campos adiados continuam pendentes; próxima subetapa segue 02-D.

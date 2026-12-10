@@ -1,11 +1,15 @@
 {
   "pessoal": [
+    "Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.",
+    "Mantém a proteção contra troca de conta e mostra uma mensagem quando a sessão da consulta não puder ser confirmada.",
     "Acrescenta consulta por indicador, lista completa do escopo, Banco completo e controles de expansão no Quadro Completo.",
     "Inclui impressão/PDF do quadro e acesso pela Análise Financeira no celular, sem alterar lançamentos nem filtros globais.",
     "Integra os nove grupos do Quadro Completo, incluindo custo financeiro, reserva, perspectiva, resumo, fluxo de caixa e próximos passos.",
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
+    "Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.",
+    "Mantém a proteção contra troca de conta e mostra uma mensagem quando a sessão da consulta não puder ser confirmada.",
     "Acrescenta consulta por indicador, lista completa do escopo, Banco completo e controles de expansão no Quadro Completo.",
     "Inclui impressão/PDF do quadro e acesso pela Análise Financeira no celular, sem alterar lançamentos nem filtros globais.",
     "Integra os nove grupos do Quadro Completo, incluindo custo financeiro, reserva, perspectiva, resumo, fluxo de caixa e próximos passos.",

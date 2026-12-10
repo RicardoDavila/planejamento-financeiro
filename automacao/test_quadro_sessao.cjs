@@ -1,0 +1,19 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),read=n=>fs.readFileSync(__dirname+'/'+n,'utf8');
+async function run(mode){
+ const nodes={},timers=[],ready=[],clicks=[];let who=mode==='local'?'local':'cloud-A';
+ class El{constructor(id=''){this.id=id;this.hidden=false;this.value='';this.dataset={};this.events={};this.classList={contains:()=>false};}set innerHTML(v){this.html=v;for(const m of v.matchAll(/id="([^"]+)"/g))nodes[m[1]]=new El(m[1]);}get innerHTML(){return this.html||'';}setAttribute(){}before(el){nodes[el.id]=el;}append(el){nodes[el.id]=el;}addEventListener(t,f){this.events[t]=f;}querySelector(){return null;}close(){this.open=false;}focus(){}}
+ for(const id of ['layout-workspace','painelGerencial','desktop-person','filtroDataFim'])nodes[id]=new El(id);nodes['desktop-person'].value='Todas';const parent=mode==='frame'?{pfdUser:{id:who}}:{};
+ const env={window:{parent,PFPersonalAnalysis:{sessionOwner:()=>who,planningSnapshot:async()=>env.window.PFAnalysisMath.defaultPlan()}},document:{readyState:'loading',body:new El(),getElementById:id=>nodes[id],createElement:()=>new El(),querySelector:()=>null,addEventListener:(type,fn)=>{if(type==='DOMContentLoaded')ready.push(fn);if(type==='click')clicks.push(fn);}},matchMedia:()=>({matches:false}),MutationObserver:class{observe(){}},setInterval:fn=>timers.push(fn),transacoes:[{id:'r',tipo:'Receita',valor:100,vencimento:'2026-12-02',dataPg:'2026-12-02',status:'Recebido',tipoPessoa:'PF',descricao:'Receita fictícia'}],protecaoAutenticada:true,obterDataLocalISO:()=> '2026-12-10',console};vm.createContext(env);
+ for(const n of ['meses_multiplos.js','analise_financeira_core.js','dashboard_revisao.js','dashboard_pessoal.js','relatorios_pessoais.js','quadro_integrado.js','quadro_consulta.js'])vm.runInContext(read(n),env,{filename:n});for(const fn of ready)fn();env.window.PFPersonalDashboard.show(true);await new Promise(r=>setImmediate(r));env.window.PFPersonalDashboard.refresh();
+ const host={dataset:{ledgerHost:'dashboard'},set innerHTML(v){nodes.pfPersonalDashboard.innerHTML=v;}};
+ async function click(attrs){const b={dataset:{ledgerMode:attrs.mode,ledgerPick:attrs.pick},hasAttribute:n=>Boolean(attrs[n]),closest:()=>host};for(const fn of clicks)await fn({target:{closest:s=>s==='[data-ledger-host] button'?b:null}});}
+ await click({mode:'bank'});assert(nodes.pfPersonalDashboard.innerHTML.includes('Banco completo — todos os períodos'),mode+': botão apagou o quadro por divergência entre dono da consulta e dono do relatório');
+ await click({'data-ledger-expand':true});assert.equal((nodes.pfPersonalDashboard.innerHTML.match(/data-pdp-ledger-group="[^"]+" open/g)||[]).length,9,mode);
+ await click({pick:'02.1:actual'});assert(nodes.pfPersonalDashboard.innerHTML.includes('data-ledger-result'),mode);assert(nodes.pfPersonalDashboard.innerHTML.includes('Receita fictícia'));
+ await click({'data-ledger-all':true});assert(nodes.pfPersonalDashboard.innerHTML.includes('Lançamentos da consulta — somente leitura'));
+ // A troca real de dono continua a invalidar a consulta; nunca aceitar um dono diferente.
+ who='cloud-B';if(mode==='frame')parent.pfdUser.id=who;env.transacoes=[];for(const tick of timers)await tick();env.window.PFPersonalDashboard.refresh();assert(!nodes.pfPersonalDashboard.innerHTML.includes('Receita fictícia'));assert(!nodes.pfPersonalDashboard.innerHTML.includes('data-ledger-result'));
+ env.protecaoAutenticada=false;await click({'data-ledger-all':true});assert(!nodes.pfPersonalDashboard.innerHTML.includes('Receita fictícia'));
+ assert.equal(timers.length,2,'Não acrescentar timers');
+}
+(async()=>{for(const mode of ['cloud','local','frame'])await run(mode);console.log('PASS sessão do quadro: Dashboard e controlador reais em nuvem sem iframe, local e iframe; todos os controles, troca de conta, privacidade e nenhum timer novo.');})().catch(e=>{console.error(e);process.exitCode=1;});

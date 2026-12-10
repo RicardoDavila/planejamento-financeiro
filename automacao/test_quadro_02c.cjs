@@ -40,7 +40,7 @@ const installation=read('test_quadro_02b.cjs').replaceAll("'quadro_integrado.js'
  // Limpar outro host sem estado não fecha o PDF desta consulta.
  U.clear('analysis');assert.equal(closed,0);
  await click({'data-ledger-collapse':true});assert(!/<details[^>]* open/.test(rendered));assert(!rendered.includes('data-ledger-result'));
- await click({'data-ledger-back':true});current=null;await click({'data-ledger-all':true});assert.equal(rendered,'');assert(closed>0);
+ await click({'data-ledger-back':true});current=null;await click({'data-ledger-all':true});assert(rendered.includes('Não foi possível confirmar a sessão'));assert(!rendered.includes('Receita fictícia'));assert(closed>0);
  current={...ctx,owner:'B'};const reset=U.compose(current);assert(reset.includes('aria-pressed="true">Período selecionado'));assert(!reset.includes('data-ledger-result'));
  // Uma leitura tardia não restaura conta anterior nem deixa janela de impressão aberta.
  let release;env.window.PFPersonalDashboard.reportContext=()=>new Promise(r=>{release=r;});const button={dataset:{},hasAttribute:n=>n==='data-ledger-print',closest:()=>host};const pending=events.click.at(-1)({target:{closest:()=>button}});U.clear('dashboard');release(null);await pending;assert(popup.closed);
