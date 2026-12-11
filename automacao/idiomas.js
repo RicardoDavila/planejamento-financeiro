@@ -1,6 +1,18 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Reserva de Emergência Principal", "Primary Emergency Reserve", "Reserva de emergencia principal"],
+["Seleção automática", "Automatic selection", "Selección automática"],
+["Salvar configurações", "Save settings", "Guardar configuración"],
+["Não existe reserva de emergência cadastrada neste escopo.", "No emergency reserve is registered in this scope.", "No hay reserva de emergencia registrada en este ámbito."],
+["Única reserva disponível: seleção automática.", "Only one reserve available: selected automatically.", "Única reserva disponible: selección automática."],
+["Reserva principal selecionada.", "Primary reserve selected.", "Reserva principal seleccionada."],
+["Escolha a reserva principal e salve as configurações.", "Choose the primary reserve and save the settings.", "Elija la reserva principal y guarde la configuración."],
+["Cadastrar reserva de emergência", "Register an emergency reserve", "Registrar reserva de emergencia"],
+["A reserva selecionada está indisponível. Escolha outra reserva principal.", "The selected reserve is unavailable. Choose another primary reserve.", "La reserva seleccionada no está disponible. Elija otra reserva principal."],
+["Escolha uma reserva principal válida antes de salvar as configurações.", "Choose a valid primary reserve before saving settings.", "Elija una reserva principal válida antes de guardar la configuración."],
+["Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.", "Simplifies the Primary Emergency Reserve: names without visible IDs, automatic selection of a single record, and preserved choice among multiple reserves.", "Simplifica la reserva de emergencia principal: nombres sin IDs visibles, selección automática de una única ficha y elección conservada entre varias reservas."],
+
 ["Classificação de despesas", "Expense classification", "Clasificación de gastos"],
 ["Escopo da classificação", "Classification scope", "Ámbito de la clasificación"],
 ["Classificação em conflito", "Conflicting classification", "Clasificación en conflicto"],

@@ -1,5 +1,6 @@
 {
   "pessoal": [
+    "Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.",
     "Exibe Natureza e Essencialidade cadastradas nos formulários Novo, Editar e Lançamento rápido, com consulta ao padrão compartilhado do escopo selecionado.",
     "Reúne os critérios em Metodologia e leitura dos dados, fechada por padrão, e retira o bloco técnico repetido das páginas financeiras, preservando alertas e cálculos.",
     "Deixa o campo Dt Pg diretamente disponível para digitação manual e calendário, sem clicar em Editar data.",
@@ -14,6 +15,7 @@
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
+    "Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.",
     "Exibe Natureza e Essencialidade cadastradas nos formulários Novo, Editar e Lançamento rápido, com consulta ao padrão compartilhado do escopo selecionado.",
     "Reúne os critérios em Metodologia e leitura dos dados, fechada por padrão, e retira o bloco técnico repetido das páginas financeiras, preservando alertas e cálculos.",
     "Deixa o campo Dt Pg diretamente disponível para digitação manual e calendário, sem clicar em Editar data.",

@@ -795,6 +795,14 @@
       "wrapper": "automacao/test_classificacao_despesas.py",
       "regra": "Consulta somente leitura ao planejamento oficial, escopo exato selecionado; nenhum fallback entre escopos, migração ou escrita. Sub-Item prevalece conforme PFAnalysisMath.classification; essencialidade de receitas não aplicável. Resposta tardia e troca de dono não preenchem campos.",
       "limite": "Padrão novo/edição/exceção/recorrência gerenciada/lote e sincronização PC/celular ficam para 14-C/14-D/14-E; não declarar concluídos."
+    },
+    "reserva_principal": {
+      "fonte": "goals[kind=reserve] e settings.reserveGoalId no planejamento existente",
+      "funcao": "PFAnalysisMath.reserveSelection",
+      "teste": "automacao/test_reserva_principal.cjs",
+      "wrapper": "automacao/test_reserva_principal.py",
+      "regra": "Nenhuma reserva mantém ausência; uma elegível é automática mesmo após exclusão da seleção anterior; várias preservam ID válido ou exigem escolha. IDs internos preservados e somente nomes exibidos. Sem alteração de saldos/metas, migração ou nova fonte.",
+      "limite": "Integração/identidade das fontes legada e planejamento, sincronização PC/celular e aportes mensais não fazem parte desta entrega."
     }
   }
 }
