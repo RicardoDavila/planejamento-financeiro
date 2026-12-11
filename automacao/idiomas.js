@@ -1,6 +1,13 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Conciliação da reserva", "Reserve reconciliation", "Conciliación de la reserva"],
+["Saldo da ficha principal: {valor} · Valor antigo do painel: {antigo}.", "Primary record balance: {valor} · Previous dashboard amount: {antigo}.", "Saldo de la ficha principal: {valor} · Valor anterior del panel: {antigo}."],
+["Confirmo que representam a mesma reserva. Usar a ficha principal como fonte oficial e preservar o valor antigo para conferência, sem somar saldos.", "I confirm they represent the same reserve. Use the primary record as the official source and preserve the previous amount for review, without adding the balances.", "Confirmo que representan la misma reserva. Usar la ficha principal como fuente oficial y conservar el valor anterior para revisión, sin sumar saldos."],
+["A reserva ou o valor antigo mudou. Reabra as configurações antes de confirmar.", "The reserve or the previous amount changed. Reopen settings before confirming.", "La reserva o el valor anterior cambió. Vuelva a abrir la configuración antes de confirmar."],
+["Valor anterior preservado para conferência", "Previous amount preserved for review", "Valor anterior conservado para revisión"],
+["Permite confirmar a ficha principal como fonte oficial da mesma reserva, preservando o valor antigo sem somar saldos; alterações na origem antiga pedem nova conferência.", "Lets you confirm the primary record as the official source for the same reserve, preserving the previous amount without adding balances; changes to the old source require another review.", "Permite confirmar la ficha principal como fuente oficial de la misma reserva, conservando el valor anterior sin sumar saldos; los cambios en el origen anterior requieren nueva revisión."],
+
 ["Reserva de Emergência Principal", "Primary Emergency Reserve", "Reserva de emergencia principal"],
 ["Seleção automática", "Automatic selection", "Selección automática"],
 ["Salvar configurações", "Save settings", "Guardar configuración"],

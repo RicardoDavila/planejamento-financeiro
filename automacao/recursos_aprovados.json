@@ -803,6 +803,13 @@
       "wrapper": "automacao/test_reserva_principal.py",
       "regra": "Nenhuma reserva mantém ausência; uma elegível é automática mesmo após exclusão da seleção anterior; várias preservam ID válido ou exigem escolha. IDs internos preservados e somente nomes exibidos. Sem alteração de saldos/metas, migração ou nova fonte.",
       "limite": "Integração/identidade das fontes legada e planejamento, sincronização PC/celular e aportes mensais não fazem parte desta entrega."
+    },
+    "conciliacao_reserva": {
+      "fonte": "settings.reserveReconciliation; goals e legado preservados",
+      "teste": "automacao/test_integracao_reserva.cjs",
+      "wrapper": "automacao/test_integracao_reserva.py",
+      "regra": "Igualdade de valores não comprova identidade. Confirmação explícita vincula ficha por ID no dono/escopo existente ao snapshot do valor antigo. Alterações futuras da ficha oficial são lidas sem somar o legado; alteração da origem antiga ou escolha de outra ficha invalida a confirmação. Save revalida fonte/conta/seleção e transação existente.",
+      "limite": "Integração local dos consumidores somente. Armazenamento oficial do planejamento continua local; sincronização PC/celular dessa ficha/ confirmação permanece pendente. Sem migração, alteração de valores ou nova tabela."
     }
   }
 }

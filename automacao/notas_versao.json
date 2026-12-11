@@ -1,5 +1,6 @@
 {
   "pessoal": [
+    "Permite confirmar a ficha principal como fonte oficial da mesma reserva, preservando o valor antigo sem somar saldos; alterações na origem antiga pedem nova conferência.",
     "Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.",
     "Exibe Natureza e Essencialidade cadastradas nos formulários Novo, Editar e Lançamento rápido, com consulta ao padrão compartilhado do escopo selecionado.",
     "Reúne os critérios em Metodologia e leitura dos dados, fechada por padrão, e retira o bloco técnico repetido das páginas financeiras, preservando alertas e cálculos.",
@@ -15,6 +16,7 @@
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
+    "Permite confirmar a ficha principal como fonte oficial da mesma reserva, preservando o valor antigo sem somar saldos; alterações na origem antiga pedem nova conferência.",
     "Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.",
     "Exibe Natureza e Essencialidade cadastradas nos formulários Novo, Editar e Lançamento rápido, com consulta ao padrão compartilhado do escopo selecionado.",
     "Reúne os critérios em Metodologia e leitura dos dados, fechada por padrão, e retira o bloco técnico repetido das páginas financeiras, preservando alertas e cálculos.",
