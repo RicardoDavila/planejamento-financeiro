@@ -1,6 +1,6 @@
 # Mapa de integração — Etapas 01-A, 01-B e proposta 01-C
 
-Estado atual: V5.1.64 aprovada. Documento 01/etapa 15 priorizado: retirada de textos implementada na V5.1.65; conferência visual/publicada pendente. 03-B e demais itens permanecem para depois.
+Estado atual: V5.1.65 aprovada pelo usuário, incluindo complemento de teste. V5.1.66 integra a leitura das classificações nos formulários (14-B); edição de padrões no lançamento fica para 14-C. Sem publicação; visual pendente.
 
 ## Registro histórico da 01-A
 
@@ -1137,3 +1137,18 @@ O usuário esclareceu que desejava lançar manualmente a data na coluna, sem cli
 9. Sem publicação; versão em uso não confirmada. Conferência visual no aplicativo, PC/celular, claro/escuro e impressão/PDF pendentes.
 
 Detalhes: regiões protegidas e composição estável preservadas; metodologia existente delega ao componente compartilhado. Alertas de classificação incompleta, inferidos, transferências e conciliação mantidos. Sem avanço na 03-B, migração ou integração da reserva do PDF 02. Consulta pública da versão indisponível; conferir V5.1.65 publicada em dezembro/2026 nas duas posições das imagens, após filtros e reabertura. A implementação automatizada não equivale a validação visual.
+
+## Classificações nos formulários — 14-B
+
+# Classificações nos formulários — V5.1.66
+1. 14-B: implementada a consulta automática dos padrões já cadastrados, em Novo/Editar e Lançamento rápido.
+2. Natureza e Essencialidade aparecem após Sub-Item e antes de Descrição; nesta entrega são somente leitura.
+3. Fonte oficial preservada: settings.classifications, PFAnalysisMath.classification e PFPlanningStore existente.
+4. Um único escopo é recuperado; múltiplos escopos exigem escolha explícita de conta/pessoa, sem fallback silencioso.
+5. Sub-Item prevalece sobre Rubrica; ausência permanece Não classificado; essencialidade não se aplica a receitas.
+6. Respostas tardias e troca de conta não preenchem campos; sem nova base, escrita, timer, migração ou alteração dos lançamentos.
+7. 215 testes completos aprovados; verificador aprovado, geração oficial em pasta vazia e três canais conferidos.
+8. Núcleo, store e rotinas originais de salvar/editar/rápido preservados; interface testada em DOM simulado.
+9. 14-C pendente: definir/alterar o padrão pelo lançamento com confirmação; exceções, lote e sincronização também pendentes.
+
+Checkpoint: work/checkpoints/classificacao_14b. Referência: PDF Instrucoes_Codex_Classificacao_Automatica_Despesas, aprovado para prosseguimento em subetapas. Esta entrega não implementa 14-C/14-D/14-E nem declara concluído o documento completo. Conferência visual em sessão real, PC/celular, claro/escuro e sincronia entre dispositivos pendentes.

@@ -538,6 +538,12 @@
     "pf-quick-date-style": [
       "#tabelaCorpo .pf-pay-editor",
       "@media print"
+    ],
+    "pf-expense-criteria-script": [
+      "PFExpenseCriteria",
+      "planningSnapshot",
+      "authenticatedOwner",
+      "financial.disabled=essential.disabled=true"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
@@ -778,6 +784,17 @@
       "regra": "contractNotice mantém alertas e detalhes necessários; critérios de data/status/transferências somente na metodologia compartilhada e fechada. Busca explicada nos filtros. Reserva/meta somente em seus cards; fontes e cálculos preservados.",
       "teste": "automacao/test_retirada_textos.cjs",
       "wrapper": "automacao/test_retirada_textos.py"
+    },
+    "classificacao_despesas_14b": {
+      "etapa": "14-B: recuperação dos padrões existentes; edição/gravação no lançamento fica para 14-C.",
+      "fontes": [
+        "automacao/classificacao_despesas_formulario.js",
+        "automacao/aplicar_classificacao_despesas.py"
+      ],
+      "teste": "automacao/test_classificacao_despesas.cjs",
+      "wrapper": "automacao/test_classificacao_despesas.py",
+      "regra": "Consulta somente leitura ao planejamento oficial, escopo exato selecionado; nenhum fallback entre escopos, migração ou escrita. Sub-Item prevalece conforme PFAnalysisMath.classification; essencialidade de receitas não aplicável. Resposta tardia e troca de dono não preenchem campos.",
+      "limite": "Padrão novo/edição/exceção/recorrência gerenciada/lote e sincronização PC/celular ficam para 14-C/14-D/14-E; não declarar concluídos."
     }
   }
 }

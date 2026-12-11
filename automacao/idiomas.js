@@ -1,6 +1,19 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Classificação de despesas", "Expense classification", "Clasificación de gastos"],
+["Escopo da classificação", "Classification scope", "Ámbito de la clasificación"],
+["Classificação em conflito", "Conflicting classification", "Clasificación en conflicto"],
+["Não se aplica", "Not applicable", "No corresponde"],
+["Consultando a classificação cadastrada…", "Loading the saved classification…", "Consultando la clasificación guardada…"],
+["Confirme a conta para consultar as classificações.", "Confirm the account to view classifications.", "Confirme la cuenta para consultar las clasificaciones."],
+["Selecione o escopo", "Select the scope", "Seleccione el ámbito"],
+["Selecione a conta e a pessoa do padrão que deseja consultar.", "Select the account and person scope of the rule to view.", "Seleccione la cuenta y la persona del patrón que desea consultar."],
+["Nenhuma classificação cadastrada. Defina o padrão em Meu Planejamento Financeiro.", "No classification saved. Set the rule in My Financial Planning.", "No hay clasificación guardada. Defina el patrón en Mi planificación financiera."],
+["Padrão compartilhado do escopo selecionado. Para alterar, use Meu Planejamento Financeiro.", "Shared rule for the selected scope. To edit it, use My Financial Planning.", "Patrón compartido del ámbito seleccionado. Para cambiarlo, use Mi planificación financiera."],
+["Não foi possível consultar o planejamento. Os dados do lançamento foram preservados.", "Could not read the planning data. The entry fields were preserved.", "No se pudo consultar la planificación. Se conservaron los datos del movimiento."],
+["Exibe Natureza e Essencialidade cadastradas nos formulários Novo, Editar e Lançamento rápido, com consulta ao padrão compartilhado do escopo selecionado.", "Displays saved Nature and Essentiality in New, Edit and Quick entry forms, using the shared rule for the selected scope.", "Muestra Naturaleza y Esencialidad guardadas en Nuevo, Editar y Movimiento rápido, consultando el patrón compartido del ámbito seleccionado."],
+
 ["Busca: descrição, Rubrica, Sub-Item, observação, cliente e fonte de receita.", "Search: description, category, subcategory, notes, customer and income source.", "Búsqueda: descripción, categoría, subcategoría, observación, cliente y fuente de ingresos."],
 ["Os indicadores acompanham os filtros selecionados.", "Indicators follow the selected filters.", "Los indicadores siguen los filtros seleccionados."],
 ["Reúne os critérios em Metodologia e leitura dos dados, fechada por padrão, e retira o bloco técnico repetido das páginas financeiras, preservando alertas e cálculos.", "Groups criteria under Methodology and data interpretation, collapsed by default, and removes repeated technical text from financial pages, preserving alerts and calculations.", "Reúne los criterios en Metodología y lectura de datos, cerrada por defecto, y retira el bloque técnico repetido de las páginas financieras, conservando alertas y cálculos."],

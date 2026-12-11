@@ -1,3 +1,4 @@
+from aplicar_classificacao_despesas import aplicar_classificacao_despesas
 from aplicar_edicao_data import aplicar_edicao_data
 from aplicar_valores_validos import aplicar_valores_validos
 from pathlib import Path
@@ -67,7 +68,7 @@ def aplicar_dashboard(html):
         html=re.sub(r'<'+tag+r' id="'+ident+r'">[\s\S]*?</'+tag+'>\n?','',html)
         block='<'+tag+' id="'+ident+'">'+(ROOT/'automacao'/name).read_text(encoding='utf-8')+'</'+tag+'>\n'
         html=html.replace('<script id="pf-assistente-local-ui">',block+'<script id="pf-assistente-local-ui">',1)
-    return aplicar_edicao_data(aplicar_mobile_pessoa(aplicar_botoes(aplicar_meses_multiplos(html))))
+    return aplicar_classificacao_despesas(aplicar_edicao_data(aplicar_mobile_pessoa(aplicar_botoes(aplicar_meses_multiplos(html)))))
 if __name__=='__main__':
     for name in ['index.html','distribuicao/app.html','teste-gemini/app.html']:
         path=ROOT/name;path.write_text(aplicar_dashboard(path.read_text(encoding='utf-8-sig')),encoding='utf-8')
