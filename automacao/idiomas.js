@@ -1,6 +1,25 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Salvar classificação", "Save classification", "Guardar clasificación"],
+["Descartar alterações da classificação", "Discard classification changes", "Descartar cambios de clasificación"],
+["Selecione a conta e a pessoa do padrão que deseja definir.", "Select the account and person scope for the rule.", "Seleccione la cuenta y la persona del patrón que desea definir."],
+["Escolha uma Rubrica para definir a classificação.", "Choose a category to define the classification.", "Elija un rubro para definir la clasificación."],
+["Defina o padrão aqui e use Salvar classificação. O padrão é compartilhado; cancelar o lançamento não desfaz uma classificação já salva.", "Define the rule here and use Save classification. The rule is shared; cancelling the entry does not undo a classification already saved.", "Defina el patrón aquí y use Guardar clasificación. El patrón es compartido; cancelar el movimiento no deshace una clasificación ya guardada."],
+["Salvando a classificação…", "Saving classification…", "Guardando clasificación…"],
+["Classificação não alterada. O lançamento continua em rascunho.", "Classification unchanged. The entry remains a draft.", "Clasificación sin cambios. El movimiento sigue en borrador."],
+["Classificação salva para os próximos lançamentos deste escopo. Use o botão Salvar do formulário para gravar o lançamento.", "Classification saved for future entries in this scope. Use the form’s Save button to save the entry.", "Clasificación guardada para los próximos movimientos de este ámbito. Use Guardar en el formulario para guardar el movimiento."],
+["Alteração de classificação em rascunho. Use Salvar classificação ou descarte a alteração.", "Classification change in draft. Save the classification or discard the change.", "Cambio de clasificación en borrador. Guarde la clasificación o descarte el cambio."],
+["Classificação sem alteração.", "Classification unchanged.", "Clasificación sin cambios."],
+["Aguarde a gravação da classificação.", "Wait for the classification to finish saving.", "Espere a que se guarde la clasificación."],
+["Salve ou descarte as alterações da classificação antes de salvar o lançamento.", "Save or discard classification changes before saving the entry.", "Guarde o descarte los cambios de clasificación antes de guardar el movimiento."],
+["Categorias essenciais anteriores (consulta)", "Previous essential categories (view only)", "Categorías esenciales anteriores (consulta)"],
+["Consulta dos padrões definidos no Novo Lançamento. Sub-Item prevalece sobre Rubrica; não classificado não significa não essencial ou não financeiro.", "View rules defined in New Entry. Sub-item overrides category; unclassified does not mean non-essential or non-financial.", "Consulta de patrones definidos en Nuevo movimiento. El subítem prevalece sobre el rubro; sin clasificar no significa no esencial o no financiero."],
+["O padrão mudou em outra edição. Descarte o rascunho da classificação para recarregar.", "The rule changed in another edit. Discard the classification draft to reload.", "El patrón cambió en otra edición. Descarte el borrador de clasificación para recargar."],
+["A conta ou os campos mudaram. Confira a classificação novamente.", "The account or fields changed. Review the classification again.", "La cuenta o los campos cambiaron. Revise nuevamente la clasificación."],
+["Os lançamentos mudaram durante a confirmação. Confira e tente novamente.", "Entries changed during confirmation. Review and try again.", "Los movimientos cambiaron durante la confirmación. Revise e inténtelo de nuevo."],
+["Permite definir e salvar a classificação no Novo Lançamento, Editar e Rápido; o quadro de configurações passa a refletir os padrões, preservando os cadastros existentes.", "Lets you define and save classification in New, Edit and Quick Entry; the settings view reflects the rules while preserving existing records.", "Permite definir y guardar la clasificación en Nuevo, Editar y Movimiento rápido; el cuadro de configuración refleja los patrones y conserva los registros existentes."],
+
 ["Reserva entre PC e celular", "Reserve between PC and mobile", "Reserva entre PC y móvil"],
 ["Salve as alterações antes de sincronizar. Use a mesma conta e esta versão do aplicativo nos dois dispositivos. A reserva é sincronizada por este botão: use-o no PC e no celular.", "Save changes before syncing. Use the same account and this app version on both devices. Sync the reserve with this button on both PC and mobile.", "Guarde los cambios antes de sincronizar. Use la misma cuenta y esta versión en ambos dispositivos. La reserva se sincroniza con este botón: úselo en el PC y el móvil."],
 ["Sincronizar reserva", "Sync reserve", "Sincronizar reserva"],

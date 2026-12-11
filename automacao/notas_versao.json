@@ -1,5 +1,6 @@
 {
   "pessoal": [
+    "Permite definir e salvar a classificação no Novo Lançamento, Editar e Rápido; o quadro de configurações passa a refletir os padrões, preservando os cadastros existentes.",
     "Acrescenta Sincronizar reserva para PC e celular, com confirmação da nuvem, proteção contra alterações simultâneas e cópias de segurança, sem alterar os lançamentos.",
     "Permite confirmar a ficha principal como fonte oficial da mesma reserva, preservando o valor antigo sem somar saldos; alterações na origem antiga pedem nova conferência.",
     "Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.",
@@ -17,6 +18,7 @@
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
+    "Permite definir e salvar a classificação no Novo Lançamento, Editar e Rápido; o quadro de configurações passa a refletir os padrões, preservando os cadastros existentes.",
     "Acrescenta Sincronizar reserva para PC e celular, com confirmação da nuvem, proteção contra alterações simultâneas e cópias de segurança, sem alterar os lançamentos.",
     "Permite confirmar a ficha principal como fonte oficial da mesma reserva, preservando o valor antigo sem somar saldos; alterações na origem antiga pedem nova conferência.",
     "Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.",

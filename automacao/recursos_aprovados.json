@@ -542,8 +542,9 @@
     "pf-expense-criteria-script": [
       "PFExpenseCriteria",
       "planningSnapshot",
-      "authenticatedOwner",
-      "financial.disabled=essential.disabled=true"
+      "saveEntryClassification",
+      "Salvar classificação",
+      "form.addEventListener('submit'"
     ],
     "pf-reserve-cloud-core": [
       "PFReserveCloud",
@@ -800,15 +801,15 @@
       "wrapper": "automacao/test_retirada_textos.py"
     },
     "classificacao_despesas_14b": {
-      "etapa": "14-B: recuperação dos padrões existentes; edição/gravação no lançamento fica para 14-C.",
+      "etapa": "14-B ampliada pela 14-C na V5.1.70",
       "fontes": [
         "automacao/classificacao_despesas_formulario.js",
         "automacao/aplicar_classificacao_despesas.py"
       ],
       "teste": "automacao/test_classificacao_despesas.cjs",
       "wrapper": "automacao/test_classificacao_despesas.py",
-      "regra": "Consulta somente leitura ao planejamento oficial, escopo exato selecionado; nenhum fallback entre escopos, migração ou escrita. Sub-Item prevalece conforme PFAnalysisMath.classification; essencialidade de receitas não aplicável. Resposta tardia e troca de dono não preenchem campos.",
-      "limite": "Padrão novo/edição/exceção/recorrência gerenciada/lote e sincronização PC/celular ficam para 14-C/14-D/14-E; não declarar concluídos."
+      "regra": "Formulários passam a editar rascunho e salvar explicitamente o padrão oficial pela API existente. Quadro é consulta; configuracoes preservam classifications e essentialRubrics. Escopo exato, Sub-Item prioritário e receita sem essencialidade de despesa mantidos.",
+      "limite": "Salvar classificação é independente de Salvar lançamento. Não é exceção individual nem sincronização de classificações PC/celular. A reserva V69 continua separada."
     },
     "reserva_principal": {
       "fonte": "goals[kind=reserve] e settings.reserveGoalId no planejamento existente",
@@ -841,6 +842,13 @@
       ],
       "regra": "Sincronização explícita pelo botão em cada dispositivo. Base por snapshot/token; alterações nos dois lados bloqueiam, preservam as cópias e pedem escolha. CAS no servidor e store; envio não confirma edições financeiras posteriores. Coleta financeira preserva o campo remoto. Fonte local oficial única; não soma legado e não envia patrimônio, dívidas, rubricas ou notas do planejamento.",
       "limite": "Testes fictícios/VM, transporte e IndexedDB simulados. Não executado Supabase real nem teste PC/celular reais. Atualizar os dois dispositivos; não se afirma sincronização automática em segundo plano da reserva."
+    },
+    "classificacao_14c": {
+      "fonte": "settings.classifications e essentialRubrics anteriores; mesmo store e leitores",
+      "teste": "automacao/test_classificacao_14c.cjs",
+      "wrapper": "automacao/test_classificacao_14c.py",
+      "regra": "Salvar classificação dentro do lançamento é explícito, confirma impacto e revalida dono/campos/padrão/base carregada em transação. Não altera lançamentos nem delega dois armazenamentos numa transação fictícia. Alterações de classificação pendentes bloqueiam submit financeiro até salvar/descartar. Quadro e checkboxes anteriores são consulta; Salvar configurações não limpa os padrões. Campo não alterado preserva herança; redefinição explícita no nível Rubrica pode retirar seu fallback essencial antigo.",
+      "limite": "Sem exceção individual, lote ou sincronização de classificações. Cancelar lançamento não desfaz padrão salvo explicitamente; isso está informado na interface. Testes fictícios e DOM simulado; visual e conta real pendentes."
     }
   }
 }

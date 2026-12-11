@@ -349,3 +349,30 @@ Checkpoint: work/checkpoints/integracao_reserva. Referência: Codex_02_Integraca
 9. NÃO testado em Supabase nem dispositivos reais; nada publicado e nenhum dado real alterado. Não é sincronização de reserva em segundo plano; 14-C permanece pendente.
 
 Checkpoint: work/checkpoints/sync_reserva. Referência: Codex_02_Integracao_Reserva_Emergencia_Atualizado; continuação autorizada pelo usuário. Transporte manual do domínio da reserva; não inclui classificações/ativos/dívidas/notas do planejamento. Primeiro reaproveita sincronização financeira, depois sincroniza a reserva com CAS. Não se declara teste real nem implantação. Teste em dois dispositivos com conta real, conferência visual e claro/escuro pendentes. Os limites históricos do lote local V5.1.68 foram substituídos pelo contrato reserva_nuvem.
+
+## Retomada prioritária — classificação pelo Novo Lançamento (14-C)
+
+- Usuário aprovou V5.1.69 e solicitou diagnóstico/preparação, informando 16% de créditos; não foi iniciada implementação funcional.
+- Direção desejada: Novo Lançamento define a Essencialidade; o quadro em Metas e categorias essenciais reflete o padrão, sem ser cadastro principal.
+- Confirmado: 14-B mantém seletores desabilitados; classificação oficial está em settings.classifications e essentialRubrics herdado.
+- Novo/Editar/Rápido devem compartilhar gravação segura e reuso mensal, preservando o salvamento existente, PF/PJ, recorrência e demais campos.
+- Ponto crítico: ao tornar o quadro consulta, Salvar configurações não pode limpar classifications/essentialRubrics por ausência de controles.
+- Gravar padrão exige confirmação do impacto em consultas históricas e coordenação entre IndexedDB e armazenamento dos lançamentos, com recuperação/concorrência.
+- Exceção individual não existe no leitor atual; não oferecer sem extensão aprovada. Sincronização V69 transporta reservas, não classificações.
+- Plano e retomada: outputs/Retomada-Classificacao-14C; checkpoint: work/checkpoints/pre_14c_entrada. Base funcional continua V5.1.69.
+- Somente documentação e checkpoint alterados; não publicar como versão e não repetir testes gerais antes da implementação necessária.
+
+## Classificação pelo Novo Lançamento — 14-C
+
+# Classificação pelo Novo Lançamento — V5.1.70
+1. Natureza e Essencialidade podem ser definidas em Novo/Editar/Rápido; Salvar classificação grava o padrão oficial, com confirmação do impacto.
+2. Salvar lançamento permanece original e separado; cancelar o lançamento não desfaz uma classificação já salva explicitamente, como informa a interface.
+3. Rascunho de classificação pode ser descartado sem alterar campos financeiros; submit financeiro não descarta silenciosamente uma classificação pendente.
+4. Padrões antigos são recuperados e reutilizados nos meses seguintes; Sub-Item prevalece e campo não alterado preserva herança.
+5. O quadro em Metas e categorias essenciais é consulta; Salvar configurações preserva classifications e essentialRubrics existentes.
+6. API revalida dono/campos/padrão/base carregada na transação existente. Sem novo banco, migração ou escrita nos lançamentos ao salvar classificação.
+7. 222 testes completos aprovados; verificador e geração oficial aprovados; módulos e três canais conferidos; interface e persistência em ambiente simulado.
+8. Edição de data, PF/PJ, recorrência, reserva e sua sincronização V69 preservadas. Código e cópias de retomada registrados.
+9. Sincronização de classificações e exceção individual permanecem pendentes. Nada publicado; teste real/visual pendente. Este lote salva um padrão compartilhado.
+
+Checkpoint: work/checkpoints/classificacao_14c. Referência: prioridade explícita do usuário e plano de retomada 14-C. Escolhida gravação de classificação independente e explícita dentro do lançamento, para evitar uma transação fictícia entre dois armazenamentos. Não há exceção individual nem sincronização das classificações. Não se declara teste real nem implantação. Teste em dois dispositivos com conta real, conferência visual e claro/escuro pendentes. O modo de consulta da 14-B foi substituído pelo editor explícito da 14-C, conforme contrato atualizado.
