@@ -1,0 +1,233 @@
+{
+  "today": "2026-12-10",
+  "filter": {
+    "to": "2026-12-31",
+    "account": "Todas",
+    "person": "Todas",
+    "auto": {},
+    "from": "2026-12-01"
+  },
+  "rows": [
+    {
+      "id": "salario",
+      "tipo": "Receita",
+      "valor": 7000,
+      "vencimento": "2026-12-05",
+      "dataPg": "2026-12-05",
+      "status": "Pago",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "rec-vencida",
+      "tipo": "Receita",
+      "valor": 500,
+      "vencimento": "2026-12-09",
+      "dataPg": "",
+      "status": "Pendente",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "rec-hoje",
+      "tipo": "Receita",
+      "valor": 400,
+      "vencimento": "2026-12-10",
+      "dataPg": "",
+      "status": "Pendente",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "rec-futura",
+      "tipo": "Receita",
+      "valor": 2100,
+      "vencimento": "2026-12-20",
+      "dataPg": "",
+      "status": "Pendente",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "despesa-base",
+      "tipo": "Despesa",
+      "valor": 5490,
+      "vencimento": "2026-12-05",
+      "dataPg": "2026-12-05",
+      "status": "Pago",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "desp-vencida",
+      "tipo": "Despesa",
+      "valor": 350,
+      "vencimento": "2026-12-09",
+      "dataPg": "",
+      "status": "Pendente",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "desp-hoje",
+      "tipo": "Despesa",
+      "valor": 200,
+      "vencimento": "2026-12-10",
+      "dataPg": "",
+      "status": "Pendente",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "desp-futura",
+      "tipo": "Despesa",
+      "valor": 2350,
+      "vencimento": "2026-12-20",
+      "dataPg": "",
+      "status": "Pendente",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "aporte-pago",
+      "tipo": "Investimentos",
+      "valor": 600,
+      "vencimento": "2026-12-05",
+      "dataPg": "2026-12-05",
+      "status": "Pago",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "aporte-pendente",
+      "tipo": "Investimentos",
+      "valor": 400,
+      "vencimento": "2026-12-20",
+      "dataPg": "",
+      "status": "Pendente",
+      "categoria": "Moradia",
+      "subItem": "Base",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "juros",
+      "tipo": "Despesa",
+      "valor": 40,
+      "vencimento": "2026-12-05",
+      "dataPg": "2026-12-05",
+      "status": "Pago",
+      "categoria": "Taxas",
+      "subItem": "Juros",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "multas",
+      "tipo": "Despesa",
+      "valor": 20,
+      "vencimento": "2026-12-05",
+      "dataPg": "2026-12-05",
+      "status": "Pago",
+      "categoria": "Taxas",
+      "subItem": "Multas",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "tarifas",
+      "tipo": "Despesa",
+      "valor": 35,
+      "vencimento": "2026-12-05",
+      "dataPg": "2026-12-05",
+      "status": "Pago",
+      "categoria": "Taxas",
+      "subItem": "Tarifas",
+      "tipoPessoa": "PF"
+    },
+    {
+      "id": "encargos",
+      "tipo": "Despesa",
+      "valor": 15,
+      "vencimento": "2026-12-05",
+      "dataPg": "2026-12-05",
+      "status": "Pago",
+      "categoria": "Taxas",
+      "subItem": "Encargos",
+      "tipoPessoa": "PF"
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "settings": [
+      {
+        "id": "cfg",
+        "account": "Todas",
+        "person": "Todas",
+        "savingTarget": 10,
+        "reserveMonths": 6,
+        "essentialRubrics": [
+          "Moradia"
+        ],
+        "classifications": [
+          {
+            "rubric": "Moradia",
+            "subItem": "",
+            "financial": "nonfinancial",
+            "essential": "essential"
+          },
+          {
+            "rubric": "Taxas",
+            "subItem": "",
+            "financial": "financial",
+            "essential": "nonessential"
+          }
+        ],
+        "coveredMonths": [],
+        "reserveGoalId": "reserva"
+      }
+    ],
+    "openings": [
+      {
+        "id": "abertura",
+        "account": "Todas",
+        "person": "Todas",
+        "date": "2026-12-01",
+        "balance": 100000
+      }
+    ],
+    "budgets": [
+      {
+        "id": "limite",
+        "account": "Todas",
+        "person": "Todas",
+        "month": "2026-12",
+        "rubric": "Moradia",
+        "limit": 800000
+      }
+    ],
+    "snapshots": [],
+    "debts": [],
+    "goals": [
+      {
+        "id": "reserva",
+        "account": "Todas",
+        "person": "Todas",
+        "name": "Reserva fictícia",
+        "kind": "reserve",
+        "date": "2026-11-20",
+        "current": 350000,
+        "target": 1500000,
+        "deadline": "2027-12-31"
+      }
+    ],
+    "quickWins": [],
+    "trash": []
+  }
+}
