@@ -544,6 +544,20 @@
       "planningSnapshot",
       "authenticatedOwner",
       "financial.disabled=essential.disabled=true"
+    ],
+    "pf-reserve-cloud-core": [
+      "PFReserveCloud",
+      "expectedRevision",
+      "PF_RESERVE_CONFLICT",
+      "before-receive",
+      "before-send"
+    ],
+    "pf-reserve-cloud-ui": [
+      "PFReserveCloudRuntime",
+      "reserva_principal_v1",
+      "method:'PATCH'",
+      "updated_at=eq.",
+      "coletarPacoteNuvem=function"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
@@ -802,14 +816,31 @@
       "teste": "automacao/test_reserva_principal.cjs",
       "wrapper": "automacao/test_reserva_principal.py",
       "regra": "Nenhuma reserva mantém ausência; uma elegível é automática mesmo após exclusão da seleção anterior; várias preservam ID válido ou exigem escolha. IDs internos preservados e somente nomes exibidos. Sem alteração de saldos/metas, migração ou nova fonte.",
-      "limite": "Integração/identidade das fontes legada e planejamento, sincronização PC/celular e aportes mensais não fazem parte desta entrega."
+      "limite": "Seleção da principal mantida. Conciliação implementada na V5.1.68 e sincronização manual na V5.1.69. Aportes mensais e classificação 14-C continuam separados."
     },
     "conciliacao_reserva": {
       "fonte": "settings.reserveReconciliation; goals e legado preservados",
       "teste": "automacao/test_integracao_reserva.cjs",
       "wrapper": "automacao/test_integracao_reserva.py",
       "regra": "Igualdade de valores não comprova identidade. Confirmação explícita vincula ficha por ID no dono/escopo existente ao snapshot do valor antigo. Alterações futuras da ficha oficial são lidas sem somar o legado; alteração da origem antiga ou escolha de outra ficha invalida a confirmação. Save revalida fonte/conta/seleção e transação existente.",
-      "limite": "Integração local dos consumidores somente. Armazenamento oficial do planejamento continua local; sincronização PC/celular dessa ficha/ confirmação permanece pendente. Sem migração, alteração de valores ou nova tabela."
+      "limite": "V5.1.68 implementou a conciliação local. V5.1.69 acrescenta sincronização explícita pelo botão em PC/celular; não é automática em segundo plano. Validar com dois dispositivos reais após atualizar ambos. Sem migração automática de valores."
+    },
+    "reserva_nuvem": {
+      "fonte": "goals de reserva e campos de reserva dos settings no PFPlanningStore existente; base e backups no mesmo registro plans por owner.",
+      "transport": "Campo reserva_principal_v1 no payload financeiro existente; PATCH condicional usando endpoint/sessão atuais, sem tabela/RPC nova.",
+      "fontes": [
+        "automacao/reserva_nuvem_core.js",
+        "automacao/reserva_nuvem.js",
+        "automacao/planejamento_pessoal_store.js"
+      ],
+      "teste": "automacao/test_reserva_nuvem.cjs",
+      "wrapper": "automacao/test_reserva_nuvem.py",
+      "outros_testes": [
+        "automacao/test_reserva_nuvem_transporte.cjs",
+        "automacao/test_reserva_nuvem_store.cjs"
+      ],
+      "regra": "Sincronização explícita pelo botão em cada dispositivo. Base por snapshot/token; alterações nos dois lados bloqueiam, preservam as cópias e pedem escolha. CAS no servidor e store; envio não confirma edições financeiras posteriores. Coleta financeira preserva o campo remoto. Fonte local oficial única; não soma legado e não envia patrimônio, dívidas, rubricas ou notas do planejamento.",
+      "limite": "Testes fictícios/VM, transporte e IndexedDB simulados. Não executado Supabase real nem teste PC/celular reais. Atualizar os dois dispositivos; não se afirma sincronização automática em segundo plano da reserva."
     }
   }
 }
