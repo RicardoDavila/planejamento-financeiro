@@ -761,7 +761,8 @@
       "teste": "automacao/test_edicao_data.cjs",
       "wrapper": "automacao/test_edicao_data.py",
       "regra": "Rascunho na célula Dt Pg original, inclusive vazia; gravação explícita, updater canônico, namespace existente, histórico antes/depois, sincronização após confirmação local. Conflitos, duplicidade e parcial/ambíguo não são sobrescritos; preservar editor completo.",
-      "limite": "03-B permanece para matriz ampliada e conferência visual. Não foi alterado o salvamento de outros campos ou criada outra base. Sem teste em sessão financeira real."
+      "limite": "03-B permanece para matriz ampliada e conferência visual. Não foi alterado o salvamento de outros campos ou criada outra base. Sem teste em sessão financeira real.",
+      "interface_atual": "V5.1.64: input date nativo sempre visível na própria célula, sem botão Editar data; foco preserva o input e abre somente Hoje/Salvar/Cancelar na linha. Digitação/calendário não gravam; Enter/Salvar explícitos. Incompleto não equivale a limpar."
     }
   }
 }

@@ -1,5 +1,7 @@
 {
   "pessoal": [
+    "Deixa o campo Dt Pg diretamente disponível para digitação manual e calendário, sem clicar em Editar data.",
+    "Enter ou Salvar confirma a data na própria linha; Cancelar ou Esc descarta o rascunho, preservando as validações e o histórico existentes.",
     "Acrescenta edição rápida da data de pagamento na lista original, com calendário, Hoje, Salvar e Cancelar.",
     "Preserva campos e editor completo, registra data/status antes e depois e mantém o fluxo existente de sincronização; conflitos e casos parciais são bloqueados.",
     "Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.",
@@ -10,6 +12,8 @@
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
+    "Deixa o campo Dt Pg diretamente disponível para digitação manual e calendário, sem clicar em Editar data.",
+    "Enter ou Salvar confirma a data na própria linha; Cancelar ou Esc descarta o rascunho, preservando as validações e o histórico existentes.",
     "Acrescenta edição rápida da data de pagamento na lista original, com calendário, Hoje, Salvar e Cancelar.",
     "Preserva campos e editor completo, registra data/status antes e depois e mantém o fluxo existente de sincronização; conflitos e casos parciais são bloqueados.",
     "Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.",

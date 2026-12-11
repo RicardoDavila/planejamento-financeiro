@@ -34,21 +34,21 @@ for(const key of ['master','month','timestamp','pf_alteracao_token','history'])f
 }
 console.log('PASS 03-A: atualizador/persistência/histórico reais; nuvem/local e namespace de iframe, datas, confirmação, status, metadados, conflito, parcial, privacidade, 10 falhas de armazenamento com recuperação e sincronização somente após commit.');
 
-// Eventos do editor instalado: abrir/digitar/calendário/Hoje/blur/cancelar não gravam.
+// Campo sempre visível: o foco não substitui o input nem exige botão Editar.
 for(const frame of [false,true]){
  const {env,events,current}=fixture(frame),nodes={},cell={dataset:{pfPayCell:'1'},isConnected:true,fields:null,html:''},body={querySelectorAll:()=>[cell]},wrapper={before:el=>{nodes[el.id]=el;}};
- const button=(attrs={},id)=>({dataset:{pfPayId:id},hasAttribute:n=>Boolean(attrs[n]),closest:selector=>selector==='button'?null:selector==='[data-pf-pay-cell]'?cell:selector==='.pf-pay-editor'&&cell.fields?cell:null,focus(){}}),openButton=button({'data-pf-pay-id':true},'1');
- cell.closest=s=>s==='#tabelaCorpo'?body:null;Object.defineProperty(cell,'innerHTML',{get(){return this.html;},set(v){this.html=v;this.fields=v.includes('class="pf-pay-editor"')?{'[data-pay-text]':{value:'',focus(){}},'[data-pay-calendar]':{value:'',hasAttribute:n=>n==='data-pay-calendar'},'[data-pay-error]':{textContent:''}}:null;}});cell.querySelector=s=>s==='button'?openButton:cell.fields?.[s];
- nodes.tabelaCorpo=body;nodes.tabelaLancamentosWrapper=wrapper;env.document.getElementById=id=>nodes[id];env.document.createElement=()=>({textContent:'',setAttribute(){}});env.addEventListener=(n,f)=>{(events[n]??=[]).push(f);};env.MutationObserver=class{observe(){}};let fullEdits=0;env.editarLancamento=id=>{assert.equal(id,1);fullEdits++;};
- for(const fn of events.DOMContentLoaded)fn();const original=current.getItem('master');
- const click=b=>{for(const fn of events.click||[])fn({target:{closest:s=>s==='button'?b:null}});};
- click(openButton);assert(cell.fields);cell.fields['[data-pay-text]'].value='10/12/2026';assert.equal(current.getItem('master'),original);
- const calendar=cell.fields['[data-pay-calendar]'];calendar.value='2026-12-09';for(const fn of events.change||[])fn({target:calendar});assert.equal(cell.fields['[data-pay-text]'].value,'09/12/2026');assert.equal(current.getItem('master'),original);
- click(button({'data-pay-today':true}));assert.equal(cell.fields['[data-pay-text]'].value,'10/12/2026');assert.equal(current.getItem('master'),original);assert.equal((events.blur||[]).length,0);
- click(button({'data-pay-cancel':true}));assert(!cell.fields);assert.equal(current.getItem('master'),original);
- click(openButton);cell.fields['[data-pay-text]'].value='31/02/2026';click(button({'data-pay-save':true}));assert(cell.fields['[data-pay-error]'].textContent.includes('data real'));assert.equal(current.getItem('master'),original);
- for(const fn of events.keydown)fn({target:{closest:()=>cell},key:'Escape',preventDefault(){}});assert(!cell.fields);assert.equal(current.getItem('master'),original);
- click(openButton);click(button({'data-pay-full':true}));assert.equal(fullEdits,1);assert.equal(current.getItem('master'),original);
- click(openButton);cell.fields['[data-pay-text]'].value='10/12/2026';for(const fn of events.keydown)fn({target:{closest:()=>cell},key:'Enter',preventDefault(){}});assert.equal(JSON.parse(current.getItem('master'))[0].dataPg,'2026-12-10');assert(!cell.fields);click(openButton);cell.fields['[data-pay-text]'].value='20/12/2026';assert(cell.innerHTML.includes('pf-pay-print'));assert(cell.innerHTML.includes('10/12/2026'));assert.equal(JSON.parse(current.getItem('master'))[0].dataPg,'2026-12-10');click(button({'data-pay-cancel':true}));
+ function input(value){return {value,dataset:{pfPayId:'1'},validity:{badInput:false},closest:s=>s==='input[data-pf-pay-id]'||s==='[data-pf-pay-cell]'?s==='[data-pf-pay-cell]'?cell:this:null,blur(){}};}
+ Object.defineProperty(cell,'innerHTML',{get(){return this.html;},set(v){this.html=v;const m=v.match(/value="([^"]*)"/);this.fields={input:input(m?.[1]||'')};this.fields.input.closest=s=>s==='input[data-pf-pay-id]'?this.fields.input:s==='[data-pf-pay-cell]'?cell:null;}});
+ cell.closest=s=>s==='#tabelaCorpo'?body:null;cell.querySelector=s=>s==='[data-pay-error]'?cell.fields.error:s==='input'?cell.fields.input:null;cell.insertAdjacentHTML=(where,v)=>{assert.equal(where,'beforeend');cell.html+=v;cell.fields.error={textContent:''};};
+ nodes.tabelaCorpo=body;nodes.tabelaLancamentosWrapper=wrapper;env.document.getElementById=id=>nodes[id];env.document.createElement=()=>({textContent:'',setAttribute(){}});env.addEventListener=(n,f)=>{(events[n]??=[]).push(f);};env.MutationObserver=class{observe(){}};
+ for(const fn of events.DOMContentLoaded)fn();assert(cell.innerHTML.includes('<input type="date"'));assert(!cell.innerHTML.includes('Editar data'));const original=current.getItem('master');
+ const focus=()=>{const field=cell.fields.input;for(const fn of events.focusin)fn({target:field});assert.strictEqual(cell.fields.input,field,'foco não pode trocar o campo que está sendo digitado');return field;};
+ const click=name=>{const b={hasAttribute:n=>n===name,closest:s=>s==='.pf-pay-editor'?cell:null};for(const fn of events.click)fn({target:{closest:s=>s==='button'?b:null}});};
+ let field=focus();field.value='2026-12-09';assert.equal(current.getItem('master'),original);assert.equal((events.change||[]).length,0);assert.equal((events.blur||[]).length,0);
+ click('data-pay-today');assert.equal(field.value,'2026-12-10');assert.equal(current.getItem('master'),original);click('data-pay-cancel');assert.equal(cell.fields.input.value,'');assert.equal(current.getItem('master'),original);
+ field=focus();field.validity.badInput=true;field.value='';click('data-pay-save');assert(cell.fields.error.textContent.includes('data real'));assert.equal(current.getItem('master'),original);
+ for(const fn of events.keydown)fn({target:field,key:'Escape',preventDefault(){}});assert.equal(current.getItem('master'),original);
+ field=focus();field.value='2026-12-10';for(const fn of events.keydown)fn({target:field,key:'Enter',preventDefault(){}});assert.equal(JSON.parse(current.getItem('master'))[0].dataPg,'2026-12-10');assert.equal(cell.fields.input.value,'2026-12-10');assert(!cell.innerHTML.includes('pf-pay-editor'));
+ field=focus();field.value='2026-12-20';assert(cell.innerHTML.includes('pf-pay-print'));assert(cell.innerHTML.includes('10/12/2026'));assert.equal(JSON.parse(current.getItem('master'))[0].dataPg,'2026-12-10');click('data-pay-cancel');assert.equal(cell.fields.input.value,'2026-12-10');
 }
-console.log('PASS 03-A UI: rascunho, vazio, calendário, Hoje, cancelamento, Esc, data inválida, editor completo e Enter explícito em dois modos de armazenamento.');
+console.log('PASS campo direto: input nativo sempre visível, foco preserva o mesmo campo, digitação/calendário/Hoje sem gravação, Enter/Salvar explícitos, vazio e incompleto distintos, Cancelar/Esc e data salva na impressão.');

@@ -1,6 +1,6 @@
 # Mapa de integração — Etapas 01-A, 01-B e proposta 01-C
 
-Estado atual: 03-A implementada — editor rápido na célula Dt Pg da lista original; Anexo G recebido por mensagem. V5.1.63 gerada, sem publicação. Próxima: 03-B. Conferência visual da 02-D e campos da reserva adiados continuam pendentes.
+Estado atual: 03-A ajustada para digitação manual direta em Dt Pg, sem botão Editar data. V5.1.64 gerada, sem publicação. Próxima: 03-B. Conferência visual da 02-D e campos da reserva adiados continuam pendentes.
 
 ## Registro histórico da 01-A
 
@@ -1110,3 +1110,15 @@ O usuário forneceu o texto do Anexo G na conversa, resolvendo a referência pen
 - CSS restrito à célula original, com foco visível, rótulos, controles de toque e suporte claro/escuro. A impressão preserva a data salva mesmo quando há rascunho aberto. Nenhum timer periódico novo.
 - Novo aplicar_edicao_data.py integrado ao compositor oficial; cinco arquivos novos obrigatórios do recurso/testes. Notas PT/EN/ES e contrato atualizados. Oito templates sincronizados com composição estável e regiões protegidas intactas. Suíte completa: 212 testes aprovados, com hashes de execução congelados/reconferidos. Verificador e geração oficial em pasta vazia aprovados; os três canais contêm V5.1.63 e o módulo correto.
 - Sem acesso/gravação em dados reais, Supabase, migração, limpeza de armazenamento ou publicação. Interface validada por eventos/DOM simulado, não por inspeção visual em navegador ou uso de conta real. Próxima: 03-B — ampliar conferência de receita/despesa, atraso/antecipação, parcial, filtros/ordenação, offline e conflito. C20/C21 e demais campos adiados permanecem pendentes.
+
+## Ajuste da 03-A — digitação direta de Dt Pg, V5.1.64
+
+O usuário esclareceu que desejava lançar manualmente a data na coluna, sem clicar em Editar. A V5.1.63 exigia um botão inicial; essa interação foi substituída conforme o pedido. Base conferida contra os 21 hashes da entrega anterior; checkpoint em work/checkpoints/correcao_03a.
+
+- Campo nativo de data sempre visível na célula Dt Pg, inclusive vazia, com digitação manual e calendário do navegador. O botão Editar data foi retirado da célula. O foco mantém o mesmo input, sem recriá-lo, sem abrir modal e sem chamar o editor completo.
+- Hoje/Salvar/Cancelar aparecem somente como confirmação compacta na própria linha. Enter/Salvar confirma; Esc/Cancelar descarta; digitação, calendário e perda de foco não gravam. Um valor incompleto do campo nativo não é confundido com uma limpeza de data, evitando apagar a data salva por preenchimento parcial.
+- Núcleo de validação, identificação, conflitos, persistência, recuperação, status, histórico e sincronização permanece byte a byte igual antes da camada de interface. O editor completo original continua na coluna Ação. A data salva continua sendo a usada na impressão quando há rascunho aberto.
+- Aplicador migra tanto a célula original antiga quanto o botão da V5.1.63 e permanece estável junto aos compositores de estilos e Voltar ao topo. Campos, ordem das colunas, demais edições e Quadro Completo não foram alterados.
+- Testes de eventos atualizados verificam input sempre visível, ausência do botão, preservação da identidade do input no foco, digitação/calendário/Hoje sem gravar, Enter explícito, vazio/incompleto, Cancelar/Esc e impressão do valor salvo. Mantidos os testes de regras financeiras, namespace, metadados, conflito e dez falhas simuladas de armazenamento com recuperação.
+- 212 testes completos aprovados com hashes de execução congelados/reconferidos. Verificador aprovado e geração oficial V5.1.64 em pasta vazia concluída. Os três aplicativos gerados foram conferidos para o campo direto e módulo correto, com armazenamento isolado nos canais correspondentes. Regiões protegidas e composição estável preservadas.
+- Sem publicação, acesso à conta real, gravação de dados pessoais ou migração. A interface foi testada em DOM/eventos simulados; não se declara inspeção visual em navegador. Conferência visual da 02-D e matriz ampliada da 03-B continuam pendentes. Campos da reserva adiados permanecem pendentes.

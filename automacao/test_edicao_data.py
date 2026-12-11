@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import subprocess
 import unittest
 from aplicar_edicao_data import aplicar_edicao_data
@@ -18,6 +19,10 @@ class EdicaoDataTests(unittest.TestCase):
             after=aplicar_edicao_data(before)
             self.assertEqual(aplicar_edicao_data(after),after)
             self.assertIn('data-pf-pay-cell=',after)
+            cell=re.search(r'<td class="p-2.5" data-pf-pay-cell="[^"]*">([\s\S]*?)</td>',after)[1]
+            self.assertIn('<input type="date"',cell)
+            self.assertNotIn('<button',cell)
+            self.assertNotIn('Editar data',cell)
             self.assertNotIn("'dataPg', this.value)",after)
             self.assertIn('function atualizarCampoInline(',after)
             self.assertIn('function editarLancamento(',after)
