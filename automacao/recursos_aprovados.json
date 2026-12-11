@@ -525,6 +525,16 @@
       ".pf-ledger",
       "@media print",
       "pointer:coarse"
+    ],
+    "pf-quick-date-script": [
+      "PFQuickDate",
+      "ALTERAÇÃO DT PG",
+      "transactional",
+      "authenticatedOwner"
+    ],
+    "pf-quick-date-style": [
+      "#tabelaCorpo .pf-pay-editor",
+      "@media print"
     ]
   },
   "bloco_relatorios": "pf-report-selection-module",
@@ -723,6 +733,35 @@
       ],
       "teste": "automacao/test_quadro_sessao.cjs",
       "wrapper": "automacao/test_quadro_sessao.py"
+    },
+    "quadro_02d": {
+      "etapa": "02-D",
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/quadro_integrado.js",
+        "automacao/quadro_consulta.js",
+        "automacao/relatorios_pessoais.js",
+        "automacao/resumo_periodo.js"
+      ],
+      "teste": "automacao/test_quadro_02d.cjs",
+      "wrapper": "automacao/test_quadro_02d.py",
+      "massa": "automacao/quadro_02d_base.json",
+      "regra": "20 snapshots de igualdade, atualização, vazio, ausências, filtros parciais, reserva sem meta e duplicidade. Dados fictícios padrão: reserva23,33%, pendências2900 e sobra prevista1500; aportes deduzidos do fluxo, sem somar hipóteses.",
+      "limite": "Conferência visual e impressão física pendentes; Chrome headless bloqueado por IPC e acesso local pelo navegador controlado recusado por política. Não atestar validação visual realizada."
+    },
+    "edicao_data_03a": {
+      "etapa": "03-A",
+      "referencia": "Anexo G fornecido pelo usuário na conversa; texto principal do plano.",
+      "fontes": [
+        "automacao/edicao_data_pagamento.js",
+        "automacao/aplicar_edicao_data.py",
+        "automacao/analise_financeira.js"
+      ],
+      "teste": "automacao/test_edicao_data.cjs",
+      "wrapper": "automacao/test_edicao_data.py",
+      "regra": "Rascunho na célula Dt Pg original, inclusive vazia; gravação explícita, updater canônico, namespace existente, histórico antes/depois, sincronização após confirmação local. Conflitos, duplicidade e parcial/ambíguo não são sobrescritos; preservar editor completo.",
+      "limite": "03-B permanece para matriz ampliada e conferência visual. Não foi alterado o salvamento de outros campos ou criada outra base. Sem teste em sessão financeira real."
     }
   }
 }

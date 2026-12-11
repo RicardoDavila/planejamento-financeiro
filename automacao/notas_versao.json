@@ -1,5 +1,7 @@
 {
   "pessoal": [
+    "Acrescenta edição rápida da data de pagamento na lista original, com calendário, Hoje, Salvar e Cancelar.",
+    "Preserva campos e editor completo, registra data/status antes e depois e mantém o fluxo existente de sincronização; conflitos e casos parciais são bloqueados.",
     "Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.",
     "Mantém a proteção contra troca de conta e mostra uma mensagem quando a sessão da consulta não puder ser confirmada.",
     "Acrescenta consulta por indicador, lista completa do escopo, Banco completo e controles de expansão no Quadro Completo.",
@@ -8,6 +10,8 @@
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
+    "Acrescenta edição rápida da data de pagamento na lista original, com calendário, Hoje, Salvar e Cancelar.",
+    "Preserva campos e editor completo, registra data/status antes e depois e mantém o fluxo existente de sincronização; conflitos e casos parciais são bloqueados.",
     "Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.",
     "Mantém a proteção contra troca de conta e mostra uma mensagem quando a sessão da consulta não puder ser confirmada.",
     "Acrescenta consulta por indicador, lista completa do escopo, Banco completo e controles de expansão no Quadro Completo.",
