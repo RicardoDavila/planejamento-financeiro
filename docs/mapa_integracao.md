@@ -1,6 +1,6 @@
 # Mapa de integração — Etapas 01-A, 01-B e proposta 01-C
 
-Estado atual: 03-A ajustada para digitação manual direta em Dt Pg, sem botão Editar data. V5.1.64 gerada, sem publicação. Próxima: 03-B. Conferência visual da 02-D e campos da reserva adiados continuam pendentes.
+Estado atual: V5.1.64 aprovada. Documento 01/etapa 15 priorizado: retirada de textos implementada na V5.1.65; conferência visual/publicada pendente. 03-B e demais itens permanecem para depois.
 
 ## Registro histórico da 01-A
 
@@ -1122,3 +1122,18 @@ O usuário esclareceu que desejava lançar manualmente a data na coluna, sem cli
 - Testes de eventos atualizados verificam input sempre visível, ausência do botão, preservação da identidade do input no foco, digitação/calendário/Hoje sem gravar, Enter explícito, vazio/incompleto, Cancelar/Esc e impressão do valor salvo. Mantidos os testes de regras financeiras, namespace, metadados, conflito e dez falhas simuladas de armazenamento com recuperação.
 - 212 testes completos aprovados com hashes de execução congelados/reconferidos. Verificador aprovado e geração oficial V5.1.64 em pasta vazia concluída. Os três aplicativos gerados foram conferidos para o campo direto e módulo correto, com armazenamento isolado nos canais correspondentes. Regiões protegidas e composição estável preservadas.
 - Sem publicação, acesso à conta real, gravação de dados pessoais ou migração. A interface foi testada em DOM/eventos simulados; não se declara inspeção visual em navegador. Conferência visual da 02-D e matriz ampliada da 03-B continuam pendentes. Campos da reserva adiados permanecem pendentes.
+
+## Documento 01 / etapa 15 — retirada de textos
+
+# Retirada de textos — V5.1.65
+1. Base: V5.1.64 aprovada; pedido do Documento 01/etapa 15 priorizado.
+2. Causa: contractNotice compartilhada acrescentava o bloco repetido em cada renderização.
+3. Antes: critérios, busca, média/cobertura, reserva/meta e origem legada expostos abaixo dos filtros e alertas.
+4. Depois: metodologia fechada nas duas telas; busca nos filtros; reserva/meta em seus cards; alertas preservados.
+5. Dados, cálculos, filtros, fontes de reserva, armazenamento e service workers preservados; nenhum dado pessoal alterado.
+6. 213 verificações aprovadas: 212 na suíte e o único teste restante no reteste, após atualizar expectativa do texto retirado; verificador e geração aprovados.
+7. Dez recortes comparados à V5.1.64: modelos e quadros iguais (20 comparações); oito filtros de apresentação aprovados.
+8. Evidências separadas: comparacao_calculos.json, antes_bloco.html, depois_bloco.html e logs.
+9. Sem publicação; versão em uso não confirmada. Conferência visual no aplicativo, PC/celular, claro/escuro e impressão/PDF pendentes.
+
+Detalhes: regiões protegidas e composição estável preservadas; metodologia existente delega ao componente compartilhado. Alertas de classificação incompleta, inferidos, transferências e conciliação mantidos. Sem avanço na 03-B, migração ou integração da reserva do PDF 02. Consulta pública da versão indisponível; conferir V5.1.65 publicada em dezembro/2026 nas duas posições das imagens, após filtros e reabertura. A implementação automatizada não equivale a validação visual.

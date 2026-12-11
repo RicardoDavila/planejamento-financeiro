@@ -120,7 +120,7 @@
       "function futureValue",
       "Contas a receber",
       "qualidade dos dados",
-      "Não informado é diferente de zero"
+      "window.PFAnalysisMath.methodology(f,info)"
     ],
     "pf-dashboard-inline-script": [
       "PFInlineDetails",
@@ -178,7 +178,10 @@
       "PFAnalysisMath",
       "function cashFlow",
       "function amortize",
-      "function validatePlan"
+      "function validatePlan",
+      "function methodology(f,info)",
+      "Metodologia e leitura dos dados",
+      "Não informado é diferente de zero"
     ],
     "pf-planning-store-script": [
       "PFPlanningStore",
@@ -763,6 +766,18 @@
       "regra": "Rascunho na célula Dt Pg original, inclusive vazia; gravação explícita, updater canônico, namespace existente, histórico antes/depois, sincronização após confirmação local. Conflitos, duplicidade e parcial/ambíguo não são sobrescritos; preservar editor completo.",
       "limite": "03-B permanece para matriz ampliada e conferência visual. Não foi alterado o salvamento de outros campos ou criada outra base. Sem teste em sessão financeira real.",
       "interface_atual": "V5.1.64: input date nativo sempre visível na própria célula, sem botão Editar data; foco preserva o input e abre somente Hoje/Salvar/Cancelar na linha. Digitação/calendário não gravam; Enter/Salvar explícitos. Incompleto não equivale a limpar."
+    },
+    "retirada_textos_15": {
+      "referencia": "Documento 01, etapa 15 aprovado pelo usuário; apresentação somente.",
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/dashboard_pessoal.js",
+        "automacao/analise_financeira.js",
+        "automacao/dashboard_revisao.js"
+      ],
+      "regra": "contractNotice mantém alertas e detalhes necessários; critérios de data/status/transferências somente na metodologia compartilhada e fechada. Busca explicada nos filtros. Reserva/meta somente em seus cards; fontes e cálculos preservados.",
+      "teste": "automacao/test_retirada_textos.cjs",
+      "wrapper": "automacao/test_retirada_textos.py"
     }
   }
 }
