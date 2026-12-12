@@ -524,3 +524,16 @@ Coordenação local dos gravadores — V5.1.78
 7. Oito capacidades locais da V5.1.77 foram confirmadas pela imagem enviada pelo usuário. Isso não comprova coordenação completa ou recuperação após reiniciar; os dois campos permanecem Pendente e correções reais permanecem Não.
 8. Próximo: integrar diário financeiro durável e retomada segura após interrupção. Esta barreira local não é transação atômica entre abas; clientes antigos, IndexedDB e gravadores externos/não participantes não são declarados cobertos universalmente.
 9. Sem SQL, biblioteca, migração, timer ou publicação pelo Codex. Consulta/prévia/comparação/modo fictício e demais recursos anteriores preservados. Itens adiados e Anexo A completo permanecem fora desta entrega.
+
+## V5.1.79 — correção individual com recuperação
+
+Correção individual com recuperação — V5.1.79
+1. Entrega funcional para editar descrição, rubrica, sub-item ou valor de um lançamento pela auditoria: prévia antes/depois, confirmação e Aplicar correção individual. IDs primários e demais campos/registros preservados. Exclusão e desfazer continuam fora deste escopo.
+2. Exige conta/perfil autorizado, sessão confirmada quando aplicável, mesma base/token e uma única janela financeira. Workers atualizados recusam outras janelas; novas navegações participantes aguardam o bloqueio. Gemini mantém a correção real desabilitada.
+3. Diário local de duas cópias SHA-256 guarda antes/depois das cinco chaves financeiras conhecidas. A cópia anterior é conferida em restauração isolada antes da escrita. Falta de espaço ou falha de validação recusa a correção.
+4. Progresso é persistido antes/depois de cada escrita. Após interrupção, o boot tenta recuperar antes de carregar o banco. Operação confirmada é preservada; incompleta é restaurada. Estado externo inesperado ou cópias inválidas bloqueiam sem sobrescrever. Isso não é teste de queda física de energia.
+5. Memória e base são atualizadas depois da confirmação durável. Sincronização só é agendada depois; sucesso local não confirma servidor. Offline/conflito seguem o fluxo existente, sem envio forçado, SQL ou migração.
+6. Baixar backup da última correção exporta apenas o diário financeiro da mesma conta. Próxima correção substitui o backup local anterior; baixe-o primeiro se quiser guardá-lo. O arquivo é cópia para conferência/recuperação assistida, sem importador novo nem desfazer automático.
+7. 248 testes completos aprovados com fontes congelados; verificador, geração em pasta vazia, ativos/CSS/ordem nos três canais, workers e ZIP conferidos. Motor cobre falhas de cada chave e novas instâncias a partir de todas as fronteiras persistidas; integração usa carregador/gravador/histórico originais.
+8. Storage, SW, autenticação, rede e reload são simulados nos ensaios. Não houve alteração de dados financeiros pessoais nem teste real no servidor/dispositivos. Janela única é condição de uso, não garantia para clientes antigos ou código externo não participante.
+9. Pacote cumulativo sobre V5.1.78, sem publicação pelo Codex. Recursos anteriores preservados. Conferir visualmente e usar somente correção legítima após instalar; não criar erro no banco para testar. Demais itens adiados permanecem registrados.

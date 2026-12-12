@@ -957,7 +957,7 @@
         "automacao/test_auditoria_protecao_ui.cjs"
       ],
       "regra": "Guarda nativa no protótipo de Storage, antes de aliases financeiros, com prefixos pessoal/distribuição/teste-gemini; presença de marcador pendente recusa set/remove/clear financeiros e envio não-GET à tabela financeira sem bloquear notas ou autenticação. Prelúdio do script original envolve o carregador antes da primeira execução, preservando os corpos/regiões financeiras. Falha de instalação restaura métodos; não habilita correções. Verificação explícita autenticada usa apenas chaves temporárias exclusivas e as remove, preserva colisão, testa aliases/remover/limpar, cópia íntegra após outra inválida e API de lock; não lê banco mestre, não envia rede e não afirma recuperação após restart ou coordenação completa. Resultado fecha/limpa ao perder conta/perfil ou cancelar. Gerador remove/reaplica o bootstrap após adaptar o cabeçalho histórico; exceção de acesso nativo na distribuição é exclusiva do bloco canônico, conferido byte a byte. Acesso direto fora dele continua bloqueando a geração. Guarda Gemini anterior mantém bloqueio remoto próprio.",
-      "limite": "Nenhum produtor de diário financeiro, editor de correção, exclusão ou desfazer habilitado. Storage/Web Locks/DOM simulados nos testes; verificação real no navegador pelo usuário ainda necessária. Marca pendente financeira não é criada nesta entrega. Coordenação de gravadores/rollback de memória e recuperação durável completa permanecem pendentes."
+      "limite": "Registro histórico V77/V78. Limitações de liberação total substituídas apenas pelo contrato auditoria_correcao_individual_79; demais limites históricos mantidos. Nenhum produtor de diário financeiro, editor de correção, exclusão ou desfazer habilitado. Storage/Web Locks/DOM simulados nos testes; verificação real no navegador pelo usuário ainda necessária. Marca pendente financeira não é criada nesta entrega. Coordenação de gravadores/rollback de memória e recuperação durável completa permanecem pendentes."
     },
     "coordenacao_local_78": {
       "fontes": [
@@ -967,7 +967,28 @@
       "teste": "automacao/test_auditoria_coordenacao.cjs",
       "wrapper": "automacao/test_auditoria_protecao.py",
       "regra": "Vincula memória e base física do mestre no prelúdio original antes de capturar gravadores nomeados. Preflight antes dos comandos conhecidos e verificação no limite nativo para aliases/callbacks. Leitura comum do mestre não atualiza a base do escritor. Base externa diferente, pendência ou mudança de dono recusa persistência e envio, bloqueia a janela e pede recarga. Restaura memória ao último mestre conhecido apenas se dono continua o mesmo; não sobrescreve memória de conta nova nem disco externo. Escritas próprias e rollback de quota do editor DtPg preservados. Métodos financeiros e regiões protegidas originais não reescritos; protótipo e prelúdio centralizam verificação.",
-      "limite": "Coordenação local cooperativa do mestre nos apps atualizados, não transação financeira durável completa. Testes Storage/HTTP simulados com funções originais nos três canais; não comprova clientes antigos, todas as abas/IndexedDB, retomada após falha ou servidor real. Correção individual, exclusão e desfazer continuam desabilitados até diário/recuperação completos."
+      "limite": "Registro histórico V77/V78. Limitações de liberação total substituídas apenas pelo contrato auditoria_correcao_individual_79; demais limites históricos mantidos. Coordenação local cooperativa do mestre nos apps atualizados, não transação financeira durável completa. Testes Storage/HTTP simulados com funções originais nos três canais; não comprova clientes antigos, todas as abas/IndexedDB, retomada após falha ou servidor real. Correção individual, exclusão e desfazer continuam desabilitados até diário/recuperação completos."
+    },
+    "auditoria_correcao_individual_79": {
+      "fontes": [
+        "automacao/auditoria_transacao.js",
+        "automacao/auditoria_worker_gate.js",
+        "automacao/aplicar_gate_auditoria.py",
+        "automacao/auditoria_banco_core.js",
+        "automacao/auditoria_banco.js",
+        "automacao/auditoria_protecao_boot.js",
+        "automacao/aplicar_protecao_auditoria.py",
+        "automacao/gerar.py"
+      ],
+      "teste": "automacao/test_auditoria_transacao.cjs",
+      "wrapper": "automacao/test_auditoria_protecao.py",
+      "outros_testes": [
+        "automacao/test_auditoria_correcao_integrada.cjs",
+        "automacao/test_auditoria_worker_gate.cjs",
+        "automacao/test_auditoria_correcao_ui.cjs"
+      ],
+      "regra": "Substitui o bloqueio total histórico da V76–78 SOMENTE para edição individual explícita de descricao/categoria/subItem/valor após prévia e confirmação. Mesma conta/perfil/sessão/base/token/epoch; preserva ID primário, demais campos/registros e regras de parcial/classificação individual. Gate exclusivo Web Locks com worker atualizado e Clients.matchAll includeUncontrolled recusa outras janelas; navegações participantes aguardam gate compartilhado. Diário de duas cópias SHA-256 com before/after de cinco chaves fechadas, validação de restauração isolada, marca pendente e progresso write-ahead. Nenhum await entre última conferência e confirmação durável. Recuperação no boot precede leitura financeira; estado externo inesperado preserva cópias e bloqueia. Memória/base e agendamento de sincronização apenas após commit confirmado; não afirma sucesso remoto. Backup explícito autenticado da última operação sem tokens. Exclusão/desfazer/Gemini real desabilitados. Corpos financeiros protegidos e protocolo anterior de sincronização preservados.",
+      "limite": "Suporte condicionado a janela única e todos os workers participantes atualizados. Storage/SW/autenticação/reload/HTTP simulados; integração com funções originais principal/distribuição e snapshots de cada fronteira persistida em novas instâncias. Não comprova queda física de energia, servidor ou dispositivos reais, clientes antigos ou código externo não participante. Backup da última operação substituído pela próxima; exportação manual antes de corrigir de novo. Sem SQL/migração."
     }
   }
 }

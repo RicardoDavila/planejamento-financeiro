@@ -43,6 +43,20 @@ function compare(local,remote){
  for(const id of new Set([...maps[0].keys(),...maps[1].keys()])){if(ambiguous.has(id))continue;const a=normalized[0].get(id),b=normalized[1].get(id);if(!a||!b){const kind=a?'Somente local':'Somente nuvem';if(a)onlyLocal++;else onlyCloud++;items.push({id,kind,field:'Registro',local:a?'Presente':'Ausente',cloud:b?'Presente':'Ausente'});continue;}const diff=comparisonFields.filter(k=>a[k]!==b[k]);if(!diff.length)same++;else{changed++;for(const k of diff)items.push({id,kind:'Campos diferentes',field:k,local:a[k],cloud:b[k]});}}
  return {summary:{local:local.length,cloud:remote.length,same,changed,onlyLocal,onlyCloud,uncomparable:invalid.length},items,invalid,fields:comparisonFields};
 }
+function buildCorrection(rows,request,derive,normalizeText){
+ if(!Array.isArray(rows)||request?.kind!=='edit')throw Error('Somente correção individual de campos é permitida.');
+ const id=text(request.id).trim(),matches=rows.filter(t=>idKey(t)===id);if(!id||matches.length!==1)throw Error('ID ausente ou repetido.');
+ const before=matches[0],patch=request.patch,allowed=['descricao','categoria','subItem','valor'];
+ if(!patch||typeof patch!=='object'||Array.isArray(patch)||!Object.keys(patch).length||Object.keys(patch).some(k=>!allowed.includes(k)))throw Error('Campos não permitidos.');
+ C.validateIndividual(before.classificacaoIndividual);
+ const after=JSON.parse(JSON.stringify(before));for(const field of Object.keys(patch)){
+  if(field==='valor'){const v=patch[field];if(typeof v!=='number'||!C.hasKnownAmount({valor:v})||Math.abs(v*100-Math.round(v*100))>0.000001)throw Error('Informe um valor válido com até dois decimais.');if(window.PFQuickDate?.partial?.({...before,status:text(before.status)}))throw Error('Liquidação parcial: use o editor completo para revisar o valor.');after.valor=v;}
+  else{if(typeof patch[field]!=='string')throw Error('Texto inválido.');let v=patch[field].trim();if(normalizeText)v=normalizeText(v);if(typeof v!=='string')throw Error('Normalização de texto indisponível.');after[field]=v||(field==='descricao'?'Sem descrição':field==='categoria'?'GERAL':'Geral');}
+ }
+ const context=['categoria','subItem'].some(k=>after[k]!==before[k]);if(context&&before.classificacaoIndividual!==undefined&&!['preserve','clear'].includes(request.exceptionPolicy))throw Error('Escolha manter ou retirar a classificação individual.');if(context&&request.exceptionPolicy==='clear')delete after.classificacaoIndividual;
+ for(const [field,prefix,idField]of [['descricao','DSC','idDescricao'],['categoria','RUB','idRubrica'],['subItem','SUB','idSubItem']])if(field in patch&&derive){const v=derive(prefix,after[field]);if(typeof v!=='string'||!v)throw Error('Identificador relacional indisponível.');after[idField]=v;}
+ const next=rows.map(t=>t===before?after:t);return {id,before,after,rows:next,changed:JSON.stringify(before)!==JSON.stringify(after)};
+}
 function create(io){let snapshot=null,cloudSnapshot=null,epoch=0,running=false;
  const deny=message=>{const error=Error(message);error.code='PF_AUDIT_ACCESS';throw error;};
  const check=who=>{if(typeof who!=='string'||!who||!io.allowed()||io.owner()!==who)deny('A conta mudou ou foi bloqueada. Abra a auditoria novamente.');};
@@ -68,14 +82,16 @@ function create(io){let snapshot=null,cloudSnapshot=null,epoch=0,running=false;
    if(context&&before.classificacaoIndividual!==undefined&&!['preserve','clear'].includes(request.exceptionPolicy))throw Error('Escolha manter ou retirar a classificação individual nesta simulação.');
    Object.assign(after,patch);if(context&&request.exceptionPolicy==='clear')delete after.classificacaoIndividual;
   }else if(Object.keys(patch).length)throw Error('Campos incompatíveis com a operação.');
+  if(request.kind==='edit'){const plan=buildCorrection(rows,request,io.derive,io.normalizeText);Object.assign(after,plan.after);if(!('classificacaoIndividual'in plan.after))delete after.classificacaoIndividual;}
   const fields=t=>({id:idKey(t),descricao:text(t.descricao),categoria:text(t.categoria),subItem:text(t.subItem),valor:known(t)?C.amount(t)/100:null,classificacaoIndividual:t.classificacaoIndividual===undefined?'Ausente':'Presente'});
   await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Análise cancelada.');fresh(s.owner,s);
   return {simulation:true,canApply:false,reference:s.reference,count:1,kind:request.kind,before:fields(before),after:request.kind==='delete'?null:fields(after)};
  }
+ async function correct(input,isCurrent){const request=JSON.parse(JSON.stringify(input)),s=snapshot;if(!s)throw Error('Execute a análise e confira a prévia antes de corrigir.');await preview(request);if(snapshot!==s||typeof isCurrent!=='function'||isCurrent()!==true)throw Error('Prévia alterada ou cancelada.');if(typeof io.commit!=='function')throw Error('Correção real indisponível.');const result=await io.commit({request,owner:s.owner,raw:s.raw,token:s.token,isCurrent:()=>snapshot===s&&s.epoch===epoch&&isCurrent()===true});if(result?.confirmed){epoch++;snapshot=null;cloudSnapshot=null;}return result;}
  async function compareCloud(){if(running)throw Error('Aguarde a operação em andamento.');const s=snapshot;if(!s)throw Error('Analise o banco local antes de comparar.');running=true;cloudSnapshot=null;try{await view();if(typeof io.readCloud!=='function')throw Error('Consulta da nuvem indisponível.');const remote=await io.readCloud(s.owner);await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Comparação cancelada.');fresh(s.owner,s);if(remote===null)return {available:false,message:'Não há cópia cadastrada na nuvem. Isso não foi tratado como banco vazio.'};if(!remote||!remote.payload||!Array.isArray(remote.payload.transacoes)||typeof remote.updated_at!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(remote.updated_at)||!C.valid(remote.updated_at.slice(0,10))||!Number.isFinite(Date.parse(remote.updated_at)))throw Error('Cópia da nuvem inválida; comparação indisponível.');const rows=remote.payload.transacoes;if(rows.some(t=>t?.user_id&&text(t.user_id)!==s.owner))throw Error('A cópia contém registros de outra conta.');const result=compare(JSON.parse(s.raw),rows),remoteReference=await io.hash(JSON.stringify(result));if(typeof remoteReference!=='string'||!/^[a-f0-9]{64}$/i.test(remoteReference))throw Error('Referência da comparação inválida.');await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Comparação cancelada.');fresh(s.owner,s);cloudSnapshot={available:true,createdAt:io.now(),remoteUpdatedAt:remote.updated_at,localReference:s.reference,remoteReference,...result};return JSON.parse(JSON.stringify(cloudSnapshot));}finally{running=false;}}
  async function cloudView(){if(!cloudSnapshot)throw Error('Execute uma comparação antes de exportar.');const c=cloudSnapshot;await view();if(c!==cloudSnapshot)throw Error('Comparação cancelada.');return JSON.parse(JSON.stringify(c));}
- return {analyze:run,view,preview,compareCloud,cloudView,clear(){epoch++;snapshot=null;cloudSnapshot=null;}};
+ return {analyze:run,view,preview,correct,compareCloud,cloudView,clear(){epoch++;snapshot=null;cloudSnapshot=null;}};
 }
 function table(report){const header=['Gravidade','Regra','Linha na análise','ID','Descrição','Tipo','Rubrica','Sub-Item','Valor','Valor original','Vencimento','Data de pagamento','Status','Motivo','Sugestão'];return [header,...report.issues.map(x=>[({error:'Erro',attention:'Atenção',suggestion:'Sugestão'})[x.severity],rules[x.rule],x.line,x.id,x.description,x.type,x.rubric,x.subItem,x.value===null?'Não informado':x.value,x.originalValue,x.due,x.paid,x.status,x.reason,x.suggestion])];}
-window.PFReadAudit={analyze,select,create,compare,table,rules,text};
+window.PFReadAudit={analyze,select,create,compare,buildCorrection,table,rules,text};
 })();

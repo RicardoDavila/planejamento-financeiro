@@ -9,6 +9,14 @@ class AuditoriaProtecaoTests(unittest.TestCase):
  def test_adaptador_nativo_simulado(self):self.run_node('test_auditoria_protecao.cjs')
  def test_interface_sem_leitura_financeira(self):self.run_node('test_auditoria_protecao_ui.cjs')
  def test_coordenacao_e_rollback_com_gravadores_reais(self):self.run_node('test_auditoria_coordenacao.cjs')
+ def test_motor_de_correcao_e_recuperacao(self):self.run_node('test_auditoria_transacao.cjs')
+ def test_correcao_integrada(self):self.run_node('test_auditoria_correcao_integrada.cjs')
+ def test_gate_de_navegacao_e_janelas(self):
+  from aplicar_gate_auditoria import aplicar_gate_auditoria
+  source=(ROOT/'service-worker.js').read_text(encoding='utf-8')
+  after=aplicar_gate_auditoria(source);self.assertEqual(aplicar_gate_auditoria(after),after)
+  self.run_node('test_auditoria_worker_gate.cjs')
+ def test_interface_de_correcao_e_backup(self):self.run_node('test_auditoria_correcao_ui.cjs')
  def test_pre_carga_canonica_e_ordenada(self):
   source=(ROOT/'automacao/auditoria_protecao_boot.js').read_text(encoding='utf-8-sig')
   for name in ['index.html','distribuicao/app.html','teste-gemini/app.html']:
@@ -18,7 +26,8 @@ class AuditoriaProtecaoTests(unittest.TestCase):
    for tag,code in re.findall(r'(<script\b[^>]*>)([\s\S]*?)</script>',html[:position]):
     if 'src=' in tag:self.assertTrue('./isolamento.js' in tag or './teste-guard.js' in tag,tag)
     else:
-     if 'pf-chart-percent-script' not in tag:self.assertEqual(code.strip(),'window.PF_IA_CONFIG={teste:true,demo:!!window.parent.PF_IA_DEMO};')
+     if 'pf-audit-transaction-engine' in tag:self.assertEqual(code,(ROOT/'automacao/auditoria_transacao.js').read_text(encoding='utf-8-sig'))
+     elif 'pf-chart-percent-script' not in tag:self.assertEqual(code.strip(),'window.PF_IA_CONFIG={teste:true,demo:!!window.parent.PF_IA_DEMO};')
      self.assertNotRegex(code,r'Storage|setItem|removeItem|fetch\(')
    self.assertEqual(html.count('/* pf-audit-preload-guard */'),1)
    self.assertLess(html.index('/* pf-audit-preload-guard */'),html.index('const CHAVE_PROTECAO_ACESSO'))

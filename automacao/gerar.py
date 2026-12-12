@@ -1,3 +1,4 @@
+from aplicar_gate_auditoria import aplicar_gate_auditoria
 from aplicar_protecao_auditoria import aplicar_protecao_auditoria
 from aplicar_manuais_html import aplicar_manuais_html, retirar_manuais_html
 from aplicar_dashboard import aplicar_dashboard, aplicar_botoes, aplicar_segunda_tela_boot
@@ -55,11 +56,13 @@ def generate(source, config, version):
     source=retirar_manuais_html(source)
     source = normalize(aplicar_dashboard(aplicar_notas_pessoais(aplicar_dimensoes(aplicar_modo_claro(aplicar_moedas(aplicar_idiomas(source)))))))
     # Reaplicada após os patches, como os demais ativos do cabeçalho.
-    source=re.sub(r'\n?<script id="pf-audit-protection-boot">[\s\S]*?</script>\n?','',source)
+    source=re.sub(r'\n?<script id="pf-audit-transaction-engine">[\s\S]*?</script>\n?','',source)
+    source=re.sub(r'\n?<script id="pf-audit-protection-boot">[\s\S]*?</script>\n*','\n',source)
     # A adaptação de acesso confere o head histórico byte a byte. A transição
     # visual é reaplicada após os patches, sem alterar ou dispensar essas guardas.
     for tag,ident in [('script','pf-second-screen-boot-script'),('style','pf-second-screen-boot-style'),('script','pf-chart-percent-script'),('style','pf-chart-percent-style')]:
         source=re.sub(r'<'+tag+r' id="'+ident+r'">[\s\S]*?</'+tag+'>\n?','',source)
+    source=re.sub(r'(<meta\b[^>]*charset[^>]*>)\n*',r'\1\n',source,count=1,flags=re.I)
     if not re.search(r'const dadosPadraoCompletos\s*=\s*\[\s*\]\s*;', source):
         raise ValueError('Publicação bloqueada: a base embutida precisa estar vazia. Não publique lançamentos pessoais no HTML.')
     for region in config['protectedRegions']:
@@ -79,7 +82,7 @@ def generate(source, config, version):
     source = corrigir_rodape(source)
     source = source.replace('__PF_VERSION__', version)
     source=aplicar_protecao_auditoria(source)
-    # Exceção limitada ao bootstrap canônico: não expõe leitura financeira e só grava chaves temporárias.
+    # Exceção limitada ao bootstrap canônico: IO nativo privado do diário, limitado ao escopo financeiro validado.
     boot=re.search(r'<script id="pf-audit-protection-boot">([\s\S]*?)</script>',source)
     expected_boot=read(ROOT/'automacao/auditoria_protecao_boot.js')
     if not boot or boot[1]!=expected_boot:raise ValueError('Proteção inicial canônica ausente ou alterada.')
@@ -131,7 +134,7 @@ def build(output, version):
         for worker_name in ['service-worker.js','sw.js']:
             worker_path=staging/worker_name
             if worker_path.exists():
-                worker_path.write_text(re.sub(r'planejamento-financeiro-v[0-9-]+', 'planejamento-financeiro-'+version.lower().replace('.','-'),read(worker_path)),encoding='utf-8')
+                worker_path.write_text(aplicar_gate_auditoria(re.sub(r'planejamento-financeiro-v[0-9-]+', 'planejamento-financeiro-'+version.lower().replace('.','-'),read(worker_path))),encoding='utf-8')
         if (ROOT/'CNAME').exists(): shutil.copy2(ROOT/'CNAME',staging/'CNAME')
         (staging/'.nojekyll').write_text('')
         dist=staging/'distribuicao';dist.mkdir()
@@ -141,7 +144,7 @@ def build(output, version):
         index=re.sub(r'Versão de distribuição V[0-9.]+', 'Versão de distribuição '+version, aplicar_idiomas(read(dist/'index.html'),container=True))
         (dist/'index.html').write_text(index,encoding='utf-8')
         worker=re.sub(r"const CACHE='pf-distribuicao-v[^']+';", "const CACHE='pf-distribuicao-"+version.lower().replace('.','-')+"';", read(dist/'service-worker.js'))
-        (dist/'service-worker.js').write_text(worker,encoding='utf-8')
+        (dist/'service-worker.js').write_text(aplicar_gate_auditoria(worker),encoding='utf-8')
         (dist/'version.json').write_text(json.dumps({'version':version,'name':version,'channel':'distribuicao','notes':notes['distribuicao']},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         check_scripts(app,dist)
         check_scripts(pessoal,dist)

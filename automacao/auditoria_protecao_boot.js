@@ -1,11 +1,11 @@
-/* Primeira proteção: nenhum produtor de correção financeira é habilitado aqui. */
+/* Proteção nativa e IO privado da correção individual com recuperação durável. */
 (()=>{'use strict';if(window.PFAuditProtection)return;
 const markerPrefix='pf_audit_pending_v1:',finance=/^(?:planejamento_financeiro_|pf_alteracao_|pf_catalogo_referencias_v3$|pf_rubricas_ocultas$|pf_subitens_ocultos$|rubricas_extras$|subitens_extras$)/;
 let backend,proto,rawGet,rawSet,rawRemove,rawKey,ready=false,failure='',testPrefix=null,testScope=null;
 let binding=null;
 const currentScope=()=>typeof window.pfdAssert==='function'?(location.pathname.includes('/teste-gemini/')?'pfd:gemini-teste:v1:':'pfd:v1:')+window.pfdAssert()+':local:':'pessoal';
 const currentOwner=()=>{try{return window.PFPersonalAnalysis?.authenticatedOwner?.()||null}catch{return null}};
-function notice(){if(!window.document?.body||typeof document.getElementById!=='function'||typeof document.createElement!=='function')return;let n=document.getElementById('pf-audit-stale-window');if(n)return;n=document.createElement('section');n.id='pf-audit-stale-window';n.setAttribute('role','alert');n.style.cssText='position:fixed;inset:12px 12px auto;z-index:2147483647;padding:16px;background:#fff;color:#172b40;border:3px solid #9b2c2c;border-radius:8px';const p=document.createElement('p');p.textContent='Esta janela foi bloqueada porque o banco mudou ou existe recuperação pendente. Nenhuma gravação nova desta janela será aceita. Recarregue para conferir a versão atual.';const b=document.createElement('button');b.type='button';b.textContent='Recarregar aplicativo';b.onclick=()=>location.reload();n.append(p,b);document.body.append(n);}
+function notice(message){if(!window.document?.body||typeof document.getElementById!=='function'||typeof document.createElement!=='function')return;let n=document.getElementById('pf-audit-stale-window');if(n){if(message){const p=n.querySelector('p');if(p)p.textContent=message;}return;}n=document.createElement('section');n.id='pf-audit-stale-window';n.setAttribute('role','alert');n.style.cssText='position:fixed;inset:12px 12px auto;z-index:2147483647;padding:16px;background:#fff;color:#172b40;border:3px solid #9b2c2c;border-radius:8px';const p=document.createElement('p');p.textContent=message||'Esta janela foi bloqueada porque o banco mudou ou existe recuperação pendente. Nenhuma gravação nova desta janela será aceita. Recarregue para conferir a versão atual.';const b=document.createElement('button');b.type='button';b.textContent='Recarregar aplicativo';b.onclick=()=>location.reload();n.append(p,b);document.body.append(n);}
 function refuse(s,message){if(binding?.scope===s){binding.blocked=true;const who=currentOwner();if(!binding.loading&&binding.owner&&binding.owner===who&&binding.savedMemory){try{binding.set(JSON.parse(binding.savedMemory));}catch{binding.memoryRestoreFailed=true;}}notice();}throw Error(message);}
 function remember(){if(!binding||!ready)return;binding.raw=rawGet.call(backend,binding.master);try{const rows=JSON.parse(binding.raw);binding.savedMemory=Array.isArray(rows)?JSON.stringify(rows):null;}catch{binding.savedMemory=null;}}
 const scope=k=>{k=String(k);if(testPrefix&&k.startsWith(testPrefix))return testScope;const m=k.match(/^(pfd:(?:gemini-teste:)?v1:[^:]+:local:)(.*)$/);return finance.test(m?m[2]:k)?m?m[1]:'pessoal':null;};
@@ -25,12 +25,25 @@ try{
 }catch(e){restore.reverse().forEach(f=>f());failure='Proteção nativa indisponível. Correções reais permanecem bloqueadas.';}
 let testing=false;
 const clone=v=>JSON.parse(JSON.stringify(v));
+let recoveryStarted=false;
+const transaction=ready&&window.PFAuditTransactionFactory?.create({
+ ready:()=>ready,scope:currentScope,owner:currentOwner,allowed:()=>{try{return typeof protecaoAutenticada!=='undefined'&&protecaoAutenticada===true&&!document.body.classList.contains('auth-pendente')}catch{return false}},
+ isAdmin:()=>typeof window.ehAdministrador==='function'?window.ehAdministrador():false,
+ checkSession:async owner=>{if(owner==='local')return;const client=window.pfdClient||(typeof supabaseCliente!=='undefined'?supabaseCliente:null);let result;try{result=await client?.auth?.getSession()}catch{throw Error('Não foi possível confirmar a sessão.');}if(result?.error||result?.data?.session?.user?.id!==owner)throw Error('Entre na mesma conta antes de corrigir.');},
+ read:k=>rawGet.call(backend,k),write:(k,v)=>rawSet.call(backend,k,v),remove:k=>rawRemove.call(backend,k),assertBase:()=>{if(!binding||binding.loading)throw Error('Banco ainda não carregado.');check(binding.master);},
+ build:(rows,request)=>{if(!window.PFReadAudit?.buildCorrection||typeof gerarIdTexto!=='function')throw Error('Modelo de correção indisponível.');return window.PFReadAudit.buildCorrection(rows,request,gerarIdTexto,typeof corrigirOrtografiaLancamento==='function'?corrigirOrtografiaLancamento:undefined);},
+ setMemory:(rows,owner)=>{if(!binding||currentOwner()!==owner)throw Error('Conta alterada antes de atualizar a apresentação.');binding.set(clone(rows));},acceptBase:()=>{if(binding){binding.blocked=false;remember();}},block:()=>{if(binding)binding.blocked=true;notice('Recuperação pendente. Feche outras janelas deste aplicativo e recarregue. Não force gravações; as cópias foram preservadas.');},
+ effects:()=>{for(const name of ['popularSelectsDinamicos','renderTable','atualizarPainelGerencial','atualizarInfoBanco'])try{window[name]?.()}catch{};if(typeof window.agendarSincronizacaoNuvem==='function')window.agendarSincronizacaoNuvem();}
+});
+function startRecovery(){if(recoveryStarted)return;recoveryStarted=true;const run=()=>{notice('Existe uma correção interrompida. A recuperação local está sendo verificada; não altere os dados.');transaction?.recoverBoot().then(()=>location.reload()).catch(()=>notice('Recuperação pendente. Feche as outras janelas do aplicativo e recarregue. Se continuar bloqueado, preserve os dados e solicite conferência das cópias.'));};if(window.document?.body)run();else window.document?.addEventListener('DOMContentLoaded',run,{once:true});}
 const api={
  bindMemory(get,set){if(binding)return;const s=currentScope();binding={scope:s,master:(s==='pessoal'?'':s)+'planejamento_financeiro_banco_mestre_v1',get,set,raw:null,savedMemory:null,loading:true,blocked:false,owner:null};},
- beforeLoad(){if(!ready){if(backend&&rawGet&&rawKey&&anyPending())throw Error('Proteção indisponível com recuperação pendente. Carregamento bloqueado.');return;}const s=currentScope();if(pending(s))throw Error('Recuperação de auditoria pendente. Carregamento bloqueado antes de ler o banco.');if(binding){if(binding.blocked)refuse(s,'Esta janela permanece bloqueada. Recarregue o aplicativo.');if(!binding.loading)check(binding.master);binding.loading=true;remember();}},
+ beforeLoad(){if(!ready){if(backend&&rawGet&&rawKey&&anyPending())throw Error('Proteção indisponível com recuperação pendente. Carregamento bloqueado.');return;}const s=currentScope();if(pending(s)){if(transaction)startRecovery();throw Error('Recuperação de auditoria pendente. Carregamento bloqueado antes de ler o banco.');}if(binding){if(binding.blocked)refuse(s,'Esta janela permanece bloqueada. Recarregue o aplicativo.');if(!binding.loading)check(binding.master);binding.loading=true;remember();}},
  afterLoad(){if(binding){remember();binding.loading=false;binding.owner=currentOwner();}},
  runEntry(action,self,args){if(ready&&binding)check(binding.master);return action.apply(self,args);},
- status(){return {nativeGuardInstalled:ready,realCorrectionsEnabled:false,message:failure||'Proteção inicial instalada; coordenação completa e recuperação real ainda não comprovadas.'};},
+ commitCorrection(input){if(!transaction)throw Error('Mecanismo de correção indisponível.');return transaction.commit(input);},
+ backupCorrection(){if(!transaction)throw Error('Backup de correção indisponível.');return transaction.backup();},
+ status(){return {nativeGuardInstalled:ready,realCorrectionsEnabled:false,correctionImplementationAvailable:!!transaction,message:failure||'Proteção instalada. A disponibilidade da correção individual será verificada antes de cada gravação.'};},
  async verify(){
   if(testing)throw Error('Aguarde a verificação em andamento.');
   const result={nativeGuardInstalled:ready,temporaryStorage:false,capturedAliasBlocked:false,removeBlocked:false,clearBlocked:false,twoCopiesReadBack:false,lockApi:false,allWritersCoordinated:false,recoveryAfterBrowserRestart:false,realCorrectionsEnabled:false,cleanup:false};
@@ -59,7 +72,7 @@ const api={
    let clean=true;if(mayCleanup)for(const k of [...owned].reverse())try{rawRemove.call(backend,k)}catch{clean=false;}
    result.cleanup=mayCleanup&&clean&&[...owned].every(k=>rawGet.call(backend,k)===null);testPrefix=testScope=null;testing=false;
   }
-  return clone({...result,message:'Teste com chaves temporárias; não modifica lançamentos. Não comprova coordenação de todos os gravadores nem recuperação após reiniciar o navegador.'});
+  const cap=transaction?await transaction.capability():{available:false,message:'Mecanismo de correção indisponível.'};result.singleWindowGate=cap.available;result.recoveryImplemented=!!transaction;result.realCorrectionsEnabled=cap.available;return clone({...result,message:'Testes locais com chaves temporárias concluídos. '+cap.message});
  }
 };
 window.PFAuditProtection=Object.freeze(api);

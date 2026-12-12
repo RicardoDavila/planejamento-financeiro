@@ -1,46 +1,12 @@
 {
   "pessoal": [
-    "Acrescenta Auditoria do banco em Segurança, somente leitura, com quatro verificações, resumo, filtros e exportação de ocorrências, sem corrigir registros.",
-    "Acrescenta busca, filtros de pendências e contadores à consulta dos padrões de classificação, preservando o cadastro pelo lançamento e as exceções individuais.",
-    "Permite classificar somente um lançamento no Novo, Editar e Rápido, com retorno ao padrão e recorrências que reutilizam o padrão compartilhado.",
-    "Acrescenta Sincronizar classificações entre PC e celular, com cópias de segurança e proteção contra alterações simultâneas; preserva a reserva e os lançamentos.",
-    "Permite definir e salvar a classificação no Novo Lançamento, Editar e Rápido; o quadro de configurações passa a refletir os padrões, preservando os cadastros existentes.",
-    "Acrescenta Sincronizar reserva para PC e celular, com confirmação da nuvem, proteção contra alterações simultâneas e cópias de segurança, sem alterar os lançamentos.",
-    "Permite confirmar a ficha principal como fonte oficial da mesma reserva, preservando o valor antigo sem somar saldos; alterações na origem antiga pedem nova conferência.",
-    "Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.",
-    "Exibe Natureza e Essencialidade cadastradas nos formulários Novo, Editar e Lançamento rápido, com consulta ao padrão compartilhado do escopo selecionado.",
-    "Reúne os critérios em Metodologia e leitura dos dados, fechada por padrão, e retira o bloco técnico repetido das páginas financeiras, preservando alertas e cálculos.",
-    "Deixa o campo Dt Pg diretamente disponível para digitação manual e calendário, sem clicar em Editar data.",
-    "Enter ou Salvar confirma a data na própria linha; Cancelar ou Esc descarta o rascunho, preservando as validações e o histórico existentes.",
-    "Acrescenta edição rápida da data de pagamento na lista original, com calendário, Hoje, Salvar e Cancelar.",
-    "Preserva campos e editor completo, registra data/status antes e depois e mantém o fluxo existente de sincronização; conflitos e casos parciais são bloqueados.",
-    "Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.",
-    "Mantém a proteção contra troca de conta e mostra uma mensagem quando a sessão da consulta não puder ser confirmada.",
-    "Acrescenta consulta por indicador, lista completa do escopo, Banco completo e controles de expansão no Quadro Completo.",
-    "Inclui impressão/PDF do quadro e acesso pela Análise Financeira no celular, sem alterar lançamentos nem filtros globais.",
-    "Integra os nove grupos do Quadro Completo, incluindo custo financeiro, reserva, perspectiva, resumo, fluxo de caixa e próximos passos.",
-    "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
+    "Correção individual pela auditoria: gere a prévia, confira antes/depois e confirme Aplicar correção individual.",
+    "Backup local validado, histórico e recuperação automática de operação interrompida; baixar a última cópia pela auditoria.",
+    "Exige aplicativo atualizado e somente uma janela financeira aberta. Exclusão e desfazer permanecem indisponíveis. Sincronização segue o fluxo existente."
   ],
   "distribuicao": [
-    "Acrescenta Auditoria do banco em Segurança, somente leitura, com quatro verificações, resumo, filtros e exportação de ocorrências, sem corrigir registros.",
-    "Acrescenta busca, filtros de pendências e contadores à consulta dos padrões de classificação, preservando o cadastro pelo lançamento e as exceções individuais.",
-    "Permite classificar somente um lançamento no Novo, Editar e Rápido, com retorno ao padrão e recorrências que reutilizam o padrão compartilhado.",
-    "Acrescenta Sincronizar classificações entre PC e celular, com cópias de segurança e proteção contra alterações simultâneas; preserva a reserva e os lançamentos.",
-    "Permite definir e salvar a classificação no Novo Lançamento, Editar e Rápido; o quadro de configurações passa a refletir os padrões, preservando os cadastros existentes.",
-    "Acrescenta Sincronizar reserva para PC e celular, com confirmação da nuvem, proteção contra alterações simultâneas e cópias de segurança, sem alterar os lançamentos.",
-    "Permite confirmar a ficha principal como fonte oficial da mesma reserva, preservando o valor antigo sem somar saldos; alterações na origem antiga pedem nova conferência.",
-    "Simplifica a Reserva de Emergência Principal: nomes sem IDs visíveis, seleção automática de uma única ficha e escolha preservada entre várias reservas.",
-    "Exibe Natureza e Essencialidade cadastradas nos formulários Novo, Editar e Lançamento rápido, com consulta ao padrão compartilhado do escopo selecionado.",
-    "Reúne os critérios em Metodologia e leitura dos dados, fechada por padrão, e retira o bloco técnico repetido das páginas financeiras, preservando alertas e cálculos.",
-    "Deixa o campo Dt Pg diretamente disponível para digitação manual e calendário, sem clicar em Editar data.",
-    "Enter ou Salvar confirma a data na própria linha; Cancelar ou Esc descarta o rascunho, preservando as validações e o histórico existentes.",
-    "Acrescenta edição rápida da data de pagamento na lista original, com calendário, Hoje, Salvar e Cancelar.",
-    "Preserva campos e editor completo, registra data/status antes e depois e mantém o fluxo existente de sincronização; conflitos e casos parciais são bloqueados.",
-    "Corrige o quadro vazio ao usar os controles com conta conectada à nuvem, unificando a identificação da consulta e do relatório.",
-    "Mantém a proteção contra troca de conta e mostra uma mensagem quando a sessão da consulta não puder ser confirmada.",
-    "Acrescenta consulta por indicador, lista completa do escopo, Banco completo e controles de expansão no Quadro Completo.",
-    "Inclui impressão/PDF do quadro e acesso pela Análise Financeira no celular, sem alterar lançamentos nem filtros globais.",
-    "Integra os nove grupos do Quadro Completo, incluindo custo financeiro, reserva, perspectiva, resumo, fluxo de caixa e próximos passos.",
-    "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
+    "Correção individual pela auditoria: gere a prévia, confira antes/depois e confirme Aplicar correção individual.",
+    "Backup local validado, histórico e recuperação automática de operação interrompida; baixar a última cópia pela auditoria.",
+    "Exige aplicativo atualizado e somente uma janela financeira aberta. Exclusão e desfazer permanecem indisponíveis. Sincronização segue o fluxo existente."
   ]
 }
