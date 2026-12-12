@@ -912,6 +912,17 @@
       ],
       "regra": "Oitava ação original em Segurança reaproveitada por navegação desktop/móvel. Somente leitura do banco mestre atual no namespace do dono, sem carregador/normalizador/escrita/sync. Perfil Administrador existente e identidade revalidados por operação e após awaits. Quatro regras: duplicidades, campos em branco, datas/status, integridade; suspeita por conteúdo não equivale a ID repetido; campos opcionais, zero/negativo, antecipação, futuro, parcial e exceção individual respeitados. Resumo conta linhas uma vez com erro prevalecendo; IDs e ocorrências separados. Fotografia SHA-256, raw/token exatos, dono e epoch bloqueiam resultado/exportação obsoletos. DTO só campos de auditoria, textos escapados, strings Excel sem fórmula; PDF resumido e Excel de todas as ocorrências usam a mesma fotografia. Sem novo timer, biblioteca, tabela, RPC ou operação financeira.",
       "limite": "Perfil é o controle local existente, não declaração de política financeira remota verificada. Fotografia do estado atual não recupera dados transformados antes da análise. Primeira interface de quatro regras do plano principal; detalhes/nove cards do Anexo A não inventados. Sem correção/exclusão/desfazer/nuvem. DOM/armazenamento/exportação simulados; conferência visual, PDF/Excel reais e dispositivos reais pendentes."
+    },
+    "auditoria_previa_04b3": {
+      "fontes": [
+        "automacao/auditoria_banco_core.js",
+        "automacao/auditoria_banco.js",
+        "automacao/auditoria_banco.css"
+      ],
+      "teste": "automacao/test_auditoria_previa.cjs",
+      "wrapper": "automacao/test_auditoria_banco.py",
+      "regra": "Prévia somente leitura de um ID único da fotografia autenticada: editar campo permitido, simular lixeira, manter ou ignorar. DTO antes/depois dedicado sem campos privados. Sem API de aplicar, gravação, histórico, normalização ou sincronização. Revalida dono/perfil/raw/token/epoch após awaits; exige destino de exceção individual em troca de contexto; valor parcial exige editor completo. Interface escapada nos três canais, descarte/reanálise/fechamento limpam prévia; alterações do formulário invalidam resultado.",
+      "limite": "Sem gravação real nem garantia de atomicidade de armazenamento; DOM e dados fictícios, conferência visual/dispositivos reais pendentes."
     }
   }
 }

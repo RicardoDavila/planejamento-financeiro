@@ -7,6 +7,8 @@ class AuditoriaBancoTests(unittest.TestCase):
   self.assertEqual(r.returncode,0,r.stdout+r.stderr)
  def test_regras_fotografia_permissoes_e_imutabilidade(self):self.run_node('test_auditoria_banco.cjs')
  def test_interface_exportacoes_e_guardas(self):self.run_node('test_auditoria_banco_ui.cjs')
+ def test_previa_sem_gravacao(self):self.run_node('test_auditoria_previa.cjs')
+ def test_interface_previa_sem_gravacao(self):self.run_node('test_auditoria_previa_ui.cjs')
  def test_integracao_canonica_tres_canais(self):
   root=Path(__file__).resolve().parents[1]
   for app in ['index.html','distribuicao/app.html','teste-gemini/app.html']:

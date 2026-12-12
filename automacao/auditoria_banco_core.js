@@ -40,7 +40,28 @@ function create(io){let snapshot=null,epoch=0,running=false;
  function fresh(who,s){const now=read(who);if(now.raw!==s.raw||now.token!==s.token){const e=Error('O banco mudou. Reanalise antes de continuar.');e.code='PF_AUDIT_STALE';throw e;}}
  async function run(){if(running)throw Error('Aguarde a análise em andamento.');running=true;const ticket=++epoch,who=io.owner();try{await guard(who);const source=read(who);let rows;try{rows=JSON.parse(source.raw)}catch{throw Error('Não foi possível ler o JSON do banco. Análise indisponível, sem gravação.');}if(!Array.isArray(rows))throw Error('O banco não contém uma lista válida.');if(rows.some(t=>t?.user_id&&text(t.user_id)!==who))throw Error('A fotografia contém registros de outra conta. A análise foi bloqueada.');const hash=await io.hash(source.raw);if(typeof hash!=='string'||!/^[a-f0-9]{64}$/i.test(hash))throw Error('Identificação da fotografia inválida.');await guard(who);if(ticket!==epoch)throw Error('Análise cancelada.');fresh(who,source);const report=analyze(rows,io.today());fresh(who,source);snapshot={...source,owner:who,report,reference:hash,createdAt:io.now(),epoch:ticket};return JSON.parse(JSON.stringify({reference:hash,createdAt:snapshot.createdAt,...report}));}finally{running=false;}}
  async function view(query={}){const s=snapshot;if(!s)throw Error('Execute uma análise antes de consultar ou exportar.');await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Análise cancelada.');fresh(s.owner,s);return JSON.parse(JSON.stringify({reference:s.reference,createdAt:s.createdAt,...s.report,filtered:select(s.report,query)}));}
- return {analyze:run,view,clear(){epoch++;snapshot=null;}};
+ async function preview(input){
+  const request=JSON.parse(JSON.stringify(input)),s=snapshot;
+  if(!s)throw Error('Execute uma análise antes de simular.');
+  await view();if(snapshot!==s)throw Error('Análise cancelada.');
+  const rows=JSON.parse(s.raw),id=text(request.id).trim(),matches=rows.filter(t=>idKey(t)===id);
+  if(!id||matches.length!==1)throw Error('ID ausente ou repetido. A prévia exige um ID único.');
+  if(!['edit','delete','keep','ignore'].includes(request.kind))throw Error('Operação indisponível.');
+  const before=matches[0],after={...before},patch=request.patch||{};
+  if(request.kind==='edit'){
+   if(!Object.keys(patch).length||Object.keys(patch).some(k=>!['descricao','categoria','subItem','valor'].includes(k)))throw Error('Campos não permitidos na prévia.');
+   for(const k of ['descricao','categoria','subItem'])if(k in patch&&typeof patch[k]!=='string')throw Error('Texto inválido.');
+   if('valor' in patch&&(typeof patch.valor!=='number'||!C.hasKnownAmount({valor:patch.valor})||Math.abs(patch.valor*100-Math.round(patch.valor*100))>0.000001))throw Error('Informe um valor numérico válido.');
+   if('valor' in patch&&window.PFQuickDate?.partial?.({...before,status:text(before.status)}))throw Error('Liquidação parcial: use o editor completo para revisar o valor.');
+   const context=['categoria','subItem'].some(k=>k in patch&&patch[k]!==before[k]);
+   if(context&&before.classificacaoIndividual!==undefined&&!['preserve','clear'].includes(request.exceptionPolicy))throw Error('Escolha manter ou retirar a classificação individual nesta simulação.');
+   Object.assign(after,patch);if(context&&request.exceptionPolicy==='clear')delete after.classificacaoIndividual;
+  }else if(Object.keys(patch).length)throw Error('Campos incompatíveis com a operação.');
+  const fields=t=>({id:idKey(t),descricao:text(t.descricao),categoria:text(t.categoria),subItem:text(t.subItem),valor:known(t)?C.amount(t)/100:null,classificacaoIndividual:t.classificacaoIndividual===undefined?'Ausente':'Presente'});
+  await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Análise cancelada.');fresh(s.owner,s);
+  return {simulation:true,canApply:false,reference:s.reference,count:1,kind:request.kind,before:fields(before),after:request.kind==='delete'?null:fields(after)};
+ }
+ return {analyze:run,view,preview,clear(){epoch++;snapshot=null;}};
 }
 function table(report){const header=['Gravidade','Regra','Linha na análise','ID','Descrição','Tipo','Rubrica','Sub-Item','Valor','Valor original','Vencimento','Data de pagamento','Status','Motivo','Sugestão'];return [header,...report.issues.map(x=>[({error:'Erro',attention:'Atenção',suggestion:'Sugestão'})[x.severity],rules[x.rule],x.line,x.id,x.description,x.type,x.rubric,x.subItem,x.value===null?'Não informado':x.value,x.originalValue,x.due,x.paid,x.status,x.reason,x.suggestion])];}
 window.PFReadAudit={analyze,select,create,table,rules,text};

@@ -2,3 +2,5 @@
 
 /* Keep the body scrollable when the header wraps on narrow screens. */
 #pfBankAudit[open]{display:flex;flex-direction:column}#pfBankAudit>header{flex-shrink:0}#pfBankAudit .audit-body{min-height:0;flex:1 1 auto;max-height:none}
+
+#pfBankAudit [hidden]{display:none!important}#pfBankAudit .audit-preview{border:2px solid var(--audit-line);border-radius:8px;padding:12px;margin:16px 0}#pfBankAudit .audit-preview .audit-actions{margin-top:12px}#pfBankAudit h4{margin:14px 0 8px}
