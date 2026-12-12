@@ -1,0 +1,10 @@
+Coordenação local dos gravadores — V5.1.78
+1. Integra preflight antes dos gravadores nomeados e verificação de base no limite nativo de Storage e no envio financeiro. Não libera correções individuais, exclusão ou desfazer.
+2. Cada janela conserva a base do mestre carregada/persistida por ela. Leitura comum do mestre não atualiza a base de escrita; mudança externa recusa a gravação antiga em vez de sobrescrever a outra versão.
+3. Em conflito ou pendência, a janela fica bloqueada e mostra aviso para recarregar. A memória volta ao último mestre conhecido somente se a conta permanece identificada como a mesma. Troca/perda de conta não recebe restauração de dados privados da conta anterior.
+4. Escritas próprias atualizam a base; falha de quota do editor DtPg continua recuperável pelo journal existente. Recebimento/envio e aliases ficam sujeitos à barreira. Métodos financeiros e regiões protegidas originais preservados.
+5. 30 cenários específicos passaram com carregador, salvador, histórico, editor DtPg e isolamento originais dos três canais, incluindo duas instâncias simuladas com banco compartilhado e leitura que não autoriza sobrescrita.
+6. 244 testes completos aprovados com fontes congelados; verificador, geração oficial vazia, três canais, módulos/CSS e pacote conferidos. Storage/HTTP e instâncias simulados; não houve alteração de banco pessoal ou teste real entre abas.
+7. Oito capacidades locais da V5.1.77 foram confirmadas pela imagem enviada pelo usuário. Isso não comprova coordenação completa ou recuperação após reiniciar; os dois campos permanecem Pendente e correções reais permanecem Não.
+8. Próximo: integrar diário financeiro durável e retomada segura após interrupção. Esta barreira local não é transação atômica entre abas; clientes antigos, IndexedDB e gravadores externos/não participantes não são declarados cobertos universalmente.
+9. Sem SQL, biblioteca, migração, timer ou publicação pelo Codex. Consulta/prévia/comparação/modo fictício e demais recursos anteriores preservados. Itens adiados e Anexo A completo permanecem fora desta entrega.

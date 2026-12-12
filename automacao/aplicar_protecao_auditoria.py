@@ -8,8 +8,9 @@ def aplicar_protecao_auditoria(html):
  source=(ROOT/'automacao/auditoria_protecao_boot.js').read_text(encoding='utf-8-sig')
  html=re.sub(r'(<meta\b[^>]*charset[^>]*>)',lambda m:m[1]+'\n<script id="pf-audit-protection-boot">'+source+'</script>\n',html,count=1,flags=re.I)
  marker='/* pf-audit-preload-guard */'
- prelude=marker+"\n(()=>{const load=carregarTransacoes;carregarTransacoes=function(...args){window.PFAuditProtection?.beforeLoad();return load.apply(this,args);};})();\n"
+ prelude=marker+"\n(()=>{const p=window.PFAuditProtection;if(!p)return;p.bindMemory(()=>transacoes,v=>{transacoes=v;});const load=carregarTransacoes;carregarTransacoes=function(...args){p.beforeLoad();const rows=load.apply(this,args);p.afterLoad();return rows;};for(const name of ['salvarLocalStorage','registrarHistorico','enviarParaLixeira','executarRestauracaoBackup','aplicarPacoteNuvem','salvarLancamento','salvarLancamentoRapido','excluirLancamento','restaurarDaLixeira','salvarPacoteNuvem']){const fn=window[name];if(typeof fn==='function')window[name]=function(...args){return p.runEntry(fn,this,args);};}})();\n/* /pf-audit-preload-guard */\n"
  # Function declarations are hoisted within the original core script. Wrap before any statement executes.
+ html=re.sub(r'/\* pf-audit-preload-guard \*/[\s\S]*?/\* /pf-audit-preload-guard \*/\n?','',html)
  html=re.sub(r'/\* pf-audit-preload-guard \*/\n\(\(\)=>\{const load=carregarTransacoes;[\s\S]*?\}\)\(\);\n','',html)
  loader=html.find('        function carregarTransacoes(')
  if loader<0:raise ValueError('Carregador original não localizado.')

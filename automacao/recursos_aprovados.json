@@ -958,6 +958,16 @@
       ],
       "regra": "Guarda nativa no protótipo de Storage, antes de aliases financeiros, com prefixos pessoal/distribuição/teste-gemini; presença de marcador pendente recusa set/remove/clear financeiros e envio não-GET à tabela financeira sem bloquear notas ou autenticação. Prelúdio do script original envolve o carregador antes da primeira execução, preservando os corpos/regiões financeiras. Falha de instalação restaura métodos; não habilita correções. Verificação explícita autenticada usa apenas chaves temporárias exclusivas e as remove, preserva colisão, testa aliases/remover/limpar, cópia íntegra após outra inválida e API de lock; não lê banco mestre, não envia rede e não afirma recuperação após restart ou coordenação completa. Resultado fecha/limpa ao perder conta/perfil ou cancelar. Gerador remove/reaplica o bootstrap após adaptar o cabeçalho histórico; exceção de acesso nativo na distribuição é exclusiva do bloco canônico, conferido byte a byte. Acesso direto fora dele continua bloqueando a geração. Guarda Gemini anterior mantém bloqueio remoto próprio.",
       "limite": "Nenhum produtor de diário financeiro, editor de correção, exclusão ou desfazer habilitado. Storage/Web Locks/DOM simulados nos testes; verificação real no navegador pelo usuário ainda necessária. Marca pendente financeira não é criada nesta entrega. Coordenação de gravadores/rollback de memória e recuperação durável completa permanecem pendentes."
+    },
+    "coordenacao_local_78": {
+      "fontes": [
+        "automacao/auditoria_protecao_boot.js",
+        "automacao/aplicar_protecao_auditoria.py"
+      ],
+      "teste": "automacao/test_auditoria_coordenacao.cjs",
+      "wrapper": "automacao/test_auditoria_protecao.py",
+      "regra": "Vincula memória e base física do mestre no prelúdio original antes de capturar gravadores nomeados. Preflight antes dos comandos conhecidos e verificação no limite nativo para aliases/callbacks. Leitura comum do mestre não atualiza a base do escritor. Base externa diferente, pendência ou mudança de dono recusa persistência e envio, bloqueia a janela e pede recarga. Restaura memória ao último mestre conhecido apenas se dono continua o mesmo; não sobrescreve memória de conta nova nem disco externo. Escritas próprias e rollback de quota do editor DtPg preservados. Métodos financeiros e regiões protegidas originais não reescritos; protótipo e prelúdio centralizam verificação.",
+      "limite": "Coordenação local cooperativa do mestre nos apps atualizados, não transação financeira durável completa. Testes Storage/HTTP simulados com funções originais nos três canais; não comprova clientes antigos, todas as abas/IndexedDB, retomada após falha ou servidor real. Correção individual, exclusão e desfazer continuam desabilitados até diário/recuperação completos."
     }
   }
 }

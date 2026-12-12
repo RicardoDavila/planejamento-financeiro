@@ -8,6 +8,7 @@ class AuditoriaProtecaoTests(unittest.TestCase):
   self.assertEqual(r.returncode,0,r.stdout+r.stderr)
  def test_adaptador_nativo_simulado(self):self.run_node('test_auditoria_protecao.cjs')
  def test_interface_sem_leitura_financeira(self):self.run_node('test_auditoria_protecao_ui.cjs')
+ def test_coordenacao_e_rollback_com_gravadores_reais(self):self.run_node('test_auditoria_coordenacao.cjs')
  def test_pre_carga_canonica_e_ordenada(self):
   source=(ROOT/'automacao/auditoria_protecao_boot.js').read_text(encoding='utf-8-sig')
   for name in ['index.html','distribuicao/app.html','teste-gemini/app.html']:

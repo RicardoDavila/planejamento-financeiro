@@ -1,6 +1,8 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Esta janela foi bloqueada porque o banco mudou ou existe recuperação pendente. Nenhuma gravação nova desta janela será aceita. Recarregue para conferir a versão atual.", "This window was blocked because the bank changed or recovery is pending. No new writes from this window will be accepted. Reload to check the current version.", "Esta ventana se bloqueó porque cambió el banco o hay recuperación pendiente. No se aceptarán nuevas escrituras de esta ventana. Recargue para comprobar la versión actual."],
+["Recarregar aplicativo", "Reload app", "Recargar aplicación"],
 ["Verificar proteções de gravação", "Check write protections", "Comprobar protecciones de escritura"],
 ["Verificação das proteções de gravação", "Write protection check", "Verificación de protecciones de escritura"],
 ["Verificando proteções com chaves temporárias…", "Checking protections with temporary keys…", "Comprobando protecciones con claves temporales…"],
