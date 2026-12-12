@@ -485,3 +485,16 @@ Prévia de revisão da auditoria — 04-B3 / V5.1.75
 7. 236 testes completos aprovados; verificador, geração oficial vazia, módulos/CSS e regiões protegidas dos três canais conferidos. Dados, armazenamento, DOM e exportações simulados; visual e dispositivos reais pendentes.
 8. Perfil local não comprova política administrativa financeira remota. Gravação real exige backup restaurável e proteções do adaptador efetivo; plano registrado em 04-B2. Anexo A/regras adicionais e itens adiados continuam pendentes.
 9. Nenhum banco pessoal foi acessado, nada publicado pelo Codex. Recursos anteriores preservados; pacote cumulativo da V5.1.74.
+
+## V5.1.76 — fechamento das partes de consulta da auditoria
+
+Auditoria — fechamento das partes de consulta / V5.1.76
+1. Preserva auditoria local, quatro regras, relatórios e prévia por ID único da V5.1.75. Nenhuma alteração de lançamento foi habilitada.
+2. Testar com dados fictícios permite conferir a prévia mesmo sem ocorrências reais. O controlador de demonstração não lê o mestre nem consulta a nuvem; tela e exportações são identificadas como fictícias. Analisar banco atual retorna ao real.
+3. Comparar com a nuvem faz consulta GET explícita na mesma conta, conferida antes/depois. Não aplica pacote, envia banco, normaliza registros ou confirma sincronização.
+4. Comparação por ID e campos selecionados distingue iguais, campos diferentes, somente local/nuvem e problemas não comparáveis. ID repetido/ausente e estrutura inválida não viram igualdade. Ausência de cópia ou falha de conexão não é banco vazio nem divergência.
+5. Resultados são fotografias datadas; a nuvem pode mudar depois da consulta. Lista paginada, Excel completo com resumo e strings sem fórmulas, PDF completo da mesma fotografia. Sem notas, sessão, token ou campos privados nos relatórios.
+6. Guardas de dono/perfil, raw/token e epoch bloqueiam resultado/exportação obsoletos. Reanalisar, trocar conta, bloquear ou fechar limpa resultados; testes cobrem retornos assíncronos tardios. Perfil é o controle local existente, sem política administrativa remota nova.
+7. 239 testes completos aprovados, verificador e geração oficial vazia, três canais, módulos/CSS, funções financeiras e ZIP conferidos. Dados/DOM/HTTP/exportações simulados; visual, servidor e dispositivos reais pendentes.
+8. Correções reais, exclusão, ignorar persistente, histórico de correção e desfazer seguem bloqueados. Ensaios de recuperação não comprovam adesão de todos os gravadores, Storage nativo e locks entre abas. Esses trabalhos NÃO estão encerrados como implementação de produção.
+9. Nada publicado pelo Codex. Sem SQL, tabela, migração ou biblioteca nova. Anexo A completo, 14-E real, classificação em lote e C20/C21/adicionais da reserva permanecem pendentes/adiados conforme escopo anterior.

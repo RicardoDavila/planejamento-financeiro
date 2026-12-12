@@ -9,7 +9,10 @@ for(const name of ['index.html','teste-gemini/app.html']){
   vm.runInNewContext(code,env);
   assert.equal(installed,id==='pf-desktop-clean-layout','Somente o construtor compartilhado dos gráficos deve iniciar no celular.');
  }
- for(const prohibited of ['mobile-preview-switch','mobile-experience','preview-isolation','preview-bootstrap','teste123','DADOS FICTÍCIOS'])assert(!html.includes(prohibited),name+': conteúdo exclusivo da prévia');
+ // The approved audit demonstration may label its own isolated controller and translations only.
+ const withoutAuditDemo=html.replace(/<script id="pf-bank-audit-ui">[\s\S]*?<\/script>/g,'').replace(/<script id="pf-global-language">[\s\S]*?<\/script>/g,'');
+ assert(!withoutAuditDemo.includes('FICTICIO-1')&&!withoutAuditDemo.includes('FICTICIO-2'),'Nenhuma semente fictícia fora do módulo autorizado');
+ for(const prohibited of ['mobile-preview-switch','mobile-experience','preview-isolation','preview-bootstrap','teste123','DADOS FICTÍCIOS'])assert(!(prohibited==='DADOS FICTÍCIOS'?withoutAuditDemo:html).includes(prohibited),name+': conteúdo exclusivo da prévia');
  assert(html.includes('id="pf-desktop-clean-css">@media (min-width:901px) and (pointer:fine)'));
  assert(html.includes('const dadosPadraoCompletos = [];'));
  assert(html.includes("new MutationObserver(redraw).observe(panel"));

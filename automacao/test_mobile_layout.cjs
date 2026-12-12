@@ -5,7 +5,10 @@ for(const name of ['index.html','teste-gemini/app.html']){
  for(const id of ['pf-mobile-approved-layout','pf-mobile-approved-menu']){
   vm.runInNewContext(extract(id),{matchMedia:q=>{assert.equal(q,'(max-width:900px), (pointer:coarse)');return {matches:false};}});
  }
- for(const forbidden of ['preview-bootstrap','preview-isolation','simular-celular','simular conexão','teste123','DADOS FICTÍCIOS','mobile-preview-switch'])assert(!html.includes(forbidden),forbidden);
+ // The approved audit demonstration may label its own isolated controller and translations only.
+ const withoutAuditDemo=html.replace(/<script id="pf-bank-audit-ui">[\s\S]*?<\/script>/g,'').replace(/<script id="pf-global-language">[\s\S]*?<\/script>/g,'');
+ assert(!withoutAuditDemo.includes('FICTICIO-1')&&!withoutAuditDemo.includes('FICTICIO-2'),'Nenhuma semente fictícia fora do módulo autorizado');
+ for(const forbidden of ['preview-bootstrap','preview-isolation','simular-celular','simular conexão','teste123','DADOS FICTÍCIOS','mobile-preview-switch'])assert(!(forbidden==='DADOS FICTÍCIOS'?withoutAuditDemo:html).includes(forbidden),forbidden);
  const js=extract('pf-mobile-approved-layout');
  const helper=js.slice(js.indexOf('const paid='),js.indexOf('const originalGet='));
  class FixedDate extends Date{constructor(...args){super(...(args.length?args:['2026-10-28T12:00:00']));}}

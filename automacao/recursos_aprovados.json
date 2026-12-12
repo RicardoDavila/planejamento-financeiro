@@ -923,6 +923,24 @@
       "wrapper": "automacao/test_auditoria_banco.py",
       "regra": "Prévia somente leitura de um ID único da fotografia autenticada: editar campo permitido, simular lixeira, manter ou ignorar. DTO antes/depois dedicado sem campos privados. Sem API de aplicar, gravação, histórico, normalização ou sincronização. Revalida dono/perfil/raw/token/epoch após awaits; exige destino de exceção individual em troca de contexto; valor parcial exige editor completo. Interface escapada nos três canais, descarte/reanálise/fechamento limpam prévia; alterações do formulário invalidam resultado.",
       "limite": "Sem gravação real nem garantia de atomicidade de armazenamento; DOM e dados fictícios, conferência visual/dispositivos reais pendentes."
+    },
+    "auditoria_consulta_fechamento": {
+      "fontes": [
+        "automacao/auditoria_banco_core.js",
+        "automacao/auditoria_banco.js",
+        "automacao/auditoria_nuvem.js",
+        "automacao/aplicar_auditoria_banco.py"
+      ],
+      "teste": "automacao/test_auditoria_nuvem.cjs",
+      "wrapper": "automacao/test_auditoria_banco.py",
+      "outros_testes": [
+        "automacao/test_auditoria_nuvem_transporte.cjs",
+        "automacao/test_auditoria_fechamento_ui.cjs",
+        "automacao/test_layout_desktop.cjs",
+        "automacao/test_mobile_layout.cjs"
+      ],
+      "regra": "Comparação explícita por ID/campos selecionados entre fotografia local e cópia remota datada; GET autenticado na mesma conta antes/depois. Sem normalizar, receber, enviar ou confirmar sincronização. Falha/offline/ausência de cópia não significa divergência/banco vazio. IDs repetidos/ausentes e estrutura inválida são não comparáveis. DTO privado por campo, texto escapado, Excel de todas as diferenças com strings sem fórmula e PDF datado. Demos usam controlador isolado com dados fictícios, sem ler o mestre/nuvem, identificados na tela e relatórios; Analisar banco atual retorna ao real. Guardas de dono/perfil/raw/token/epoch mantidas. Correções reais seguem indisponíveis. A exceção de rótulos fictícios é limitada ao módulo canônico da auditoria e catálogo de traduções; testes desktop/mobile continuam proibindo sementes, prévias locais antigas e credenciais fora desse escopo. dadosPadraoCompletos permanece vazio.",
+      "limite": "SDK de autenticação existente e HTTP/DOM simulados; sem teste real de servidor ou dispositivos. Encerramento somente das partes de consulta/prévia/comparação; coordenação/gravação/desfazer reais e Anexo A completo continuam pendentes."
     }
   }
 }

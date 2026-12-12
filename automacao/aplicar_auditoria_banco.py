@@ -12,7 +12,7 @@ def aplicar_auditoria_banco(html):
         html=html[:anchor.end()]+'\n'+button+html[anchor.end():]
     if html.count('id="pf-bank-audit-open"')!=1:raise ValueError('Ação de auditoria duplicada.')
     blocks=[]
-    for tag,name,ident in [('style','auditoria_banco.css','pf-bank-audit-style'),('script','auditoria_banco_core.js','pf-bank-audit-core'),('script','auditoria_banco.js','pf-bank-audit-ui')]:
+    for tag,name,ident in [('style','auditoria_banco.css','pf-bank-audit-style'),('script','auditoria_banco_core.js','pf-bank-audit-core'),('script','auditoria_nuvem.js','pf-bank-audit-cloud'),('script','auditoria_banco.js','pf-bank-audit-ui')]:
         code=(ROOT/'automacao'/name).read_text(encoding='utf-8-sig')
         if name=='auditoria_banco.js' and './isolamento.js' in html:code=code.replace('localStorage','pfdLocal').replace('sessionStorage','pfdSession')
         html=re.sub(r'<'+tag+' id="'+ident+r'">[\s\S]*?</'+tag+r'>\n?','',html)
