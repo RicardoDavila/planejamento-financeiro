@@ -376,3 +376,16 @@ Checkpoint: work/checkpoints/sync_reserva. Referência: Codex_02_Integracao_Rese
 9. Sincronização de classificações e exceção individual permanecem pendentes. Nada publicado; teste real/visual pendente. Este lote salva um padrão compartilhado.
 
 Checkpoint: work/checkpoints/classificacao_14c. Referência: prioridade explícita do usuário e plano de retomada 14-C. Escolhida gravação de classificação independente e explícita dentro do lançamento, para evitar uma transação fictícia entre dois armazenamentos. Não há exceção individual nem sincronização das classificações. Não se declara teste real nem implantação. Teste em dois dispositivos com conta real, conferência visual e claro/escuro pendentes. O modo de consulta da 14-B foi substituído pelo editor explícito da 14-C, conforme contrato atualizado.
+
+## Sincronização das classificações — V5.1.71
+
+Sincronização das classificações — V5.1.71
+1. Botão Sincronizar classificações em Meu Planejamento Financeiro, separado de Sincronizar reserva.
+2. Transporta Natureza, Essencialidade e categorias essenciais anteriores de todos os escopos da conta; Sub-Item e herança preservados.
+3. Fonte continua Novo/Editar/Rápido; quadro antigo permanece consulta. Salvar classificação e Salvar lançamento continuam separados.
+4. Base e token próprios, cópias antes de substituir, comparação nos conflitos, escolha revalidada e gravação condicional.
+5. Receber classificações preserva reserva, metas, cobertura, demais fichas e metadados da reserva. Coleta financeira e PATCH preservam os dois domínios.
+6. Rascunho aberto permanece preservado; descarte-o para consultar o padrão recebido antes de editar. Alterações concorrentes não são confirmadas como sincronizadas.
+7. 226 testes completos aprovados; verificador, geração oficial, três canais e pacote conferidos. HTTP, DOM e IndexedDB simulados.
+8. Atualizar PC e celular; salvar padrão e sincronizar primeiro na origem, depois no outro dispositivo. Ambos devem usar esta versão.
+9. Nada publicado pelo Codex. Teste visual e dois dispositivos/Supabase reais pendentes. Exceção individual, lote e sincronização automática em segundo plano fora desta entrega.

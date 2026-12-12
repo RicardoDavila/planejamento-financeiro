@@ -1,6 +1,21 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Salve a classificação no lançamento antes de sincronizar. Use a mesma conta e esta versão nos dois dispositivos. Clique neste botão primeiro no dispositivo com o padrão salvo e depois no outro. São transportados os padrões de Natureza, Essencialidade e as categorias essenciais anteriores de todos os escopos da conta.", "Save the classification in the entry form before syncing. Use the same account and app version on both devices. Click this button on the device with the saved rule first, then on the other. Nature, Essentiality and previous essential categories from all account scopes are included.", "Guarde la clasificación en el movimiento antes de sincronizar. Use la misma cuenta y versión en ambos dispositivos. Pulse primero en el dispositivo con el patrón guardado y después en el otro. Se incluyen Naturaleza, Esencialidad y categorías esenciales anteriores de todos los ámbitos de la cuenta."],
+["Sincronizando as classificações…", "Syncing classifications…", "Sincronizando clasificaciones…"],
+["Classificações recebidas da nuvem. Reabra as configurações antes de editar.", "Classifications received from the cloud. Reopen settings before editing.", "Clasificaciones recibidas de la nube. Vuelva a abrir la configuración antes de editar."],
+["Cópia das classificações enviada. Alterações feitas depois do envio continuam locais.", "Classification copy sent. Changes made after sending remain local.", "Copia de clasificaciones enviada. Los cambios posteriores al envío siguen siendo locales."],
+["Classificações iguais à cópia da nuvem.", "Classifications match the cloud copy.", "Clasificaciones iguales a la copia de la nube."],
+["Os padrões foram sincronizados. Seu rascunho foi preservado; descarte-o para consultar o padrão recebido antes de editar.", "Rules were synced. Your draft was preserved; discard it to review the received rule before editing.", "Los patrones se sincronizaron. Su borrador se conservó; descártelo para consultar el patrón recibido antes de editar."],
+
+["Classificações entre PC e celular", "Classifications across PC and mobile", "Clasificaciones entre PC y móvil"],
+["Sincronizar classificações", "Sync classifications", "Sincronizar clasificaciones"],
+["Baixar cópias das classificações", "Download classification backups", "Descargar copias de las clasificaciones"],
+["Restaurar última cópia local das classificações", "Restore latest local classification backup", "Restaurar última copia local de las clasificaciones"],
+["Usar as classificações deste dispositivo na nuvem", "Use this device’s classifications in the cloud", "Usar las clasificaciones de este dispositivo en la nube"],
+["Usar as classificações da nuvem neste dispositivo", "Use cloud classifications on this device", "Usar las clasificaciones de la nube en este dispositivo"],
+["Acrescenta Sincronizar classificações entre PC e celular, com cópias de segurança e proteção contra alterações simultâneas; preserva a reserva e os lançamentos.", "Adds manual classification sync across PC and mobile, with backups and conflict protection; preserves reserve and financial entries.", "Añade sincronización manual de clasificaciones entre PC y móvil, con copias y protección de conflictos; preserva reserva y movimientos."],
+
 ["Salvar classificação", "Save classification", "Guardar clasificación"],
 ["Descartar alterações da classificação", "Discard classification changes", "Descartar cambios de clasificación"],
 ["Selecione a conta e a pessoa do padrão que deseja definir.", "Select the account and person scope for the rule.", "Seleccione la cuenta y la persona del patrón que desea definir."],

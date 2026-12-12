@@ -1,0 +1,34 @@
+/* Classification-only synchronization domain; reserve and financial data remain separate. */
+(()=>{'use strict';const C=window.PFAnalysisMath;if(!C)return;
+const clone=v=>JSON.parse(JSON.stringify(v)),stable=v=>JSON.stringify(canonical(v)),canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+function extract(input){const p=C.validatePlan(input);return {version:1,scopes:p.settings.filter(c=>(c.classifications||[]).length||c.essentialRubrics.length).map(c=>({account:c.account,person:c.person,essentialRubrics:[...c.essentialRubrics].sort(),classifications:clone(c.classifications||[]).sort((a,b)=>stable([a.rubric,a.subItem]).localeCompare(stable([b.rubric,b.subItem])))})).sort((a,b)=>stable([a.account,a.person]).localeCompare(stable([b.account,b.person])))};}
+function normalize(input){if(!input||input.version!==1||!Array.isArray(input.scopes)||input.scopes.length>2000)throw Error('A cópia das classificações é inválida ou incompatível.');const p=C.defaultPlan(),seen=new Set();input.scopes.forEach((s,i)=>{if(!s||!Array.isArray(s.classifications)||!Array.isArray(s.essentialRubrics))throw Error('Escopo inválido nas classificações.');const key=stable([s.account,s.person]);if(seen.has(key))throw Error('Escopo repetido nas classificações.');seen.add(key);p.settings.push({id:'scope-'+i,account:s.account,person:s.person,savingTarget:10,reserveMonths:6,essentialRubrics:clone(s.essentialRubrics),classifications:clone(s.classifications)});});return extract(C.validatePlan(p));}
+function merge(input,snapshot){const p=C.validatePlan(input),remote=normalize(snapshot),keys=new Map(remote.scopes.map(s=>[stable([s.account,s.person]),s]));for(const cfg of p.settings){const key=stable([cfg.account,cfg.person]),s=keys.get(key);cfg.classifications=clone(s?.classifications||[]);cfg.essentialRubrics=clone(s?.essentialRubrics||[]);keys.delete(key);}for(const s of keys.values())p.settings.push({id:crypto.randomUUID(),savingTarget:10,reserveMonths:6,...clone(s)});return C.validatePlan(p);}
+const empty=()=>({version:1,scopes:[]});
+function envelope(raw,who){if(raw==null)return null;if(raw.version!==1||raw.owner!==who||typeof raw.token!=='string'||!raw.token||raw.token.length>100)throw Error('As classificações da nuvem não pertencem à conta atual ou são incompatíveis.');return {version:1,owner:who,token:raw.token,data:normalize(raw.data)};}
+function meta(record){const s=record?.classificationSync;if(!s)return {version:1,base:null,token:null,backups:[]};if(s.version!==1||!Array.isArray(s.backups)||s.token!==null&&typeof s.token!=='string')throw Error('O registro local de sincronização das classificações é inválido.');return {...clone(s),base:s.base?normalize(s.base):null};}
+function create(io){let busy=false;
+ const check=who=>{if(!who||io.owner()!==who||!io.allowed())throw Error('A conta mudou ou foi bloqueada. Nenhuma confirmação foi registrada.');};
+ async function read(who){const r=await io.store.read(who);check(who);return r||{owner:who,revision:0,data:C.defaultPlan()};}
+ async function commit(who,r,data,state){check(who);const result=await io.store.change(who,()=>data,{expectedRevision:r.revision,expectedData:r.data,classificationSync:state});check(who);return result;}
+ async function run({resolution=null,expected=null}={}){if(busy)throw Error('Aguarde a sincronização das classificações em andamento.');busy=true;const who=io.owner();try{
+  check(who);let r=await read(who),local=extract(r.data),state=meta(r);const remote=await io.readRemote(who);check(who);const cloud=envelope(remote.envelope,who),data=cloud?.data||empty(),token=cloud?.token||null;
+  const comparison={local,remote:cloud?.data||null,remoteToken:token,localSignature:stable(local)};
+  const same=stable(local)===stable(data),localDirty=state.base?stable(local)!==stable(state.base):local.scopes.length>0,remoteDirty=state.base?(token!==state.token||stable(data)!==stable(state.base)):cloud!==null;
+  const lost=!!state.token&&!cloud;
+  async function backup(reason){state={...state,backups:[...state.backups,{at:new Date().toISOString(),reason,local:clone(local),remote:cloud?.data||null,remoteToken:token}]};r=await commit(who,r,r.data,state);}
+  async function conflict(){await backup(lost?'missing-cloud-copy':'divergence');const e=Error(lost?'A cópia das classificações não está mais na nuvem. A cópia local foi preservada.':'PC e celular têm classificações diferentes. As duas cópias foram preservadas; escolha como continuar.');e.code='PF_CLASSIFICATION_CONFLICT';e.comparison=comparison;throw e;}
+  if(resolution){if(!['push','pull'].includes(resolution)||!expected||expected.remoteToken!==token||expected.localSignature!==stable(local))return await conflict();if(resolution==='pull'&&!cloud)throw Error('Não existe cópia válida das classificações na nuvem para receber.');}
+  if(same&&!lost){state={...state,base:data,token};await commit(who,r,r.data,state);return {kind:'equal',snapshot:local};}
+  if(!resolution&&(lost||localDirty&&remoteDirty))return await conflict();
+  const push=resolution==='push'||!resolution&&localDirty&&!remoteDirty;
+  if(push){await backup('before-send');const latest=await read(who);if(stable(extract(latest.data))!==stable(local))throw Error('As classificações locais mudaram. Tente sincronizar novamente.');const next={version:1,owner:who,token:crypto.randomUUID(),data:local};const sent=await io.writeRemote(who,remote,next);check(who);if(!sent||sent.token!==next.token)throw Error('O envio das classificações não foi confirmado.');
+   const after=await read(who);if(meta(after).token!==state.token)throw Error('A confirmação local mudou. Confira as classificações antes de tentar novamente.');const current=meta(after);await commit(who,after,after.data,{...current,base:local,token:next.token});return {kind:'sent',snapshot:local};}
+  if(!cloud)throw Error('Não existe cópia válida das classificações na nuvem para receber.');
+  await backup('before-receive');const updated=merge(r.data,data);await commit(who,r,updated,{...state,base:data,token});return {kind:'received',snapshot:data};
+ }finally{busy=false;}}
+ async function backups(){const who=io.owner();check(who);return clone(meta(await read(who)).backups);}
+ async function restore(){if(busy)throw Error('Aguarde a sincronização das classificações.');const who=io.owner();check(who);const r=await read(who),state=meta(r),last=state.backups.at(-1);if(!last)throw Error('Não há cópia local anterior para restaurar.');const current=extract(r.data);state.backups.push({at:new Date().toISOString(),reason:'before-restore',local:current,remote:null,remoteToken:state.token});await commit(who,r,merge(r.data,last.local),state);return {kind:'restored'};}
+ return {sync:run,backups,restore};}
+window.PFClassificationCloud={extract,normalize,merge,envelope,create,stable};
+})();
