@@ -11272,6 +11272,19 @@ html body #pfIaDialog :focus-visible{outline:3px solid #4338ca!important;outline
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Contagem de combinações de Rubrica/Sub-Item do escopo, sem limite de mês. Exceções individuais permanecem nos lançamentos.", "Counts category/sub-item combinations in this scope, without a month limit. Individual exceptions remain on entries.", "Cuenta combinaciones de Rubro/Subelemento del ámbito, sin límite mensual. Las excepciones individuales permanecen en los movimientos."],
+["Total de padrões:", "Total rules:", "Total de patrones:"],
+["Completos:", "Complete:", "Completos:"],
+["Com pendências:", "Pending:", "Con pendientes:"],
+["Mostrar padrões", "Show rules", "Mostrar patrones"],
+["Todos os padrões", "All rules", "Todos los patrones"],
+["Com campos não classificados ou em conflito", "With unclassified or conflicting fields", "Con campos sin clasificar o en conflicto"],
+["Com Natureza e Essencialidade definidas", "With Nature and Essentiality defined", "Con Naturaleza y Esencialidad definidas"],
+["Buscar Rubrica/Sub-Item", "Search Category/Sub-item", "Buscar Rubro/Subelemento"],
+["Não há padrões para este filtro.", "No rules match this filter.", "No hay patrones para este filtro."],
+["Para definir um padrão, use Novo Lançamento, Editar ou Rápido.", "To define a rule, use New Entry, Edit or Quick.", "Para definir un patrón, use Nuevo movimiento, Editar o Rápido."],
+["Acrescenta busca, filtros de pendências e contadores à consulta dos padrões de classificação, preservando o cadastro pelo lançamento e as exceções individuais.", "Adds search, pending filters and counters to classification rule consultation, preserving entry-based editing and individual exceptions.", "Añade búsqueda, filtros de pendientes y contadores a la consulta de patrones, preservando la edición desde los movimientos y las excepciones individuales."],
+
 ["Aplicar a", "Apply to", "Aplicar a"],
 ["Padrão da Rubrica/Sub-Item", "Category/Sub-item rule", "Patrón del Rubro/Subelemento"],
 ["Somente este lançamento", "Only this entry", "Solo este movimiento"],
@@ -22974,6 +22987,7 @@ function bootFinancialLanguage(catalogue, options) {
  const textRecords=new WeakMap(),attributeRecords=new WeakMap(),chartLabels=new WeakMap();
  let trigger,menu;
  const patterns=[
+  [/^Exibindo (\d+) de (\d+) padrões \(Rubrica\/Sub-Item\)\.$/,'Showing $1 of $2 rules (Category/Sub-item).','Mostrando $1 de $2 patrones (Rubro/Subelemento).'],
   [/^Variação de (.+)% no mesmo recorte de filtros\.$/,'Change of $1% with the same filters.','Variación de $1% con los mismos filtros.'],
   [/^([\d.,]+)% dos gastos filtrados\. Revise os itens antes de definir cortes\.$/,'$1% of filtered expenses. Review items before deciding cuts.','$1% de los gastos filtrados. Revisa las partidas antes de decidir recortes.'],
   [/^([\d.,]+)% da receita média mensal da mesma base\. Último mês de cada grupo de rubrica, sub-item e descrição\. Repetições não comprovam contrato fixo\. Projeção anual = mensal × 12; não soma dos pagamentos do ano\. Nenhum cadastro é alterado\.$/,'$1% of average monthly income on the same basis. Last month of each category, subcategory and description group. Repetition does not prove a fixed contract. Annual projection = monthly × 12, not the sum of yearly payments. No records are changed.','$1% de los ingresos medios mensuales de la misma base. Último mes de cada grupo de categoría, subcategoría y descripción. Las repeticiones no acreditan contrato fijo. Proyección anual = mensual × 12, no la suma de pagos del año. No se modifica ningún registro.'],
@@ -26157,6 +26171,9 @@ body.pf-mobile-layout.pf-analysis-open #pfMobileShell{height:auto!important;min-
 #pa-fixed-income .pa-rate-reference{display:grid;gap:6px;margin-top:8px;overflow-wrap:anywhere;font-size:.85em;color:var(--pa-muted)}
 #pa-fixed-income .pa-rate-reference button{justify-self:start;font-size:.85em;padding:5px 8px}
 #pa-fixed-income .pa-rate-tools{flex-wrap:wrap}#pa-fixed-income .pa-rate-field{min-width:0}#pa-fixed-income a{color:var(--pa-cyan)}
+
+/* Explicit user-selected classification filters override the grid display rule. */
+[data-pa-classification-browser] [hidden]{display:none!important}
 </style>
 <script id="pf-analysis-core-script">/* Etapa39: Análise compartilhada entre desktop e shell móvel. */
 (function(){
@@ -27075,11 +27092,12 @@ function fieldHTML(kind,[name,label,type,required]){let control;if(type==='goalK
 
 function criteriaForm(cfg){
  const keys=new Map(),add=(r,sub='')=>keys.set(JSON.stringify([r,sub]),[r,sub]);
- for(const t of base().filter(t=>t.tipo==='Despesa')){add(C.rubric(t));if(t.subItem)add(C.rubric(t),String(t.subItem));}
+ for(const t of base().filter(t=>C.isActiveRecord(t)&&t.tipo==='Despesa'&&(!t.user_id||String(t.user_id)===owner())&&(!filter.account||filter.account==='Todas'||C.account(t)===filter.account)&&(!filter.person||filter.person==='Todas'||C.person(t)===filter.person))){add(C.rubric(t));if(t.subItem)add(C.rubric(t),String(t.subItem));}
  for(const r of cfg.classifications||[])add(r.rubric,r.subItem);for(const r of cfg.essentialRubrics||[])add(r);
- const options=(values,current)=>values.map(([v,l])=>'<option value="'+v+'"'+(v===current?' selected':'')+'>'+l+'</option>').join('');
- let h='<fieldset><legend>Classificação de Rubricas e Sub-Itens</legend><p>Consulta dos padrões definidos no Novo Lançamento. Sub-Item prevalece sobre Rubrica; não classificado não significa não essencial ou não financeiro.</p>';
- for(const [r,sub]of [...keys.values()].sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))){const value=C.classification({categoria:r,subItem:sub},cfg),names={financial:'Financeiro',nonfinancial:'Não financeiro',essential:'Essencial',nonessential:'Não essencial',unknown:'Não classificado',conflict:'Classificação em conflito'};h+='<div class="pa-grid2" data-pa-classification-view><div><span data-pf-i18n-skip>'+esc(r+(sub?' / '+sub:''))+'</span> · Natureza: <strong>'+names[value.financial]+'</strong></div><div>Essencialidade: <strong>'+names[value.essential]+'</strong></div></div>';}
+ const entries=[...keys.values()].sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))).map(([r,sub])=>{const value=C.classification({categoria:r,subItem:sub},cfg);return {r,sub,value,pending:!['financial','nonfinancial'].includes(value.financial)||!['essential','nonessential'].includes(value.essential)}}),pending=entries.filter(v=>v.pending).length;
+ let h='<fieldset data-pa-classification-browser data-pa-classification-context="'+esc(JSON.stringify([filter.account,filter.person]))+'"><legend>Classificação de Rubricas e Sub-Itens</legend><p>Consulta dos padrões definidos no Novo Lançamento. Sub-Item prevalece sobre Rubrica; não classificado não significa não essencial ou não financeiro.</p><p>Contagem de combinações de Rubrica/Sub-Item do escopo, sem limite de mês. Exceções individuais permanecem nos lançamentos.</p><p data-pa-classification-totals><span>Total de padrões: </span><strong>'+entries.length+'</strong> · <span>Completos: </span><strong>'+(entries.length-pending)+'</strong> · <span>Com pendências: </span><strong>'+pending+'</strong></p><div class="pa-grid2"><label>Mostrar padrões<select data-pa-classification-filter><option value="all">Todos os padrões</option><option value="pending">Com campos não classificados ou em conflito</option><option value="complete">Com Natureza e Essencialidade definidas</option></select></label><label>Buscar Rubrica/Sub-Item<input type="search" data-pa-classification-search autocomplete="off"></label></div><p data-pa-classification-count role="status" aria-live="polite"></p>';
+ for(const {r,sub,value,pending}of entries){const names={financial:'Financeiro',nonfinancial:'Não financeiro',essential:'Essencial',nonessential:'Não essencial',unknown:'Não classificado',conflict:'Classificação em conflito'};h+='<div class="pa-grid2" data-pa-classification-view data-pa-classification-state="'+(pending?'pending':'complete')+'" data-pa-classification-query="'+esc(r+(sub?' / '+sub:''))+'"><div><span data-pf-i18n-skip>'+esc(r+(sub?' / '+sub:''))+'</span> · Natureza: <strong>'+names[value.financial]+'</strong></div><div>Essencialidade: <strong>'+names[value.essential]+'</strong></div></div>';}
+ h+='<p data-pa-classification-empty hidden>Não há padrões para este filtro.</p><p>Para definir um padrão, use Novo Lançamento, Editar ou Rápido.</p>';
  h+='</fieldset><fieldset><legend>Cobertura mensal atestada</legend><p>Marque somente meses cujo cadastro de despesas está completo. Meses vazios não serão presumidos como gasto zero.</p>';
  const months=new Set(cfg.coveredMonths||[]);for(let d=C.monthStart(filter.from);d<=filter.to;d=C.shiftMonths(d,1))if(C.monthEnd(d)<today())months.add(d.slice(0,7));
  for(const m of [...months].sort())h+='<label class="pa-check"><input type="checkbox" name="coveredMonths" value="'+esc(m)+'"'+((cfg.coveredMonths||[]).includes(m)?' checked':'')+'>Atesto a completude de '+esc(m)+'</label>';
@@ -27350,6 +27368,27 @@ function install(){if(window.PFIndividualCriteria)return;
  window.PFIndividualCriteria={active:key=>controllers.get(key)?.active()===true,validateRows,refresh:()=>controllers.forEach(c=>c.sync())};window.addEventListener?.('pagehide',()=>controllers.forEach(c=>c.clear()));window.addEventListener?.('storage',()=>controllers.forEach(c=>c.sync()));new MutationObserver(()=>controllers.forEach(c=>c.sync())).observe(document.body,{attributes:true,attributeFilter:['class']});
 }
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install()}
+})();
+</script>
+<script id="pf-classification-browser-script">/* 14-D1: read-only classification search, isolated from financial/global filters. */
+(()=>{'use strict';
+const fold=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').trim();
+function matches(item,{mode='all',search=''}={}){return (mode==='all'||item.state===mode)&&fold(item.query).includes(fold(search));}
+window.PFClassificationBrowser={matches};if(typeof document==='undefined')return;
+function install(){const states=new Map();let currentOwner=null;
+ const owner=()=>{try{return window.PFPersonalAnalysis?.authenticatedOwner?.()||null}catch{return null}};
+ function session(){const who=owner();if(who!==currentOwner){states.clear();currentOwner=who;for(const box of document.querySelectorAll('[data-pa-classification-browser]')){const select=box.querySelector('[data-pa-classification-filter]'),search=box.querySelector('[data-pa-classification-search]');if(select)select.value='all';if(search)search.value='';}}return who;}
+ function apply(box,remember=false){const who=session();if(!who)return;const select=box.querySelector('[data-pa-classification-filter]'),search=box.querySelector('[data-pa-classification-search]');if(!select||!search)return;const key=box.dataset.paClassificationContext||'',previous=states.get(key);if(!remember&&!previous){select.value='all';search.value='';}if(!remember&&previous){if(select.value!==previous.mode)select.value=previous.mode;if(search.value!==previous.search)search.value=previous.search;}const state={mode:['all','pending','complete'].includes(select.value)?select.value:'all',search:search.value};states.set(key,state);
+  const rows=[...box.querySelectorAll('[data-pa-classification-view]')];let count=0;for(const row of rows){const show=matches({state:row.dataset.paClassificationState,query:row.dataset.paClassificationQuery},state);if(row.hidden===show)row.hidden=!show;if(show)count++;}
+  const counter=box.querySelector('[data-pa-classification-count]'),empty=box.querySelector('[data-pa-classification-empty]');if(counter){const text='Exibindo '+count+' de '+rows.length+' padrões (Rubrica/Sub-Item).';const stamp=count+':'+rows.length;if(counter.dataset.paClassificationCount!==stamp){counter.textContent=text;counter.dataset.paClassificationCount=stamp;}}if(empty&&empty.hidden!==(count>0))empty.hidden=count>0;
+ }
+ function refresh(){if(!session())return;for(const box of document.querySelectorAll('[data-pa-classification-browser]'))apply(box);}
+ for(const event of ['input','change'])document.addEventListener(event,e=>{if(!e.target.matches?.('[data-pa-classification-filter],[data-pa-classification-search]'))return;const box=e.target.closest('[data-pa-classification-browser]');if(box)apply(box,true);});
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('[data-pa-classification-search]'))e.preventDefault();},true);
+ // Writes are idempotent so observing rebuilt planning cards cannot create a render loop.
+ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});window.addEventListener?.('pagehide',()=>{states.clear();currentOwner=null});window.PFClassificationBrowser.refresh=refresh;refresh();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
 </script>
 <script id="pf-entry-classifier-core">/* IA-04: local evidence only; never changes records or reference catalogues. */

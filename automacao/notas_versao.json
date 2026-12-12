@@ -1,5 +1,6 @@
 {
   "pessoal": [
+    "Acrescenta busca, filtros de pendências e contadores à consulta dos padrões de classificação, preservando o cadastro pelo lançamento e as exceções individuais.",
     "Permite classificar somente um lançamento no Novo, Editar e Rápido, com retorno ao padrão e recorrências que reutilizam o padrão compartilhado.",
     "Acrescenta Sincronizar classificações entre PC e celular, com cópias de segurança e proteção contra alterações simultâneas; preserva a reserva e os lançamentos.",
     "Permite definir e salvar a classificação no Novo Lançamento, Editar e Rápido; o quadro de configurações passa a refletir os padrões, preservando os cadastros existentes.",
@@ -20,6 +21,7 @@
     "Reutiliza os cálculos canônicos e distingue posições, realizados, previstos e simulações; fontes ausentes permanecem não informadas."
   ],
   "distribuicao": [
+    "Acrescenta busca, filtros de pendências e contadores à consulta dos padrões de classificação, preservando o cadastro pelo lançamento e as exceções individuais.",
     "Permite classificar somente um lançamento no Novo, Editar e Rápido, com retorno ao padrão e recorrências que reutilizam o padrão compartilhado.",
     "Acrescenta Sincronizar classificações entre PC e celular, com cópias de segurança e proteção contra alterações simultâneas; preserva a reserva e os lançamentos.",
     "Permite definir e salvar a classificação no Novo Lançamento, Editar e Rápido; o quadro de configurações passa a refletir os padrões, preservando os cadastros existentes.",

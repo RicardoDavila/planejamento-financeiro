@@ -884,6 +884,18 @@
       ],
       "regra": "Exceção por campo prevalece sobre Sub-Item/Rubrica/fallback. inherit herda, unknown explícito continua desconhecido. Receita não aplica essencialidade individual. Novo/Editar/Rápido gravam rascunho na persistência financeira original, com ID/dono/base revalidados, journal local, conferência do banco mestre, histórico e efeitos/sincronização só após commit. Voltar ao padrão remove só no Salvar lançamento. Cancelar não grava; contexto alterado pede manter/retornar; gravação de padrão em andamento impede mudança de modalidade. Recorrências novas removem a exceção sem mudar a origem. Esquema inválido rejeitado antes de normalizar/importar/receber, incluindo lixeira do pacote. Financeiro preserva o metadado; domínio de padrões não o transporta.",
       "limite": "Não há migração, tabela, API ou biblioteca nova. Testes fictícios/DOM/armazenamento/HTTP simulados; publicação, conferência visual e dispositivos reais pendentes. Atualizar ambos os dispositivos, pois clientes anteriores podem preservar o campo sem aplicar sua precedência."
+    },
+    "classificacao_consulta_14d1": {
+      "fontes": [
+        "automacao/analise_financeira.js",
+        "automacao/analise_financeira.css",
+        "automacao/classificacao_consulta.js",
+        "automacao/aplicar_dashboard.py"
+      ],
+      "teste": "automacao/test_classificacao_consulta.cjs",
+      "wrapper": "automacao/test_classificacao_consulta.py",
+      "regra": "Consulta somente leitura com busca sem acentos/caixa e filtro todos/pendentes/completos. Contadores de combinações Rubrica/Sub-Item, não lançamentos; completos têm natureza e essencialidade conhecidas. Inclui herança e fallback anteriores, não usa exceções individuais para marcar o padrão. Catálogo de despesas ativas da conta/pessoa selecionada mais padrões e categorias anteriores desse escopo, sem corte mensal, sem linhas estrangeiras. Estado local por dono/escopo, preservado em reconstruções e limpo ao trocar/bloquear a conta. Inputs sem name; Enter na busca não envia o formulário de configurações. Sem timers, rede, persistência ou alteração de filtros financeiros; CSS hidden explícito vence grid; atualizações idempotentes não disputam tradução.",
+      "limite": "14-D1 é consulta. Cadastro continua Novo/Editar/Rápido; lote segue pendente e não foi implementado. Dados fictícios/DOM simulados; visual e dispositivos reais pendentes."
     }
   }
 }

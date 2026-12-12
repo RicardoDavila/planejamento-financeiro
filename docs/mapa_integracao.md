@@ -1,6 +1,6 @@
 # Mapa de integração — Etapas 01-A, 01-B e proposta 01-C
 
-Estado atual: V5.1.72 implementa classificação individual no lançamento e retorno ao padrão; novas recorrências reutilizam o padrão compartilhado. V71 e reserva preservadas. Teste visual/real e publicação não verificados.
+Estado atual: V5.1.73 implementa consulta de padrões com busca, filtros e contadores (14-D1). Cadastro pelo lançamento e exceções V72 preservados. Classificação em lote, teste visual/real e publicação continuam pendentes.
 
 ## Registro histórico da 01-A
 
@@ -1261,3 +1261,16 @@ Exceção individual — V5.1.72
 7. Exceção acompanha os lançamentos na sincronização financeira; Sincronizar classificações continua sendo somente para padrões. Esquemas inválidos bloqueados antes de normalizar/importar/receber, inclusive lixeira recebida.
 8. 229 testes completos aprovados; verificador, geração oficial, módulos/canais e pacote conferidos. DOM, armazenamento e HTTP simulados; nenhuma escrita em conta real.
 9. Atualizar ambos os dispositivos; nada publicado pelo Codex. Conferência visual e PC/celular reais pendentes. Classificação em lote continua fora desta entrega.
+
+## Consulta de classificações — 14-D1 / V5.1.73
+
+Consulta das classificações — 14-D1 / V5.1.73
+1. Metas e categorias essenciais > Classificação de Rubricas e Sub-Itens recebe busca e filtros Todos, Com pendências e Completos.
+2. Contadores mostram combinações Rubrica/Sub-Item, não lançamentos; completude significa Natureza e Essencialidade conhecidas, com herança/fallback existentes.
+3. Catálogo usa despesas ativas da conta/pessoa selecionada e padrões/categorias antigas do escopo; sem corte pelo mês. Linhas de outra conta/pessoa/dono não entram.
+4. Exceções individuais não contam como padrão compartilhado definido. Novo/Editar/Rápido continuam sendo o ponto de cadastro; nenhum editor adicional foi criado.
+5. Busca ignora acentos/caixa e mostra vazio quando necessário. Estado preservado em reconstruções do mesmo dono/escopo, limpo na troca de conta, sem alterar filtros financeiros ou rascunhos de configuração.
+6. Enter na busca não envia Salvar configurações. Consulta sem persistência, timers, rede ou mudança de dados. CSS hidden explícito e atualização de contador compatível com tradução.
+7. 231 testes completos aprovados; verificador, geração oficial e três canais conferidos. Dados fictícios e DOM simulado; código preservado durante a suíte.
+8. V72, exceção individual, recorrência, Dt Pg, reserva, sincronização de padrões e lançamentos preservados. Pacote cumulativo e hashes conferidos.
+9. 14-D1 concluída; classificação em lote e conferência visual/real permanecem pendentes. Nada publicado pelo Codex.

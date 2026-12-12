@@ -1,6 +1,19 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Contagem de combinações de Rubrica/Sub-Item do escopo, sem limite de mês. Exceções individuais permanecem nos lançamentos.", "Counts category/sub-item combinations in this scope, without a month limit. Individual exceptions remain on entries.", "Cuenta combinaciones de Rubro/Subelemento del ámbito, sin límite mensual. Las excepciones individuales permanecen en los movimientos."],
+["Total de padrões:", "Total rules:", "Total de patrones:"],
+["Completos:", "Complete:", "Completos:"],
+["Com pendências:", "Pending:", "Con pendientes:"],
+["Mostrar padrões", "Show rules", "Mostrar patrones"],
+["Todos os padrões", "All rules", "Todos los patrones"],
+["Com campos não classificados ou em conflito", "With unclassified or conflicting fields", "Con campos sin clasificar o en conflicto"],
+["Com Natureza e Essencialidade definidas", "With Nature and Essentiality defined", "Con Naturaleza y Esencialidad definidas"],
+["Buscar Rubrica/Sub-Item", "Search Category/Sub-item", "Buscar Rubro/Subelemento"],
+["Não há padrões para este filtro.", "No rules match this filter.", "No hay patrones para este filtro."],
+["Para definir um padrão, use Novo Lançamento, Editar ou Rápido.", "To define a rule, use New Entry, Edit or Quick.", "Para definir un patrón, use Nuevo movimiento, Editar o Rápido."],
+["Acrescenta busca, filtros de pendências e contadores à consulta dos padrões de classificação, preservando o cadastro pelo lançamento e as exceções individuais.", "Adds search, pending filters and counters to classification rule consultation, preserving entry-based editing and individual exceptions.", "Añade búsqueda, filtros de pendientes y contadores a la consulta de patrones, preservando la edición desde los movimientos y las excepciones individuales."],
+
 ["Aplicar a", "Apply to", "Aplicar a"],
 ["Padrão da Rubrica/Sub-Item", "Category/Sub-item rule", "Patrón del Rubro/Subelemento"],
 ["Somente este lançamento", "Only this entry", "Solo este movimiento"],
@@ -11703,6 +11716,7 @@ function bootFinancialLanguage(catalogue, options) {
  const textRecords=new WeakMap(),attributeRecords=new WeakMap(),chartLabels=new WeakMap();
  let trigger,menu;
  const patterns=[
+  [/^Exibindo (\d+) de (\d+) padrões \(Rubrica\/Sub-Item\)\.$/,'Showing $1 of $2 rules (Category/Sub-item).','Mostrando $1 de $2 patrones (Rubro/Subelemento).'],
   [/^Variação de (.+)% no mesmo recorte de filtros\.$/,'Change of $1% with the same filters.','Variación de $1% con los mismos filtros.'],
   [/^([\d.,]+)% dos gastos filtrados\. Revise os itens antes de definir cortes\.$/,'$1% of filtered expenses. Review items before deciding cuts.','$1% de los gastos filtrados. Revisa las partidas antes de decidir recortes.'],
   [/^([\d.,]+)% da receita média mensal da mesma base\. Último mês de cada grupo de rubrica, sub-item e descrição\. Repetições não comprovam contrato fixo\. Projeção anual = mensal × 12; não soma dos pagamentos do ano\. Nenhum cadastro é alterado\.$/,'$1% of average monthly income on the same basis. Last month of each category, subcategory and description group. Repetition does not prove a fixed contract. Annual projection = monthly × 12, not the sum of yearly payments. No records are changed.','$1% de los ingresos medios mensuales de la misma base. Último mes de cada grupo de categoría, subcategoría y descripción. Las repeticiones no acreditan contrato fijo. Proyección anual = mensual × 12, no la suma de pagos del año. No se modifica ningún registro.'],
