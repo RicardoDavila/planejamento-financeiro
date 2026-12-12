@@ -1,3 +1,4 @@
+from aplicar_protecao_auditoria import aplicar_protecao_auditoria
 from aplicar_manuais_html import aplicar_manuais_html, retirar_manuais_html
 from aplicar_dashboard import aplicar_dashboard, aplicar_botoes, aplicar_segunda_tela_boot
 """Gera as duas versões públicas sem ler bancos, sessões ou senhas de usuários."""
@@ -53,6 +54,8 @@ def validate_distribution_entry(html):
 def generate(source, config, version):
     source=retirar_manuais_html(source)
     source = normalize(aplicar_dashboard(aplicar_notas_pessoais(aplicar_dimensoes(aplicar_modo_claro(aplicar_moedas(aplicar_idiomas(source)))))))
+    # Reaplicada após os patches, como os demais ativos do cabeçalho.
+    source=re.sub(r'\n?<script id="pf-audit-protection-boot">[\s\S]*?</script>\n?','',source)
     # A adaptação de acesso confere o head histórico byte a byte. A transição
     # visual é reaplicada após os patches, sem alterar ou dispensar essas guardas.
     for tag,ident in [('script','pf-second-screen-boot-script'),('style','pf-second-screen-boot-style'),('script','pf-chart-percent-script'),('style','pf-chart-percent-style')]:
@@ -75,7 +78,13 @@ def generate(source, config, version):
     source = corrigir_atualizacoes(source, distribuicao=True)
     source = corrigir_rodape(source)
     source = source.replace('__PF_VERSION__', version)
-    if re.search(r'\b(?:localStorage|sessionStorage)\b', source):
+    source=aplicar_protecao_auditoria(source)
+    # Exceção limitada ao bootstrap canônico: não expõe leitura financeira e só grava chaves temporárias.
+    boot=re.search(r'<script id="pf-audit-protection-boot">([\s\S]*?)</script>',source)
+    expected_boot=read(ROOT/'automacao/auditoria_protecao_boot.js')
+    if not boot or boot[1]!=expected_boot:raise ValueError('Proteção inicial canônica ausente ou alterada.')
+    storage_checked=source[:boot.start()]+source[boot.end():]
+    if re.search(r'\b(?:localStorage|sessionStorage)\b', storage_checked):
         raise ValueError('Publicação bloqueada: acesso direto ao armazenamento no painel distribuído.')
     for required in ['<script src="./isolamento.js"></script>', 'window.parent.pfdConfirmPassword(senha)', 'window.parent.pfdUser', 'pfdLocal.getItem', 'user_id=eq.', "setTimeout(() => { if(typeof window.pfCheckUpdates"]:
         if required not in source:

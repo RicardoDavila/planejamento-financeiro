@@ -1,3 +1,4 @@
+from aplicar_protecao_auditoria import aplicar_protecao_auditoria
 from aplicar_auditoria_banco import aplicar_auditoria_banco
 from aplicar_classificacao_despesas import aplicar_classificacao_despesas
 from aplicar_edicao_data import aplicar_edicao_data
@@ -26,7 +27,7 @@ def aplicar_botoes(html):
         html=re.sub(r'<'+tag+r' id="'+ident+r'">[\s\S]*?</'+tag+'>\n?','',html)
         head,tail=html.rsplit('</body>',1)
         html=head+'<'+tag+' id="'+ident+'">'+(ROOT/'automacao'/file).read_text(encoding='utf-8')+'</'+tag+'>\n</body>'+tail
-    return aplicar_voltar_topo(html)
+    return aplicar_protecao_auditoria(aplicar_voltar_topo(html))
 def aplicar_segunda_tela_boot(html):
     head=re.search(r'<head\b[^>]*>',html,re.I)
     body=re.search(r'<body\b',html,re.I)

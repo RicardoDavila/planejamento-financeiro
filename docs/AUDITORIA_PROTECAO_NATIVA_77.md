@@ -1,0 +1,10 @@
+Proteção inicial e verificação de gravação — V5.1.77
+1. Proteção nativa integrada antes dos gravadores dos três apps, preservando o charset, a guarda Gemini e os corpos/regiões financeiros originais. Prelúdio envolve o carregador antes de sua primeira execução.
+2. Presença de marcador de recuperação financeira bloqueia carregamento e set/remove/clear financeiros. Envio não-GET à tabela financeira também é recusado. Não cria marcador financeiro nesta entrega; não altera o fluxo normal sem pendência.
+3. Prefixos pessoal, distribuição e teste-gemini são distintos. Autenticação e notas permanecem fora da barreira financeira. Exceção nativa na geração é limitada ao bootstrap canônico, conferido byte a byte; acesso direto fora dele continua bloqueado.
+4. Novo botão Verificar proteções de gravação na auditoria executa ensaio com chaves temporárias exclusivas, sem ler/gravar lançamentos e sem enviar rede. Verifica aliases posteriores, remoção/limpeza, leitura de cópia íntegra após outra inválida, API de lock e limpeza.
+5. Colisões são recusadas sem apagar chaves existentes. Teste temporário não bloqueia envio financeiro em outras janelas; nomes de teste são distintos de marcadores financeiros. Resultado é datado e só aparece após revalidar conta/perfil.
+6. Coordenação completa, recuperação após reiniciar e correções reais continuam explicitamente pendentes/desabilitadas. Não existe produtor de diário financeiro, Aplicar correção, exclusão ou desfazer nesta entrega.
+7. 243 testes completos aprovados; verificador, geração oficial vazia e três canais/módulos/CSS/pacote conferidos. Storage/Web Locks/DOM/HTTP simulados: resultado no navegador do usuário ainda precisa ser conferido.
+8. Preserva consulta local, modo fictício, prévia e comparação de nuvem da V5.1.76. Não modifica SQL, tabelas, banco mestre, dados pessoais ou credenciais. Sem nova biblioteca, migração ou timer.
+9. Próximo: colher o resultado do navegador real, concluir adesão dos gravadores/rollback de memória e recuperação durável antes de ligar correção individual. Versão não publicada pelo Codex; V5.1.76 foi informada como publicada pelo usuário.

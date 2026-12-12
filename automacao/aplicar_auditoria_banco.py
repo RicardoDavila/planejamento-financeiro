@@ -1,3 +1,4 @@
+from aplicar_protecao_auditoria import aplicar_protecao_auditoria
 """04-A2: shared read-only audit assets and the eighth original Security action."""
 from pathlib import Path
 import re
@@ -19,4 +20,4 @@ def aplicar_auditoria_banco(html):
         blocks.append('<'+tag+' id="'+ident+'">'+code+'</'+tag+'>\n')
     anchor=re.search(r'<script id="pf-individual-criteria-script">[\s\S]*?</script>\n?',html)
     if not anchor:raise ValueError('Ponto de integração dos ativos da auditoria não localizado.')
-    return html[:anchor.end()]+''.join(blocks)+html[anchor.end():]
+    return aplicar_protecao_auditoria(html[:anchor.end()]+''.join(blocks)+html[anchor.end():])
