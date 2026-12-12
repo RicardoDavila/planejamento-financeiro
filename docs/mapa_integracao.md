@@ -1,6 +1,6 @@
 # Mapa de integração — Etapas 01-A, 01-B e proposta 01-C
 
-Estado atual: V5.1.73 implementa consulta de padrões com busca, filtros e contadores (14-D1). Cadastro pelo lançamento e exceções V72 preservados. Classificação em lote, teste visual/real e publicação continuam pendentes.
+Estado atual: V5.1.74 implementa primeira auditoria somente leitura em Segurança, com quatro regras, fotografia e relatórios. Sem correções ou consulta financeira à nuvem. Detalhes do Anexo A e testes visuais/reais pendentes.
 
 ## Registro histórico da 01-A
 
@@ -1274,3 +1274,49 @@ Consulta das classificações — 14-D1 / V5.1.73
 7. 231 testes completos aprovados; verificador, geração oficial e três canais conferidos. Dados fictícios e DOM simulado; código preservado durante a suíte.
 8. V72, exceção individual, recorrência, Dt Pg, reserva, sincronização de padrões e lançamentos preservados. Pacote cumulativo e hashes conferidos.
 9. 14-D1 concluída; classificação em lote e conferência visual/real permanecem pendentes. Nada publicado pelo Codex.
+
+## Priorização após V5.1.73 — 14-D2 adiada e 14-E direcionada
+1. Usuário aprovou V73 e autorizou pular trabalho não necessário para economizar tempo/créditos.
+2. Classificação em lote (14-D2) adiada: conveniência para vários padrões distintos, não dependência do fluxo atual; não implementada nem declarada concluída.
+3. Consulta continua leitura; cadastro principal pelo lançamento, padrão compartilhado e exceção individual preservados.
+4. Próxima etapa é 14-E: parte automatizada já coberta pelos 231 testes, verificador e geração da V73.
+5. Runtime comparado com os hashes da suíte V73, sem diferenças; nenhuma repetição de testes ou mudança funcional nesta avaliação.
+6. Roteiro curto em outputs/Conferencia-14E/AVALIACAO_E_ROTEIRO.txt; não criar registros fictícios no banco real.
+7. Conferência visual e operação/sincronização em PC/celular reais continuam pendentes; não presumir pelo aceite geral.
+8. Sem nova versão, ZIP funcional, commit ou publicação. Última entrega V5.1.73, 63 arquivos.
+9. Após conferência, retomar pendência funcional necessária do plano; C20/C21 e adicionais continuam adiados.
+
+## 03-B — conferência automatizada complementar após V5.1.73
+1. Usuário autorizou passar à próxima etapa; retomada da sequência original após os complementos de classificação.
+2. Matriz existente conferida; realizados somente 38 cenários complementares, sem refazer o editor nem repetir a suíte de 231 testes.
+3. Doze casos de receita/despesa antecipada/no prazo/atrasada, conferindo status, data, ID, outros campos, histórico e repetição.
+4. Dois casos de filtro/ordenação simulados por ID, dois de falha offline no agendamento depois do commit e dois de alvo removido.
+5. Vinte casos de marcadores de parcial bloqueados; namespaces principal e iframe em todos os grupos.
+6. Aplicativo e runtime V73 intactos por comparação integral de hashes; sem build, nova versão ou pacote funcional.
+7. Parte automatizada da 03-B concluída; uso visual/offline/reconexão/PC-celular reais e 14-E continuam pendentes.
+8. Evidências e roteiro em outputs/03-B/RESULTADO_E_RETOMADA.txt; nenhum upload ao GitHub necessário nesta rodada.
+9. Próxima: 04-A1, diagnóstico de auditoria somente leitura; confirmar detalhes do Anexo A. Lote e C20/C21/adicionais permanecem adiados.
+
+## 04-A1 — diagnóstico da auditoria somente leitura
+1. Usuário autorizou a próxima subetapa; inspecionados comparador, navegação/perfil, isolamento, backup/lixeira, exportações e gerador.
+2. Dez provas em VM/dados fictícios confirmaram limitações de assinatura sem ID/status, valor ausente versus zero e módulo legado só desktop.
+3. Carregador normaliza/grupa/grava e validador básico não é auditoria completa; não reutilizar esses caminhos como leitor da auditoria.
+4. Perfil de ehAdministrador é preferência local; verificação remota dos manuais não comprova política administrativa financeira. Servidor não consultado.
+5. Proposta: fotografia somente leitura do mestre atual por dono, quatro regras, contagens distintas, lista/filtros e relatórios do mesmo snapshot.
+6. Não inventar histórico bruto anterior à carga nem obrigatoriedades de campos opcionais; nenhuma correção/exclusão/nuvem nessa fase.
+7. Runtime V73 integralmente igual à suíte aprovada de 231 testes; sem nova suíte, versão, pacote funcional ou publicação.
+8. Diagnóstico/evidências em outputs/04-A1; sem acesso a dados, armazenamento, sessão ou rede reais.
+9. Próxima 04-A2: interface/motor somente leitura; confirmar detalhes do Anexo A antes de dependências. 14-E real permanece pendente.
+
+## 04-A2 — primeira auditoria somente leitura / V5.1.74
+
+Auditoria do banco — 04-A2 / V5.1.74
+1. Oitava ação em Segurança abre um painel compartilhado, somente leitura, com Analisar banco atual. A navegação móvel usa a ação original existente.
+2. Fotografia do mestre atual por dono, sem carregador, normalizador, gravação, correção, exclusão ou sincronização financeira. JSON inválido não vira banco vazio.
+3. Quatro regras: duplicidades, campos em branco, datas/status e integridade. ID repetido difere de conteúdo semelhante; opcionais, zero/negativo, antecipação, futuro, parcial e classificação individual respeitados.
+4. Resumo conta linhas uma vez com erro prevalecendo; IDs distintos e ocorrências separados. Lista paginada, busca e filtros próprios, sem mexer nos filtros financeiros.
+5. Perfil Administrador existente e identidade conferidos em cada operação e após awaits; fotografia SHA-256 e raw/token exatos bloqueiam consulta/exportação desatualizada. Mudança de conta fecha o painel e limpa os resultados.
+6. Resumo / PDF usa o diálogo de impressão existente; Excel contém todas as ocorrências da mesma fotografia, com campos dedicados, texto escapado e strings sem fórmulas. Não há download automático sem clique.
+7. 234 testes completos aprovados; verificador, geração oficial vazia, três canais e pacote conferidos. Regras, armazenamento, DOM e interfaces de exportação simulados; fontes preservadas durante a suíte.
+8. Perfil local não é declaração de política administrativa remota; banco analisado é o estado atual, sem recuperar dados já transformados antes da análise. Anexo A/nove cards/regras adicionais, correções e comparação de nuvem fora desta subetapa.
+9. Nada publicado ou aplicado em banco real pelo Codex. Conferência visual, PDF/Excel reais e uso em dispositivos reais pendentes; V73 e demais recursos preservados.

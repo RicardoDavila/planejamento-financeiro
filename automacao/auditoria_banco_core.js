@@ -1,0 +1,47 @@
+/* 04-A2: current-snapshot audit. Pure rules; no repair, storage or synchronization. */
+(()=>{'use strict';const C=window.PFAnalysisMath;if(!C)return;
+const rules={duplicates:'Duplicidades',blank:'Campos em branco',dates:'Datas e status',integrity:'Integridade'},rank={suggestion:1,attention:2,error:3},fold=C.fold;
+const text=v=>v==null?'':typeof v==='string'||typeof v==='number'||typeof v==='boolean'?String(v):'[estrutura inválida]';
+const idKey=t=>t&&['number','string'].includes(typeof t.id)&&!(typeof t.id==='number'&&!Number.isFinite(t.id))?String(t.id).trim():'';
+const known=t=>t&&['number','string'].includes(typeof t.valor)&&C.hasKnownAmount(t);
+function analyze(input,today){if(!Array.isArray(input)||typeof today!=='string'||!C.valid(today))throw Error('A auditoria exige uma lista válida e uma data de referência.');const issues=[],severity=new Array(input.length).fill(0),ids=new Map(),similar=new Map();
+ const add=(i,rule,level,reason,suggestion)=>{severity[i]=Math.max(severity[i],rank[level]);const t=input[i]||{};issues.push({line:i+1,id:text(t.id),description:text(t.descricao),type:text(t.tipo),rubric:text(t.categoria),subItem:text(t.subItem),value:known(t)?C.amount(t)/100:null,originalValue:text(t.valor),due:text(t.vencimento),paid:text(t.dataPg),status:text(t.status),rule,severity:level,reason,suggestion});};
+ input.forEach((t,i)=>{if(!t||typeof t!=='object'||Array.isArray(t)){add(i,'integrity','error','Registro sem estrutura válida.','Revisar a origem do registro; nenhuma alteração foi aplicada.');return;}
+  const id=idKey(t);if(!id)add(i,'integrity','error','ID ausente ou inválido.','Revisar o identificador no cadastro original.');else{const group=ids.get(id)||[];group.push(i);ids.set(id,group);}
+  if(!['Receita','Despesa','Investimentos'].includes(t.tipo))add(i,'integrity','error','Tipo de lançamento ausente ou não reconhecido.','Conferir o tipo no cadastro original.');
+  if(!text(t.descricao).trim())add(i,'blank','attention','Descrição não informada.','Conferir se deseja descrever este lançamento.');
+  if(!text(t.categoria).trim())add(i,'blank','suggestion','Rubrica não informada; o cadastro permite ausência.','Classificar no lançamento se necessário; não é uma correção automática.');
+  for(const field of ['descricao','categoria','subItem','status'])if(t[field]!=null&&typeof t[field]!=='string')add(i,'integrity','attention','Campo de texto com estrutura inesperada: '+field+'.','Revisar o campo original sem converter automaticamente.');
+  if(!known(t))add(i,'integrity','error','Valor ausente ou inválido; não foi convertido em zero.','Conferir o valor original.');
+  if(!C.valid(text(t.vencimento)))add(i,'dates','error','Vencimento ausente ou inválido.','Conferir a data no cadastro original.');
+  const hasDate=t.dataPg!==undefined&&t.dataPg!==null&&t.dataPg!=='',validDate=C.valid(text(t.dataPg)),paidByStatus=C.paid({...t,status:text(t.status),dataPg:''});
+  if(hasDate&&!validDate)add(i,'dates','error','Data de pagamento/recebimento inválida.','Conferir a data; não presumir quitação.');
+  if(!hasDate&&paidByStatus)add(i,'dates','attention','Status de quitação sem data efetiva.','Conferir a data; o realizado confirmado não deve ser presumido.');
+  if(validDate&&t.dataPg>today)add(i,'dates','attention','Liquidação com data futura válida.','Conferir a intenção; não integra o realizado confirmado antes da data.');
+  const pending=['pendente','nao recebido','vencido','a vencer','a fazer'];
+  if(validDate&&pending.includes(fold(text(t.status))))add(i,'dates','attention','Data de liquidação informada com status pendente.','Conferir a combinação de data e status no registro original.');
+  if(!text(t.status).trim())add(i,'blank','attention','Status não informado.','Revisar sem presumir pago ou pendente.');
+  else if(!paidByStatus&&!pending.includes(fold(text(t.status)))&&!fold(text(t.status)).includes('parcial'))add(i,'dates','attention','Status fora dos rótulos usuais.','Revisar o significado sem reclassificar automaticamente.');
+  try{C.validateIndividual(t.classificacaoIndividual)}catch{add(i,'integrity','error','Classificação individual inválida ou incompatível.','Conferir a versão do aplicativo e o cadastro original.');}
+  if(window.PFQuickDate?.partial?.({...t,status:text(t.status)}))add(i,'integrity','attention','Registro possui informação de liquidação parcial.','Usar o editor completo; não aplicar baixa ou correção automática.');
+  if(id&&known(t)&&C.valid(text(t.vencimento))){const signature=JSON.stringify([C.person({...t,tipoPessoa:text(t.tipoPessoa)}),C.account(t),t.tipo,text(t.categoria),text(t.subItem),text(t.descricao).normalize('NFC').trim(),C.amount(t),t.vencimento,text(t.dataPg)]),group=similar.get(signature)||[];group.push(i);similar.set(signature,group);}
+ });
+ for(const indexes of ids.values())if(indexes.length>1)for(const i of indexes)add(i,'duplicates','error','ID repetido em '+indexes.length+' linhas da análise.','Conferir todas as versões; não escolher, excluir ou sobrescrever uma delas automaticamente.');
+ for(const indexes of similar.values())if(new Set(indexes.map(i=>idKey(input[i]))).size>1)for(const i of indexes)add(i,'duplicates','attention','Conteúdo semelhante em registros com IDs distintos.','Pode ser legítimo. Conferir os registros antes de considerar duplicidade.');
+ const summary={analyzed:input.length,withoutIssues:severity.filter(v=>v===0).length,errors:severity.filter(v=>v===3).length,review:severity.filter(v=>v===1||v===2).length,distinctIds:ids.size,missingIds:input.filter(t=>!idKey(t)).length,occurrences:issues.length};
+ const byRule=Object.fromEntries(Object.keys(rules).map(rule=>[rule,issues.filter(x=>x.rule===rule).length]));return {summary,byRule,issues};
+}
+function select(report,{rule='all',severity='all',search=''}={}){const query=fold(text(search)).replace(/\s+/g,' ').trim();return report.issues.filter(item=>(rule==='all'||item.rule===rule)&&(severity==='all'||item.severity===severity)&&fold([item.line,item.id,item.description,item.type,item.rubric,item.subItem,item.status,item.reason].join(' ')).replace(/\s+/g,' ').includes(query));}
+function create(io){let snapshot=null,epoch=0,running=false;
+ const deny=message=>{const error=Error(message);error.code='PF_AUDIT_ACCESS';throw error;};
+ const check=who=>{if(typeof who!=='string'||!who||!io.allowed()||io.owner()!==who)deny('A conta mudou ou foi bloqueada. Abra a auditoria novamente.');};
+ async function guard(who){check(who);if(await io.isAdmin()!==true)deny('Auditoria disponível somente para Administrador.');check(who);}
+ function read(who){check(who);const source=io.read();if(typeof source?.raw!=='string')throw Error('Banco mestre indisponível. A ausência não foi tratada como banco vazio.');return source;}
+ function fresh(who,s){const now=read(who);if(now.raw!==s.raw||now.token!==s.token){const e=Error('O banco mudou. Reanalise antes de continuar.');e.code='PF_AUDIT_STALE';throw e;}}
+ async function run(){if(running)throw Error('Aguarde a análise em andamento.');running=true;const ticket=++epoch,who=io.owner();try{await guard(who);const source=read(who);let rows;try{rows=JSON.parse(source.raw)}catch{throw Error('Não foi possível ler o JSON do banco. Análise indisponível, sem gravação.');}if(!Array.isArray(rows))throw Error('O banco não contém uma lista válida.');if(rows.some(t=>t?.user_id&&text(t.user_id)!==who))throw Error('A fotografia contém registros de outra conta. A análise foi bloqueada.');const hash=await io.hash(source.raw);if(typeof hash!=='string'||!/^[a-f0-9]{64}$/i.test(hash))throw Error('Identificação da fotografia inválida.');await guard(who);if(ticket!==epoch)throw Error('Análise cancelada.');fresh(who,source);const report=analyze(rows,io.today());fresh(who,source);snapshot={...source,owner:who,report,reference:hash,createdAt:io.now(),epoch:ticket};return JSON.parse(JSON.stringify({reference:hash,createdAt:snapshot.createdAt,...report}));}finally{running=false;}}
+ async function view(query={}){const s=snapshot;if(!s)throw Error('Execute uma análise antes de consultar ou exportar.');await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Análise cancelada.');fresh(s.owner,s);return JSON.parse(JSON.stringify({reference:s.reference,createdAt:s.createdAt,...s.report,filtered:select(s.report,query)}));}
+ return {analyze:run,view,clear(){epoch++;snapshot=null;}};
+}
+function table(report){const header=['Gravidade','Regra','Linha na análise','ID','Descrição','Tipo','Rubrica','Sub-Item','Valor','Valor original','Vencimento','Data de pagamento','Status','Motivo','Sugestão'];return [header,...report.issues.map(x=>[({error:'Erro',attention:'Atenção',suggestion:'Sugestão'})[x.severity],rules[x.rule],x.line,x.id,x.description,x.type,x.rubric,x.subItem,x.value===null?'Não informado':x.value,x.originalValue,x.due,x.paid,x.status,x.reason,x.suggestion])];}
+window.PFReadAudit={analyze,select,create,table,rules,text};
+})();

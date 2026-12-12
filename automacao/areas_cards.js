@@ -18,7 +18,8 @@ const definitions={
   ['fazerBackup','💾',null,'Criar uma cópia de segurança dos dados.'],
   ['abrirAlertaPreRestauracao','♻️',null,'Abrir a restauração de uma cópia de segurança.'],
   ['sincronizarAgoraNuvem','☁️',null,'Abrir a sincronização existente com a nuvem.'],
-  ['verificarEabrirSegurancaAcesso','🔐',null,'Configurar a proteção e a recuperação de acesso.']
+  ['verificarEabrirSegurancaAcesso','🔐',null,'Configurar a proteção e a recuperação de acesso.'],
+  ['abrirAuditoriaBanco','🧾',null,'Analisar o banco completo deste dispositivo sem alterar lançamentos.']
  ]},
  ajuda:{title:'Ajuda e Informações',icon:'❓',view:'help',description:'Consulte os manuais e as informações do projeto.',selector:'#pfHelpMenu .pf-help-dropdown button',items:[
   ['pfPesquisarManuais','🔎',null,'Pesquisar orientações nos manuais do projeto.'],

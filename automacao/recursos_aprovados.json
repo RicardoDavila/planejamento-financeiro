@@ -896,6 +896,22 @@
       "wrapper": "automacao/test_classificacao_consulta.py",
       "regra": "Consulta somente leitura com busca sem acentos/caixa e filtro todos/pendentes/completos. Contadores de combinações Rubrica/Sub-Item, não lançamentos; completos têm natureza e essencialidade conhecidas. Inclui herança e fallback anteriores, não usa exceções individuais para marcar o padrão. Catálogo de despesas ativas da conta/pessoa selecionada mais padrões e categorias anteriores desse escopo, sem corte mensal, sem linhas estrangeiras. Estado local por dono/escopo, preservado em reconstruções e limpo ao trocar/bloquear a conta. Inputs sem name; Enter na busca não envia o formulário de configurações. Sem timers, rede, persistência ou alteração de filtros financeiros; CSS hidden explícito vence grid; atualizações idempotentes não disputam tradução.",
       "limite": "14-D1 é consulta. Cadastro continua Novo/Editar/Rápido; lote segue pendente e não foi implementado. Dados fictícios/DOM simulados; visual e dispositivos reais pendentes."
+    },
+    "auditoria_04a2": {
+      "fontes": [
+        "automacao/auditoria_banco_core.js",
+        "automacao/auditoria_banco.js",
+        "automacao/auditoria_banco.css",
+        "automacao/aplicar_auditoria_banco.py",
+        "automacao/areas_cards.js"
+      ],
+      "teste": "automacao/test_auditoria_banco.cjs",
+      "wrapper": "automacao/test_auditoria_banco.py",
+      "outros_testes": [
+        "automacao/test_auditoria_banco_ui.cjs"
+      ],
+      "regra": "Oitava ação original em Segurança reaproveitada por navegação desktop/móvel. Somente leitura do banco mestre atual no namespace do dono, sem carregador/normalizador/escrita/sync. Perfil Administrador existente e identidade revalidados por operação e após awaits. Quatro regras: duplicidades, campos em branco, datas/status, integridade; suspeita por conteúdo não equivale a ID repetido; campos opcionais, zero/negativo, antecipação, futuro, parcial e exceção individual respeitados. Resumo conta linhas uma vez com erro prevalecendo; IDs e ocorrências separados. Fotografia SHA-256, raw/token exatos, dono e epoch bloqueiam resultado/exportação obsoletos. DTO só campos de auditoria, textos escapados, strings Excel sem fórmula; PDF resumido e Excel de todas as ocorrências usam a mesma fotografia. Sem novo timer, biblioteca, tabela, RPC ou operação financeira.",
+      "limite": "Perfil é o controle local existente, não declaração de política financeira remota verificada. Fotografia do estado atual não recupera dados transformados antes da análise. Primeira interface de quatro regras do plano principal; detalhes/nove cards do Anexo A não inventados. Sem correção/exclusão/desfazer/nuvem. DOM/armazenamento/exportação simulados; conferência visual, PDF/Excel reais e dispositivos reais pendentes."
     }
   }
 }
