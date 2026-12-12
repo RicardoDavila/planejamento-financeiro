@@ -389,3 +389,27 @@ Sincronização das classificações — V5.1.71
 7. 226 testes completos aprovados; verificador, geração oficial, três canais e pacote conferidos. HTTP, DOM e IndexedDB simulados.
 8. Atualizar PC e celular; salvar padrão e sincronizar primeiro na origem, depois no outro dispositivo. Ambos devem usar esta versão.
 9. Nada publicado pelo Codex. Teste visual e dois dispositivos/Supabase reais pendentes. Exceção individual, lote e sincronização automática em segundo plano fora desta entrega.
+
+## Proposta de exceção individual após V5.1.71 — 12/12/2026
+1. V5.1.71 aprovada pelo usuário; publicação e teste real não verificados.
+2. Próxima pendência avaliada: Somente este lançamento, conforme PDF da Etapa14-C.
+3. Leitor atual ignora exceção; normalizador preserva metadados e comparador financeiro detecta diferenças.
+4. Recorrência atual copiaria a exceção: precisa de adaptação para as próximas ocorrências usarem o padrão.
+5. Proposta: campo opcional no lançamento, precedência por campo e retorno ao padrão; sem novo banco ou migração.
+6. Modalidade individual salva com o lançamento; padrão compartilhado mantém o fluxo explícito existente.
+7. Sincronização individual seguirá os lançamentos; classificacoes_v1 permanecerá só para padrões.
+8. Quatro constatações verificadas com funções reais em VM e dados fictícios; aplicativo não modificado.
+9. Proposta completa em outputs/Excecao-Individual-Proposta/PROPOSTA_PARA_APROVACAO.txt; aguardando decisão sobre a extensão.
+
+## Exceção individual implementada — V5.1.72
+
+Exceção individual — V5.1.72
+1. Novo, Editar e Rápido oferecem Aplicar a: Padrão da Rubrica/Sub-Item ou Somente este lançamento.
+2. Exceção individual é rascunho até Salvar lançamento; Cancelar descarta. O padrão compartilhado mantém Salvar classificação independente e confirmação de impacto.
+3. Campo opcional classificacaoIndividual; prioridade por campo sobre Sub-Item/Rubrica/fallback; Usar o padrão herda e Não classificado explícito continua desconhecido. Receita não exige essencialidade.
+4. Voltar ao padrão remove a exceção somente ao salvar. Mudança de contexto pede manter/retornar; gravação do padrão em andamento impede trocar modalidade.
+5. Persistência original integrada com journal, conferência de ID/dono/base/banco mestre, histórico, recuperação de falhas e efeitos/sincronização depois do commit. Sem novo banco, migração, tabela, API ou timer.
+6. Recorrências novas não copiam a exceção; a origem conserva sua escolha. Metadados PF/PJ, regras de valores/datas/status, edição Dt Pg, demais campos e padrões preservados.
+7. Exceção acompanha os lançamentos na sincronização financeira; Sincronizar classificações continua sendo somente para padrões. Esquemas inválidos bloqueados antes de normalizar/importar/receber, inclusive lixeira recebida.
+8. 229 testes completos aprovados; verificador, geração oficial, módulos/canais e pacote conferidos. DOM, armazenamento e HTTP simulados; nenhuma escrita em conta real.
+9. Atualizar ambos os dispositivos; nada publicado pelo Codex. Conferência visual e PC/celular reais pendentes. Classificação em lote continua fora desta entrega.

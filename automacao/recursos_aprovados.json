@@ -809,7 +809,7 @@
       "teste": "automacao/test_classificacao_despesas.cjs",
       "wrapper": "automacao/test_classificacao_despesas.py",
       "regra": "Formulários passam a editar rascunho e salvar explicitamente o padrão oficial pela API existente. Quadro é consulta; configuracoes preservam classifications e essentialRubrics. Escopo exato, Sub-Item prioritário e receita sem essencialidade de despesa mantidos.",
-      "limite": "Salvar classificação é independente de Salvar lançamento. Não é exceção individual. V5.1.71 sincroniza padrões explicitamente, em domínio separado da reserva."
+      "limite": "Modalidade padrão mantém Salvar classificação independente. V5.1.72 permite Somente este lançamento, persistida com a gravação financeira original. Sincronização manual dos padrões V71 e reserva V69 permanecem separadas."
     },
     "reserva_principal": {
       "fonte": "goals[kind=reserve] e settings.reserveGoalId no planejamento existente",
@@ -848,7 +848,7 @@
       "teste": "automacao/test_classificacao_14c.cjs",
       "wrapper": "automacao/test_classificacao_14c.py",
       "regra": "Salvar classificação dentro do lançamento é explícito, confirma impacto e revalida dono/campos/padrão/base carregada em transação. Não altera lançamentos nem delega dois armazenamentos numa transação fictícia. Alterações de classificação pendentes bloqueiam submit financeiro até salvar/descartar. Quadro e checkboxes anteriores são consulta; Salvar configurações não limpa os padrões. Campo não alterado preserva herança; redefinição explícita no nível Rubrica pode retirar seu fallback essencial antigo.",
-      "limite": "Sem exceção individual nem lote. Cancelar lançamento não desfaz padrão salvo explicitamente. Sincronização manual das classificações acrescentada na V5.1.71, separada da reserva. Testes fictícios e DOM simulado; visual e conta real pendentes."
+      "limite": "Padrão compartilhado e gravação explícita preservados. V5.1.72 acrescenta exceção individual gravada com Salvar lançamento; Cancelar não grava essa exceção. Cancelar não desfaz padrão compartilhado já salvo explicitamente. Sem lote; teste visual/conta real pendentes."
     },
     "classificacao_nuvem": {
       "fonte": "settings.classifications e essentialRubrics de todos os escopos do dono, no store existente",
@@ -865,7 +865,25 @@
         "automacao/test_classificacao_nuvem_store.cjs"
       ],
       "regra": "Botão manual em cada dispositivo. Snapshots canônicos, base/token próprios, backups locais, conflito antes de substituir, decisão revalidada e CAS. Receber altera apenas padrões e fallback essencial, preserva campos da reserva, demais fichas e metadados. Os dois transportes preservam seus campos na coleta e PATCH. Rascunho da classificação não é descartado ao sincronizar. Nenhuma gravação de lançamentos no domínio de classificações; o botão usa antes a sincronização financeira existente.",
-      "limite": "Atualizar os dois dispositivos. Sem sincronização automática em segundo plano; sem exceção individual. VM/HTTP/IndexedDB simulados; Supabase e dois dispositivos reais não testados."
+      "limite": "Atualizar os dois dispositivos. Padrões somente no domínio classificacoes_v1; exceções individuais V72 acompanham os lançamentos no fluxo financeiro. Sem sincronização automática em segundo plano dos padrões. VM/HTTP/IndexedDB simulados; Supabase e dois dispositivos reais não testados."
+    },
+    "classificacao_individual": {
+      "fonte": "Campo opcional classificacaoIndividual version:1 no lançamento; ausência mantém o padrão existente. Não há novo banco ou migração.",
+      "fontes": [
+        "automacao/analise_financeira_core.js",
+        "automacao/classificacao_individual.js",
+        "automacao/classificacao_despesas_formulario.js",
+        "automacao/desktop_aprovado.js",
+        "automacao/aplicar_classificacao_despesas.py"
+      ],
+      "teste": "automacao/test_classificacao_individual.cjs",
+      "wrapper": "automacao/test_classificacao_individual.py",
+      "outros_testes": [
+        "automacao/test_classificacao_individual_consumidores.cjs",
+        "automacao/test_classificacao_nuvem_transporte.cjs"
+      ],
+      "regra": "Exceção por campo prevalece sobre Sub-Item/Rubrica/fallback. inherit herda, unknown explícito continua desconhecido. Receita não aplica essencialidade individual. Novo/Editar/Rápido gravam rascunho na persistência financeira original, com ID/dono/base revalidados, journal local, conferência do banco mestre, histórico e efeitos/sincronização só após commit. Voltar ao padrão remove só no Salvar lançamento. Cancelar não grava; contexto alterado pede manter/retornar; gravação de padrão em andamento impede mudança de modalidade. Recorrências novas removem a exceção sem mudar a origem. Esquema inválido rejeitado antes de normalizar/importar/receber, incluindo lixeira do pacote. Financeiro preserva o metadado; domínio de padrões não o transporta.",
+      "limite": "Não há migração, tabela, API ou biblioteca nova. Testes fictícios/DOM/armazenamento/HTTP simulados; publicação, conferência visual e dispositivos reais pendentes. Atualizar ambos os dispositivos, pois clientes anteriores podem preservar o campo sem aplicar sua precedência."
     }
   }
 }

@@ -49,11 +49,13 @@ function validateCriteria(r){
 
  return extra;
 }
+function validateIndividual(value){if(value===undefined)return null;if(!value||value.version!==1||!['inherit','unknown','financial','nonfinancial'].includes(value.financial)||!['inherit','unknown','essential','nonessential'].includes(value.essential))throw Error('Classificação individual inválida ou incompatível.');return {version:1,financial:value.financial,essential:value.essential};}
 function classification(t,cfg={}){
  const rules=cfg.classifications||[],lookup=(sub,kind)=>{const values=[...new Set(rules.filter(v=>v.rubric===rubric(t)&&v.subItem===sub&&v[kind]!=='unknown').map(v=>v[kind]))];return values.length>1?'conflict':values[0]||'unknown';};
  const choose=kind=>{const sub=t.subItem?lookup(String(t.subItem),kind):'unknown';return sub!=='unknown'?sub:lookup('',kind);};
  const financial=choose('financial');let essential=choose('essential');if(essential==='unknown'&&(cfg.essentialRubrics||[]).includes(rubric(t)))essential='essential';
- return {financial,essential};
+ let individual;try{individual=validateIndividual(t.classificacaoIndividual)}catch{return {financial:'unknown',essential:'unknown'}}
+ return {financial:individual&&individual.financial!=='inherit'?individual.financial:financial,essential:t.tipo==='Despesa'&&individual&&individual.essential!=='inherit'?individual.essential:essential};
 }
 function essentialStats(base,f,cfg,today){
  const rows=base.filter(t=>accepts(t,f)&&t.tipo==='Despesa'&&settlement(t,today)==='confirmed'),months=[];
@@ -230,7 +232,7 @@ function cashForecast({scope=[],anchor,today,includeEstimates=false,opening=null
  return {anchor,from,to,historyFrom,historyTo,includeEstimates,opening,registered,estimates,patterns,excluded,replaced,ambiguous,overdue,invalidCount:invalid.length,cancelledCount:cancelled.length,negativeCount:registered.filter(r=>r.value<0).length,horizons,flow};
 }
 
-window.PFAnalysisMath={goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+window.PFAnalysisMath={validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();

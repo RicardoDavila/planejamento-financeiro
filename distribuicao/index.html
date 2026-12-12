@@ -88,6 +88,22 @@ const api={monthKey,variation,monthly,enhance,shares,participation};if(typeof wi
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Aplicar a", "Apply to", "Aplicar a"],
+["Padrão da Rubrica/Sub-Item", "Category/Sub-item rule", "Patrón del Rubro/Subelemento"],
+["Somente este lançamento", "Only this entry", "Solo este movimiento"],
+["Natureza deste lançamento", "Nature of this entry", "Naturaleza de este movimiento"],
+["Essencialidade deste lançamento", "Essentiality of this entry", "Esencialidad de este movimiento"],
+["Usar o padrão", "Use the shared rule", "Usar el patrón"],
+["Voltar ao padrão", "Return to the shared rule", "Volver al patrón"],
+["Este lançamento possui classificação individual.", "This entry has an individual classification.", "Este movimiento tiene clasificación individual."],
+["O padrão compartilhado continua sendo definido abaixo.", "The shared rule is still defined below.", "El patrón compartido sigue definiéndose abajo."],
+["Exceção em rascunho. Salvar lançamento grava esta escolha; Cancelar descarta.", "Individual rule in draft. Save entry commits this choice; Cancel discards it.", "Excepción en borrador. Guardar movimiento confirma esta elección; Cancelar la descarta."],
+["Retorno ao padrão em rascunho. Use Salvar lançamento para confirmar.", "Return to shared rule in draft. Save entry to confirm.", "Retorno al patrón en borrador. Guarde el movimiento para confirmar."],
+["Retirar a exceção deste lançamento ao salvar e voltar ao padrão compartilhado?", "Remove the exception when saving this entry and return to the shared rule?", "¿Retirar la excepción al guardar este movimiento y volver al patrón compartido?"],
+["O contexto do lançamento mudou. Manter a exceção para este novo contexto? Cancelar volta ao padrão compartilhado.", "The entry context changed. Keep the exception for this new context? Cancel returns to the shared rule.", "El contexto del movimiento cambió. ¿Mantener la excepción para este nuevo contexto? Cancelar vuelve al patrón compartido."],
+["Aguarde a gravação do padrão compartilhado antes de mudar a modalidade.", "Wait for the shared rule to finish saving before changing the mode.", "Espere a que termine de guardarse el patrón antes de cambiar la modalidad."],
+["Permite classificar somente um lançamento no Novo, Editar e Rápido, com retorno ao padrão e recorrências que reutilizam o padrão compartilhado.", "Allows individual entry classification in New, Edit and Quick, returning to the shared rule and keeping recurrences on that rule.", "Permite clasificación individual en Nuevo, Editar y Rápido, con retorno al patrón y recurrencias que utilizan el patrón compartido."],
+
 ["Salve a classificação no lançamento antes de sincronizar. Use a mesma conta e esta versão nos dois dispositivos. Clique neste botão primeiro no dispositivo com o padrão salvo e depois no outro. São transportados os padrões de Natureza, Essencialidade e as categorias essenciais anteriores de todos os escopos da conta.", "Save the classification in the entry form before syncing. Use the same account and app version on both devices. Click this button on the device with the saved rule first, then on the other. Nature, Essentiality and previous essential categories from all account scopes are included.", "Guarde la clasificación en el movimiento antes de sincronizar. Use la misma cuenta y versión en ambos dispositivos. Pulse primero en el dispositivo con el patrón guardado y después en el otro. Se incluyen Naturaleza, Esencialidad y categorías esenciales anteriores de todos los ámbitos de la cuenta."],
 ["Sincronizando as classificações…", "Syncing classifications…", "Sincronizando clasificaciones…"],
 ["Classificações recebidas da nuvem. Reabra as configurações antes de editar.", "Classifications received from the cloud. Reopen settings before editing.", "Clasificaciones recibidas de la nube. Vuelva a abrir la configuración antes de editar."],
