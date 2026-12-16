@@ -1009,6 +1009,25 @@
       "wrapper": "automacao/test_auditoria_banco.py",
       "regra": "Comparação paginada de suspeitas com DTO fechado e sem gravação, inclusive IDs repetidos; nenhum registro escolhido automaticamente. Editor completo reaproveitado sem modificar seu corpo, somente após autorização, fotografia atual, ID único numérico inteiro seguro e igualdade integral do banco em memória com o mestre analisado. IDs textuais usam revisão individual da auditoria; nunca converter pelo atalho. Variações de nomes limitadas a espaços/caixa/acentuação observadas, respeitando pessoa/conta/contexto. Catálogo repetido/ocioso é conferência, não erro obrigatório. Sem ID falso para revisar metadados. Preservar nove grupos e CSS.",
       "limite": "Sem inferência ortográfica, vínculo Rubrica/Sub-Item inventado, conciliação sem referência confiável, substituição em lote, exclusão ou desfazer. Abrir editor segue fluxo existente; salvar permanece ação explícita do usuário. Testes automáticos de interface usam DOM/Storage e editor simulados, sem servidor ou gravação real."
+    },
+    "auditoria_lixeira_desfazer_82": {
+      "fontes": [
+        "automacao/auditoria_mutacoes.js",
+        "automacao/auditoria_transacao.js",
+        "automacao/auditoria_protecao_boot.js",
+        "automacao/auditoria_banco_core.js",
+        "automacao/auditoria_banco.js",
+        "automacao/aplicar_protecao_auditoria.py",
+        "automacao/aplicar_auditoria_banco.py"
+      ],
+      "teste": "automacao/test_auditoria_exclusao.cjs",
+      "wrapper": "automacao/test_auditoria_protecao.py",
+      "outros_testes": [
+        "automacao/test_auditoria_exclusao_ui.cjs",
+        "automacao/test_auditoria_exclusao_integrada.cjs"
+      ],
+      "regra": "Substitui indisponibilidade histórica somente para exclusão individual recuperável, recuperação de entrada marcada na lixeira existente e desfazer condicionado da última operação. Planos puros, perfil/conta/sessão/base/token/ID único, prévia/confirmação na interface, janela exclusiva, seis chaves em diário V3 antes/depois incluindo lixeira, restauração isolada e confirmação durável. Diário V2 continua recuperável. Não evictar entradas antigas da lixeira. Desfazer exige última operação committed, mesmo mês/base/chaves pós-estado, nenhum conflito remoto conhecido ou envio concorrente; não desfaz outro desfazer. Histórico preserva eventos; memória/efeitos/sync apenas após commit. Recuperação antes do loader. Renderização de lixeira/histórico escapada; identidade da entrada validada na recuperação. CSS, ID/objeto íntegros, funções de editor/salvamento e transporte financeiro preservados.",
+      "limite": "Retenção automática de uma operação; baixar cópia antes de substituir. Desfazer bloqueado fora do mês civil da operação, após outra alteração nas chaves relevantes, ou sem conferência de nuvem disponível quando a conta é remota. Não transação atômica com servidor; sincronização segue CAS existente. Manter/Ignorar continuam simulações e não há lotes. Clientes antigos/exteriores não participantes e queda física de energia não são comprovados. Sem exclusão definitiva ou SQL."
     }
   }
 }

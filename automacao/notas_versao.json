@@ -1,16 +1,12 @@
 {
   "pessoal": [
-    "Auditoria: comparar suspeitas, conferir variações de nomes e abrir o editor completo quando o ID e a base forem compatíveis.",
-    "Auditoria organizada em nove grupos no filtro existente, com cobertura local, histórico e nuvem identificados separadamente.",
-    "Correção individual pela auditoria: gere a prévia, confira antes/depois e confirme Aplicar correção individual.",
-    "Backup local validado, histórico e recuperação automática de operação interrompida; baixar a última cópia pela auditoria.",
-    "Exige aplicativo atualizado e somente uma janela financeira aberta. Exclusão e desfazer permanecem indisponíveis. Sincronização segue o fluxo existente."
+    "Auditoria: enviar um lançamento à lixeira com cópia validada, confirmação e recuperação protegida pelo mesmo ID.",
+    "Desfazer apenas a última operação, enquanto o estado posterior permanecer inalterado; conflitos e alterações posteriores bloqueiam a reversão.",
+    "Exige uma única janela financeira atualizada. Manter e Ignorar continuam simulações; não há exclusão definitiva nem operações em lote."
   ],
   "distribuicao": [
-    "Auditoria: comparar suspeitas, conferir variações de nomes e abrir o editor completo quando o ID e a base forem compatíveis.",
-    "Auditoria organizada em nove grupos no filtro existente, com cobertura local, histórico e nuvem identificados separadamente.",
-    "Correção individual pela auditoria: gere a prévia, confira antes/depois e confirme Aplicar correção individual.",
-    "Backup local validado, histórico e recuperação automática de operação interrompida; baixar a última cópia pela auditoria.",
-    "Exige aplicativo atualizado e somente uma janela financeira aberta. Exclusão e desfazer permanecem indisponíveis. Sincronização segue o fluxo existente."
+    "Auditoria: enviar um lançamento à lixeira com cópia validada, confirmação e recuperação protegida pelo mesmo ID.",
+    "Desfazer apenas a última operação, enquanto o estado posterior permanecer inalterado; conflitos e alterações posteriores bloqueiam a reversão.",
+    "Exige uma única janela financeira atualizada. Manter e Ignorar continuam simulações; não há exclusão definitiva nem operações em lote."
   ]
 }

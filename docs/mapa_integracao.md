@@ -1393,3 +1393,7 @@ Consultar E00_MAPA_RECUPERACAO_AUDITORIA.md e E00_PREPARACAO_E_RISCOS.md. Matriz
 ## V5.1.81 — consulta e revisão da auditoria
 
 Nove grupos existentes, comparação de suspeitas por linhas, acesso condicionado ao editor original e inventário recolhido de referências. Sem mudança em CSS, cálculos, corpo do editor, motor ou sincronização. E01.03 exclusão/desfazer permanece seguinte; cobertura documental em docs/E01_02_REVISAO_81.md.
+
+## V5.1.82 — lixeira e desfazer condicionado
+
+Novo plano puro auditoria_mutacoes.js integrado antes do motor; diário de seis chaves para operações novas, V2 compatível. Encaminhamento de entradas marcadas da lixeira ao motor durável e desfazer da última operação com conferência pós-estado/nuvem. Transporte original, layout e funções financeiras preservados. Cobertura e limites: docs/E01_03_LIXEIRA_DESFAZER_82.md.

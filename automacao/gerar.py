@@ -56,6 +56,7 @@ def generate(source, config, version):
     source=retirar_manuais_html(source)
     source = normalize(aplicar_dashboard(aplicar_notas_pessoais(aplicar_dimensoes(aplicar_modo_claro(aplicar_moedas(aplicar_idiomas(source)))))))
     # Reaplicada após os patches, como os demais ativos do cabeçalho.
+    source=re.sub(r'\n?<script id="pf-audit-mutations">[\s\S]*?</script>\n?','',source)
     source=re.sub(r'\n?<script id="pf-audit-transaction-engine">[\s\S]*?</script>\n?','',source)
     source=re.sub(r'\n?<script id="pf-audit-protection-boot">[\s\S]*?</script>\n*','\n',source)
     # A adaptação de acesso confere o head histórico byte a byte. A transição

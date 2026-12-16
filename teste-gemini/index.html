@@ -88,6 +88,15 @@ const api={monthKey,variation,monthly,enhance,shares,participation};if(typeof wi
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Auditoria: enviar um lançamento à lixeira com cópia validada, confirmação e recuperação protegida pelo mesmo ID.", "Audit: move one entry to trash with validated backup, confirmation and protected recovery using the same ID.", "Auditoría: enviar un registro a la papelera con copia validada, confirmación y recuperación protegida con el mismo ID."],
+["Desfazer apenas a última operação, enquanto o estado posterior permanecer inalterado; conflitos e alterações posteriores bloqueiam a reversão.", "Undo only the last operation while its resulting state is unchanged; conflicts and later changes block reversal.", "Deshacer solo la última operación mientras su estado posterior no cambie; conflictos y cambios posteriores bloquean la reversión."],
+["Exige uma única janela financeira atualizada. Manter e Ignorar continuam simulações; não há exclusão definitiva nem operações em lote.", "Requires one updated financial window. Keep and Ignore remain simulations; no permanent deletion or batch operations.", "Requiere una sola ventana financiera actualizada. Mantener e Ignorar siguen siendo simulaciones; sin eliminación definitiva ni operaciones por lotes."],
+["Desfazer última operação", "Undo last operation", "Deshacer última operación"],
+["Desfazer operação", "Undo operation", "Deshacer operación"],
+["Ausente do banco.", "Absent from the source.", "Ausente de la base."],
+["Enviar à lixeira", "Move to trash", "Enviar a la papelera"],
+["Enviar à lixeira e Desfazer exigem confirmação, cópia validada e estado inalterado. Manter e Ignorar continuam apenas simulações.", "Move to trash and Undo require confirmation, validated backup and unchanged state. Keep and Ignore remain simulations.", "Enviar a la papelera y Deshacer requieren confirmación, copia validada y estado sin cambios. Mantener e Ignorar siguen como simulaciones."],
+["Exclusão recuperável e desfazer da última operação exigem as proteções disponíveis nesta janela.", "Recoverable deletion and undoing the last operation require the protections available in this window.", "La eliminación recuperable y deshacer la última operación requieren las protecciones disponibles en esta ventana."],
 ["Auditoria: comparar suspeitas, conferir variações de nomes e abrir o editor completo quando o ID e a base forem compatíveis.", "Audit: compare suspected duplicates, review name variants and open the full editor when the ID and source are compatible.", "Auditoría: comparar sospechas, revisar variantes de nombres y abrir el editor completo cuando el ID y la base sean compatibles."],
 ["Comparar suspeitas", "Compare suspected duplicates", "Comparar sospechas"],
 ["Comparar suspeitas — somente leitura", "Compare suspected duplicates — read only", "Comparar sospechas — solo lectura"],

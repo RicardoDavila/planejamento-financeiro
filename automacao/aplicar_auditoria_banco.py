@@ -12,6 +12,12 @@ def aplicar_auditoria_banco(html):
         if not anchor:raise ValueError('Ação original de Segurança não localizada para a auditoria.')
         html=html[:anchor.end()]+'\n'+button+html[anchor.end():]
     if html.count('id="pf-bank-audit-open"')!=1:raise ValueError('Ação de auditoria duplicada.')
+    start=html.find('        function abrirSegurancaBanco(');end=html.find('        function fecharSegurancaBanco(',start)
+    if start<0 or end<0:raise ValueError('Renderizador original de lixeira/histórico ausente.')
+    block=html[start:end]
+    for old,new in [('${h.item.id}','${escaparHtml(h.item.id)}'),("${h.item.descricao || ''}","${escaparHtml(h.item.descricao || '')}"),('${h.acao}','${escaparHtml(h.acao)}'),('${h.id}','${escaparHtml(h.id)}'),('${h.detalhes}','${escaparHtml(h.detalhes)}'),('onclick="recuperarDaLixeira(${i})"', 'onclick="recuperarDaLixeira(${i},${escaparHtml(JSON.stringify(h.auditoriaOperacao || \'\'))})"')]:
+        block=block.replace(old,new)
+    html=html[:start]+block+html[end:]
     blocks=[]
     for tag,name,ident in [('style','auditoria_banco.css','pf-bank-audit-style'),('script','auditoria_banco_core.js','pf-bank-audit-core'),('script','auditoria_nuvem.js','pf-bank-audit-cloud'),('script','auditoria_banco.js','pf-bank-audit-ui')]:
         code=(ROOT/'automacao'/name).read_text(encoding='utf-8-sig')

@@ -24,3 +24,7 @@ Legenda: **comprovada** significa apenas o nível de prova indicado (leitura est
 O ensaio usa Storage/SW/auth/reload/HTTP simulados, não é prova de queda física de energia nem teste real PC/celular/Supabase. E01.01 deve conferir o navegador isolado antes de ampliar a liberação. Backup geral comum não deve ser confundido com o diário que guarda as cinco chaves e metadados; a função validarBackup consultada verifica estrutura e IDs, sem certificar toda a cobertura IndexedDB.
 
 Cópia do código fornecido: work/checkpoints/e00_v5179/codigo_original_15_12_2026.zip. SHA e commit do arquivo estão em CHECKPOINT.json. Isso é cópia de código, não backup do banco do usuário.
+
+## Atualização E01.03 — V5.1.82
+
+A indicação histórica de lixeira não coberta acima descreve a V79. Na V82, o diário V3 incorpora a lixeira para edição/exclusão/recuperação marcada/desfazer novos; falhas por chave, 60 fronteiras simuladas e restauração nativa das seis chaves conferidas. V2 permanece compatível. Isso não amplia a matriz integral E02, IndexedDB/notas ou transação remota. Consultar docs/E01_03_LIXEIRA_DESFAZER_82.md.
