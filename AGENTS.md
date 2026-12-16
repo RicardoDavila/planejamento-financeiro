@@ -13,3 +13,4 @@
 - Verifique que o pacote de atualização inclui todos os arquivos novos importados pelo gerador. Preserve os caminhos no ZIP e informe a quantidade de arquivos para envio ao GitHub.
 - Não inclua bancos de dados, backups pessoais, credenciais ou demonstrações locais no pacote de publicação. Não modifique dados financeiros em tarefas de layout.
 - Informe com precisão o que foi testado automaticamente e o que depende de conferência visual. Não declare publicação feita sem verificar o resultado no GitHub.
+- Todo pacote para envio ao GitHub deve ter no máximo 90 arquivos. Prefira atualização incremental sobre a base conferida, sem reenviar arquivos inalterados nem omitir dependências. Antes da entrega, confira contagem, caminhos, hashes e reconstrução da base com o pacote. Se for indispensável ultrapassar 90 no total, divida em pacotes numerados com até 90 arquivos cada e instruções claras. Critério permanente solicitado pelo usuário para evitar retrabalho.

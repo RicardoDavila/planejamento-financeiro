@@ -2,6 +2,7 @@ from pathlib import Path
 import subprocess,unittest,re
 from aplicar_auditoria_banco import aplicar_auditoria_banco
 class AuditoriaBancoTests(unittest.TestCase):
+ def test_comparacao_editor_e_revisao_referencias(self):self.run_node('test_auditoria_revisao.cjs')
  def test_nove_grupos_cobertura_e_fontes_auxiliares(self):self.run_node('test_auditoria_grupos.cjs')
  def run_node(self,name):
   r=subprocess.run(['node',str(Path(__file__).with_name(name))],capture_output=True,text=True,encoding='utf-8',timeout=60)

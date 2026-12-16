@@ -999,6 +999,16 @@
       "wrapper": "automacao/test_auditoria_banco.py",
       "regra": "Nove grupos no filtro existente sem redesenho. Regras locais somente leitura; zero/negativo e campos opcionais preservados. Precisão numérica, espaços e referências são avisos sem correção automática. Histórico/catalogo ausentes ou inválidos não viram listas vazias. Mudanças nos auxiliares invalidam fotografia. Dados privados do histórico não são exportados. Nuvem exige ação explícita. Contagem por linha continua mutuamente exclusiva; aliases das quatro regras anteriores preservados.",
       "limite": "Catálogo local não comprova vínculos Rubrica/Sub-Item nem reconcilia extratos. Histórico resumido tem retenção limitada, não prova sequência integral nem permite desfazer. Nuvem permanece fotografia datada pelo fluxo existente. Layout, CSS, motor de gravação, classificação e cálculos financeiros preservados."
+    },
+    "auditoria_revisao_81": {
+      "fontes": [
+        "automacao/auditoria_banco_core.js",
+        "automacao/auditoria_banco.js"
+      ],
+      "teste": "automacao/test_auditoria_revisao.cjs",
+      "wrapper": "automacao/test_auditoria_banco.py",
+      "regra": "Comparação paginada de suspeitas com DTO fechado e sem gravação, inclusive IDs repetidos; nenhum registro escolhido automaticamente. Editor completo reaproveitado sem modificar seu corpo, somente após autorização, fotografia atual, ID único numérico inteiro seguro e igualdade integral do banco em memória com o mestre analisado. IDs textuais usam revisão individual da auditoria; nunca converter pelo atalho. Variações de nomes limitadas a espaços/caixa/acentuação observadas, respeitando pessoa/conta/contexto. Catálogo repetido/ocioso é conferência, não erro obrigatório. Sem ID falso para revisar metadados. Preservar nove grupos e CSS.",
+      "limite": "Sem inferência ortográfica, vínculo Rubrica/Sub-Item inventado, conciliação sem referência confiável, substituição em lote, exclusão ou desfazer. Abrir editor segue fluxo existente; salvar permanece ação explícita do usuário. Testes automáticos de interface usam DOM/Storage e editor simulados, sem servidor ou gravação real."
     }
   }
 }

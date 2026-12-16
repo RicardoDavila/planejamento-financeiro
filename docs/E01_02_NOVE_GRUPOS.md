@@ -17,3 +17,7 @@ Validação: 249 testes completos aprovados com fontes congelados; teste novo de
 Pendências para fechamento integral da E01.02: sugestões por nomes semelhantes/acentuação e variantes observadas; comparação lado a lado de suspeitas e abertura do editor completo; inventário de referências ociosas/duplicadas e vínculos apenas onde houver fonte confiável. Reconciliações financeiras exigem critérios equivalentes e referência confiável; não inferir erro pelo sinal. Substituição coletiva, manter/ignorar persistente, exclusão e desfazer pertencem à E01.03; três modalidades de PDF e histórico detalhado à E01.04. Nada disso está liberado por este incremento.
 
 Nenhum dado financeiro real alterado, SQL, nova tabela/API ou publicação. Próximo ponto: continuar as pendências E01.02 acima, sem repetir E00/E01.01 e sem pedir aprovação rotineira para análise/código. Publicação e teste do usuário ainda pendentes.
+
+## Continuação V5.1.81
+
+A lista de pendências locais da V5.1.80 foi tratada em docs/E01_02_REVISAO_81.md, preservando os limites de cobertura. Este documento descreve o incremento histórico V80; consulte o relatório V81 para o estado atual.

@@ -1389,3 +1389,7 @@ Correção individual com recuperação — V5.1.79
 ## E00 - recuperação da auditoria e escopo preservado
 
 Consultar E00_MAPA_RECUPERACAO_AUDITORIA.md e E00_PREPARACAO_E_RISCOS.md. Matriz limitada ao diário da correção individual; não comprova cobertura da lixeira/IndexedDB/notas pelo backup geral. Completar matriz na E02. Fontes V5.1.79 conferidos contra ZIP fornecido em 15/12; sem alterações executáveis.
+
+## V5.1.81 — consulta e revisão da auditoria
+
+Nove grupos existentes, comparação de suspeitas por linhas, acesso condicionado ao editor original e inventário recolhido de referências. Sem mudança em CSS, cálculos, corpo do editor, motor ou sincronização. E01.03 exclusão/desfazer permanece seguinte; cobertura documental em docs/E01_02_REVISAO_81.md.
