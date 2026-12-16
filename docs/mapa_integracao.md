@@ -1385,3 +1385,7 @@ Correção individual com recuperação — V5.1.79
 7. 248 testes completos aprovados com fontes congelados; verificador, geração em pasta vazia, ativos/CSS/ordem nos três canais, workers e ZIP conferidos. Motor cobre falhas de cada chave e novas instâncias a partir de todas as fronteiras persistidas; integração usa carregador/gravador/histórico originais.
 8. Storage, SW, autenticação, rede e reload são simulados nos ensaios. Não houve alteração de dados financeiros pessoais nem teste real no servidor/dispositivos. Janela única é condição de uso, não garantia para clientes antigos ou código externo não participante.
 9. Pacote cumulativo sobre V5.1.78, sem publicação pelo Codex. Recursos anteriores preservados. Conferir visualmente e usar somente correção legítima após instalar; não criar erro no banco para testar. Demais itens adiados permanecem registrados.
+
+## E00 - recuperação da auditoria e escopo preservado
+
+Consultar E00_MAPA_RECUPERACAO_AUDITORIA.md e E00_PREPARACAO_E_RISCOS.md. Matriz limitada ao diário da correção individual; não comprova cobertura da lixeira/IndexedDB/notas pelo backup geral. Completar matriz na E02. Fontes V5.1.79 conferidos contra ZIP fornecido em 15/12; sem alterações executáveis.

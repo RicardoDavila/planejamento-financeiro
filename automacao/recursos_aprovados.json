@@ -989,6 +989,16 @@
       ],
       "regra": "Substitui o bloqueio total histórico da V76–78 SOMENTE para edição individual explícita de descricao/categoria/subItem/valor após prévia e confirmação. Mesma conta/perfil/sessão/base/token/epoch; preserva ID primário, demais campos/registros e regras de parcial/classificação individual. Gate exclusivo Web Locks com worker atualizado e Clients.matchAll includeUncontrolled recusa outras janelas; navegações participantes aguardam gate compartilhado. Diário de duas cópias SHA-256 com before/after de cinco chaves fechadas, validação de restauração isolada, marca pendente e progresso write-ahead. Nenhum await entre última conferência e confirmação durável. Recuperação no boot precede leitura financeira; estado externo inesperado preserva cópias e bloqueia. Memória/base e agendamento de sincronização apenas após commit confirmado; não afirma sucesso remoto. Backup explícito autenticado da última operação sem tokens. Exclusão/desfazer/Gemini real desabilitados. Corpos financeiros protegidos e protocolo anterior de sincronização preservados.",
       "limite": "Suporte condicionado a janela única e todos os workers participantes atualizados. Storage/SW/autenticação/reload/HTTP simulados; integração com funções originais principal/distribuição e snapshots de cada fronteira persistida em novas instâncias. Não comprova queda física de energia, servidor ou dispositivos reais, clientes antigos ou código externo não participante. Backup da última operação substituído pela próxima; exportação manual antes de corrigir de novo. Sem SQL/migração."
+    },
+    "auditoria_nove_grupos_80": {
+      "fontes": [
+        "automacao/auditoria_banco_core.js",
+        "automacao/auditoria_banco.js"
+      ],
+      "teste": "automacao/test_auditoria_grupos.cjs",
+      "wrapper": "automacao/test_auditoria_banco.py",
+      "regra": "Nove grupos no filtro existente sem redesenho. Regras locais somente leitura; zero/negativo e campos opcionais preservados. Precisão numérica, espaços e referências são avisos sem correção automática. Histórico/catalogo ausentes ou inválidos não viram listas vazias. Mudanças nos auxiliares invalidam fotografia. Dados privados do histórico não são exportados. Nuvem exige ação explícita. Contagem por linha continua mutuamente exclusiva; aliases das quatro regras anteriores preservados.",
+      "limite": "Catálogo local não comprova vínculos Rubrica/Sub-Item nem reconcilia extratos. Histórico resumido tem retenção limitada, não prova sequência integral nem permite desfazer. Nuvem permanece fotografia datada pelo fluxo existente. Layout, CSS, motor de gravação, classificação e cálculos financeiros preservados."
     }
   }
 }

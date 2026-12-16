@@ -1,6 +1,9 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Auditoria organizada em nove grupos no filtro existente, com cobertura local, histórico e nuvem identificados separadamente.", "Audit organized into nine groups in the existing filter, with local, history and cloud coverage identified separately.", "Auditoría organizada en nueve grupos en el filtro existente, con cobertura local, historial y nube identificados por separado."],
+["Grupo", "Group", "Grupo"],
+["Todos os grupos", "All groups", "Todos los grupos"],
 ["Correção individual pela auditoria: gere a prévia, confira antes/depois e confirme Aplicar correção individual.", "Individual correction through the audit: generate a preview, review before/after and confirm Apply individual correction.", "Corrección individual por la auditoría: genere vista previa, revise antes/después y confirme Aplicar corrección individual."],
 ["Backup local validado, histórico e recuperação automática de operação interrompida; baixar a última cópia pela auditoria.", "Validated local backup, history and automatic recovery of interrupted operations; download the last copy through the audit.", "Copia local validada, historial y recuperación automática de operaciones interrumpidas; descargue la última copia por la auditoría."],
 ["Exige aplicativo atualizado e somente uma janela financeira aberta. Exclusão e desfazer permanecem indisponíveis. Sincronização segue o fluxo existente.", "Requires an updated app and only one financial window open. Deletion and undo remain unavailable. Synchronization uses the existing flow.", "Requiere aplicación actualizada y una sola ventana financiera abierta. Eliminación y deshacer siguen indisponibles. La sincronización usa el flujo existente."],

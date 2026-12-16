@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),crypto=require('crypto');
+const env={window:{}};vm.createContext(env);for(const n of ['analise_financeira_core.js','edicao_data_pagamento.js','auditoria_banco_core.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+n,'utf8'),env);
+const A=env.window.PFReadAudit,today='2026-12-16',row=(id,x={})=>({id,tipo:'Despesa',descricao:'Registro '+id,categoria:'Casa',subItem:'',valor:0,vencimento:today,dataPg:'',status:'Pendente',...x});
+const context={catalogRaw:JSON.stringify({rubricas:['Casa'],subItens:['Luz']}),historyRaw:JSON.stringify([{acao:'editar',id:1,data:'2026-12-15T12:00:00Z',detalhes:'PRIVATE_HISTORY'}])};
+assert.equal(Object.keys(A.groups).length,9);
+let rows=[row(1),row(2,{valor:-5}),row(3,{valor:12.345,descricao:' Texto  duplo ',subItem:'Luz'}),row(4,{categoria:'Outra'}),row(5,{categoria:'',subItem:'Luz'})],before=JSON.stringify(rows),p=A.analyze(rows,today,context);
+assert.equal(JSON.stringify(rows),before);assert.equal(p.summary.analyzed,p.summary.errors+p.summary.review+p.summary.withoutIssues);assert.equal(p.summary.withoutIssues,2);
+for(const g of ['financial','categories','text'])assert(A.select(p,{group:g}).length>0);
+assert.equal(A.select(p,{group:'financial'}).length,1);assert.equal(A.select(p,{group:'financial',search:'nao existe'}).length,0);
+assert.equal(p.coverage.history.count,1);assert.equal(p.byGroup.history,null);assert.equal(p.byGroup.cloud,null);assert.equal(p.coverage.cloud.state,'notConsulted');assert(!JSON.stringify(p).includes('PRIVATE_HISTORY'));
+assert.equal(A.analyze([],today).coverage.history.state,'unavailable');assert.equal(A.analyze([],today,{historyRaw:'[]'}).coverage.history.count,0);
+for(const raw of ['{}','{broken','[{}]','[{"acao":"editar","data":"2026-02-31T12:00:00Z"}]'])assert.equal(A.analyze([],today,{historyRaw:raw}).coverage.history.state,'invalid');
+for(const raw of ['[]','{}','{broken','{"rubricas":[{}],"subItens":[]}'])assert.equal(A.analyze([],today,{catalogRaw:raw}).coverage.categories.state,'invalid');
+assert.equal(A.analyze([row(1)],today,{catalogRaw:JSON.stringify({rubricas:[],subItens:[]})}).byGroup.categories,1,'Valid empty catalog differs from absence');
+assert.equal(A.analyze([row(1)],today).byGroup.categories,0);assert.equal(A.analyze([row(1)],today).coverage.categories.state,'unavailable');
+(async()=>{let source={raw:JSON.stringify([row(1)]),token:'t',...context},reads=0;const api=A.create({owner:()=> 'A',allowed:()=>true,isAdmin:async()=>true,read:()=>{reads++;return {...source}},hash:async s=>crypto.createHash('sha256').update(s).digest('hex'),today:()=>today,now:()=>new Date().toISOString()});await api.analyze();source.historyRaw='[]';await assert.rejects(()=>api.view(),e=>e.code==='PF_AUDIT_STALE');await api.analyze();source.catalogRaw='{}';await assert.rejects(()=>api.view(),e=>e.code==='PF_AUDIT_STALE');assert(reads>0);console.log('PASS nine groups: immutable local rules, valid zero/negative, optional fields, explicit partial/unknown coverage, corrupt vs empty history/catalog, private DTO, and stale metadata.');})().catch(e=>{console.error(e);process.exitCode=1});
