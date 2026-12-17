@@ -1405,3 +1405,11 @@ auditoria_decisoes.js é módulo puro anterior ao motor. commitDecision valida e
 ## E01.04 — V5.1.84
 
 Relatórios resumo, detalhado e histórico; Excel com histórico separado. Comparação somente leitura preservada. 257 testes aprovados; geração de três canais conferida. Publicação e conferência visual pelo usuário pendentes. Próximo: E02 conforme Plano Executivo.
+
+## E02.01 — matriz integral, base V5.1.84
+
+Conferidas 20 fontes, 12 campos por fonte e sete ensaios simulados. Matriz em E02_01_MATRIZ.json; leitura em E02_01_INTEGRACAO_RECUPERACAO.md. Lacunas de transporte e restauração integral do planejamento identificadas; mecanismos complementares preservados. Sem alteração executável ou de versão. Próximo: E02.02, página 7, backup/restauração antes de ampliar transporte e centralizar acesso.
+
+## E02.02 — V5.1.85: recuperação local do planejamento
+
+Backup integral do planejamento com SHA, metadados e restauração transacional com cópia anterior. Transporte integral ainda pendente na E02.02. 260 testes aprovados; geração de três canais conferida. Publicação e conferência visual pelo usuário pendentes. Próximo: continuar E02.02; transporte integral e ensaios entre cópias antes de centralizar controles.

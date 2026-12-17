@@ -1,12 +1,12 @@
 {
   "pessoal": [
-    "Auditoria: Manter e Ignorar agora registram uma decisão local sobre a ocorrência, sem alterar o lançamento.",
-    "As decisões permanecem nesta conta e dispositivo; mudanças no conteúdo ou contexto exigem nova revisão. Não são sincronizadas nem incluídas no backup financeiro.",
-    "Retirar decisão local permite rever a ocorrência. Alertas técnicos, cálculos, lixeira e desfazer financeiro permanecem preservados."
+    "Planejamento: backup integral com revisão, metadados e verificação de integridade.",
+    "Restauração local com prévia, confirmação e cópia da posição anterior; conta e edição concorrente são verificadas.",
+    "Este backup cobre as fichas do planejamento; lançamentos, notas e sincronização financeira mantêm seus próprios mecanismos."
   ],
   "distribuicao": [
-    "Auditoria: Manter e Ignorar agora registram uma decisão local sobre a ocorrência, sem alterar o lançamento.",
-    "As decisões permanecem nesta conta e dispositivo; mudanças no conteúdo ou contexto exigem nova revisão. Não são sincronizadas nem incluídas no backup financeiro.",
-    "Retirar decisão local permite rever a ocorrência. Alertas técnicos, cálculos, lixeira e desfazer financeiro permanecem preservados."
+    "Planejamento: backup integral com revisão, metadados e verificação de integridade.",
+    "Restauração local com prévia, confirmação e cópia da posição anterior; conta e edição concorrente são verificadas.",
+    "Este backup cobre as fichas do planejamento; lançamentos, notas e sincronização financeira mantêm seus próprios mecanismos."
   ]
 }

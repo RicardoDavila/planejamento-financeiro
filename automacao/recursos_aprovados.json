@@ -1057,6 +1057,12 @@
       ],
       "excel": "Ocorrencias, Resumo, Historico",
       "limites": "Histórico retido local, fontes separadas, DTO fechado, sem gravação financeira"
+    },
+    "planejamento_backup_85": {
+      "item": "E02.02",
+      "formato": "pf-planning-backup v1 SHA-256",
+      "escopo": "registro plans integral; restauração transacional com revisão crescente e cópia anterior",
+      "limites": "sem lançamentos/notas/nuvem; rejeita exportação antiga incompleta e conta diferente"
     }
   }
 }

@@ -1,0 +1,2315 @@
+{
+  "item": "E02.01",
+  "app_version": "V5.1.84",
+  "executive_pages": [
+    3,
+    7
+  ],
+  "scope": "Inventário de código e ensaios existentes; não altera contratos ou dados.",
+  "legend": {
+    "comprovada": "Somente no nível de evidência descrito; estática ou simulada, nunca prova remota implícita.",
+    "não coberta": "Caminho/escopo não coberto pelos mecanismos inspecionados.",
+    "não aplicável": "Domínio não usa esta operação por desenho.",
+    "pendente": "Prova insuficiente; não declarar cobertura."
+  },
+  "columns": [
+    "estrutura",
+    "proprietario",
+    "versao",
+    "leitores",
+    "gravadores",
+    "envio",
+    "recebimento",
+    "backup",
+    "restauracao",
+    "conflito",
+    "offline",
+    "evidencia"
+  ],
+  "sources": {
+    "finance": {
+      "file": "index.html",
+      "line": 4882,
+      "sha256": "c821b6bbece63e6699b9c633c829469cda583a4de37f6aa8cef6aa49b8712b1f",
+      "anchor": "function coletarPacoteNuvem()",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "receive": {
+      "file": "index.html",
+      "line": 4900,
+      "sha256": "c821b6bbece63e6699b9c633c829469cda583a4de37f6aa8cef6aa49b8712b1f",
+      "anchor": "function aplicarPacoteNuvem(payload)",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "backup": {
+      "file": "index.html",
+      "line": 4335,
+      "sha256": "c821b6bbece63e6699b9c633c829469cda583a4de37f6aa8cef6aa49b8712b1f",
+      "anchor": "function montarBackupCompleto()",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "restore": {
+      "file": "index.html",
+      "line": 4496,
+      "sha256": "c821b6bbece63e6699b9c633c829469cda583a4de37f6aa8cef6aa49b8712b1f",
+      "anchor": "function executarRestauracaoBackup(conteudo)",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "plan": {
+      "file": "automacao/planejamento_pessoal_store.js",
+      "line": 8,
+      "sha256": "011ae2c4a0e4f66988198610b2f1b76cc97fa71ea3889f8de5a0feffc7b36218",
+      "anchor": "function indexedStore(indexedDB)",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "schema": {
+      "file": "automacao/analise_financeira_core.js",
+      "line": 13,
+      "sha256": "ee4a85aabf0048590a5b884bcc3704a850fc39fe3be5d7c062360de7f87c95f1",
+      "anchor": "const defaultPlan=",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "export": {
+      "file": "automacao/analise_financeira.js",
+      "line": 178,
+      "sha256": "6efcdc5c24f8595e82ea23f39421dec4109039c2172a37985e4e3f38ca4687e7",
+      "anchor": "function downloadPlan()",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "reserve": {
+      "file": "automacao/reserva_nuvem_core.js",
+      "line": 4,
+      "sha256": "f4fbb6bdf709b68cbb60cbcfe01d57fef17063ab6fec6b1cc9cbc5cc33d1994d",
+      "anchor": "function extract(input)",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "reserve_transport": {
+      "file": "automacao/reserva_nuvem.js",
+      "line": 13,
+      "sha256": "8c48232017c5ffa14c4c1cd01e144d3be03f6dbf725f36e90366bf18237bfe24",
+      "anchor": "async function writeRemote(",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "criteria": {
+      "file": "automacao/classificacao_nuvem_core.js",
+      "line": 4,
+      "sha256": "f362db99ed665ec775de5ac602dac78a4015d80da72a6b04d7d12995c2237ec4",
+      "anchor": "function extract(input)",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "criteria_transport": {
+      "file": "automacao/classificacao_nuvem.js",
+      "line": 13,
+      "sha256": "3898b9d4363aa915268c1feead02868ca0f17413db81a275154d4e049e304b61",
+      "anchor": "async function writeRemote(",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "legacy": {
+      "file": "automacao/reserva_emergencia.js",
+      "line": 12,
+      "sha256": "fd80b6c05034c8cb6e2ed3d477fb4871793046f433ff059f635eb35f1e6a3c34",
+      "anchor": "function receive(payload)",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "individual": {
+      "file": "automacao/classificacao_individual.js",
+      "line": 7,
+      "sha256": "ddf908327692deead7a7a7666b0b07cfaba84a2de104d6cbbcee6d94626c4a6a",
+      "anchor": "function validateRows(",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "decisions": {
+      "file": "automacao/auditoria_decisoes.js",
+      "line": 8,
+      "sha256": "725e1409a26cfc16e1caefd4a74c39aa18a9ae59760201efda0adf8ca3a69bb3",
+      "anchor": "function read(raw,owner)",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "engine": {
+      "file": "automacao/auditoria_transacao.js",
+      "line": 32,
+      "sha256": "819e081c575bd5b5dd15f97cb51bf0ca71b0d8da02daf38d7fa1d79ca187c478",
+      "anchor": "async commit(input)",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "boot": {
+      "file": "automacao/auditoria_protecao_boot.js",
+      "line": 3,
+      "sha256": "4b3c3cdbcf1d3ff7fe105f90c53d2ec825e8b2564196f266a41a82f647a05e47",
+      "anchor": "pf_audit_decisions_v1:",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    },
+    "notes": {
+      "file": "automacao/notas_core.js",
+      "line": 88,
+      "sha256": "3e147a6ae0e066bbb991ee5b9578702fcf3b5db639114638ca745240c64a043e",
+      "anchor": "createObjectStore('notes'",
+      "level": "leitura estática; não comprova servidor/dispositivo real"
+    }
+  },
+  "rows": [
+    {
+      "id": "lancamentos",
+      "fonte": "Lançamentos",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "localStorage planejamento_financeiro_banco_mestre_v1; IDs estáveis; inclui classificacaoIndividual quando presente.",
+          "sources": [
+            "finance",
+            "receive",
+            "individual",
+            "engine"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Mestre local da modalidade; sessão identifica envio/recebimento. tipoPessoa é filtro do registro. Não presumir partição física por usuário no app pessoal.",
+          "sources": [
+            "finance",
+            "receive",
+            "individual",
+            "engine"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Pacote financeiro versao 1; backup versao_banco 2; não confundir com versão do app.",
+          "sources": [
+            "finance",
+            "receive",
+            "individual",
+            "engine"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Tabela, Dashboard, Fluxo, Análise, relatórios, calendário, assistentes.",
+          "sources": [
+            "finance",
+            "receive",
+            "individual",
+            "engine"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "Gravadores existentes; editor Dt Pg; motor protegido da auditoria.",
+          "sources": [
+            "finance",
+            "receive",
+            "individual",
+            "engine"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "Pacote financeiro: transacoes normalizadas; transporte autenticado existente.",
+          "sources": [
+            "finance"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "aplicarPacoteNuvem grava mestre e cópia mensal; fluxo existente.",
+          "sources": [
+            "receive"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "JSON financeiro exporta transacoes e referências. Não é backup integral de todos os domínios.",
+          "sources": [
+            "backup"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "Restaurador financeiro valida IDs e aplica transacoes/referências; normaliza/status podem ser recalculados.",
+          "sources": [
+            "restore"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Barreira local/base/token e diário para correção; conflito remoto no fluxo financeiro existente. Ensaios simulados; não transação remota universal.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Persistência local; sucesso local não confirma envio. Condições da correção protegida continuam exigidas.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "finance",
+            "receive",
+            "individual",
+            "engine"
+          ]
+        }
+      }
+    },
+    {
+      "id": "referencias",
+      "fonte": "Rubricas/Sub-Itens",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "pf_catalogo_referencias_v3, extras e ocultos; tabelas de referência.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "restore"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Mestre local da modalidade; sessão identifica envio/recebimento. tipoPessoa é filtro do registro. Não presumir partição física por usuário no app pessoal.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "restore"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Referências v3; JSON financeiro v2.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "restore"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Cadastros, seletores, filtros, classificação e auditoria.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "restore"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "Cadastro e pfGuardarCatalogoReferencias.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "restore"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "tabelas_referencia, extras e ocultos no pacote.",
+          "sources": [
+            "finance"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "Catálogo e extras/ocultos recebidos.",
+          "sources": [
+            "receive"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "JSON financeiro exporta transacoes e referências. Não é backup integral de todos os domínios.",
+          "sources": [
+            "backup"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "Restaurador financeiro valida IDs e aplica transacoes/referências; normaliza/status podem ser recalculados.",
+          "sources": [
+            "restore"
+          ]
+        },
+        "conflito": {
+          "status": "pendente",
+          "detail": "Round-trip com conflito dos catálogos completos ainda precisa ser comprovado.",
+          "sources": [
+            "finance"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Dados locais consultáveis sem rede.",
+          "sources": [
+            "finance"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "restore"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cache_mensal",
+      "fonte": "Cópia mensal dos lançamentos",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "Chave de getChaveStorageAtual; cópia compatível com o mestre.",
+          "sources": [
+            "finance",
+            "receive",
+            "engine"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Mestre local da modalidade; sessão identifica envio/recebimento. tipoPessoa é filtro do registro. Não presumir partição física por usuário no app pessoal.",
+          "sources": [
+            "finance",
+            "receive",
+            "engine"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Derivada; não é outra fonte financeira.",
+          "sources": [
+            "finance",
+            "receive",
+            "engine"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Compatibilidade do carregador.",
+          "sources": [
+            "finance",
+            "receive",
+            "engine"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "salvarLocalStorage, recebimento e diário no mês civil.",
+          "sources": [
+            "finance",
+            "receive",
+            "engine"
+          ]
+        },
+        "envio": {
+          "status": "não aplicável",
+          "detail": "Não é enviada como segundo banco; mestre é a fonte.",
+          "sources": [
+            "finance"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "Regravada a partir de transacoes recebidas.",
+          "sources": [
+            "receive"
+          ]
+        },
+        "backup": {
+          "status": "não aplicável",
+          "detail": "Transacoes oficiais já estão no JSON; cache não é backup adicional.",
+          "sources": [
+            "backup"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "Recriada pelo gravador; diário guarda chave capturada.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Barreira local/base/token e diário para correção; conflito remoto no fluxo financeiro existente. Ensaios simulados; não transação remota universal.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Persistência local; sucesso local não confirma envio. Condições da correção protegida continuam exigidas.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "finance",
+            "receive",
+            "engine"
+          ]
+        }
+      }
+    },
+    {
+      "id": "openings",
+      "fonte": "Saldos iniciais",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.openings: date, balance em centavos",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Esquema plan.version 1; DB v1; revision crescente no registro.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "PFAnalysisMath/PFPersonalAnalysis; Fluxo de caixa",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change/upsert; formulários existentes.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Ausente dos extratores reserva_principal_v1 e classificacoes_v1 e do pacote financeiro básico.",
+          "sources": [
+            "finance",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Nenhum recebimento integral destas fichas localizado nos transportes atuais.",
+          "sources": [
+            "receive",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportar planejamento baixa somente plan (version e listas); não inclui owner/revision nem metadados reserveSync/classificationSync. Restauração isolada integral pendente.",
+          "sources": [
+            "export",
+            "plan"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Gestão oferece exportar/atualizar; importador de arquivo integral do planejamento não localizado. validatePlan isolado não é restaurador.",
+          "sources": [
+            "export",
+            "schema"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "IndexedDB transacional; expectedRevision/expectedData no transporte e ficha esperada em editar/remover. Não comprova conflito remoto de ficha sem transporte.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "budgets",
+      "fonte": "Orçamentos",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.budgets: month, rubric, limit em centavos",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Esquema plan.version 1; DB v1; revision crescente no registro.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "PFAnalysisMath/PFPersonalAnalysis; Controle dos Meus Gastos / limites",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change/upsert; formulários existentes.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Ausente dos extratores reserva_principal_v1 e classificacoes_v1 e do pacote financeiro básico.",
+          "sources": [
+            "finance",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Nenhum recebimento integral destas fichas localizado nos transportes atuais.",
+          "sources": [
+            "receive",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportar planejamento baixa somente plan (version e listas); não inclui owner/revision nem metadados reserveSync/classificationSync. Restauração isolada integral pendente.",
+          "sources": [
+            "export",
+            "plan"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Gestão oferece exportar/atualizar; importador de arquivo integral do planejamento não localizado. validatePlan isolado não é restaurador.",
+          "sources": [
+            "export",
+            "schema"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "IndexedDB transacional; expectedRevision/expectedData no transporte e ficha esperada em editar/remover. Não comprova conflito remoto de ficha sem transporte.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "snapshots",
+      "fonte": "Patrimônio",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.snapshots: date, assets, liabilities, invested, reason",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Esquema plan.version 1; DB v1; revision crescente no registro.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "PFAnalysisMath/PFPersonalAnalysis; Patrimônio e relatórios",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change/upsert; formulários existentes.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Ausente dos extratores reserva_principal_v1 e classificacoes_v1 e do pacote financeiro básico.",
+          "sources": [
+            "finance",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Nenhum recebimento integral destas fichas localizado nos transportes atuais.",
+          "sources": [
+            "receive",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportar planejamento baixa somente plan (version e listas); não inclui owner/revision nem metadados reserveSync/classificationSync. Restauração isolada integral pendente.",
+          "sources": [
+            "export",
+            "plan"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Gestão oferece exportar/atualizar; importador de arquivo integral do planejamento não localizado. validatePlan isolado não é restaurador.",
+          "sources": [
+            "export",
+            "schema"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "IndexedDB transacional; expectedRevision/expectedData no transporte e ficha esperada em editar/remover. Não comprova conflito remoto de ficha sem transporte.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "debts",
+      "fonte": "Dívidas",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.debts: name, date, balance, initial, installment, rate, months, firstDue",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Esquema plan.version 1; DB v1; revision crescente no registro.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "PFAnalysisMath/PFPersonalAnalysis; Dívidas e projeções",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change/upsert; formulários existentes.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Ausente dos extratores reserva_principal_v1 e classificacoes_v1 e do pacote financeiro básico.",
+          "sources": [
+            "finance",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Nenhum recebimento integral destas fichas localizado nos transportes atuais.",
+          "sources": [
+            "receive",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportar planejamento baixa somente plan (version e listas); não inclui owner/revision nem metadados reserveSync/classificationSync. Restauração isolada integral pendente.",
+          "sources": [
+            "export",
+            "plan"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Gestão oferece exportar/atualizar; importador de arquivo integral do planejamento não localizado. validatePlan isolado não é restaurador.",
+          "sources": [
+            "export",
+            "schema"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "IndexedDB transacional; expectedRevision/expectedData no transporte e ficha esperada em editar/remover. Não comprova conflito remoto de ficha sem transporte.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "goals",
+      "fonte": "Metas comuns",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.goals: kind goal, current/target em centavos, deadline",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Esquema plan.version 1; DB v1; revision crescente no registro.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "PFAnalysisMath/PFPersonalAnalysis; Meu Planejamento / metas",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change/upsert; formulários existentes.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Ausente dos extratores reserva_principal_v1 e classificacoes_v1 e do pacote financeiro básico.",
+          "sources": [
+            "finance",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Nenhum recebimento integral destas fichas localizado nos transportes atuais.",
+          "sources": [
+            "receive",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportar planejamento baixa somente plan (version e listas); não inclui owner/revision nem metadados reserveSync/classificationSync. Restauração isolada integral pendente.",
+          "sources": [
+            "export",
+            "plan"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Gestão oferece exportar/atualizar; importador de arquivo integral do planejamento não localizado. validatePlan isolado não é restaurador.",
+          "sources": [
+            "export",
+            "schema"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "IndexedDB transacional; expectedRevision/expectedData no transporte e ficha esperada em editar/remover. Não comprova conflito remoto de ficha sem transporte.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quickWins",
+      "fonte": "Economias cadastradas",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.quickWins: name, monthly em centavos",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Esquema plan.version 1; DB v1; revision crescente no registro.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "PFAnalysisMath/PFPersonalAnalysis; Economias e simulações",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change/upsert; formulários existentes.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Ausente dos extratores reserva_principal_v1 e classificacoes_v1 e do pacote financeiro básico.",
+          "sources": [
+            "finance",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Nenhum recebimento integral destas fichas localizado nos transportes atuais.",
+          "sources": [
+            "receive",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportar planejamento baixa somente plan (version e listas); não inclui owner/revision nem metadados reserveSync/classificationSync. Restauração isolada integral pendente.",
+          "sources": [
+            "export",
+            "plan"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Gestão oferece exportar/atualizar; importador de arquivo integral do planejamento não localizado. validatePlan isolado não é restaurador.",
+          "sources": [
+            "export",
+            "schema"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "IndexedDB transacional; expectedRevision/expectedData no transporte e ficha esperada em editar/remover. Não comprova conflito remoto de ficha sem transporte.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "settings",
+      "fonte": "Configurações gerais",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.settings: savingTarget; demais campos reserva/classificação têm transportes parciais separados",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Esquema plan.version 1; DB v1; revision crescente no registro.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "PFAnalysisMath/PFPersonalAnalysis; Critérios, metas e cálculos",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change/upsert; formulários existentes.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Ausente dos extratores reserva_principal_v1 e classificacoes_v1 e do pacote financeiro básico.",
+          "sources": [
+            "finance",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Nenhum recebimento integral destas fichas localizado nos transportes atuais.",
+          "sources": [
+            "receive",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportar planejamento baixa somente plan (version e listas); não inclui owner/revision nem metadados reserveSync/classificationSync. Restauração isolada integral pendente.",
+          "sources": [
+            "export",
+            "plan"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Gestão oferece exportar/atualizar; importador de arquivo integral do planejamento não localizado. validatePlan isolado não é restaurador.",
+          "sources": [
+            "export",
+            "schema"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "IndexedDB transacional; expectedRevision/expectedData no transporte e ficha esperada em editar/remover. Não comprova conflito remoto de ficha sem transporte.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reserva_principal",
+      "fonte": "Reserva principal",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.goals kind reserve + settings.reserveMonths/reserveGoalId/reserveReconciliation; reserveSync.",
+          "sources": [
+            "reserve",
+            "reserve_transport",
+            "plan"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "reserve",
+            "reserve_transport",
+            "plan"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Plan/DB v1; envelope v1 com owner/token; revision local.",
+          "sources": [
+            "reserve",
+            "reserve_transport",
+            "plan"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Planejamento e consumidores compartilhados.",
+          "sources": [
+            "reserve",
+            "reserve_transport",
+            "plan"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change; engine.sync/restore do domínio.",
+          "sources": [
+            "reserve",
+            "reserve_transport",
+            "plan"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "Extensão reserva_principal_v1; PATCH condicional updated_at, preservando payload financeiro.",
+          "sources": [
+            "reserve_transport"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "Recebimento explícito pelo extrator/merge exclusivo do domínio.",
+          "sources": [
+            "reserve"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Cópias local/remota retidas no registro Sync; botão baixa cópias JSON. Exportar planejamento omite metadados Sync.",
+          "sources": [
+            "reserve"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "engine.restore recompõe o domínio a partir da última cópia local e preserva a posição atual. Importação dessas cópias de arquivo em outro dispositivo não comprovada.",
+          "sources": [
+            "reserve"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Base/token + CAS remote updated_at e expectedRevision/expectedData; escolha explícita com duas cópias.",
+          "sources": [
+            "reserve",
+            "reserve_transport"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "reserve",
+            "reserve_transport",
+            "plan"
+          ]
+        }
+      }
+    },
+    {
+      "id": "classificacoes",
+      "fonte": "Classificações compartilhadas",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.settings.classifications + essentialRubrics; classificationSync.",
+          "sources": [
+            "criteria",
+            "criteria_transport",
+            "plan"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "criteria",
+            "criteria_transport",
+            "plan"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Plan/DB v1; envelope v1 com owner/token; revision local.",
+          "sources": [
+            "criteria",
+            "criteria_transport",
+            "plan"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Planejamento e consumidores compartilhados.",
+          "sources": [
+            "criteria",
+            "criteria_transport",
+            "plan"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.change; engine.sync/restore do domínio.",
+          "sources": [
+            "criteria",
+            "criteria_transport",
+            "plan"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "Extensão classificacoes_v1; PATCH condicional updated_at, preservando payload financeiro.",
+          "sources": [
+            "criteria_transport"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "Recebimento explícito pelo extrator/merge exclusivo do domínio.",
+          "sources": [
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Cópias local/remota retidas no registro Sync; botão baixa cópias JSON. Exportar planejamento omite metadados Sync.",
+          "sources": [
+            "criteria"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "engine.restore recompõe o domínio a partir da última cópia local e preserva a posição atual. Importação dessas cópias de arquivo em outro dispositivo não comprovada.",
+          "sources": [
+            "criteria"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Base/token + CAS remote updated_at e expectedRevision/expectedData; escolha explícita com duas cópias.",
+          "sources": [
+            "criteria",
+            "criteria_transport"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "criteria",
+            "criteria_transport",
+            "plan"
+          ]
+        }
+      }
+    },
+    {
+      "id": "classificacao_individual",
+      "fonte": "Classificação individual",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "transacoes[].classificacaoIndividual; precedência definida no módulo individual.",
+          "sources": [
+            "individual",
+            "finance",
+            "receive",
+            "backup"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Mestre local da modalidade; sessão identifica envio/recebimento. tipoPessoa é filtro do registro. Não presumir partição física por usuário no app pessoal.",
+          "sources": [
+            "individual",
+            "finance",
+            "receive",
+            "backup"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Validação validateIndividual; integra registro transacional.",
+          "sources": [
+            "individual",
+            "finance",
+            "receive",
+            "backup"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Modelos e consumidores de essencialidade/natureza.",
+          "sources": [
+            "individual",
+            "finance",
+            "receive",
+            "backup"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "Novo/Editar/Rápido por gravador existente.",
+          "sources": [
+            "individual",
+            "finance",
+            "receive",
+            "backup"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "Pacote financeiro: transacoes normalizadas; transporte autenticado existente.",
+          "sources": [
+            "finance"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "aplicarPacoteNuvem grava mestre e cópia mensal; fluxo existente.",
+          "sources": [
+            "receive"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "JSON financeiro exporta transacoes e referências. Não é backup integral de todos os domínios.",
+          "sources": [
+            "backup"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "Restaurador financeiro valida IDs e aplica transacoes/referências; normaliza/status podem ser recalculados.",
+          "sources": [
+            "restore"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Barreira local/base/token e diário para correção; conflito remoto no fluxo financeiro existente. Ensaios simulados; não transação remota universal.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Persistência local; sucesso local não confirma envio. Condições da correção protegida continuam exigidas.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "individual",
+            "finance",
+            "receive",
+            "backup"
+          ]
+        }
+      }
+    },
+    {
+      "id": "planejamento_trash",
+      "fonte": "Lixeira das fichas",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "plans.data.trash: kind e record completo; separada da lixeira financeira.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "IndexedDB plans por owner da conta autenticada; fichas com account/person, id. Todas/Todas é escopo explícito, não autorização de outra conta.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Plan.version 1; revisão do registro.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Recuperação do planejamento.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFPlanningStore.remove/undo.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Ausente dos extratores reserva_principal_v1 e classificacoes_v1 e do pacote financeiro básico.",
+          "sources": [
+            "finance",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Nenhum recebimento integral destas fichas localizado nos transportes atuais.",
+          "sources": [
+            "receive",
+            "reserve",
+            "criteria"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportar planejamento baixa somente plan (version e listas); não inclui owner/revision nem metadados reserveSync/classificationSync. Restauração isolada integral pendente.",
+          "sources": [
+            "export",
+            "plan"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "Desfazer local recoloca ficha; bloqueia colisão de ID. Arquivo integral não tem importador localizado.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "IndexedDB transacional; expectedRevision/expectedData no transporte e ficha esperada em editar/remover. Não comprova conflito remoto de ficha sem transporte.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Armazenamento IndexedDB local; sem confirmação remota para fichas sem transporte. Quota/perda física do dispositivo não cobertas.",
+          "sources": [
+            "plan"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "plan",
+            "schema",
+            "export"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reserva_legado",
+      "fonte": "Reserva informada no painel — legado",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "pf_reserva_emergencia_v1_<owner>; reserve em centavos e months. Não somar automaticamente à reserva principal.",
+          "sources": [
+            "legacy",
+            "backup",
+            "restore"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Conta via pfIdContaSync + namespace da modalidade; sem person próprio.",
+          "sources": [
+            "legacy",
+            "backup",
+            "restore"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Normalização própria; preferência separada, não lançamento.",
+          "sources": [
+            "legacy",
+            "backup",
+            "restore"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Dashboard e reconciliação explícita da reserva.",
+          "sources": [
+            "legacy",
+            "backup",
+            "restore"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "PFEmergencyReserve.save/receive.",
+          "sources": [
+            "legacy",
+            "backup",
+            "restore"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "Campo reserva_emergencia estende pacote financeiro.",
+          "sources": [
+            "legacy"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "Extensão aplica somente campo presente/normalizado.",
+          "sources": [
+            "legacy"
+          ]
+        },
+        "backup": {
+          "status": "não coberta",
+          "detail": "montarBackupCompleto não inclui reserva_emergencia.",
+          "sources": [
+            "backup",
+            "legacy"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Restaurador JSON financeiro não recebe reserva legada.",
+          "sources": [
+            "restore",
+            "legacy"
+          ]
+        },
+        "conflito": {
+          "status": "pendente",
+          "detail": "Usa token/fluxo financeiro; prova específica de conflito/recuperação de todo o domínio ainda pendente.",
+          "sources": [
+            "legacy"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Preferência persiste localmente; gravação agenda envio sem comprová-lo.",
+          "sources": [
+            "legacy"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "legacy",
+            "backup",
+            "restore"
+          ]
+        }
+      }
+    },
+    {
+      "id": "historico",
+      "fonte": "Histórico financeiro",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "localStorage planejamento_financeiro_historico_v1; retenção normal de até 500 eventos.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Mestre local da modalidade; sessão identifica envio/recebimento. tipoPessoa é filtro do registro. Não presumir partição física por usuário no app pessoal.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Array legado; diário novo V3 incorpora seis chaves, V2 compatível.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Segurança, auditoria e relatórios.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "Gravadores originais / motor protegido.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "Campo historico no pacote financeiro.",
+          "sources": [
+            "finance"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "Lista recebida quando presente.",
+          "sources": [
+            "receive"
+          ]
+        },
+        "backup": {
+          "status": "não coberta",
+          "detail": "JSON financeiro comum não contém historico. Diário cobre somente última operação capturada, não backup geral.",
+          "sources": [
+            "backup",
+            "engine"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "Diário protegido restaura chaves capturadas; recuperação individual de entrada marcada aplica guardas. Arquivo financeiro comum não restaura este domínio.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Barreira local/base/token e diário para correção; conflito remoto no fluxo financeiro existente. Ensaios simulados; não transação remota universal.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Persistência local; sucesso local não confirma envio. Condições da correção protegida continuam exigidas.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lixeira_financeira",
+      "fonte": "Lixeira financeira",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "localStorage planejamento_financeiro_lixeira_v1; retenção normal de até 200 entradas; operações protegidas preservam ID/entrada marcada.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Mestre local da modalidade; sessão identifica envio/recebimento. tipoPessoa é filtro do registro. Não presumir partição física por usuário no app pessoal.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Array legado; diário novo V3 incorpora seis chaves, V2 compatível.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Segurança, auditoria e relatórios.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "Gravadores originais / motor protegido.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "Campo lixeira no pacote financeiro.",
+          "sources": [
+            "finance"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "Lista recebida quando presente.",
+          "sources": [
+            "receive"
+          ]
+        },
+        "backup": {
+          "status": "não coberta",
+          "detail": "JSON financeiro comum não contém lixeira. Diário cobre somente última operação capturada, não backup geral.",
+          "sources": [
+            "backup",
+            "engine"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "Diário protegido restaura chaves capturadas; recuperação individual de entrada marcada aplica guardas. Arquivo financeiro comum não restaura este domínio.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Barreira local/base/token e diário para correção; conflito remoto no fluxo financeiro existente. Ensaios simulados; não transação remota universal.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Persistência local; sucesso local não confirma envio. Condições da correção protegida continuam exigidas.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "finance",
+            "receive",
+            "backup",
+            "engine"
+          ]
+        }
+      }
+    },
+    {
+      "id": "decisoes_auditoria",
+      "fonte": "Decisões locais da auditoria",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "pf_audit_decisions_v1:<conta> sob namespace da modalidade; events com fingerprint/action/at.",
+          "sources": [
+            "decisions",
+            "engine",
+            "boot"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Conta explícita no envelope e chave; guardas locais de owner/perfil.",
+          "sources": [
+            "decisions",
+            "engine",
+            "boot"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Envelope version 1.",
+          "sources": [
+            "decisions",
+            "engine",
+            "boot"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Auditoria, relatórios e contagens de decisões.",
+          "sources": [
+            "decisions",
+            "engine",
+            "boot"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "commitDecision protegido, separado das seis chaves financeiras.",
+          "sources": [
+            "decisions",
+            "engine",
+            "boot"
+          ]
+        },
+        "envio": {
+          "status": "não coberta",
+          "detail": "Decisão local não sincronizada.",
+          "sources": [
+            "decisions",
+            "finance"
+          ]
+        },
+        "recebimento": {
+          "status": "não coberta",
+          "detail": "Sem recebimento remoto de decisões.",
+          "sources": [
+            "decisions",
+            "receive"
+          ]
+        },
+        "backup": {
+          "status": "não coberta",
+          "detail": "Não incluída em backup financeiro/diário; histórico PDF/Excel não é backup reimportável.",
+          "sources": [
+            "decisions",
+            "backup"
+          ]
+        },
+        "restauracao": {
+          "status": "não coberta",
+          "detail": "Retirar decisão é novo evento local; não existe restaurador integral deste domínio.",
+          "sources": [
+            "decisions"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Fingerprint/contexto + compare-before-write/readback; corrupto não sobrescrito por vazio.",
+          "sources": [
+            "decisions",
+            "engine"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Metadado local; não promete persistência em outro dispositivo.",
+          "sources": [
+            "decisions"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "decisions",
+            "engine",
+            "boot"
+          ]
+        }
+      }
+    },
+    {
+      "id": "diario",
+      "fonte": "Diário e marcadores de correção",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "Duas cópias SHA-256, antes/depois, progresso e token; última operação financeira.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Conta/modalidade da operação, sessão/perfil conferidos.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Diário V3; leitura V2 compatível.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Bootstrap de recuperação e proteção; backup da última correção.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "Motor privado; barreira nativa de Storage.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "envio": {
+          "status": "não aplicável",
+          "detail": "Não é enviado como banco geral.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "recebimento": {
+          "status": "não aplicável",
+          "detail": "Não é recebido pelo transporte financeiro.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "backup": {
+          "status": "comprovada",
+          "detail": "Exportação privilegiada da última operação da mesma conta.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "restauracao": {
+          "status": "comprovada",
+          "detail": "Recuperação no boot antes de carregar o mestre; ambiguidade bloqueia. Não é importador geral do planejamento.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Barreira local/base/token e diário para correção; conflito remoto no fluxo financeiro existente. Ensaios simulados; não transação remota universal.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Persistência local; sucesso local não confirma envio. Condições da correção protegida continuam exigidas.",
+          "sources": [
+            "engine"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "engine",
+            "boot"
+          ]
+        }
+      }
+    },
+    {
+      "id": "notas",
+      "fonte": "Notas pessoais",
+      "cells": {
+        "estrutura": {
+          "status": "comprovada",
+          "detail": "IndexedDB notes por [owner,id]; domínio independente.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "proprietario": {
+          "status": "comprovada",
+          "detail": "Owner UUID autenticado; notas fora dos relatórios financeiros.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "versao": {
+          "status": "comprovada",
+          "detail": "Esquema e revisões próprios; consultar notas_core, não versão financeira.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "leitores": {
+          "status": "comprovada",
+          "detail": "Interface de notas.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "gravadores": {
+          "status": "comprovada",
+          "detail": "Transação IndexedDB e sincronização próprias.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "envio": {
+          "status": "comprovada",
+          "detail": "Transporte específico de notas; fora do pacote financeiro.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "recebimento": {
+          "status": "comprovada",
+          "detail": "Merge/revisões próprios; não aplicar como transacoes.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "backup": {
+          "status": "pendente",
+          "detail": "Exportação de rascunho/nota não comprova backup integral restaurável do domínio.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "restauracao": {
+          "status": "pendente",
+          "detail": "Recuperação/exportação integral em dispositivo distinto não comprovada nesta matriz.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "conflito": {
+          "status": "comprovada",
+          "detail": "Versões e preservação de conflitos no motor de notas; servidor real não ensaiado aqui.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "offline": {
+          "status": "comprovada",
+          "detail": "Notas locais pendentes; falha não confirma sincronização.",
+          "sources": [
+            "notes"
+          ]
+        },
+        "evidencia": {
+          "status": "comprovada",
+          "detail": "Fontes e âncoras conferidas; execução real não realizada.",
+          "sources": [
+            "notes"
+          ]
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "test": "test_reserva_nuvem_store.cjs",
+      "exit_code": 0,
+      "output": "PASS store reserva: implementação IndexedDB em transação simulada, CAS, metadados preservados, quota sem confirmação e isolamento por dono.\n",
+      "level": "simulado; sem dados reais/servidor"
+    },
+    {
+      "test": "test_reserva_nuvem_transporte.cjs",
+      "exit_code": 0,
+      "output": "PASS transporte reserva: PATCH condicional real, preservação do pacote financeiro, token de edição pendente, versão confirmada, falha/CAS vazio, conta, botão, trava compartilhada e recarga.\n",
+      "level": "simulado; sem dados reais/servidor"
+    },
+    {
+      "test": "test_classificacao_nuvem_store.cjs",
+      "exit_code": 0,
+      "output": "PASS store classificações: implementação IndexedDB em transação simulada, CAS, metadados preservados, quota sem confirmação e isolamento por dono.\n",
+      "level": "simulado; sem dados reais/servidor"
+    },
+    {
+      "test": "test_classificacao_nuvem_transporte.cjs",
+      "exit_code": 0,
+      "output": "PASS transporte classificações: PATCH condicional real, preservação do pacote financeiro, token de edição pendente, versão confirmada, falha/CAS vazio, conta, botão, trava compartilhada e recarga.\n",
+      "level": "simulado; sem dados reais/servidor"
+    },
+    {
+      "test": "test_planejamento_38.cjs",
+      "exit_code": 0,
+      "output": "PASS Etapa38.1: navegação, quatro seções transferidas/renumeradas, formulários por página, fichas e banco intactos, limpeza no bloqueio.\n",
+      "level": "simulado; sem dados reais/servidor"
+    },
+    {
+      "test": "test_recuperacao_nuvem.cjs",
+      "exit_code": 0,
+      "output": "PASS: recuperação com backup, cancelamento, alteração remota/local e restauração da confirmação após falha.\n",
+      "level": "simulado; sem dados reais/servidor"
+    },
+    {
+      "test": "test_notas_pessoais.cjs",
+      "exit_code": 0,
+      "output": "PASS notas: salvamento local e separação de contas\nPASS notas: duas abas preservam edições concorrentes da mesma nota\nPASS notas: duas abas criando notas diferentes não sobrescrevem a lista\nPASS notas: falha de gravação não emite sucesso nem destrói dados\nPASS notas: migração sem IDs, duplicatas legítimas e repetição segura\nPASS notas: recebe alterações remotas mesmo sem pendências locais\nPASS notas: conflito offline preserva o texto local antes de confirmar envio\nPASS notas: alteração remota entre download e envio também gera cópia\nPASS notas: digitar durante o envio mantém nova edição pendente\nPASS notas: resposta atrasada não mistura contas\nPASS notas: dono esperado na RPC bloqueia troca de sessão durante envio\nPASS notas: perda da confirmação não duplica a nota no reenvio\nPASS notas: exclusão em outro aparelho preserva edição offline como cópia\nPASS notas: logout limpa apenas notas já confirmadas e mantém pendências\nPASS notas: confirmação inválida mantém a alteração pendente\nPASS notas: paginação mantém notas após a primeira página\nPASS notas: título de conflito respeita limite e relógio não escolhe vencedor\nPASS notas: diagnóstico distingue permissão, sessão, estrutura e rede sem expor dados\nNotas: 18 cenários comportamentais aprovados; contrato SQL verificado estaticamente, sem execução em banco.\n",
+      "level": "simulado; sem dados reais/servidor"
+    }
+  ],
+  "runtime_unchanged": true,
+  "real_environment_tested": false,
+  "next": "E02.02: completar transporte e recuperação das fichas não cobertas; só depois avaliar E02.03."
+}
