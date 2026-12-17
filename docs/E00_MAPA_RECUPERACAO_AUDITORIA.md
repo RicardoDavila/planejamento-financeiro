@@ -28,3 +28,7 @@ Cópia do código fornecido: work/checkpoints/e00_v5179/codigo_original_15_12_20
 ## Atualização E01.03 — V5.1.82
 
 A indicação histórica de lixeira não coberta acima descreve a V79. Na V82, o diário V3 incorpora a lixeira para edição/exclusão/recuperação marcada/desfazer novos; falhas por chave, 60 fronteiras simuladas e restauração nativa das seis chaves conferidas. V2 permanece compatível. Isso não amplia a matriz integral E02, IndexedDB/notas ou transação remota. Consultar docs/E01_03_LIXEIRA_DESFAZER_82.md.
+
+## Atualização E01.03 — decisões locais V5.1.83
+
+Novo domínio: pf_audit_decisions_v1:<conta>, sob namespace da modalidade. Um valor local versionado contém eventos de decisão; guardas/compare-before-write/readback, sem gravação nas seis chaves financeiras. Não faz parte do diário, backup financeiro ou pacote de nuvem atual. Cobertura de exportação/recuperação integral a levantar na E02. Corrupção não autoriza criar lista vazia por cima. Ensaios atuais simulados; não confundir com o laboratório nativo de recuperação financeira da V82.

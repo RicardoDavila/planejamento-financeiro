@@ -1028,6 +1028,25 @@
       ],
       "regra": "Substitui indisponibilidade histórica somente para exclusão individual recuperável, recuperação de entrada marcada na lixeira existente e desfazer condicionado da última operação. Planos puros, perfil/conta/sessão/base/token/ID único, prévia/confirmação na interface, janela exclusiva, seis chaves em diário V3 antes/depois incluindo lixeira, restauração isolada e confirmação durável. Diário V2 continua recuperável. Não evictar entradas antigas da lixeira. Desfazer exige última operação committed, mesmo mês/base/chaves pós-estado, nenhum conflito remoto conhecido ou envio concorrente; não desfaz outro desfazer. Histórico preserva eventos; memória/efeitos/sync apenas após commit. Recuperação antes do loader. Renderização de lixeira/histórico escapada; identidade da entrada validada na recuperação. CSS, ID/objeto íntegros, funções de editor/salvamento e transporte financeiro preservados.",
       "limite": "Retenção automática de uma operação; baixar cópia antes de substituir. Desfazer bloqueado fora do mês civil da operação, após outra alteração nas chaves relevantes, ou sem conferência de nuvem disponível quando a conta é remota. Não transação atômica com servidor; sincronização segue CAS existente. Manter/Ignorar continuam simulações e não há lotes. Clientes antigos/exteriores não participantes e queda física de energia não são comprovados. Sem exclusão definitiva ou SQL."
+    },
+    "auditoria_decisoes_locais_83": {
+      "fontes": [
+        "automacao/auditoria_decisoes.js",
+        "automacao/auditoria_transacao.js",
+        "automacao/auditoria_protecao_boot.js",
+        "automacao/auditoria_banco_core.js",
+        "automacao/auditoria_banco.js",
+        "automacao/aplicar_protecao_auditoria.py",
+        "automacao/gerar.py"
+      ],
+      "teste": "automacao/test_auditoria_decisoes.cjs",
+      "wrapper": "automacao/test_auditoria_protecao.py",
+      "outros_testes": [
+        "automacao/test_auditoria_decisoes_ui.cjs",
+        "automacao/test_auditoria_decisoes_integrada.cjs"
+      ],
+      "regra": "Manter/Ignorar/Retirar decisão persistem somente metadados locais, por conta, ID único e fingerprint do registro/ocorrência/contexto. Não corrigem nem escondem erros, não alteram banco/memória/histórico financeiro/tokens/cálculos, não agendam envio e não substituem backup/desfazer financeiro. Eventos conservados num único valor Storage, com esquema/conta estritos, confirmação, gate exclusivo, revalidação de papel/sessão/base/catálogo/decisões, comparação anterior e readback. Falha/corrupção/alteração externa não autoriza zerar ou sobrescrever outra cópia. Análise não grava. Decisões reaplicam somente ao conteúdo/contexto correspondente e podem ser retiradas. Totais técnicos preservados; resumo, badges e exportações distinguem estado local de correção efetiva. Manter layout e CSS.",
+      "limite": "Metadados desta conta/dispositivo e modalidade, sem sincronização ou cobertura do backup financeiro atual; cobertura integral fica no mapa de E02. Uma escrita local e confirmação de leitura, sem alegar transação com servidor ou proteção contra perda física do armazenamento. Histórico local de decisões não é o diário de seis chaves. Substituições coletivas continuam bloqueadas; só operações individuais aprovadas."
     }
   }
 }

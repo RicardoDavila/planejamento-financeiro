@@ -1,12 +1,12 @@
 {
   "pessoal": [
-    "Auditoria: enviar um lançamento à lixeira com cópia validada, confirmação e recuperação protegida pelo mesmo ID.",
-    "Desfazer apenas a última operação, enquanto o estado posterior permanecer inalterado; conflitos e alterações posteriores bloqueiam a reversão.",
-    "Exige uma única janela financeira atualizada. Manter e Ignorar continuam simulações; não há exclusão definitiva nem operações em lote."
+    "Auditoria: Manter e Ignorar agora registram uma decisão local sobre a ocorrência, sem alterar o lançamento.",
+    "As decisões permanecem nesta conta e dispositivo; mudanças no conteúdo ou contexto exigem nova revisão. Não são sincronizadas nem incluídas no backup financeiro.",
+    "Retirar decisão local permite rever a ocorrência. Alertas técnicos, cálculos, lixeira e desfazer financeiro permanecem preservados."
   ],
   "distribuicao": [
-    "Auditoria: enviar um lançamento à lixeira com cópia validada, confirmação e recuperação protegida pelo mesmo ID.",
-    "Desfazer apenas a última operação, enquanto o estado posterior permanecer inalterado; conflitos e alterações posteriores bloqueiam a reversão.",
-    "Exige uma única janela financeira atualizada. Manter e Ignorar continuam simulações; não há exclusão definitiva nem operações em lote."
+    "Auditoria: Manter e Ignorar agora registram uma decisão local sobre a ocorrência, sem alterar o lançamento.",
+    "As decisões permanecem nesta conta e dispositivo; mudanças no conteúdo ou contexto exigem nova revisão. Não são sincronizadas nem incluídas no backup financeiro.",
+    "Retirar decisão local permite rever a ocorrência. Alertas técnicos, cálculos, lixeira e desfazer financeiro permanecem preservados."
   ]
 }

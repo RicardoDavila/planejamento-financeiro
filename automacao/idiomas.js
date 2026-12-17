@@ -1,6 +1,19 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Auditoria: Manter e Ignorar agora registram uma decisão local sobre a ocorrência, sem alterar o lançamento.", "Audit: Keep and Ignore now record a local decision about an issue without changing the entry.", "Auditoría: Mantener e Ignorar ahora registran una decisión local sobre una incidencia sin cambiar el registro."],
+["As decisões permanecem nesta conta e dispositivo; mudanças no conteúdo ou contexto exigem nova revisão. Não são sincronizadas nem incluídas no backup financeiro.", "Decisions remain in this account and device; content or context changes require a new review. They are not synchronized or included in financial backups.", "Las decisiones permanecen en esta cuenta y dispositivo; cambios de contenido o contexto requieren nueva revisión. No se sincronizan ni se incluyen en la copia financiera."],
+["Retirar decisão local permite rever a ocorrência. Alertas técnicos, cálculos, lixeira e desfazer financeiro permanecem preservados.", "Withdraw local decision allows reviewing the issue again. Technical alerts, calculations, trash and financial undo remain preserved.", "Retirar decisión local permite revisar de nuevo la incidencia. Se preservan alertas técnicos, cálculos, papelera y deshacer financiero."],
+["Registrar decisão local", "Record local decision", "Registrar decisión local"],
+["Retirar decisão local", "Withdraw local decision", "Retirar decisión local"],
+["Mantida após revisão", "Kept after review", "Mantenida tras revisión"],
+["Ignorada após revisão", "Ignored after review", "Ignorada tras revisión"],
+["Sem decisão", "No decision", "Sin decisión"],
+["Decisão indisponível", "Decision unavailable", "Decisión no disponible"],
+["Decisão local", "Local decision", "Decisión local"],
+["Data da decisão", "Decision date", "Fecha de la decisión"],
+["Desfazer última alteração financeira", "Undo last financial change", "Deshacer último cambio financiero"],
+["Manter/Ignorar registram uma decisão local sobre esta ocorrência, sem corrigir o lançamento. Retirar decisão permite revisar novamente.", "Keep/Ignore record a local decision about this issue without correcting the entry. Withdraw decision allows reviewing it again.", "Mantener/Ignorar registran una decisión local sobre esta incidencia sin corregir el registro. Retirar decisión permite revisarla de nuevo."],
 ["Auditoria: enviar um lançamento à lixeira com cópia validada, confirmação e recuperação protegida pelo mesmo ID.", "Audit: move one entry to trash with validated backup, confirmation and protected recovery using the same ID.", "Auditoría: enviar un registro a la papelera con copia validada, confirmación y recuperación protegida con el mismo ID."],
 ["Desfazer apenas a última operação, enquanto o estado posterior permanecer inalterado; conflitos e alterações posteriores bloqueiam a reversão.", "Undo only the last operation while its resulting state is unchanged; conflicts and later changes block reversal.", "Deshacer solo la última operación mientras su estado posterior no cambie; conflictos y cambios posteriores bloquean la reversión."],
 ["Exige uma única janela financeira atualizada. Manter e Ignorar continuam simulações; não há exclusão definitiva nem operações em lote.", "Requires one updated financial window. Keep and Ignore remain simulations; no permanent deletion or batch operations.", "Requiere una sola ventana financiera actualizada. Mantener e Ignorar siguen siendo simulaciones; sin eliminación definitiva ni operaciones por lotes."],

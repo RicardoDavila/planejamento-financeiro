@@ -1,6 +1,6 @@
 /* Proteção nativa e IO privado da correção individual com recuperação durável. */
 (()=>{'use strict';if(window.PFAuditProtection)return;
-const markerPrefix='pf_audit_pending_v1:',finance=/^(?:planejamento_financeiro_|pf_alteracao_|pf_catalogo_referencias_v3$|pf_rubricas_ocultas$|pf_subitens_ocultos$|rubricas_extras$|subitens_extras$)/;
+const markerPrefix='pf_audit_pending_v1:',finance=/^(?:pf_audit_decisions_v1:|planejamento_financeiro_|pf_alteracao_|pf_catalogo_referencias_v3$|pf_rubricas_ocultas$|pf_subitens_ocultos$|rubricas_extras$|subitens_extras$)/;
 let backend,proto,rawGet,rawSet,rawRemove,rawKey,ready=false,failure='',testPrefix=null,testScope=null;
 let binding=null;
 const currentScope=()=>typeof window.pfdAssert==='function'?(location.pathname.includes('/teste-gemini/')?'pfd:gemini-teste:v1:':'pfd:v1:')+window.pfdAssert()+':local:':'pessoal';
@@ -43,10 +43,11 @@ const api={
  beforeLoad(){if(!ready){if(backend&&rawGet&&rawKey&&anyPending())throw Error('Proteção indisponível com recuperação pendente. Carregamento bloqueado.');return;}const s=currentScope();if(pending(s)){if(transaction)startRecovery();throw Error('Recuperação de auditoria pendente. Carregamento bloqueado antes de ler o banco.');}if(binding){if(binding.blocked)refuse(s,'Esta janela permanece bloqueada. Recarregue o aplicativo.');if(!binding.loading)check(binding.master);binding.loading=true;remember();}},
  afterLoad(){if(binding){remember();binding.loading=false;binding.owner=currentOwner();}},
  runEntry(action,self,args){if(ready&&binding)check(binding.master);return action.apply(self,args);},
+ commitDecision(input){if(!transaction||!window.PFAuditDecisions)throw Error('Registro de decisões indisponível.');return transaction.decide(input);},
  commitCorrection(input){if(!transaction)throw Error('Mecanismo de correção indisponível.');return transaction.commit(input);},
  async restoreTrash(index,operationId){if(!transaction||!window.PFAuditMutation)throw Error('Recuperação protegida indisponível.');const s=currentScope(),p=s==='pessoal'?'':s,owner=currentOwner(),raw=rawGet.call(backend,p+'planejamento_financeiro_banco_mestre_v1'),token=rawGet.call(backend,p+'pf_alteracao_token'),trashRaw=rawGet.call(backend,p+'planejamento_financeiro_lixeira_v1');return transaction.commit({owner,raw,token,request:{kind:'restore',trashIndex:index,operationId},isCurrent:()=>currentOwner()===owner&&currentScope()===s&&rawGet.call(backend,p+'planejamento_financeiro_lixeira_v1')===trashRaw});},
  backupCorrection(){if(!transaction)throw Error('Backup de correção indisponível.');return transaction.backup();},
- status(){return {nativeGuardInstalled:ready,realCorrectionsEnabled:false,correctionImplementationAvailable:!!transaction,mutationImplementationAvailable:!!transaction&&!!window.PFAuditMutation,message:failure||'Proteção instalada. A disponibilidade da correção individual será verificada antes de cada gravação.'};},
+ status(){return {nativeGuardInstalled:ready,realCorrectionsEnabled:false,correctionImplementationAvailable:!!transaction,mutationImplementationAvailable:!!transaction&&!!window.PFAuditMutation,decisionImplementationAvailable:!!transaction&&!!window.PFAuditDecisions,message:failure||'Proteção instalada. A disponibilidade da correção individual será verificada antes de cada gravação.'};},
  async verify(){
   if(testing)throw Error('Aguarde a verificação em andamento.');
   const result={nativeGuardInstalled:ready,temporaryStorage:false,capturedAliasBlocked:false,removeBlocked:false,clearBlocked:false,twoCopiesReadBack:false,lockApi:false,allWritersCoordinated:false,recoveryAfterBrowserRestart:false,realCorrectionsEnabled:false,cleanup:false};

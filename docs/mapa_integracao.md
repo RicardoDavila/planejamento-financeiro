@@ -1397,3 +1397,7 @@ Nove grupos existentes, comparação de suspeitas por linhas, acesso condicionad
 ## V5.1.82 — lixeira e desfazer condicionado
 
 Novo plano puro auditoria_mutacoes.js integrado antes do motor; diário de seis chaves para operações novas, V2 compatível. Encaminhamento de entradas marcadas da lixeira ao motor durável e desfazer da última operação com conferência pós-estado/nuvem. Transporte original, layout e funções financeiras preservados. Cobertura e limites: docs/E01_03_LIXEIRA_DESFAZER_82.md.
+
+## V5.1.83 — decisões locais da auditoria
+
+auditoria_decisoes.js é módulo puro anterior ao motor. commitDecision valida e grava somente metadados locais por conta/modalidade, sem tocar o diário financeiro ou agendar envio. Interface mantém avisos técnicos e decisões separados. Chave fora do transporte/backup financeiro atual; incluir no levantamento E02. Operações financeiras individuais preservadas; lotes permanecem bloqueados. Próximo E01.04.
