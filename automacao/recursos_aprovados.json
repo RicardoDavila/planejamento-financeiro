@@ -1047,6 +1047,16 @@
       ],
       "regra": "Manter/Ignorar/Retirar decisão persistem somente metadados locais, por conta, ID único e fingerprint do registro/ocorrência/contexto. Não corrigem nem escondem erros, não alteram banco/memória/histórico financeiro/tokens/cálculos, não agendam envio e não substituem backup/desfazer financeiro. Eventos conservados num único valor Storage, com esquema/conta estritos, confirmação, gate exclusivo, revalidação de papel/sessão/base/catálogo/decisões, comparação anterior e readback. Falha/corrupção/alteração externa não autoriza zerar ou sobrescrever outra cópia. Análise não grava. Decisões reaplicam somente ao conteúdo/contexto correspondente e podem ser retiradas. Totais técnicos preservados; resumo, badges e exportações distinguem estado local de correção efetiva. Manter layout e CSS.",
       "limite": "Metadados desta conta/dispositivo e modalidade, sem sincronização ou cobertura do backup financeiro atual; cobertura integral fica no mapa de E02. Uma escrita local e confirmação de leitura, sem alegar transação com servidor ou proteção contra perda física do armazenamento. Histórico local de decisões não é o diário de seis chaves. Substituições coletivas continuam bloqueadas; só operações individuais aprovadas."
+    },
+    "auditoria_relatorios_84": {
+      "etapa": "E01.04",
+      "pdf": [
+        "summary",
+        "detailed",
+        "history"
+      ],
+      "excel": "Ocorrencias, Resumo, Historico",
+      "limites": "Histórico retido local, fontes separadas, DTO fechado, sem gravação financeira"
     }
   }
 }

@@ -609,3 +609,7 @@ Exclusão individual recuperável, recuperação de entrada marcada na lixeira e
 ## E01.03 — Manter/Ignorar persistentes | V5.1.83
 
 Decisões locais por ocorrência e conta, com confirmação e retirada, sem alteração financeira ou sincronização. Fingerprints do registro/aviso e contexto pertinente; ocorrências independentes não invalidam revisões. Selos, contagem separada e exportações sem falsear totais técnicos. Formato local versionado e guardado em uma chave por conta/modalidade; fora do backup financeiro atual e do transporte da nuvem. 256 testes completos finais, verificador, geração e três canais conferidos. DOM/Storage/SW/SDK simulados; sem novo teste nativo/servidor/dados reais. Corpos e planos financeiros, backup/desfazer V82 e CSS preservados. Relatório docs/E01_03_DECISOES_83.md. Substituição coletiva continua bloqueada por falta de transação comprovada de catálogo/múltiplos vínculos; não entregar lote inseguro. Próximo E01.04; publicação/conferência do usuário pendentes. Pacotes <=90.
+
+## E01.04 — V5.1.84
+
+Relatórios resumo, detalhado e histórico; Excel com histórico separado. Comparação somente leitura preservada. 257 testes aprovados; geração de três canais conferida. Publicação e conferência visual pelo usuário pendentes. Próximo: E02 conforme Plano Executivo.

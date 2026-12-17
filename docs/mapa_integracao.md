@@ -1401,3 +1401,7 @@ Novo plano puro auditoria_mutacoes.js integrado antes do motor; diário de seis 
 ## V5.1.83 — decisões locais da auditoria
 
 auditoria_decisoes.js é módulo puro anterior ao motor. commitDecision valida e grava somente metadados locais por conta/modalidade, sem tocar o diário financeiro ou agendar envio. Interface mantém avisos técnicos e decisões separados. Chave fora do transporte/backup financeiro atual; incluir no levantamento E02. Operações financeiras individuais preservadas; lotes permanecem bloqueados. Próximo E01.04.
+
+## E01.04 — V5.1.84
+
+Relatórios resumo, detalhado e histórico; Excel com histórico separado. Comparação somente leitura preservada. 257 testes aprovados; geração de três canais conferida. Publicação e conferência visual pelo usuário pendentes. Próximo: E02 conforme Plano Executivo.
