@@ -1069,6 +1069,11 @@
       "key": "planejamento_v1",
       "reuso": "endpoint financeiro e lock existentes; reserva/classificações preservadas com projeções coerentes",
       "limites": "explícito; cópias e conflito; sem notas, SQL, serviço paralelo ou sobrescrita forçada"
+    },
+    "planejamento_retorno_87": {
+      "item": "E02.04",
+      "recurso": "mensagem e comparação persistem ao redesenhar a página na mesma conta; limpeza ao bloquear/trocar conta; clique repetido bloqueado",
+      "sem_novos_timers": true
     }
   }
 }

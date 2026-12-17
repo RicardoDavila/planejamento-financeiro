@@ -1,6 +1,8 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Corrige o retorno da sincronização do planejamento: mensagens e conflitos permanecem visíveis após atualizar o painel.", "Fixes planning synchronization feedback: messages and conflicts remain visible after refreshing the panel.", "Corrige la respuesta de sincronización: mensajes y conflictos permanecen visibles al actualizar el panel."],
+
 ["Planejamento: sincronização integral das fichas pelo transporte existente, com cópias e comparação entre dispositivos.", "Planning: complete record synchronization through the existing transport, with copies and comparison between devices.", "Planificación: sincronización integral de fichas mediante el transporte existente, con copias y comparación entre dispositivos."],
 ["Reserva e classificações mantêm seus controles e são preservadas de forma coerente no planejamento completo.", "Reserve and classifications retain their controls and remain consistent with complete planning.", "La reserva y las clasificaciones mantienen sus controles y se preservan de forma coherente en la planificación completa."],
 ["Conflitos exigem escolha explícita; sucesso local não confirma envio. Notas permanecem independentes.", "Conflicts require an explicit choice; local success does not confirm sending. Notes remain independent.", "Los conflictos requieren una elección explícita; el éxito local no confirma el envío. Las notas siguen siendo independientes."],

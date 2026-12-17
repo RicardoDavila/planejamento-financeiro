@@ -1,12 +1,8 @@
 {
   "pessoal": [
-    "Planejamento: sincronização integral das fichas pelo transporte existente, com cópias e comparação entre dispositivos.",
-    "Reserva e classificações mantêm seus controles e são preservadas de forma coerente no planejamento completo.",
-    "Conflitos exigem escolha explícita; sucesso local não confirma envio. Notas permanecem independentes."
+    "Corrige o retorno da sincronização do planejamento: mensagens e conflitos permanecem visíveis após atualizar o painel."
   ],
   "distribuicao": [
-    "Planejamento: sincronização integral das fichas pelo transporte existente, com cópias e comparação entre dispositivos.",
-    "Reserva e classificações mantêm seus controles e são preservadas de forma coerente no planejamento completo.",
-    "Conflitos exigem escolha explícita; sucesso local não confirma envio. Notas permanecem independentes."
+    "Corrige o retorno da sincronização do planejamento: mensagens e conflitos permanecem visíveis após atualizar o painel."
   ]
 }

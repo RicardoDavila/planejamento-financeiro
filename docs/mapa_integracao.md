@@ -1417,3 +1417,7 @@ Backup integral do planejamento com SHA, metadados e restauração transacional 
 ## E02.02 — V5.1.86: transporte integral do planejamento
 
 Transporte integral no endpoint existente, base/token/cópias por dono, CAS e projeções coerentes de reserva/classificações. Backup inclui planningSync. Provas simuladas; real/visual pendentes. 263 testes aprovados; geração de três canais conferida. Publicação e conferência visual pelo usuário pendentes. Próximo: E02.04, consumidores/PC/celular. Centralização E02.03 condicionada à comprovação.
+
+## E02.04 — V5.1.87: retorno visível da sincronização
+
+Corrigido retorno escrito em bloco oculto: estado por conta reaplicado a todas as instâncias e após render. Mensagem nativa confirmada em laboratório fictício; transporte e cálculos preservados. 265 testes aprovados; geração de três canais conferida. Publicação e conferência visual pelo usuário pendentes. Próximo: E02.04, consumidores/PC/celular. Centralização E02.03 condicionada à comprovação.
