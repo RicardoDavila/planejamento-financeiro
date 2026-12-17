@@ -1063,6 +1063,12 @@
       "formato": "pf-planning-backup v1 SHA-256",
       "escopo": "registro plans integral; restauração transacional com revisão crescente e cópia anterior",
       "limites": "sem lançamentos/notas/nuvem; rejeita exportação antiga incompleta e conta diferente"
+    },
+    "planejamento_nuvem_86": {
+      "item": "E02.02",
+      "key": "planejamento_v1",
+      "reuso": "endpoint financeiro e lock existentes; reserva/classificações preservadas com projeções coerentes",
+      "limites": "explícito; cópias e conflito; sem notas, SQL, serviço paralelo ou sobrescrita forçada"
     }
   }
 }

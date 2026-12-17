@@ -1,12 +1,12 @@
 {
   "pessoal": [
-    "Planejamento: backup integral com revisão, metadados e verificação de integridade.",
-    "Restauração local com prévia, confirmação e cópia da posição anterior; conta e edição concorrente são verificadas.",
-    "Este backup cobre as fichas do planejamento; lançamentos, notas e sincronização financeira mantêm seus próprios mecanismos."
+    "Planejamento: sincronização integral das fichas pelo transporte existente, com cópias e comparação entre dispositivos.",
+    "Reserva e classificações mantêm seus controles e são preservadas de forma coerente no planejamento completo.",
+    "Conflitos exigem escolha explícita; sucesso local não confirma envio. Notas permanecem independentes."
   ],
   "distribuicao": [
-    "Planejamento: backup integral com revisão, metadados e verificação de integridade.",
-    "Restauração local com prévia, confirmação e cópia da posição anterior; conta e edição concorrente são verificadas.",
-    "Este backup cobre as fichas do planejamento; lançamentos, notas e sincronização financeira mantêm seus próprios mecanismos."
+    "Planejamento: sincronização integral das fichas pelo transporte existente, com cópias e comparação entre dispositivos.",
+    "Reserva e classificações mantêm seus controles e são preservadas de forma coerente no planejamento completo.",
+    "Conflitos exigem escolha explícita; sucesso local não confirma envio. Notas permanecem independentes."
   ]
 }
