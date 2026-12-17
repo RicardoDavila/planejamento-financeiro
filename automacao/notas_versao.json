@@ -1,8 +1,10 @@
 {
   "pessoal": [
-    "Corrige o retorno da sincronização do planejamento: mensagens e conflitos permanecem visíveis após atualizar o painel."
+    "Planejamento: painéis e relatórios conferem a revisão atual após alterações em outra janela.",
+    "Falhas de leitura bloqueiam relatórios desatualizados; a atualização reutiliza a rotina existente, sem novos temporizadores."
   ],
   "distribuicao": [
-    "Corrige o retorno da sincronização do planejamento: mensagens e conflitos permanecem visíveis após atualizar o painel."
+    "Planejamento: painéis e relatórios conferem a revisão atual após alterações em outra janela.",
+    "Falhas de leitura bloqueiam relatórios desatualizados; a atualização reutiliza a rotina existente, sem novos temporizadores."
   ]
 }

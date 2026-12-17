@@ -1421,3 +1421,7 @@ Transporte integral no endpoint existente, base/token/cópias por dono, CAS e pr
 ## E02.04 — V5.1.87: retorno visível da sincronização
 
 Corrigido retorno escrito em bloco oculto: estado por conta reaplicado a todas as instâncias e após render. Mensagem nativa confirmada em laboratório fictício; transporte e cálculos preservados. 265 testes aprovados; geração de três canais conferida. Publicação e conferência visual pelo usuário pendentes. Próximo: E02.04, consumidores/PC/celular. Centralização E02.03 condicionada à comprovação.
+
+## E02.04 — V5.1.88: revisão atual nos consumidores
+
+Análise e novos relatórios conferem a revisão corrente; rotina existente atualiza painel após alteração externa. Falha bloqueia relatório obsoleto. Ciclo local observado em navegador desktop e largura móvel; transporte/CSS/cálculos preservados. 267 testes aprovados; geração de três canais conferida. Publicação e conferência visual pelo usuário pendentes. Próximo: E02.04, consumidores/PC/celular. Centralização E02.03 condicionada à comprovação.

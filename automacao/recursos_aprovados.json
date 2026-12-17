@@ -1074,6 +1074,11 @@
       "item": "E02.04",
       "recurso": "mensagem e comparação persistem ao redesenhar a página na mesma conta; limpeza ao bloquear/trocar conta; clique repetido bloqueado",
       "sem_novos_timers": true
+    },
+    "planejamento_consumidores_88": {
+      "item": "E02.04",
+      "recurso": "relatórios leem revisão atual; rotina existente atualiza análise após edição externa; falha de leitura não exporta cópia antiga; respostas tardias bloqueadas por owner/epoch/fotografia",
+      "novos_timers": false
     }
   }
 }

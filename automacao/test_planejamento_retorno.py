@@ -7,6 +7,6 @@ class PlanningFeedbackTests(unittest.TestCase):
  def test_renderizacao_real_reaplica_estado_e_bloqueio_limpa(self):
   root=Path(__file__).resolve().parents[1];s=(root/'automacao/analise_financeira.js').read_text(encoding='utf-8')
   self.assertIn('restoreForms();F?.mount(root);window.PFPlanningCloudRuntime?.refreshUI?.();',s)
-  self.assertIn('function privateClear(){window.PFPlanningCloudRuntime?.clearUI?.();',s)
+  self.assertIn("function privateClear(){planRefresh=null;refreshError='';window.PFPlanningCloudRuntime?.clearUI?.();",s)
   transport=(root/'automacao/planejamento_nuvem.js').read_text(encoding='utf-8');self.assertIn('if(inFlight)return;',transport)
   self.assertNotIn('setInterval(',transport);self.assertNotIn('setTimeout(',transport)
