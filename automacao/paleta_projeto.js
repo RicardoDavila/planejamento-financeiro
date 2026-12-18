@@ -46,7 +46,7 @@ const touched=new Map();let running=false;
 function set(node,property,value){if(!node?.style)return;if(!touched.has(node))touched.set(node,new Set());touched.get(node).add(property);if(node.style.getPropertyValue(property)!==value||node.style.getPropertyPriority(property)!=='important')node.style.setProperty(property,value,'important');}
 const ink=(n,key='ink')=>set(n,'color','var(--pf16-'+key+')');
 const bg=(n,key='card')=>set(n,'background-color',key==='transparent'?'transparent':'var(--pf16-'+key+')');
-const border=(n,key='border')=>{const uniform=document.body.classList.contains('dark-mode')&&(n.matches?.('button,input[type="button"],input[type="submit"],input[type="reset"],a.pf-help-primary,.pf-help-manuals a')||n.matches?.(cards));set(n,'border-color','var(--pf16-hover-border,'+(uniform?'var(--pf18-contour)':'var(--pf16-'+key+')')+')');};
+const border=(n,key='border')=>{if(n.matches?.('.pf-dash-card[data-dash-action]')){set(n,'border-color','var(--pf16-hover-border,var(--pf16-v-line,var(--pf16-border)))');set(n,'border-top-color','var(--pf16-hover-border,var(--pf16-v-module,var(--pf16-border)))');return;}const uniform=document.body.classList.contains('dark-mode')&&(n.matches?.('button,input[type="button"],input[type="submit"],input[type="reset"],a.pf-help-primary,.pf-help-manuals a')||n.matches?.(cards));set(n,'border-color','var(--pf16-hover-border,'+(uniform?'var(--pf18-contour)':'var(--pf16-'+key+')')+')');};
 function mark(n,key,value){if(n?.dataset&&n.dataset[key]!==value)n.dataset[key]=value;}
 function tree(node,key='ink'){ink(node,key);for(const child of node?.querySelectorAll('span,strong,small,b,p,label,i')||[])ink(child,key);}
 function isActive(n){return n.matches('[aria-pressed="true"],[aria-selected="true"],[aria-current="page"]')||[...n.classList].some(c=>['active','selected','is-active','pdp-active','pa-active'].includes(c));}
@@ -78,11 +78,11 @@ function buttons(){for(const b of document.querySelectorAll('button,input[type="
  if(b.closest('table th')||b.closest('table td')&&!/editar|excluir|apagar|edit|delete/.test(fold(meta+' '+label)))continue;
  // O estado vem do indicador original de sincronização; a paleta não altera a conexão.
  if(b.id==='pf-cloud-status'&&b.classList.contains('pf-cloud-online')&&!b.disabled&&b.getAttribute('aria-disabled')!=='true'){
-  const neon=document.body.classList.contains('dark-mode')?'#00FF87':'#15803D';
+  const neon=document.body.classList.contains('dark-mode')?'var(--pf16-v-success-ink,#00FF87)':'var(--pf16-v-success-ink,#15803D)';
   mark(b,'pf16Action','cloudOnline');mark(b,'pf16Active','true');
   for(const node of [b,...b.querySelectorAll('span,strong,small,b,p,label,i')])set(node,'color','var(--pf16-button-hover-ink,'+neon+')');
-  set(b,'background-color','rgba(0,255,135,.12)');set(b,'border-color','var(--pf16-hover-border,'+neon+')');
-  set(b,'box-shadow','var(--pf16-hover-shadow,0 0 12px rgba(0,255,135,.4))');set(b,'font-weight','700');set(b,'background-image','none');continue;
+  set(b,'background-color','var(--pf16-v-success-bg,rgba(0,255,135,.12))');set(b,'border-color','var(--pf16-hover-border,'+neon+')');
+  set(b,'box-shadow','var(--pf16-hover-shadow,0 0 12px rgba(0,255,135,.4))');set(b,'font-weight','700');set(b,'background-image','var(--pf16-v-button-image,none)');continue;
  }
  const classified=actionKind(label,meta),kind=classified==='danger'&&b.closest('table td')?'dangerIcon':classified,active=isActive(b)||kind==='advanced'&&b.getAttribute('aria-expanded')==='true';let scheme=active?(activeStyles[kind]||['ink','selected','accent']):styles[kind];
  if(kind==='danger'&&/excluir selecao/.test(fold(label))&&!document.querySelector('#tabelaCorpo input[type=checkbox]:checked'))scheme=['muted','transparent','line'];
@@ -91,7 +91,7 @@ function buttons(){for(const b of document.querySelectorAll('button,input[type="
  scheme=lightScheme(scheme,kind,active,document.body.classList.contains('dark-mode'),b.disabled||b.getAttribute('aria-disabled')==='true'||kind==='month'&&(b.dataset.hasData==='false'||b.dataset.hasRecords==='false'));
  mark(b,'pf16Action',kind);mark(b,'pf16Active',String(active));for(const node of [b,...b.querySelectorAll('span,strong,small,b,p,label,i')])set(node,'color','var(--pf16-button-hover-ink,var(--pf16-'+scheme[0]+'))');set(b,'background-color','var(--pf16-button-hover-bg,'+(scheme[1]==='transparent'?'transparent':'var(--pf16-'+scheme[1]+')')+')');border(b,scheme[2]);
  // Tirar gradientes legados que encobriam a nova cor sólida, sem alterar tamanho/posição.
- set(b,'background-image','none');
+ set(b,'background-image','var(--pf16-v-button-image,none)');
 }}
 function statuses(){for(const n of document.querySelectorAll('td[data-auto-cell="status"],.status-badge,.status-tag,.badge,.tag,.status,[data-status],.pf-entry-paid,.pf-entry-pending')){
  if(n.matches('tr'))continue;const text=(window.PFI18n?.originalText(n)||n.textContent).trim();if(text.length>55)continue;const kind=statusKind(text);if(!kind)continue;
@@ -113,7 +113,7 @@ function chartColors(){
  }
 }
 function refresh(){if(running||!document.body)return;running=true;try{surfaces();buttons();statuses();chartColors();window.PFSurfaces34?.refresh();for(const n of touched.keys())if(!n.isConnected)touched.delete(n);}finally{running=false;}}
-function cleanClone(copy){window.PFSurfaces34?.cleanClone(copy);for(const n of [copy,...copy.querySelectorAll('*')]){for(const p of ['color','background-color','border-color','background-image','fill','stroke'])if(n.style?.getPropertyValue(p).includes('--pf16-')||n.dataset?.pf16Action||n.dataset?.pf16Status)n.style?.removeProperty(p);for(const k of ['pf16Action','pf16Active','pf16Status','pf16Surface'])if(n.dataset?.[k])delete n.dataset[k];}return copy;}
+function cleanClone(copy){window.PFSurfaces34?.cleanClone(copy);for(const n of [copy,...copy.querySelectorAll('*')]){for(const p of ['color','background-color','border-color','border-top-color','background-image','fill','stroke'])if(n.style?.getPropertyValue(p).includes('--pf16-')||n.dataset?.pf16Action||n.dataset?.pf16Status)n.style?.removeProperty(p);for(const k of ['pf16Action','pf16Active','pf16Status','pf16Surface'])if(n.dataset?.[k])delete n.dataset[k];}return copy;}
 window.PFProjectTheme={refresh,cleanClone,actionKind,statusKind};
 })();
 

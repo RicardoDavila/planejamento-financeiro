@@ -637,3 +637,7 @@ Análise e novos relatórios conferem a revisão corrente; rotina existente atua
 ## Etapa 02 — fechamento documental na V5.1.88
 
 E02.01/E02.02/E02.04 consolidadas no escopo local/simulado, com evidência de navegador local; 267 testes finais V88 aprovados. Matriz atual em E02_MATRIZ_V88.json e limites/retomada em E02_FECHAMENTO_V88.md. E02.03 permanece condicionada à comprovação de ambiente real. Sem alteração executável ou de versão nesta rodada. Próximo: página 7, E02.03, conferir pré-requisitos e manter os controles complementares.
+
+## V5.1.89 — Identidade visual revisada
+
+Plano visual pp.1–6, etapas 01–06 preparadas para conferência. 270 testes e geração oficial aprovados. Layout e fundos gerais preservados. Detalhes em IDENTIDADE_VISUAL_REVISADA_89.md. Retomar roteiro financeiro E02.03, Plano Executivo p.7, condicionado à comprovação real.

@@ -1,6 +1,8 @@
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Paleta revisada de cards, controles, Notas, gráficos e tabelas, preservando fundos gerais e disposição.", "Revised palette for cards, controls, Notes, charts and tables, preserving page backgrounds and arrangement.", "Paleta revisada de tarjetas, controles, Notas, gráficos y tablas, preservando fondos generales y disposición."],
+
 ["Planejamento: painéis e relatórios conferem a revisão atual após alterações em outra janela.", "Planning: panels and reports check the current revision after changes in another window.", "Planificación: paneles e informes comprueban la revisión actual tras cambios en otra ventana."],
 ["Falhas de leitura bloqueiam relatórios desatualizados; a atualização reutiliza a rotina existente, sem novos temporizadores.", "Read failures block outdated reports; updates reuse the existing routine without new timers.", "Los fallos de lectura bloquean informes desactualizados; se reutiliza la rutina existente sin nuevos temporizadores."],
 

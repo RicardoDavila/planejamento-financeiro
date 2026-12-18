@@ -11476,6 +11476,8 @@ html body #pfIaDialog :focus-visible{outline:3px solid #4338ca!important;outline
 /* Global UI language. Financial values, stored codes and user records stay canonical. */
 (()=>{
 const catalogue=[
+["Paleta revisada de cards, controles, Notas, gráficos e tabelas, preservando fundos gerais e disposição.", "Revised palette for cards, controls, Notes, charts and tables, preserving page backgrounds and arrangement.", "Paleta revisada de tarjetas, controles, Notas, gráficos y tablas, preservando fondos generales y disposición."],
+
 ["Planejamento: painéis e relatórios conferem a revisão atual após alterações em outra janela.", "Planning: panels and reports check the current revision after changes in another window.", "Planificación: paneles e informes comprueban la revisión actual tras cambios en otra ventana."],
 ["Falhas de leitura bloqueiam relatórios desatualizados; a atualização reutiliza a rotina existente, sem novos temporizadores.", "Read failures block outdated reports; updates reuse the existing routine without new timers.", "Los fallos de lectura bloquean informes desactualizados; se reutiliza la rutina existente sin nuevos temporizadores."],
 
@@ -24700,7 +24702,7 @@ body.pf-mobile-layout #pfMobileShell>header.bar>#pfNotasBtn:not([hidden]){grid-a
   const uuid=()=>crypto.randomUUID();
   const client=()=>{try{return CFG.getClient?CFG.getClient():window.pfdClient||(typeof supabaseCliente!=='undefined'?supabaseCliente:null)||window.supabaseCliente||null;}catch(_){return null;}};
   function allowed(){try{if(CFG.isAllowed)return !!CFG.isAllowed();if(window.pfdAssert)window.pfdAssert();return typeof protecaoAutenticada!=='undefined'&&protecaoAutenticada===true&&!document.body.classList.contains('auth-pendente');}catch(_){return false;}}
-  const legacyStore=()=>window.pfdLocal||window.localStorage;
+  const legacyStore=()=>window.pfdLocal||window.pfdLocal;
   let draft=null,timer=null,writeChain=Promise.resolve(),rows=[],generation=0,filterTag='',restoreFocus=null,refreshTimer=null,syncTimer=null,busy=false,lastAttempt=0,authClient=null,authSubscription=null,authSerial=0,changing=false;
   const asked=new Set(),unsaved=new Map();let lastFailure=null;
   let channel;try{channel=typeof BroadcastChannel==='function'?new BroadcastChannel('pf-notas-v3'):null;}catch(_){}
@@ -24708,7 +24710,7 @@ body.pf-mobile-layout #pfMobileShell>header.bar>#pfNotasBtn:not([hidden]){grid-a
   panel.innerHTML='<header class="pfn-head"><h2 id="pfnTitle">Notas</h2><button id="pfnSync" type="button" title="Sincronizar notas">Sincronizar</button><button id="pfnNew" type="button">+ Nova</button><button id="pfnExport" type="button">Exportar</button><button id="pfnClose" type="button" aria-label="Fechar bloco de notas">✕</button></header><div class="pfn-sync" id="pfnState" role="status" aria-live="polite">Identificando conta…</div><section id="pfnListView" style="display:flex;flex:1;min-height:0;flex-direction:column"><div class="pfn-tools"><label class="pfn-field-label" for="pfnSearch">Buscar notas</label><input id="pfnSearch" type="search" placeholder="Texto ou #tag"><div class="pfn-tags" id="pfnTags" data-pf-i18n-skip></div></div><div class="pfn-list" id="pfnList"></div></section><section id="pfnEditView" class="pfn-editor" hidden><div class="pfn-bar"><button type="button" id="pfnBack">← Voltar</button><button type="button" id="pfnPin" aria-pressed="false">Fixar</button><button type="button" id="pfnSummary">Resumo do painel</button><button type="button" id="pfnCheck">☐ Tarefa</button><button type="button" id="pfnDelete">Excluir</button></div><div class="pfn-bar" id="pfnColors" role="group" aria-label="Cor da nota"></div><label class="pfn-field-label" for="pfnHeading">Título</label><input id="pfnHeading" maxlength="200" placeholder="Título da nota"><label class="pfn-field-label" for="pfnText">Texto</label><textarea id="pfnText" maxlength="100000" placeholder="Escreva aqui. Use #tags, @20/11/2026 ou [ ] tarefa."></textarea><div class="pfn-editor-status" id="pfnSaved" role="status" aria-live="polite"></div></section><footer class="pfn-account" id="pfnAccount"></footer>';
   const diagnostic=document.createElement('details');diagnostic.id='pfnDiagnostic';diagnostic.hidden=true;diagnostic.innerHTML='<summary>Detalhes da sincronização</summary><pre id="pfnDiagnosticText" data-pf-i18n-skip></pre>';panel.append(diagnostic);
   const backdrop=document.createElement('div');backdrop.id='pfNotasBackdrop';backdrop.hidden=true;backdrop.setAttribute('data-pf-private','');document.body.append(backdrop,panel);
-  function status(message,state='info'){$('pfnState').textContent=message;$('pfnState').dataset.state=state;}
+  function status(message,state='info'){$('pfnState').textContent=message;$('pfnState').dataset.state=state;$('pfnState').dataset.pfColorNotice=state==='error'&&/\b42501\b/.test(message)?'permission':state;}
   const engine=Core.create({store:CFG.store||Core.indexedStore(window.indexedDB),changed:event=>{
    if(['saved','synced','imported'].includes(event.kind)){try{channel?.postMessage({owner:event.owner});}catch(_){}scheduleRefresh();}
   }});
@@ -28916,13 +28918,13 @@ html body.dark-mode.pf-dashboard-shell[data-pf-dash-view=entries] #tabelaLancame
 (function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
 /* Etapa 13: apresentação semântica. Lê somente rótulos/valores já exibidos no DOM. */
 (()=>{'use strict';
-const palette={neutral:'#8A95A3',income:'#00de99',expense:'#ff4d6a',investment:'#57b6ff',overdue:'#ff4d6a',today:'#ffd166',upcoming:'#57b6ff',other:'#b49aff',title:'#ffffff',description:'#00e5ff',table:'#ffffff',header:'#00e5ff'};
+const palette={"neutral":"#94A3B8","income":"#6EE7B7","expense":"#FDA4AF","investment":"#93C5FD","overdue":"#FDA4AF","today":"#FCD34D","upcoming":"#93C5FD","other":"#C4B5FD","title":"#F8FAFC","description":"#94A3B8","table":"#F8FAFC","header":"#F8FAFC"};let resolvedPalette=palette;
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function classify(label){const s=fold(label);if(/vencid|atrasad|overdue/.test(s))return 'overdue';if(/\bhoje\b|due today/.test(s))return 'today';if(/a vencer|a receber|proxim[oa]|upcoming/.test(s))return 'upcoming';if(/^(saldo|resultado|patrimonio|reserva|cobertura|meta|taxa|comprometimento|economia|objetivo|ativo)/.test(s.trim()))return 'other';if(/invest|aporte|aplicac|carteira|simulador.*poupanca|valor futuro/.test(s))return 'investment';const income=/receit|recebid|renda|recebive|entrada|revenue|income/.test(s),expense=/despes|gasto|custo|consumo|saida|orcamento|expense/.test(s);return income&&!expense?'income':expense&&!income?'expense':'other';}
 function displayDate(v){const s=String(v||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:null;}
 function statusKind(status,due,today){const s=fold(status);if(/vencid|atrasad|overdue/.test(s))return 'overdue';if(/hoje|due today/.test(s))return 'today';if(/a vencer|a receber|pendente|nao recebid|pending|unpaid/.test(s)){const d=displayDate(due);return d&&d===today?'today':d&&d<today?'overdue':d&&d>today?'upcoming':/a vencer|a receber/.test(s)?'upcoming':'other';}return /recebid|received/.test(s)?'income':'other';}
 const originals=new Map(),desired=new Map();let active=false;
-function applyPaint(node,role,tone){if(!node?.style)return;const hex=palette[tone||role]||palette.other,rgb='rgb('+hex.slice(1).match(/../g).map(v=>parseInt(v,16)).join(', ')+')';if(!originals.has(node))originals.set(node,{value:node.style.getPropertyValue('color'),priority:node.style.getPropertyPriority('color')});if(node.style.getPropertyValue('color')!==rgb||node.style.getPropertyPriority('color')!=='important')node.style.setProperty('color',rgb,'important');if(node.dataset){if(node.dataset.pfDarkRole!==role)node.dataset.pfDarkRole=role;if(tone&&node.dataset.pfFinanceKind!==tone)node.dataset.pfFinanceKind=tone;}}
+function applyPaint(node,role,tone){if(!node?.style)return;const hex=resolvedPalette[tone||role]||resolvedPalette.other,rgb='rgb('+hex.slice(1).match(/../g).map(v=>parseInt(v,16)).join(', ')+')';if(!originals.has(node))originals.set(node,{value:node.style.getPropertyValue('color'),priority:node.style.getPropertyPriority('color')});if(node.style.getPropertyValue('color')!==rgb||node.style.getPropertyPriority('color')!=='important')node.style.setProperty('color',rgb,'important');if(node.dataset){if(node.dataset.pfDarkRole!==role)node.dataset.pfDarkRole=role;if(tone&&node.dataset.pfFinanceKind!==tone)node.dataset.pfFinanceKind=tone;}}
 function paint(node,role,tone){if(node?.style)desired.set(node,{role,tone});}
 function tree(node,role,tone){paint(node,role,tone);for(const child of node?.querySelectorAll?.('span,strong,small,b,p,label,i,button,a')||[])paint(child,role,tone);}
 function beforeRefresh(dark){if(dark){active=true;return;}if(!active)return;for(const [node,old]of originals){if(old.value)node.style.setProperty('color',old.value,old.priority);else node.style.removeProperty('color');}originals.clear();active=false;}
@@ -28960,7 +28962,7 @@ function tables(){const today=typeof obterDataLocalISO==='function'?obterDataLoc
  }
  }
 }}
-function refresh(dark){if(!dark)return;desired.clear();cards();tables();for(const [node,style]of desired)applyPaint(node,style.role,style.tone);for(const node of originals.keys())if(!node.isConnected)originals.delete(node);}
+function refresh(dark){if(!dark)return;resolvedPalette={...palette};if(typeof getComputedStyle==='function'&&document.body){const css=getComputedStyle(document.body);for(const key of Object.keys(palette)){const value=css.getPropertyValue('--pf16-v-sem-'+key).trim();if(/^#[0-9a-f]{6}$/i.test(value))resolvedPalette[key]=value;}}desired.clear();cards();tables();for(const [node,style]of desired)applyPaint(node,style.role,style.tone);for(const node of originals.keys())if(!node.isConnected)originals.delete(node);}
 function cleanClone(copy){window.PFProjectTheme?.cleanClone(copy);for(const n of [copy,...copy.querySelectorAll('[data-pf-dark-role]')])if(n.dataset?.pfDarkRole){n.style.removeProperty('color');n.removeAttribute('data-pf-dark-role');n.removeAttribute('data-pf-finance-kind');}return copy;}
 function printHTML(node){return cleanClone(node.cloneNode(true)).outerHTML;}
 window.PFSemanticPalette={palette,classify,statusKind,displayDate,beforeRefresh,owns,refresh,cleanClone,printHTML};
@@ -29053,7 +29055,118 @@ html body:not(.dark-mode) [data-pf16-action]:not(:disabled):hover{filter:none}
 html body:not(.dark-mode) [data-pf16-action="primary"]:not(:disabled):hover,html body:not(.dark-mode) [data-pf16-action="saveBlue"]:not(:disabled):hover,html body:not(.dark-mode) [data-pf16-action="pdf"]:not(:disabled):hover{--pf16-button-hover-bg:#1D4ED8;--pf16-button-hover-ink:#FFFFFF}
 }
 
-}</style>
+}
+/* Identidade visual revisada — PDF pp.1–6. Somente cores em tela; base preservada. */
+@media screen {
+html body.dark-mode {
+ --pf16-v-card:#131C31;--pf16-v-drawer:#162038;--pf16-v-input:#0F172A;
+ --pf16-ink:#F8FAFC;--pf16-muted:#94A3B8;--pf16-v-ink:#F8FAFC;--pf16-v-muted:#94A3B8;
+ --pf16-v-line:rgba(255,255,255,.08);--pf16-v-hover:#22D3EE;
+ --pf16-v-tone:#60A5FA;--pf16-v-blue:#60A5FA;--pf16-v-green:#34D399;--pf16-v-cyan:#67E8F9;--pf16-v-purple:#C4B5FD;--pf16-v-orange:#FDBA74;--pf16-v-sky:#7DD3FC;--pf16-v-red:#FB7185;--pf16-v-neutral:#CBD5E1;--pf16-v-amber:#FCD34D;
+ --pf16-v-success-ink:#6EE7B7;--pf16-v-success-bg:rgba(16,185,129,.15);--pf16-v-success-line:rgba(16,185,129,.4);
+ --pf16-v-plot:#1B2940;--pf16-v-plot-line:#30435C;--pf16-v-th:#162038;--pf16-v-odd:#131C31;--pf16-v-even:#22334D;--pf16-v-table-line:#30435C;--pf16-v-row-hover:#164052;
+ --pf16-v-exit-bg:rgba(251,113,133,.12);--pf16-v-exit-line:rgba(251,113,133,.5);
+ --pf16-v-sem-neutral:#94A3B8;--pf16-v-sem-income:#6EE7B7;--pf16-v-sem-expense:#FDA4AF;--pf16-v-sem-investment:#93C5FD;--pf16-v-sem-overdue:#FDA4AF;--pf16-v-sem-today:#FCD34D;--pf16-v-sem-upcoming:#93C5FD;--pf16-v-sem-other:#C4B5FD;--pf16-v-sem-title:#F8FAFC;--pf16-v-sem-description:#94A3B8;--pf16-v-sem-table:#F8FAFC;--pf16-v-sem-header:#F8FAFC;
+ --pf16-v-permission-bg:rgba(245,158,11,.14);--pf16-v-permission-line:rgba(245,158,11,.45);--pf16-v-permission-ink:#FDE68A;
+}
+html body:not(.dark-mode) {
+ --pf16-ink:#1E293B;--pf16-muted:#475569;--pf16-v-ink:#1E293B;--pf16-v-muted:#475569;--pf16-v-hover:#22D3EE;
+ --pf16-v-tone:#1D4ED8;--pf16-v-blue:#1D4ED8;--pf16-v-green:#047857;--pf16-v-cyan:#0E7490;--pf16-v-purple:#6D28D9;--pf16-v-orange:#C2410C;--pf16-v-sky:#0369A1;--pf16-v-red:#BE123C;--pf16-v-neutral:#475569;--pf16-v-amber:#92400E;
+ --pf16-v-success-ink:#047857;--pf16-v-success-bg:rgba(16,185,129,.15);--pf16-v-success-line:rgba(16,185,129,.4);
+ --pf16-v-plot:#E2EAF4;--pf16-v-plot-line:#CBD5E1;--pf16-v-th:#DCE7F3;--pf16-v-odd:#F8FAFC;--pf16-v-even:#DBE7F3;--pf16-v-table-line:#CBD5E1;--pf16-v-row-hover:#D5EFF7;
+ --pf16-v-exit-bg:#FFE4E6;--pf16-v-exit-line:#FDA4AF;
+ --pf16-v-permission-bg:#FEF3C7;--pf16-v-permission-line:#FCD34D;--pf16-v-permission-ink:#92400E;
+}
+/* P.2: superfícies específicas, nunca fundos gerais ou variáveis de canvas. */
+html body.dark-mode :is(.pf-dash-card,.pf-area-card,.pdp-card,.pdp-kpi,.pa-card,.pa-metric,.pfgo-card,.pfgo-metric,.fc-card,.g-metric,.dashboard-v40-card,.desktop-balance-grid>div) {
+ --pf16-card:var(--pf16-v-card)!important;--dash-card:var(--pf16-v-card)!important;--pa-card:var(--pf16-v-card)!important;--pf16-border:var(--pf16-v-line)!important;
+ background-color:var(--pf16-v-card)!important;
+}
+html body.dark-mode :is(input,select,textarea,option,optgroup) {--pf16-field:var(--pf16-v-input)!important;background-color:var(--pf16-v-input)!important;color:var(--pf16-v-ink)!important;}
+html body :is(.pf-dash-card[data-dash-action="dashboard"]) {--pf16-v-module:#F59E0B;--pf16-v-module-icon:#FCD34D;}
+html body :is(.pf-dash-card[data-dash-action="entries"]) {--pf16-v-module:#06B6D4;--pf16-v-module-icon:#67E8F9;}
+html body :is(.pf-dash-card[data-dash-action="new"]) {--pf16-v-module:#10B981;--pf16-v-module-icon:#6EE7B7;}
+html body :is(.pf-dash-card[data-dash-action="charts"],.pf-dash-card[data-dash-action="analysis"]) {--pf16-v-module:#8B5CF6;--pf16-v-module-icon:#C4B5FD;}
+html body :is(.pf-dash-card[data-dash-action="tools"]) {--pf16-v-module:#F97316;--pf16-v-module-icon:#FDBA74;}
+html body :is(.pf-dash-card[data-dash-action="security"]) {--pf16-v-module:#F43F5E;--pf16-v-module-icon:#FDA4AF;}
+html body :is(.pf-dash-card[data-dash-action="help"]) {--pf16-v-module:#38BDF8;--pf16-v-module-icon:#7DD3FC;}
+html body #pfDashboardHome .pf-dash-card {border-top-color:var(--pf16-v-module)!important;}
+html body.dark-mode #pfDashboardHome .pf-dash-card {background-image:linear-gradient(180deg,color-mix(in srgb,var(--pf16-v-module) 9%,#131C31),#131C31)!important;}
+html body.dark-mode #pfDashboardHome .pf-dash-icon {background-color:color-mix(in srgb,var(--pf16-v-module) 24%,transparent);color:var(--pf16-v-module-icon)!important;}
+/* P.3: somente cores; estados, medidas e ícones existentes permanecem. */
+html body :where(button,input[type="button"],input[type="submit"],input[type="reset"],a.pf-help-primary,.pf-help-manuals a):not(:where(.pf-dash-card,.pf-area-card,.pa-card,.pa-metric,.pdp-kpi,.pfgo-metric,.pa-click,.dashboard-v40-card,.pfn-card,.kpi,.row,.item)):not(:disabled):not([aria-disabled="true"]) {
+ --pf16-button-hover-ink:var(--pf16-v-ink)!important;
+ --pf16-button-hover-bg:color-mix(in srgb,var(--pf16-v-tone) 15%,transparent)!important;
+ --pf16-hover-border:color-mix(in srgb,var(--pf16-v-tone) 60%,transparent)!important;
+ color:var(--pf16-v-ink)!important;background-color:var(--pf16-button-hover-bg)!important;border-color:var(--pf16-hover-border)!important;background-image:var(--pf16-v-button-image,none)!important;
+}
+html body :is([data-pf16-action="edit"],[data-pf16-action="primary"],[data-pf16-action="saveBlue"],[onclick*="salvar" i],[data-pa-simulate],[data-audit-apply]) {--pf16-v-tone:var(--pf16-v-blue);}
+html body :is([data-pf16-action="positive"],[data-pf16-action="cadastro"],[onclick*="novo" i],[data-pa-form-open],[data-pa-reserve-create],#pfnNew) {--pf16-v-tone:var(--pf16-v-green);}
+html body :is([data-pf16-action="advanced"],[data-pf16-action="incomeFilter"],[onclick*="pesquis" i],[onclick*="filtro" i],#pfSecondScreenToggle) {--pf16-v-tone:var(--pf16-v-cyan);}
+html body :is([data-pf16-action="pdf"],[data-pf16-action="print"],[data-pa-export],[data-pa-print],[data-audit-pdf],[data-audit-detailed],[data-audit-history],[data-audit-excel],#pfNotasBtn,#pfNotasMaisBtn) {--pf16-v-tone:var(--pf16-v-purple);}
+html body :is([data-pf16-action="analysis"],[onclick*="calendario" i],[onclick*="calculadora" i],[onclick*="historico" i]) {--pf16-v-tone:var(--pf16-v-orange);}
+html body :is([data-pa-restore],[data-pa-previous],[data-audit-backup],[onclick*="backup" i],[onclick*="restaur" i],[onclick*="permiss" i]) {--pf16-v-tone:var(--pf16-v-sky);}
+html body :is([data-pf16-action="danger"],[data-pf16-action="dangerIcon"],[onclick*="excluir" i],[onclick*="apagar" i]) {--pf16-v-tone:var(--pf16-v-red);}
+html body :is([data-pf16-action="clear"],[data-pf16-action="nav"],[onclick*="fechar" i],[onclick*="cancelar" i],[data-audit-close],[data-pa-home],#pfnClose) {--pf16-v-tone:var(--pf16-v-neutral);}
+html body :is(#pm-notices,#pfAvisosBtn,#pm-theme,[data-pf16-action="pendingFilter"]) {--pf16-v-tone:var(--pf16-v-amber);}
+html body :where(button,input[type="button"],a):is([aria-pressed="true"],[aria-selected="true"],[data-pf16-active="true"]):not(:disabled):not([aria-disabled="true"]) {--pf16-button-hover-bg:color-mix(in srgb,var(--pf16-v-tone) 28%,transparent)!important;--pf16-hover-border:var(--pf16-v-tone)!important;}
+html body :is([data-pf16-action="exit"],[onclick*="sairAplicativo" i],#pm-logout):not(:disabled):not([aria-disabled="true"]) {--pf16-v-tone:var(--pf16-v-red);--pf16-button-hover-ink:var(--pf16-v-red)!important;--pf16-button-hover-bg:var(--pf16-v-exit-bg)!important;--pf16-hover-border:var(--pf16-v-exit-line)!important;color:var(--pf16-v-red)!important;}
+/* Branco AA: tonalidades ligeiramente mais fortes que a referência da p.3. */
+html body :is(#pfIaLaunch,#pfIaSend,#pm-assistant,#pm-new) {--pf16-v-button-image:linear-gradient(135deg,#2563EB,#4F46E5);--pf16-button-hover-ink:#FFFFFF!important;color:#FFFFFF!important;}
+html body :where(button):not(:disabled) :is(svg,i,.icon) {--pf16-button-hover-ink:var(--pf16-v-tone)!important;color:var(--pf16-v-tone)!important;}
+html body #pf-cloud-status.pf-cloud-online:not(:disabled) {--pf16-button-hover-ink:var(--pf16-v-success-ink)!important;--pf16-button-hover-bg:var(--pf16-v-success-bg)!important;--pf16-hover-border:var(--pf16-v-success-line)!important;color:var(--pf16-v-success-ink)!important;}
+/* P.4: Notas — aviso 42501 visível, sem mudar a sua classificação real. */
+html body.dark-mode #pfNotas {--pfn-bg:#162038;--pfn-ink:#F8FAFC;--pfn-muted:#94A3B8;--pfn-line:rgba(255,255,255,.08);--pfn-soft:#131C31;--pf16-card:#162038!important;background-color:#162038!important;color:#F8FAFC!important;}
+html body.dark-mode #pfNotas .pfn-head {background-color:#162038!important;}
+html body.dark-mode #pfNotas .pfn-card {--pfn-bg:#131C31;--pf16-card:#131C31!important;background-color:#131C31!important;}
+html body.dark-mode #pfNotas :is(input,textarea) {background-color:#0F172A!important;}
+html body #pfNotas .pfn-sync[data-pf-color-notice="permission"] {background-color:var(--pf16-v-permission-bg)!important;color:var(--pf16-v-permission-ink)!important;border-color:var(--pf16-v-permission-line)!important;}
+html body #pfNotas .pfn-sync[data-state="error"]:not([data-pf-color-notice="permission"]) {background-color:color-mix(in srgb,var(--pf16-v-red) 15%,transparent)!important;color:var(--pf16-v-red)!important;border-color:color-mix(in srgb,var(--pf16-v-red) 40%,transparent)!important;}
+html body #pfNotas .pfn-sync[data-state="success"] {background-color:var(--pf16-v-success-bg)!important;color:var(--pf16-v-success-ink)!important;border-color:var(--pf16-v-success-line)!important;}
+html body.dark-mode #pfMobileShell :is(.balance,.kpi,.card,.item) {background-color:#131C31!important;}
+html body.dark-mode #pfMobileShell .balance {background-color:color-mix(in srgb,#3B82F6 6%,#131C31)!important;}
+html body.dark-mode #pfMobileShell :is(.income,.receita) {background-color:color-mix(in srgb,#10B981 6%,#131C31)!important;}
+html body.dark-mode #pfMobileShell :is(.expense,.despesa) {background-color:color-mix(in srgb,#F43F5E 6%,#131C31)!important;}
+html body.dark-mode #pfMobileShell nav.nav {background-color:rgba(15,23,42,.92)!important;}
+html body #pfMobileShell nav.nav :is([aria-current="page"],.active) {color:#38BDF8!important;}
+html body.dark-mode :is([data-pf16-status="paid"],[data-pf16-status="received"],.status-paid,.status-pago) {--pf16-green:#34D399;--pf16-greenBg:rgba(16,185,129,.15);--pf16-greenLine:rgba(16,185,129,.35);color:#34D399!important;background-color:rgba(16,185,129,.15)!important;border-color:rgba(16,185,129,.35)!important;}
+html body.dark-mode :is([data-pf16-status="pending"],.status-pending) {--pf16-amber:#FBBF24;--pf16-amberBg:rgba(245,158,11,.15);--pf16-amberLine:rgba(245,158,11,.35);color:#FBBF24!important;background-color:rgba(245,158,11,.15)!important;border-color:rgba(245,158,11,.35)!important;}
+html body.dark-mode #pfMobileShell {--text:#F8FAFC;--muted:#94A3B8;color:#F8FAFC;}
+html body:not(.dark-mode) #pfMobileShell {--text:#1E293B;--muted:#475569;color:#1E293B;}
+html body:not(.dark-mode) :is(svg.pdp-svg,svg.pa-svg,svg.pfgo-svg,svg.pfge-svg)[viewBox] {background-color:#E2EAF4!important;border-color:#CBD5E1!important;}
+html body:not(.dark-mode) :is(.pf-chart-card,.chart-card,.pdp-card,.pa-card,.g-card,.chart-box,#chart-grid,#pfGraphicsPage) canvas {background-color:#E2EAF4!important;border-color:#CBD5E1!important;}
+html body.pf-mobile-layout #pfMobileShell :where(button):not(:where(.kpi,.balance,.row,.card,.item)):not(:disabled):not([aria-disabled="true"]) {color:var(--pf16-button-hover-ink,var(--pf16-v-ink))!important;background-color:var(--pf16-button-hover-bg)!important;border-color:var(--pf16-hover-border)!important;background-image:var(--pf16-v-button-image,none)!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell nav.nav {background-color:rgba(15,23,42,.92)!important;}
+html body.pf-mobile-layout #pfMobileShell :is(#pm-new,#pm-assistant) {color:#FFFFFF!important;background-image:var(--pf16-v-button-image)!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell .row:not(.selected):not(.active):not([aria-selected="true"]) {background-color:#131C31!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell .kpi.g {background-color:color-mix(in srgb,#10B981 6%,#131C31)!important;border-color:#10B981!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell .kpi.r {background-color:color-mix(in srgb,#F43F5E 6%,#131C31)!important;border-color:#F43F5E!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell .kpi.g b {color:#6EE7B7!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell .kpi.r b {color:#FDA4AF!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell .badge.pago {color:#34D399!important;background-color:rgba(16,185,129,.15)!important;border-color:rgba(16,185,129,.35)!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell .badge.pendente {color:#FBBF24!important;background-color:rgba(245,158,11,.15)!important;border-color:rgba(245,158,11,.35)!important;}
+html body.pf-mobile-layout.dark-mode #pfMobileShell .badge.vencido {color:#FB7185!important;background-color:rgba(244,63,94,.15)!important;border-color:rgba(244,63,94,.35)!important;}
+html body:not(.dark-mode) #pfMobileShell .badge.pago {color:#047857!important;background-color:rgba(16,185,129,.15)!important;}
+html body:not(.dark-mode) #pfMobileShell .badge.pendente {color:#92400E!important;background-color:rgba(245,158,11,.15)!important;}
+html body:not(.dark-mode) #pfMobileShell .badge.vencido {color:#BE123C!important;background-color:rgba(244,63,94,.15)!important;}
+html body.dark-mode [data-pf16-status="received"] {--pf16-accent:#34D399!important;--pf16-cyanBg:rgba(16,185,129,.15)!important;--pf16-cyanLine:rgba(16,185,129,.35)!important;}
+html body :is(td [data-pf16-action="edit"]):not(:disabled):not([aria-disabled="true"]) {--pf16-button-hover-ink:var(--pf16-v-blue)!important;color:var(--pf16-v-blue)!important;}
+html body [data-pf16-action="dangerIcon"]:not(:disabled):not([aria-disabled="true"]) {--pf16-button-hover-ink:var(--pf16-v-red)!important;color:var(--pf16-v-red)!important;}
+html body :is(svg.pfgo-donut,svg.pfge-svg,svg.chart,svg[viewBox][role="group"],svg[viewBox][role="img"]:not([aria-hidden="true"]):not(.svg-inline--fa)) {background-color:var(--pf16-v-plot)!important;border-color:var(--pf16-v-plot-line)!important;}
+/* P.5: áreas gráficas existentes; não toca em séries, escalas ou dimensões. */
+html body :is(canvas,svg.pdp-svg,svg.pa-svg,svg.pfgo-svg,.pdp-chartbar,.pfgo-chartbar) {background-color:var(--pf16-v-plot)!important;border-color:var(--pf16-v-plot-line)!important;}
+html body table :is(th,td) {--pf16-line:var(--pf16-v-table-line)!important;border-color:var(--pf16-v-table-line)!important;}
+html body table thead th {--pf16-accent:var(--pf16-v-ink)!important;--pf16-selected:var(--pf16-v-th)!important;background-color:var(--pf16-v-th)!important;}
+html body table tbody>tr:where(:not(:has(th)):not(.selected):not(.active):not(.overdue):not(.paid):not(.total):not(.subtotal):not([aria-selected="true"]):not([data-selected="true"]):not([data-status])):nth-child(odd) {background-color:var(--pf16-v-odd)!important;}
+html body table tbody>tr:where(:not(:has(th)):not(.selected):not(.active):not(.overdue):not(.paid):not(.total):not(.subtotal):not([aria-selected="true"]):not([data-selected="true"]):not([data-status])):nth-child(even) {background-color:var(--pf16-v-even)!important;}
+}
+@media screen and (hover:hover) and (pointer:fine) {
+html body :where(button,input[type="button"],a):not(:disabled):hover {--pf16-hover-border:var(--pf16-v-hover)!important;}
+html body :is([data-pf16-action="danger"],[data-pf16-action="dangerIcon"],[onclick*="excluir" i],[onclick*="apagar" i]):not(:disabled):hover {--pf16-hover-border:var(--pf16-v-red)!important;}
+html body #pfDashboardHome .pf-dash-card:hover {border-color:var(--pf16-v-hover)!important;}
+html body table tbody>tr:where(:not(:has(th)):not(.selected):not(.active):not(.overdue):not(.paid):not(.total):not(.subtotal):not([aria-selected="true"]):not([data-selected="true"]):not([data-status])):hover {background-color:var(--pf16-v-row-hover)!important;}
+}
+</style>
 <script id="pf-project-theme-script">/* pf-desktop-only-v511 */
 (function(){if(typeof matchMedia==='function'&&matchMedia('(max-width:900px), (pointer:coarse)').matches)return;
 /* Etapa 16. Apresentação: nunca acessa dados financeiros ou armazenamento. */
@@ -29102,7 +29215,7 @@ const touched=new Map();let running=false;
 function set(node,property,value){if(!node?.style)return;if(!touched.has(node))touched.set(node,new Set());touched.get(node).add(property);if(node.style.getPropertyValue(property)!==value||node.style.getPropertyPriority(property)!=='important')node.style.setProperty(property,value,'important');}
 const ink=(n,key='ink')=>set(n,'color','var(--pf16-'+key+')');
 const bg=(n,key='card')=>set(n,'background-color',key==='transparent'?'transparent':'var(--pf16-'+key+')');
-const border=(n,key='border')=>{const uniform=document.body.classList.contains('dark-mode')&&(n.matches?.('button,input[type="button"],input[type="submit"],input[type="reset"],a.pf-help-primary,.pf-help-manuals a')||n.matches?.(cards));set(n,'border-color','var(--pf16-hover-border,'+(uniform?'var(--pf18-contour)':'var(--pf16-'+key+')')+')');};
+const border=(n,key='border')=>{if(n.matches?.('.pf-dash-card[data-dash-action]')){set(n,'border-color','var(--pf16-hover-border,var(--pf16-v-line,var(--pf16-border)))');set(n,'border-top-color','var(--pf16-hover-border,var(--pf16-v-module,var(--pf16-border)))');return;}const uniform=document.body.classList.contains('dark-mode')&&(n.matches?.('button,input[type="button"],input[type="submit"],input[type="reset"],a.pf-help-primary,.pf-help-manuals a')||n.matches?.(cards));set(n,'border-color','var(--pf16-hover-border,'+(uniform?'var(--pf18-contour)':'var(--pf16-'+key+')')+')');};
 function mark(n,key,value){if(n?.dataset&&n.dataset[key]!==value)n.dataset[key]=value;}
 function tree(node,key='ink'){ink(node,key);for(const child of node?.querySelectorAll('span,strong,small,b,p,label,i')||[])ink(child,key);}
 function isActive(n){return n.matches('[aria-pressed="true"],[aria-selected="true"],[aria-current="page"]')||[...n.classList].some(c=>['active','selected','is-active','pdp-active','pa-active'].includes(c));}
@@ -29134,11 +29247,11 @@ function buttons(){for(const b of document.querySelectorAll('button,input[type="
  if(b.closest('table th')||b.closest('table td')&&!/editar|excluir|apagar|edit|delete/.test(fold(meta+' '+label)))continue;
  // O estado vem do indicador original de sincronização; a paleta não altera a conexão.
  if(b.id==='pf-cloud-status'&&b.classList.contains('pf-cloud-online')&&!b.disabled&&b.getAttribute('aria-disabled')!=='true'){
-  const neon=document.body.classList.contains('dark-mode')?'#00FF87':'#15803D';
+  const neon=document.body.classList.contains('dark-mode')?'var(--pf16-v-success-ink,#00FF87)':'var(--pf16-v-success-ink,#15803D)';
   mark(b,'pf16Action','cloudOnline');mark(b,'pf16Active','true');
   for(const node of [b,...b.querySelectorAll('span,strong,small,b,p,label,i')])set(node,'color','var(--pf16-button-hover-ink,'+neon+')');
-  set(b,'background-color','rgba(0,255,135,.12)');set(b,'border-color','var(--pf16-hover-border,'+neon+')');
-  set(b,'box-shadow','var(--pf16-hover-shadow,0 0 12px rgba(0,255,135,.4))');set(b,'font-weight','700');set(b,'background-image','none');continue;
+  set(b,'background-color','var(--pf16-v-success-bg,rgba(0,255,135,.12))');set(b,'border-color','var(--pf16-hover-border,'+neon+')');
+  set(b,'box-shadow','var(--pf16-hover-shadow,0 0 12px rgba(0,255,135,.4))');set(b,'font-weight','700');set(b,'background-image','var(--pf16-v-button-image,none)');continue;
  }
  const classified=actionKind(label,meta),kind=classified==='danger'&&b.closest('table td')?'dangerIcon':classified,active=isActive(b)||kind==='advanced'&&b.getAttribute('aria-expanded')==='true';let scheme=active?(activeStyles[kind]||['ink','selected','accent']):styles[kind];
  if(kind==='danger'&&/excluir selecao/.test(fold(label))&&!document.querySelector('#tabelaCorpo input[type=checkbox]:checked'))scheme=['muted','transparent','line'];
@@ -29147,7 +29260,7 @@ function buttons(){for(const b of document.querySelectorAll('button,input[type="
  scheme=lightScheme(scheme,kind,active,document.body.classList.contains('dark-mode'),b.disabled||b.getAttribute('aria-disabled')==='true'||kind==='month'&&(b.dataset.hasData==='false'||b.dataset.hasRecords==='false'));
  mark(b,'pf16Action',kind);mark(b,'pf16Active',String(active));for(const node of [b,...b.querySelectorAll('span,strong,small,b,p,label,i')])set(node,'color','var(--pf16-button-hover-ink,var(--pf16-'+scheme[0]+'))');set(b,'background-color','var(--pf16-button-hover-bg,'+(scheme[1]==='transparent'?'transparent':'var(--pf16-'+scheme[1]+')')+')');border(b,scheme[2]);
  // Tirar gradientes legados que encobriam a nova cor sólida, sem alterar tamanho/posição.
- set(b,'background-image','none');
+ set(b,'background-image','var(--pf16-v-button-image,none)');
 }}
 function statuses(){for(const n of document.querySelectorAll('td[data-auto-cell="status"],.status-badge,.status-tag,.badge,.tag,.status,[data-status],.pf-entry-paid,.pf-entry-pending')){
  if(n.matches('tr'))continue;const text=(window.PFI18n?.originalText(n)||n.textContent).trim();if(text.length>55)continue;const kind=statusKind(text);if(!kind)continue;
@@ -29169,7 +29282,7 @@ function chartColors(){
  }
 }
 function refresh(){if(running||!document.body)return;running=true;try{surfaces();buttons();statuses();chartColors();window.PFSurfaces34?.refresh();for(const n of touched.keys())if(!n.isConnected)touched.delete(n);}finally{running=false;}}
-function cleanClone(copy){window.PFSurfaces34?.cleanClone(copy);for(const n of [copy,...copy.querySelectorAll('*')]){for(const p of ['color','background-color','border-color','background-image','fill','stroke'])if(n.style?.getPropertyValue(p).includes('--pf16-')||n.dataset?.pf16Action||n.dataset?.pf16Status)n.style?.removeProperty(p);for(const k of ['pf16Action','pf16Active','pf16Status','pf16Surface'])if(n.dataset?.[k])delete n.dataset[k];}return copy;}
+function cleanClone(copy){window.PFSurfaces34?.cleanClone(copy);for(const n of [copy,...copy.querySelectorAll('*')]){for(const p of ['color','background-color','border-color','border-top-color','background-image','fill','stroke'])if(n.style?.getPropertyValue(p).includes('--pf16-')||n.dataset?.pf16Action||n.dataset?.pf16Status)n.style?.removeProperty(p);for(const k of ['pf16Action','pf16Active','pf16Status','pf16Surface'])if(n.dataset?.[k])delete n.dataset[k];}return copy;}
 window.PFProjectTheme={refresh,cleanClone,actionKind,statusKind};
 })();
 

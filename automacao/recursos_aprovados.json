@@ -1079,6 +1079,20 @@
       "item": "E02.04",
       "recurso": "relatórios leem revisão atual; rotina existente atualiza análise após edição externa; falha de leitura não exporta cópia antiga; respostas tardias bloqueadas por owner/epoch/fotografia",
       "novos_timers": false
+    },
+    "identidade_visual_revisada_89": {
+      "documento": "Plano_Identidade_Visual_Codex_Revisado.pdf",
+      "paginas": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "escopo": "cores dos componentes, dois temas e canais existentes",
+      "preservacao": "fundos gerais, dimensões, tipografia, espessuras, ícones, dados e impressão/PDF",
+      "retomada": "Plano Executivo p.7 E02.03"
     }
   }
 }
