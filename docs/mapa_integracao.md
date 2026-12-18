@@ -1433,3 +1433,7 @@ E02.01/E02.02/E02.04 consolidadas no escopo local/simulado, com evidência de na
 ## V5.1.89 — Identidade visual revisada
 
 Plano visual pp.1–6, etapas 01–06 preparadas para conferência. 270 testes e geração oficial aprovados. Layout e fundos gerais preservados. Detalhes em IDENTIDADE_VISUAL_REVISADA_89.md. Retomar roteiro financeiro E02.03, Plano Executivo p.7, condicionado à comprovação real.
+
+## E02.03 — V5.1.90: acesso central à sincronização
+
+Plano Executivo p.7; Anexo Técnico pp.15–16 e 55. Após o usuário confirmar que realizou as conferências e está tudo OK, centralizados os acessos na Gestão do planejamento. Confirmações separadas; controles complementares e recuperações preservados em detalhes recolhidos. Relato do usuário sem versão informada, separado da prova simulada/local. 272 testes completos, verificador, geração oficial e navegador local PC/mobile claro/escuro aprovados. CSS/transporte/cálculos intactos; nada publicado. Detalhes em E02_03_CENTRAL_90.md. Próximo: E03.01, Plano Executivo p.8, preservar Dt Pg e conferir regressão existente.

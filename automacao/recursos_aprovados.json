@@ -1093,6 +1093,14 @@
       "escopo": "cores dos componentes, dois temas e canais existentes",
       "preservacao": "fundos gerais, dimensões, tipografia, espessuras, ícones, dados e impressão/PDF",
       "retomada": "Plano Executivo p.7 E02.03"
+    },
+    "central_sincronizacao_90": {
+      "fonte": "automacao/analise_financeira.js",
+      "escopo": "Navegação centralizada; operações, filas, conflitos e confirmações existentes preservados",
+      "referencia": "E02.03 — Plano Executivo p.7",
+      "evidencia_real": "Usuário confirmou que realizou as conferências solicitadas e está tudo OK; relato, sem observação independente do Codex ou versão informada.",
+      "notas": "independentes",
+      "sem_sync_automatico_ao_abrir": true
     }
   }
 }
