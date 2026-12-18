@@ -1101,6 +1101,21 @@
       "evidencia_real": "Usuário confirmou que realizou as conferências solicitadas e está tudo OK; relato, sem observação independente do Codex ou versão informada.",
       "notas": "independentes",
       "sem_sync_automatico_ao_abrir": true
+    },
+    "recorrencia_mensal_91": {
+      "fonte": [
+        "automacao/recorrencia_previa.js",
+        "automacao/recorrencia_mensal_core.js",
+        "automacao/recorrencia_mensal.js"
+      ],
+      "referencia": "E03.02–E03.04, Plano Executivo p.8; Anexo Técnico pp.66–67",
+      "regra": "Salvar original canonicamente por ação explícita; revisar e confirmar cópias em separado, sem alterar baixas/IDs/individuais; banco completo e dia original; diário protegido existente, administrador, HTTPS/PWA e janela única; nunca forçar conflito ou declarar envio remoto por sucesso local.",
+      "limites": "Original fica salvo ao cancelar repetições, indicado no botão/texto. Lote bloqueado sem proteções/sessão ou em offline/conflito. Prévia personalizada de 1 a 1200 meses adicionais. Gerador antigo encaminha uma origem por vez ao mesmo motor.",
+      "testes": [
+        "test_recorrencia_previa.cjs",
+        "test_recorrencia_mensal.cjs",
+        "test_recorrencia_mensal.py"
+      ]
     }
   }
 }

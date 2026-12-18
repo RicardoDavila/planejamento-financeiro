@@ -649,3 +649,16 @@ Plano Executivo p.7; Anexo Técnico pp.15–16 e 55. Análise dos acessos conclu
 ## E02.03 — V5.1.90: acesso central à sincronização
 
 Plano Executivo p.7; Anexo Técnico pp.15–16 e 55. Após o usuário confirmar que realizou as conferências e está tudo OK, centralizados os acessos na Gestão do planejamento. Confirmações separadas; controles complementares e recuperações preservados em detalhes recolhidos. Relato do usuário sem versão informada, separado da prova simulada/local. 272 testes completos, verificador, geração oficial e navegador local PC/mobile claro/escuro aprovados. CSS/transporte/cálculos intactos; nada publicado. Detalhes em E02_03_CENTRAL_90.md. Próximo: E03.01, Plano Executivo p.8, preservar Dt Pg e conferir regressão existente.
+
+## E03.01 — Dt Pg preservada na V5.1.90
+
+Plano Executivo p.8; Anexo Técnico pp.64–65 (G). Conferência de regressão concluída nos cenários automatizados: 3 testes existentes aprovados e script canônico/namespace confirmado nos três canais. Nenhum defeito demonstrado que justifique alterar fontes ou refazer o editor. Parciais continuam no editor completo; gravação explícita, histórico, IDs, confirmação e recuperação preservados. Não houve novo teste em banco real/dispositivo físico; limites registrados em E03_01_CONFERENCIA_DT_PG.md. Sem código, versão ou pacote novo: permanece V5.1.90. Próximo: E03.02, p.8, conferir recorrência existente antes de implementar.
+
+
+## E03.02 — prévia isolada; integração ainda pendente
+
+Plano Executivo p.8; Anexo Técnico pp.66–67 (H). Recorrência antiga identificada/testada em pessoal/distribuição (1 teste Python). Componente isolado de prazos, ajustes, seleção e cancelamento aprovado em 144 verificações Node. Demonstração local disponível; não inspecionada em navegador nesta rodada. Nenhuma mudança de produção ou versão: V5.1.90. Não há ZIP de publicação. Detalhes em E03_02_PREVIA_ISOLADA.md. Retomar E03.02 na integração ao salvamento, com E03.03/E03.04 antes de ativar gravações em lote; item ainda sem aceite integral.
+
+## Etapa 03 — V5.1.91: recorrência com prévia e recuperação
+
+Plano Executivo p.8, E03.02–E03.04; Anexo Técnico pp.66–67 (H). Prévia ligada ao formulário; original salvo explicitamente pelo fluxo normal, cópias só após confirmação em separado. Prazos, ajuste, seleção, IDs, dia original, equivalências na base completa e diário protegido reutilizado. Perfil Admin/HTTPS/PWA/janela única continuam exigidos; offline/conflito falham sem forçar. 276 testes completos, verificador e geração aprovados; navegador local PC/mobile nos dois temas com commit fictício. Sem prova nova de servidor/dispositivo físico. CSS antigos e transportes preservados; nada publicado. Detalhes em E03_FECHAMENTO_91.md. Próximo: E04.01 — Plano Executivo p.9, conferir sete fichas existentes antes de alterar.

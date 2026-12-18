@@ -1,0 +1,12 @@
+/* Apenas o novo diálogo; estilos e cores canônicos do aplicativo. */
+#pfRepeatDialog{box-sizing:border-box;--pf16-card:var(--pf16-v-card,#fff);background:var(--pf16-card,#131c31);color:var(--pf16-ink,#f8fafc);border:1px solid var(--pf16-border,#30435c);border-radius:12px;padding:24px;width:min(900px,94vw);max-height:90vh;overflow:auto;font:inherit}
+#pfRepeatDialog::backdrop{background:rgba(0,0,0,.5)}
+#pfRepeatDialog table{width:100%;border-collapse:collapse}#pfRepeatDialog th,#pfRepeatDialog td{padding:8px;text-align:left;border-bottom:1px solid var(--pf16-border,#30435c)}
+#pfRepeatDialog .pa-tablewrap{overflow:auto}#pfRepeatDialog input,#pfRepeatDialog button,#pfRepeatDialog select,#pfRepeatOptions input,#pfRepeatOptions select{font:inherit;color:inherit;background:transparent;border:1px solid var(--pf16-border,#30435c);border-radius:4px;padding:6px;max-width:100%;box-sizing:border-box}
+#pfRepeatDialog input[type=number]{width:120px}#pfRepeatDialog input[type=text]{width:180px}#pfRepeatDialog button{margin:4px;min-height:36px}#pfRepeatDialog [hidden],#pfRepeatOptions [hidden]{display:none!important}
+#pfRepeatDialog :focus-visible,#pfRepeatOptions :focus-visible{outline:2px solid var(--pf16-hover-border,#22d3ee);outline-offset:2px}
+@media(pointer:coarse){#pfRepeatDialog button{min-height:44px}}
+@media print{#pfRepeatDialog,#pfRepeatOptions{display:none!important}}
+
+#pfRepeatDialog .pf-repeat-field-label{display:none}
+@media(max-width:600px){#pfRepeatDialog thead{display:none}#pfRepeatDialog table,#pfRepeatDialog tbody,#pfRepeatDialog tr,#pfRepeatDialog td{display:block;width:auto;max-width:100%;box-sizing:border-box}#pfRepeatDialog tbody tr{border:1px solid var(--pf16-border,#30435c);border-radius:8px;margin-bottom:12px;padding:8px}#pfRepeatDialog td{border:0;white-space:normal;overflow-wrap:normal;word-break:normal}#pfRepeatDialog .pf-repeat-field-label{display:block;color:var(--pf16-muted,#94a3b8);margin-bottom:4px}#pfRepeatDialog input[data-repeat-description]{width:100%}#pfRepeatDialog .pa-tablewrap{overflow:visible}}

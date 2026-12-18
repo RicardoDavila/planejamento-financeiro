@@ -16,6 +16,7 @@ function undo(rows,request,j){
 }
 function build(rows,request,context={}){
  if(!Array.isArray(rows)||!request||typeof request!=='object')throw Error('Operação inválida.');
+ if(request.kind==='repeat'){if(!window.PFMonthlyRecurrence)throw Error('Recorrência indisponível; nenhum lote foi gravado.');return window.PFMonthlyRecurrence.build(rows,request,context);}
  if(request.kind==='edit')return {...window.PFReadAudit.buildCorrection(rows,request,context.derive,context.normalizeText),kind:'edit'};
  if(request.kind==='undo')return undo(rows,request,context.previous);
  if(!['delete','restore'].includes(request.kind)||request.patch&&Object.keys(request.patch).length)throw Error('Operação não permitida.');
