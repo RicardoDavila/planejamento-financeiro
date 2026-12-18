@@ -666,3 +666,7 @@ Plano Executivo p.8, E03.02–E03.04; Anexo Técnico pp.66–67 (H). Prévia lig
 ## E04.01 — V5.1.92: fichas no contexto financeiro
 
 Plano Executivo p.9; Anexo Técnico p.12. Sete formulários canônicos encaminhados às respectivas áreas, sem duplicar registros. Acesso antigo mantido. Dados, IDs, revisão/histórico existentes, rascunhos e filtros preservados. 278 testes completos, verificador e geração aprovados. Navegador local fictício: rascunho e edição do mesmo ID, desktop escuro/mobile claro. Nenhuma prova nova de nuvem/aparelho físico. Detalhes em E04_01_FICHAS_92.md. Próximo: E04.02 — Economia, página 9.
+
+## E04.02 — V5.1.93: oportunidades de economia
+
+Executivo p.9; original06/AnexoB pp.44–46, consolidação p.19. Cinco seções, resumo5+3, Top5+Outras, drilldown local sem filtros globais, comparação equivalente, hipótese0–30% sem gravação e até3 orientações locais. Fontes ausentes de fixa/variável/assinatura sinalizadas: base/economia/projeções indisponíveis, sem inferência por essencialidade/recorrência. Valores ausentes não viram zero. Dados/cenários/ações preservados. 281 testes completos, verificador e geração aprovados; navegador fictício desktop/mobile claro/escuro e preparação de impressão em destino adaptado. Não comprova PDF físico/nuvem/aparelhos. Detalhes em E04_02_ECONOMIA_93.md. Próximo: E04.03 — Controle dos Gastos, página9. Nada publicado.

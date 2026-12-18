@@ -1132,5 +1132,18 @@
       },
       "compatibilidade": "Atalhos antigos preservados; corpo canônico deslocado para o destino, sem formulário duplicado. Rascunho reaberto apenas com o mesmo ID esperado."
     }
+  },
+  "economia_93": {
+    "referencia": "E04.02 — Executivo p.9; Anexo B pp.44–46",
+    "fonte": "PFAnalysisMath.chosen, classifications canônicas e PFMonthSelection; sem escrita",
+    "secoes": [
+      "Resumo das despesas",
+      "Onde estou gastando mais?",
+      "Comparação com o período anterior",
+      "Quanto posso economizar?",
+      "Sugestões para economizar"
+    ],
+    "regras": "5 indicadores + 3 detalhes; top5+Outras conciliado; drilldown local sem filtros globais; comparação mensal completa ou igual duração; redução 0–30% inicial10, em centavos",
+    "limitacao": "Cadastro sem fixa/variável/assinatura: indisponibilidade explícita, sem inferir por essencialidade/recorrência/texto. Não grava hipótese nem duplica ações salvas."
   }
 }

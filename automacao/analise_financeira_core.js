@@ -232,7 +232,34 @@ function cashForecast({scope=[],anchor,today,includeEstimates=false,opening=null
  return {anchor,from,to,historyFrom,historyTo,includeEstimates,opening,registered,estimates,patterns,excluded,replaced,ambiguous,overdue,invalidCount:invalid.length,cancelledCount:cancelled.length,negativeCount:registered.filter(r=>r.value<0).length,horizons,flow};
 }
 
-window.PFAnalysisMath={validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+/* E04.02: leitura das despesas e hipótese em centavos, sem gravação. */
+function economyReduction(base,percent=10){
+ if(!Number.isFinite(percent)||percent<0||percent>30)throw Error('Use uma redução de 0% a 30%.');
+ if(base===null)return {base:null,percent,saving:null,after:null};
+ if(!Number.isSafeInteger(base)||base<0)throw Error('Base de redução inválida.');
+ const saving=Math.round(base*percent/100);return {base,percent,saving,after:base-saving};
+}
+function economySelection(base,f,today){const rows=chosen(base,f,today).filter(t=>t.tipo==='Despesa'),probes=new Map(base.filter(t=>t.tipo==='Despesa'&&!hasKnownAmount(t)).map(t=>[{...t,valor:0},t])),unknown=chosen([...probes.keys()],{...f,min:null,max:null},today).map(t=>probes.get(t));return {rows,unknown};}
+function economy(base,f,plan,today,percent=10){
+ const reduction=economyReduction(null,percent),cfg=settings(plan,f),selected=economySelection(base,f,today),rows=selected.rows,unknown=selected.unknown,hasRows=rows.length+unknown.length>0,total=sum(rows),identity=ledgerMeasure(base,rows,unknown),groupsNow=groups(rows),top=groupsNow.slice(0,5).map(g=>({...g,other:false})),tail=groupsNow.slice(5);
+ if(tail.length)top.push({label:'Outras despesas',total:tail.reduce((n,g)=>n+g.total,0),rows:tail.flatMap(g=>g.rows),other:true});
+ const paidRows=rows.filter(t=>settlement(t,today)==='confirmed'),pendingRows=rows.filter(t=>settlement(t,today)==='pending'),otherRows=rows.filter(t=>!['confirmed','pending'].includes(settlement(t,today))),financialRows=rows.filter(t=>['interest','fine','charge'].includes(financialKind(t,cfg))),financialUnknown=rows.filter(t=>!['financial','nonfinancial'].includes(classification(t,cfg).financial)),largest=rows.length?rows.reduce((a,b)=>amount(a)>=amount(b)?a:b):null;
+ const from=f.auto?.from&&f.auto.from>f.from?f.auto.from:f.from,selectedTo=f.auto?.to&&f.auto.to<f.to?f.auto.to:f.to,to=f.basis!=='previsto'&&f.basis!=='fluxo'&&selectedTo>today?today:selectedTo;
+ let comparison=null;
+ if(valid(from)&&valid(to)&&from<=to&&(window.PFMonthSelection?.contiguous(f)??true)&&(!Array.isArray(f.months)||f.months.length)){
+  const fullMonth=from===monthStart(from)&&to===monthEnd(from),priorFrom=fullMonth?shiftMonths(from,-1):add(from,-(diff(from,to)+1)),priorTo=add(from,-1),auto={...(f.auto||{})};delete auto.from;delete auto.to;
+  const priorSelection=economySelection(base,{...f,from:priorFrom,to:priorTo,months:null,auto},today),priorRows=priorSelection.rows,priorGroups=groups(priorRows),names=[...new Set([...groupsNow,...priorGroups].map(g=>g.label))],comparable=identity.confirmed&&ledgerMeasure(base,priorRows,priorSelection.unknown).confirmed;
+  comparison={from:priorFrom,to:priorTo,currentFrom:from,currentTo:to,partial:to!==selectedTo||from!==monthStart(from)||to!==monthEnd(to),method:fullMonth?'Mês anterior completo':'Intervalo anterior de igual duração',confirmed:comparable,rows:names.map(label=>{const current=groupsNow.find(g=>g.label===label)?.total||0,previous=priorGroups.find(g=>g.label===label)?.total||0,difference=current-previous;return {label,current,previous,difference,percent:previous>0?difference/previous*100:null};}).sort((a,b)=>b.current-a.current||a.label.localeCompare(b.label,'pt-BR'))};
+ }
+ /* O esquema vigente não tem fixa/variável nem assinatura. Não inferir por texto,
+    recorrência, essencialidade ou natureza financeira; nenhum campo é acrescentado. */
+ const fixed=hasRows?null:0,variable=hasRows?null:0,subscriptions=hasRows?null:0,simulation=hasRows?reduction:economyReduction(0,percent),suggestions=[];
+ if(sum(financialRows)>0)suggestions.push({value:sum(financialRows),reason:'Juros, multas ou encargos explicitamente classificados no recorte.',action:'Confira a origem e as condições antes de renegociar.'});
+ if(comparison?.confirmed){const increase=comparison.rows.find(g=>g.difference>0);if(increase)suggestions.push({value:increase.difference,rubric:increase.label,reason:'Aumento em relação ao intervalo anterior equivalente.',action:'Confira os lançamentos e preserve as despesas essenciais.'});const decrease=comparison.rows.find(g=>g.difference<0);if(decrease)suggestions.push({value:-decrease.difference,rubric:decrease.label,reason:'Redução em relação ao intervalo anterior equivalente.',action:'Confira se houve mudança de datas ou pagamentos antes de considerar economia recorrente.'});}
+ return {rows,unknown,total,identity,paid:sum(paidRows),pending:sum(pendingRows),other:sum(otherRows),fixed,variable,subscriptions,unclassified:total,unclassifiedCount:rows.length+unknown.length,financial:sum(financialRows),financialComplete:!financialUnknown.length&&identity.confirmed,largest,leading:groupsNow[0]||null,top,comparison,simulation,suggestions:suggestions.slice(0,3),empty:!hasRows};
+}
+
+window.PFAnalysisMath={economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();
