@@ -1116,6 +1116,21 @@
         "test_recorrencia_mensal.cjs",
         "test_recorrencia_mensal.py"
       ]
+    },
+    "fichas_contextuais_92": {
+      "referencia": "E04.01 — Plano Executivo p.9; Anexo Técnico p.12",
+      "fonte": "automacao/analise_financeira.js",
+      "dados": "PFPlanningStore existente, sem mudança de esquema, IDs, validação ou gravação",
+      "destinos": {
+        "settings": "quality / preferências",
+        "openings": "cash",
+        "budgets": "budget",
+        "snapshots": "personal / wealth",
+        "debts": "personal / debts",
+        "goals": "personal / goals",
+        "quickWins": "investments / investment-quick"
+      },
+      "compatibilidade": "Atalhos antigos preservados; corpo canônico deslocado para o destino, sem formulário duplicado. Rascunho reaberto apenas com o mesmo ID esperado."
     }
   }
 }

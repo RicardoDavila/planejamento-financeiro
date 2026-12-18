@@ -1450,3 +1450,7 @@ Plano Executivo p.8; Anexo Técnico pp.66–67 (H). Recorrência antiga identifi
 ## Etapa 03 — V5.1.91: recorrência com prévia e recuperação
 
 Plano Executivo p.8, E03.02–E03.04; Anexo Técnico pp.66–67 (H). Prévia ligada ao formulário; original salvo explicitamente pelo fluxo normal, cópias só após confirmação em separado. Prazos, ajuste, seleção, IDs, dia original, equivalências na base completa e diário protegido reutilizado. Perfil Admin/HTTPS/PWA/janela única continuam exigidos; offline/conflito falham sem forçar. 276 testes completos, verificador e geração aprovados; navegador local PC/mobile nos dois temas com commit fictício. Sem prova nova de servidor/dispositivo físico. CSS antigos e transportes preservados; nada publicado. Detalhes em E03_FECHAMENTO_91.md. Próximo: E04.01 — Plano Executivo p.9, conferir sete fichas existentes antes de alterar.
+
+## E04.01 — V5.1.92: fichas no contexto financeiro
+
+Plano Executivo p.9; Anexo Técnico p.12. Sete formulários canônicos encaminhados às respectivas áreas, sem duplicar registros. Acesso antigo mantido. Dados, IDs, revisão/histórico existentes, rascunhos e filtros preservados. 278 testes completos, verificador e geração aprovados. Navegador local fictício: rascunho e edição do mesmo ID, desktop escuro/mobile claro. Nenhuma prova nova de nuvem/aparelho físico. Detalhes em E04_01_FICHAS_92.md. Próximo: E04.02 — Economia, página 9.
