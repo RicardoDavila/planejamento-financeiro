@@ -43,3 +43,7 @@ Ensaios não acessaram conta pessoal, dados reais, Supabase ou credenciais. Stor
 Incremental sobre V5.1.92, até 90 arquivos, caminhos/hashes/dependências e reconstrução integral conferidos. Checkpoint local anterior: work/checkpoints/e04_02_93/fontes_antes.zip. Extraia e envie os arquivos mantendo as pastas; não envie apenas o ZIP nem apague arquivos anteriores.
 
 Próximo: E04.03 — Controle dos Gastos, Plano Executivo página 9. Pendência explícita da E04.02: fonte de classificação fixa/variável/assinatura; até existir, não liberar base ou projeções presumidas. Aceite visual antes de retirar acessos antigos, mantidos nesta entrega.
+
+## Continuação V5.1.94 — fonte implementada
+
+A ausência de fixa/variável/assinatura descrita neste relatório histórico foi resolvida por classificacaoDespesa no lançamento. Indicadores e projeções elegíveis usam a fonte canônica; registros antigos permanecem desconhecidos até preenchimento explícito. Persistência e limites atuais em E04_02_CLASSIFICACAO_94.md.

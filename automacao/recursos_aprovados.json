@@ -1145,5 +1145,12 @@
     ],
     "regras": "5 indicadores + 3 detalhes; top5+Outras conciliado; drilldown local sem filtros globais; comparação mensal completa ou igual duração; redução 0–30% inicial10, em centavos",
     "limitacao": "Cadastro sem fixa/variável/assinatura: indisponibilidade explícita, sem inferir por essencialidade/recorrência/texto. Não grava hipótese nem duplica ações salvas."
+  },
+  "economia_94": {
+    "base": "V5.1.93, complemento E04.02 — Executivo p.9",
+    "fonte": "classificacaoDespesa v1 por lançamento, behavior fixed/variable/unknown e subscription yes/no/unknown",
+    "persistencia": "Mesmo salvamento/rollback/histórico, banco financeiro, normalização, pacote nuvem e backup existentes; sem chave/tabela nova",
+    "economia": "Variáveis não essenciais e não financeiras; desconhecidos bloqueiam base quando podem ser elegíveis; fixas/essenciais/financeiras excluídas; assinaturas são subconjunto independente",
+    "legado": "Ausência permanece desconhecida; sem migração por texto ou recorrência; seletores só em despesas. Classificação individual Natureza/Essencialidade preservada."
   }
 }
