@@ -1,0 +1,19 @@
+const fs=require('fs'),vm=require('vm');
+let harness=fs.readFileSync(__dirname+'/test_classificacao_individual.cjs','utf8').split('(async()=>{for(const frame')[0];
+harness=harness.replace("vm.runInContext(html.slice(a,b),env)","vm.runInContext(frame?html.slice(a,b).replaceAll('localStorage','pfdLocal'):html.slice(a,b),env)");
+const tests=`
+function setup(frame=false){const f=fixture(frame),{env,current}=f,messages=[];let normal=0,commits=0;env.alert=m=>messages.push(m);env.executarRestauracaoBackup=()=>{normal++};env.PFAuditProtection={commitCorrection:async input=>{assert(input.isCurrent());commits++;const p=env.PFPreclassification.build(JSON.parse(input.raw),input.request,{owner:input.owner});env.transacoes=p.rows;current.setItem('master',JSON.stringify(p.rows));return {confirmed:true};}};vm.runInContext(frame?read('preclassificacao.js').replaceAll('localStorage','pfdLocal'):read('preclassificacao.js'),env);const before=clone(env.transacoes),after=clone(before);after[0].classificacaoDespesa={version:1,behavior:'variable',frequency:'monthly',subscription:'no'};const doc={sistema:'Planejamento Financeiro',transacoes:after,pf_preclassificacao:{version:1,format:'pf-preclassification-patch-v1',authorizedCount:1,expected:before}};return {...f,messages,doc,normal:()=>normal,commits:()=>commits};}
+(async()=>{
+ for(const frame of [false,true]){
+  const f=setup(frame),before=clone(f.env.transacoes);await f.env.executarRestauracaoBackup(f.doc);assert.equal(f.normal(),0);assert.equal(f.commits(),1);assert.equal(f.env.transacoes.length,2);assert.equal(f.env.transacoes[0].classificacaoDespesa.frequency,'monthly');assert.deepEqual(clone(f.env.transacoes[1]),before[1]);assert(f.messages.some(m=>m.startsWith('Classificação aplicada: 1')));
+  await f.env.executarRestauracaoBackup(f.doc);assert.equal(f.commits(),1);assert(f.messages.some(m=>m.includes('já estão aplicadas')));await f.env.executarRestauracaoBackup({transacoes:[]});assert.equal(f.normal(),1,'Backups normais continuam usando o fluxo original');
+ }
+ {const f=setup();f.env.confirm=()=>false;const raw=f.current.getItem('master');await f.env.executarRestauracaoBackup(f.doc);assert.equal(f.current.getItem('master'),raw);assert.equal(f.commits(),0);}
+ {const f=setup();f.env.transacoes[0].valor++;f.current.setItem('master',JSON.stringify(f.env.transacoes));const raw=f.current.getItem('master');await f.env.executarRestauracaoBackup(f.doc);assert.equal(f.commits(),0);assert.equal(f.current.getItem('master'),raw);assert(f.messages.some(m=>m.includes('banco mudou')));}
+ {const f=setup();f.env.transacoes[0].classificacaoDespesa={version:1,behavior:'unknown',subscription:'unknown',manual:true};f.current.setItem('master',JSON.stringify(f.env.transacoes));const raw=f.current.getItem('master');await f.env.executarRestauracaoBackup(f.doc);assert.equal(f.commits(),0);assert.equal(f.current.getItem('master'),raw);assert(f.messages.some(m=>m.includes('manual mudou')));}
+ {const f=setup();f.owner(null);await f.env.executarRestauracaoBackup(f.doc);assert.equal(f.commits(),0);assert(f.messages.some(m=>m.includes('Confirme a conta')));}
+ {const f=setup();f.doc.pf_preclassificacao.version=2;await f.env.executarRestauracaoBackup(f.doc);assert.equal(f.normal(),0);assert.equal(f.commits(),0);assert(f.messages.some(m=>m.includes('incompatível')));}
+ {const f=setup();f.env.confirm=()=>{f.current.setItem('pf_alteracao_token','changed');return true};await f.env.executarRestauracaoBackup(f.doc);assert.equal(f.commits(),0);}
+ console.log('PASS importador: fluxo existente em dois namespaces, aplicação seletiva, repetição, delegação de backup comum, cancelamento, base/manual/conta incompatíveis e token alterado.');
+})().catch(e=>{console.error(e);process.exitCode=1});`;
+vm.runInNewContext(harness+tests,{require,__dirname,console,process,setImmediate,structuredClone,queueMicrotask});

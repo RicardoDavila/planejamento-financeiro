@@ -1152,5 +1152,11 @@
     "persistencia": "Mesmo salvamento/rollback/histórico, banco financeiro, normalização, pacote nuvem e backup existentes; sem chave/tabela nova",
     "economia": "Variáveis não essenciais e não financeiras; desconhecidos bloqueiam base quando podem ser elegíveis; fixas/essenciais/financeiras excluídas; assinaturas são subconjunto independente",
     "legado": "Ausência permanece desconhecida; sem migração por texto ou recorrência; seletores só em despesas. Classificação individual Natureza/Essencialidade preservada."
+  },
+  "preclassificacao_95": {
+    "fonte": "PDF pré-classificação p.2 itens4.C–4.E; planilha privada não distribuída",
+    "modelo": "classificacaoDespesa v1, frequency opcional unknown/monthly/annual/temporary/eventual; manual:true preserva limpeza explícita",
+    "gravacao": "somente perfil por ID; diário/recuperação/gate/conta/nuvem existentes; base divergente bloqueia; não cria recorrência",
+    "privacidade": "arquivos pessoais fora do pacote GitHub"
   }
 }

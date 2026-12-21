@@ -233,7 +233,7 @@ function cashForecast({scope=[],anchor,today,includeEstimates=false,opening=null
 }
 
 /* E04.02: leitura das despesas e hipótese em centavos, sem gravação. */
-function validateExpenseProfile(value){if(value===undefined)return null;if(!value||value.version!==1||!['unknown','fixed','variable'].includes(value.behavior)||!['unknown','yes','no'].includes(value.subscription))throw Error('Classificação de despesa inválida ou incompatível.');return {version:1,behavior:value.behavior,subscription:value.subscription};}
+function validateExpenseProfile(value){if(value===undefined)return null;if(!value||value.version!==1||!['unknown','fixed','variable'].includes(value.behavior)||!['unknown','yes','no'].includes(value.subscription))throw Error('Classificação de despesa inválida ou incompatível.');if(value.frequency!==undefined&&!['unknown','monthly','annual','temporary','eventual'].includes(value.frequency)||value.manual!==undefined&&value.manual!==true)throw Error('Classificação de despesa inválida ou incompatível.');return {version:1,behavior:value.behavior,subscription:value.subscription,...(value.frequency!==undefined?{frequency:value.frequency}:{}),...(value.manual===true?{manual:true}:{})};}
 function expenseProfile(row){if(row?.tipo!=='Despesa')return {version:1,behavior:'unknown',subscription:'unknown'};try{return validateExpenseProfile(row.classificacaoDespesa)||{version:1,behavior:'unknown',subscription:'unknown'}}catch{return {version:1,behavior:'unknown',subscription:'unknown',invalid:true}}}
 function economyReduction(base,percent=10){
  if(!Number.isFinite(percent)||percent<0||percent>30)throw Error('Use uma redução de 0% a 30%.');
