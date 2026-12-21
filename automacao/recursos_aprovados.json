@@ -1178,5 +1178,13 @@
     "regras": "previsto por vencimento, pago por DT PG confirmada; pendente por status; não presumir saldo de parcial; limites ausentes/zero/parciais/incompatíveis distintos",
     "interface": "seis indicadores, categorias e pendências; detalhes locais sem mudar filtros; sem nova gravação",
     "proximo": "E04.03.03 — referência automática, ajuste e retorno confirmado;04 orientações/relatórios"
+  },
+  "controle_99": {
+    "item": "E04.03.03 — Executivo p.9; Anexo D pp.55–57",
+    "prioridade": "Limite central explícito, inclusive zero; na ausência, referência dinâmica das despesas previstas identificada como sugestão",
+    "ajuste": "Formulário central único com mês/rubrica do contexto; edição por conta/pessoa; referência do mês/rubrica completos sem rateio",
+    "retorno": "Confirmação explícita, escopo/conta/ficha atuais, remoção transacional com conflito e lixeira recuperável existentes",
+    "preservacao": "Nenhuma gravação em lançamentos, nova tabela, migração, CSS ou alteração de sincronização",
+    "proximo": "E04.03.04 — orientações, gráficos e relatórios"
   }
 }
