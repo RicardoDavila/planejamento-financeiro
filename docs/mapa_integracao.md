@@ -1466,3 +1466,7 @@ Executivo p.9; original06/AnexoB pp.44–46. Comportamento fixa/variável e assi
 ## Pré-classificação V5.1.95 — PDF p.2 itens4.C–4.E
 
 Frequência opcional no perfil por lançamento, limpeza manual explícita e aplicação seletiva de arquivo privado pelo importador existente. O lote usa diário, recuperação, conta, janela única e conferência da nuvem existentes; banco divergente bloqueia. Valores/datas/status/IDs/recorrência e planejamento preservados. Arquivos pessoais não integram o pacote público. Testes e limites em PRECLASSIFICACAO_95.md e manifesto da entrega. E04.03 suspensa; próxima conferência: publicarV95, aplicar arquivo privado e testar na mesma conta PC/celular. Sugestões automáticas para novos lançamentos ainda pendentes.
+
+## Pré-classificação V5.1.96 — sugestões e prioridade manual
+
+PDF Pré-classificação p.1 itens2–3 e p.2 item4.E. Aplicação V95 confirmada pelo usuário no PC e celular. V96 adiciona regras privadas no planejamento da conta, importação explícita, preenchimento exato em Novo/Editar/Rápido e escolha manual preservada. Carga não altera lançamentos; não há inferência ambígua nem cópia automática. Backup e sincronização integral existentes preservam regras. Ver SUGESTOES_CLASSIFICACAO_96.md e manifesto da entrega para testes, limites e publicação. Após conferir V96: E04.03 — Controle dos Gastos, Executivo p.9.

@@ -14,7 +14,15 @@ function memory(){const records=new Map();let chain=Promise.resolve();return {re
 function upsert(plan,kind,record,expected=null){const next=clone(plan);if(!Array.isArray(next[kind])||kind==='trash')throw Error('Ficha de planejamento inválida.');const i=next[kind].findIndex(r=>r.id===record.id);if(expected&&(i<0||stable(next[kind][i])!==stable(expected)))throw Error('Esta ficha foi alterada em outra aba. Reabra antes de salvar.');if(i>=0&&!expected)throw Error('O identificador já está em uso. Reabra a ficha para editar.');if(i<0)next[kind].push(record);else next[kind][i]=record;return next;}
 function remove(plan,kind,id,expected){const next=clone(plan),i=next[kind]?.findIndex(r=>r.id===id);if(i==null||i<0||stable(next[kind][i])!==stable(expected))throw Error('A ficha mudou. Atualize antes de remover.');next.trash.push({kind,record:next[kind][i]});next[kind].splice(i,1);return next;}
 function undo(plan){const next=clone(plan),last=next.trash.pop();if(!last)return next;if(next[last.kind].some(r=>r.id===last.record.id))throw Error('Já existe uma ficha com esse identificador.');next[last.kind].push(last.record);return next;}
-window.PFPlanningStore={indexedStore,memory,upsert,remove,undo};
+async function installExpenseRules(store,request,guard){
+ const C=window.PFAnalysisMath,who=request.owner,stable=v=>JSON.stringify(v),check=()=>{if(!who||guard()!==true)throw Error('A conta ou o formulário mudou. Reabra antes de carregar as regras.');};check();const rules=C.validateExpenseRules(request.rules),source=await store.read(who);check();
+ const old=window.PFPlanningBackup.validateRecord(source||{owner:who,revision:0,updatedAt:null,data:C.defaultPlan()},who);
+ if(stable(old.data.expenseRules)===stable(rules))return {changed:false,count:rules.rules.length};
+ const previous=clone(old);delete previous.recoveryBackup;const isolated=memory();await isolated.replace(who,()=>previous);if(stable(await isolated.read(who))!==stable(previous))throw Error('A cópia de segurança das regras não conferiu.');check();
+ const now=new Date().toISOString();const result=await store.replace(who,current=>{check();if(stable(current)!==stable(source))throw Error('O planejamento mudou. Confira novamente antes de carregar as regras.');return window.PFPlanningBackup.validateRecord({...old,revision:old.revision+1,updatedAt:now,data:{...old.data,expenseRules:rules},recoveryBackup:{at:now,sourceRevision:old.revision,record:previous}},who);});check();
+ if(stable(await store.read(who))!==stable(result))throw Error('Não foi possível confirmar a gravação das regras. Reabra e confira o planejamento.');check();return {changed:true,count:rules.rules.length,record:result};
+}
+window.PFPlanningStore={installExpenseRules,indexedStore,memory,upsert,remove,undo};
 })();
 
 })();

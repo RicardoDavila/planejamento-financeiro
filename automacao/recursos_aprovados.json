@@ -1158,5 +1158,12 @@
     "modelo": "classificacaoDespesa v1, frequency opcional unknown/monthly/annual/temporary/eventual; manual:true preserva limpeza explícita",
     "gravacao": "somente perfil por ID; diário/recuperação/gate/conta/nuvem existentes; base divergente bloqueia; não cria recorrência",
     "privacidade": "arquivos pessoais fora do pacote GitHub"
+  },
+  "sugestoes_96": {
+    "roteiro": "PDF pré-classificação p.1 itens2–3 e p.2 item4.E",
+    "privacidade": "Regras privadas em expenseRules opcional no planejamento da conta; nenhum dado pessoal no código público",
+    "prioridade": "Perfil existente e qualquer escolha manual do formulário impedem sobrescrita; limpeza explícita preservada; editar não modifica regra/histórico",
+    "correspondencia": "Tipo Despesa, rubrica, subitem e descrição exatos; sem descrição só com par inequívoco; receitas/investimentos excluídos",
+    "persistencia": "Importação explícita transacional com cópia anterior e restauração isolada; backup e sincronização integral do planejamento existentes"
   }
 }

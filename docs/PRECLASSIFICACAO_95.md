@@ -31,3 +31,7 @@ O arquivo privado foi conferido separadamente com a normalização oficial: 501 
 Publicar a atualização, conferir V5.1.95 nos aparelhos e aplicar o arquivo privado em uma única janela atualizada. Depois verificar os perfis e o envio/recebimento na mesma conta. Sugestões automáticas para novos lançamentos a partir dos grupos da planilha ainda não fazem parte desta entrega; nenhuma regra privada foi embutida no aplicativo público. Futuras sugestões devem respeitar perfis preenchidos e a limpeza manual explícita.
 
 Não enviar planilhas, backups, arquivos de aplicação ou dados pessoais ao GitHub. O pacote de código é incremental sobre V5.1.94 e limitado a 90 arquivos.
+
+## Continuação V5.1.96
+
+O usuário confirmou a aplicação e a conferência no PC e celular. As sugestões para novos lançamentos descritas acima como pendentes foram implementadas na V96, com regras privadas, correspondência exata e prioridade manual; ver SUGESTOES_CLASSIFICACAO_96.md. A V96 não reaplica nem modifica o lote já classificado. Publicação e conferência da V96 permanecem separadas.

@@ -12,7 +12,7 @@ function create(io){let busy=false;
  async function run({resolution=null,expected=null}={}){if(busy)throw Error('Aguarde a sincronização do planejamento em andamento.');busy=true;const who=io.owner();try{
   check(who);let r=await read(who),local=extract(r.data),state=meta(r);const remote=await io.readRemote(who);check(who);const cloud=envelope(remote.envelope,who),data=cloud?.data||empty(),token=cloud?.token||null;
   const comparison={local,remote:cloud?.data||null,remoteToken:token,localSignature:stable(local)};
-  const same=stable(local)===stable(data),localDirty=r.planningRestorePending===true||(state.base?stable(local)!==stable(state.base):Object.values(local).some(v=>Array.isArray(v)&&v.length>0)),remoteDirty=state.base?(token!==state.token||stable(data)!==stable(state.base)):cloud!==null;
+  const same=stable(local)===stable(data),localDirty=r.planningRestorePending===true||(state.base?stable(local)!==stable(state.base):local.expenseRules!==undefined||Object.values(local).some(v=>Array.isArray(v)&&v.length>0)),remoteDirty=state.base?(token!==state.token||stable(data)!==stable(state.base)):cloud!==null;
   const lost=!!state.token&&!cloud;
   async function backup(reason){state={...state,backups:[...state.backups,{at:new Date().toISOString(),reason,local:clone(local),remote:cloud?.data||null,remoteToken:token}]};r=await commit(who,r,r.data,state);}
   async function conflict(){await backup(lost?'missing-cloud-copy':'divergence');const e=Error(lost?'A cópia do planejamento não está mais na nuvem. A cópia local foi preservada.':'PC e celular têm planejamentos diferentes. As duas cópias foram preservadas; escolha como continuar.');e.code='PF_PLANNING_CONFLICT';e.comparison=comparison;throw e;}
