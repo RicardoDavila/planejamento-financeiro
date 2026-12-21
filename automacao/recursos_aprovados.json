@@ -1171,5 +1171,12 @@
     "entrega": "Renomear card03 e seis cards internos, um detalhe por vez; cadastro central reaproveitado sem duplicação; acesso antigo mantido",
     "preservacao": "Sem cálculos novos, migração, alteração de fonte, cores, CSS, dados ou sincronização",
     "continuidade": "Subetapa02 dados;03 orçamento/referência;04 orientações e relatórios ainda pendentes"
+  },
+  "controle_98": {
+    "item": "E04.03.02 — Executivo p.9; AnexoD pp.54–57",
+    "fonte": "integratedLedger e ledgerMeasure canônicos; orçamento central por mês/rubrica/conta/pessoa",
+    "regras": "previsto por vencimento, pago por DT PG confirmada; pendente por status; não presumir saldo de parcial; limites ausentes/zero/parciais/incompatíveis distintos",
+    "interface": "seis indicadores, categorias e pendências; detalhes locais sem mudar filtros; sem nova gravação",
+    "proximo": "E04.03.03 — referência automática, ajuste e retorno confirmado;04 orientações/relatórios"
   }
 }
