@@ -1165,5 +1165,11 @@
     "prioridade": "Perfil existente e qualquer escolha manual do formulário impedem sobrescrita; limpeza explícita preservada; editar não modifica regra/histórico",
     "correspondencia": "Tipo Despesa, rubrica, subitem e descrição exatos; sem descrição só com par inequívoco; receitas/investimentos excluídos",
     "persistencia": "Importação explícita transacional com cópia anterior e restauração isolada; backup e sincronização integral do planejamento existentes"
+  },
+  "controle_97": {
+    "item": "E04.03.01 — Executivo p.9; AnexoD pp.53–57, subetapa01",
+    "entrega": "Renomear card03 e seis cards internos, um detalhe por vez; cadastro central reaproveitado sem duplicação; acesso antigo mantido",
+    "preservacao": "Sem cálculos novos, migração, alteração de fonte, cores, CSS, dados ou sincronização",
+    "continuidade": "Subetapa02 dados;03 orçamento/referência;04 orientações e relatórios ainda pendentes"
   }
 }

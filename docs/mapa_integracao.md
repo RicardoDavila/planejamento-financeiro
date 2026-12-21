@@ -1470,3 +1470,7 @@ Frequência opcional no perfil por lançamento, limpeza manual explícita e apli
 ## Pré-classificação V5.1.96 — sugestões e prioridade manual
 
 PDF Pré-classificação p.1 itens2–3 e p.2 item4.E. Aplicação V95 confirmada pelo usuário no PC e celular. V96 adiciona regras privadas no planejamento da conta, importação explícita, preenchimento exato em Novo/Editar/Rápido e escolha manual preservada. Carga não altera lançamentos; não há inferência ambígua nem cópia automática. Backup e sincronização integral existentes preservam regras. Ver SUGESTOES_CLASSIFICACAO_96.md e manifesto da entrega para testes, limites e publicação. Após conferir V96: E04.03 — Controle dos Gastos, Executivo p.9.
+
+## E04.03.01 — V5.1.97: navegação do Controle dos Meus Gastos
+
+Executivo p.9; AnexoD pp.53–57, subetapa01 na p.57; simplificação E2/T14. Card03 renomeado, seis destinos, um conteúdo por vez e cadastro central único, sem duplicar ficha. Consultas e cálculos existentes preservados; nenhum CSS, banco, sincronização ou regra privada foi alterado.292 testes completos, verificador e geração aprovados. Evidências antes/depois em iframe1200/390, claro/escuro e consulta móvel; não comprovam PWA completa, celular físico ou servidor. Relatório E04_03_01_CONTROLE_LAYOUT_97.md. Pacote incremental sobreV96<=90. Aceite visual do usuário pendente. Próximo: E04.03 subetapa02 Dados;03 Orçamento e04 Orientações também pendentes. Nada publicado pelo Codex.
