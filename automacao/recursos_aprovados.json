@@ -1201,5 +1201,14 @@
     "entrega": "Seis cards clicáveis, um detalhe por vez, retorno e personalização opcional recolhida; atalhos aos cadastros existentes",
     "preservacao": "Assistente local de dez passos e Gemini do cabeçalho separados; formulário único, respostas de sessão, cálculos e fontes originais intactos",
     "limites": "Somente diagnóstico/layout; integração automática dos seis indicadores é02, orientações/personalização03 e relatórios/testes04; integração final apósE05"
+  },
+  "diagnostico_102": {
+    "item": "E04.04.02 — Executivo p.9; Anexo F pp.61–63, subetapa02",
+    "fonte": "diagnosisData reutiliza spendingGuidance/spendingBudget/integratedLedger/reserveState/goalStatus/totals; funções canônicas anteriores intactas",
+    "reserva": "Posição atual até hoje por conta/pessoa, independente de período/filtros de lançamentos; seleção/legado/conflitos preservados; meta monetária explícita",
+    "pendencias": "Despesas e aportes por vencimento, atrasadas/hoje/futuras, listas locais sem mudar filtros; parcial/inferido/futuro/invalidade não confirmados",
+    "capacidade": "Mesma projeção no diagnóstico e simulador; caixa recebido menos despesas e aportes pagos em meses completos encerrados/atestados, com ambos os lados confirmados, sem saídas pendentes; não soma hipóteses",
+    "preservacao": "Nenhuma gravação durante consulta ou preenchimento de aporte; assistente local/Gemini, CSS e transporte intactos",
+    "proximo": "E04.04.03 — orientações e personalização;04 relatórios/testes; integração final apósE05"
   }
 }

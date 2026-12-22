@@ -1490,3 +1490,8 @@ Executivo p.9; Anexo D pp.54–57, subetapa04. Usuário autorizou apósV99. Até
 ## E04.04.01 — V5.1.101: diagnóstico e layout em seis cards
 
 Executivo p.9; Anexo F pp.61–63, subetapa01 na p.63. Seis cards no item05 — Como Está Minha Vida Financeira?, um detalhe por vez, atalhos às consultas existentes e personalização opcional recolhida. Questionário original de dez passos/formulário único e Gemini separados, sem mudanças em cálculos, CSS, dados, store ou transporte. Inventário dos dez passos/fontes em E04_04_01_DIAGNOSTICO_LAYOUT_101.md.302 testes completos, verificador e geração aprovados; navegador fictício1200/390 claro/escuro, rolagem e acesso opcional ao passo1/10. Não comprova aparelhos, PWA completa, servidor ou impressão real. Aceite visual V101 pendente. Pacote incremental V100<=90. Próxima E04.04.02 Integração;03 orientações/personalização e04 relatórios/testes depois; integração final prevista apósE05. Nada publicado pelo Codex.
+
+
+## V5.1.102 — E04.04.02 — Integração
+
+Executivo p.9; Anexo F pp.61–63, subetapa02 p.63. Seis cards conectados às fontes centrais, contas pendentes detalhadas, reserva atual por conta/pessoa e capacidade mensal somente em meses completos encerrados e atestados. Nova projeção de consulta; funções canônicas anteriores, armazenamento, nuvem, CSS e assistentes preservados. Relatório: docs/E04_04_02_DIAGNOSTICO_INTEGRACAO_102.md. Validação final de 306 testes, verificador, geração oficial e reconstrução incremental; evidências privadas fictícias. Próxima03 orientações/personalização, depois04 relatórios/testes; integração final apósE05. Nada publicado pelo Codex.
