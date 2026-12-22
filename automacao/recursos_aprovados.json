@@ -1186,5 +1186,14 @@
     "retorno": "Confirmação explícita, escopo/conta/ficha atuais, remoção transacional com conflito e lixeira recuperável existentes",
     "preservacao": "Nenhuma gravação em lançamentos, nova tabela, migração, CSS ou alteração de sincronização",
     "proximo": "E04.03.04 — orientações, gráficos e relatórios"
+  },
+  "controle_100": {
+    "item": "E04.03.04 — Executivo p.9; Anexo D pp.54–57",
+    "fontes": "spendingBudget/spendingData e economy existentes, sem nova base ou gravação",
+    "dicas": "Até três regras locais confirmadas; excessos, pendências, sobra de categoria e revisão da reserva; hipóteses não viram economia realizada",
+    "grafico": "Previsto, pago e limite confirmado com legenda/valores; aviso próximo a partir de80% do previsto, sem excesso; sem limite sugerido como meta",
+    "relatorio": "PDF/impressão da seção contém seis partes, filtros, origens e lançamentos; independente do card aberto, sem controles interativos",
+    "integracao": "Atalhos aos cards01/02 e reserva existentes, mesmos filtros e cenários preservados",
+    "testes": "Offline e sincronização por adaptador simulado, canais pessoal/distribuição e mesmas fontes; validação física/servidor pelo usuário"
   }
 }

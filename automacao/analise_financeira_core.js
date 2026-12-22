@@ -168,6 +168,17 @@ function budgetEditorContext(base,f,plan,today,selected={}){
  const d=spendingData(base,{...scope,rubric:label},plan,today);
  return {month,rubric:label,record,reference:label&&d.planned.applicable&&d.planned.confirmed?d.planned.value:null,valid:!!label};
 }
+/* E04.03.04: orientações locais; nenhuma projeção altera os registros. */
+function spendingGuidance(base,f,plan,today,percent=10){
+ const d=spendingBudget(base,f,plan,today),e=economy(base,f,plan,today,percent),tips=[];
+ const status=d.excess===null?'Sem comparação confirmada':d.excess>0?'Acima do limite':d.limit>0&&d.planned.value>=d.limit*.8?'Próximo do limite':'Dentro do limite';
+ const above=d.categories.filter(c=>c.excess>0).sort((a,b)=>b.excess-a.excess)[0],spare=d.categories.filter(c=>c.budgetBalance>0).sort((a,b)=>b.budgetBalance-a.budgetBalance)[0];
+ if(d.excess>0||above)tips.push({title:'Revise os gastos acima do limite',value:above?.excess??d.excess,rubric:above?.label||'',target:'adjust',text:'Confira as despesas previstas antes de ajustar o limite ou decidir cortes.'});
+ if(d.pending.applicable&&d.pending.confirmed&&d.pending.value>0)tips.push({title:'Confira as contas que ainda faltam pagar',value:d.pending.value,target:'pending',text:'Revise vencimentos e disponibilidade real. Contas futuras também fazem parte desse total.'});
+ if(spare)tips.push({title:'Há sobra prevista em uma categoria',value:spare.budgetBalance,rubric:spare.label,target:'categories',text:'É limite menos despesas previstas, não dinheiro disponível na conta.'});
+ const reserveReview=d.surplus!==null&&d.surplus>0;if(reserveReview)tips.push({title:'Confira a reserva antes de destinar a sobra',value:d.surplus,target:'reserve',text:'A sobra é prevista. Confira recebimentos e a reserva no planejamento; nenhum valor será transferido automaticamente.'});
+ return {data:d,economy:e,status,nearPercent:80,tips:tips.slice(0,3),reserveReview};
+}
 function totals(rows){const income=sum(rows.filter(t=>t.tipo==='Receita')),expense=sum(rows.filter(t=>t.tipo==='Despesa')),investment=sum(rows.filter(t=>t.tipo==='Investimentos'));return {income,expense,investment,surplus:income-expense,result:income-expense-investment,saving:income>0?(income-expense)/income*100:null,rows};}
 function previousRange(from,to,today,basis='realizado'){if(!valid(from)||!valid(to)||from>to)throw Error('Período inválido.');let n=0;if(from.endsWith('-01-01')&&to===from.slice(0,4)+'-12-31')n=12;else if(from.slice(8)==='01'&&to===monthEnd(to)){const span=(Number(to.slice(0,4))-Number(from.slice(0,4)))*12+Number(to.slice(5,7))-Number(from.slice(5,7))+1;if([1,3,6].includes(span))n=span;}
  let a,b;if(n){a=shiftMonths(from,-n);b=add(from,-1);}else{const days=diff(from,to)+1;a=add(from,-days);b=add(from,-1);}if(basis==='realizado'&&from<=today&&to>today){const elapsed=diff(from,today);b=add(a,Math.min(elapsed,diff(a,b)));}return {from:a,to:b,partial:basis==='realizado'&&from<=today&&to>today};}
@@ -306,7 +317,7 @@ function economy(base,f,plan,today,percent=10){
  return {rows,unknown,total,identity,paid:sum(paidRows),pending:sum(pendingRows),other:sum(otherRows),fixed,variable,subscriptions,unclassified:sum(unclassifiedRows),unclassifiedCount:unclassifiedRows.length+unknown.length,behaviorComplete,subscriptionComplete,subscriptionUnknownCount:subscriptionUnknown.length+unknown.length,eligible,eligibilityUnknown,projection,financial:sum(financialRows),financialComplete:!financialUnknown.length&&identity.confirmed,largest,leading:groupsNow[0]||null,top,comparison,simulation,suggestions:suggestions.slice(0,3),empty:!hasRows};
 }
 
-window.PFAnalysisMath={spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+window.PFAnalysisMath={spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();
