@@ -1195,5 +1195,11 @@
     "relatorio": "PDF/impressão da seção contém seis partes, filtros, origens e lançamentos; independente do card aberto, sem controles interativos",
     "integracao": "Atalhos aos cards01/02 e reserva existentes, mesmos filtros e cenários preservados",
     "testes": "Offline e sincronização por adaptador simulado, canais pessoal/distribuição e mesmas fontes; validação física/servidor pelo usuário"
+  },
+  "diagnostico_101": {
+    "item": "E04.04.01 — Executivo p.9; Anexo F pp.61–63, subetapa01",
+    "entrega": "Seis cards clicáveis, um detalhe por vez, retorno e personalização opcional recolhida; atalhos aos cadastros existentes",
+    "preservacao": "Assistente local de dez passos e Gemini do cabeçalho separados; formulário único, respostas de sessão, cálculos e fontes originais intactos",
+    "limites": "Somente diagnóstico/layout; integração automática dos seis indicadores é02, orientações/personalização03 e relatórios/testes04; integração final apósE05"
   }
 }
