@@ -1500,3 +1500,8 @@ Executivo p.9; Anexo F pp.61–63, subetapa02 p.63. Seis cards conectados às fo
 ## V5.1.103 — E04.04.03 — Orientações e personalização
 
 Executivo p.9; Anexo F pp.61–63, subetapa03 p.63. Até3 orientações com motivo/valor/fonte/ação; mesmas fontes V102, sem cálculos ou gravações novas. Perguntas opcionais nos mesmos campos do assistente, acesso direto0/6/7/8, respostas somente de sessão, retorno e isolamento. Layout/CSS, fórmulas do questionário, nuvem e Gemini preservados. Relatório docs/E04_04_03_DIAGNOSTICO_ORIENTACOES_103.md. Fechamento:310 testes completos, verificador, geração oficial, hashes e reconstrução; evidências fictícias privadas. Próxima E04.04.04 relatórios/testes; final apósE05. Nada publicado pelo Codex.
+
+
+## V5.1.104 — E04.04.04 — Relatórios e testes
+
+Executivo p.9; Anexo F pp.61–63, subetapa04 p.63. PDF/impressão do item05: seis itens, até3 prioridades, filtros e fontes, idioma atual, saída estática sem formulário/contexto livre; dados atuais ao clique e guarda de conta. Banco vazio não comprova zero/equilíbrio/limite cumprido; zero explícito preservado, qualificação somente no diagnóstico.314 testes completos, verificador e geração oficial aprovados. Capturas fictícias1200/390 claro/escuro; prévia real e PDF português3páginas, renderizado/inspecionado; en/es automáticos, não físicos. Relatório docs/E04_04_04_DIAGNOSTICO_RELATORIOS_104.md. Próxima E05.01 Acumulação, Executivo p.10 e Anexo C pp.47–52; final do diagnóstico na E05.04. Dados/CSS/store/nuvem/Gemini preservados; nada publicado.

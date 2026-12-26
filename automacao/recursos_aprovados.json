@@ -1218,5 +1218,13 @@
     "fontes": "diagnosisGuidance lê diagnosisData existente; não altera cálculos, limites, reserva ou capacidade; hipóteses identificadas e separadas",
     "preservacao": "Sem gravar lançamentos/fichas, sem API/Gemini, CSS/timer/store/nuvem; limpeza original por conta/bloqueio; outras consultas recolhidas acessíveis",
     "proximo": "E04.04.04 — relatórios e testes; integração final apósE05"
+  },
+  "diagnostico_104": {
+    "item": "E04.04.04 — Executivo p.9; Anexo F pp.61–63, subetapa04 p.63",
+    "relatorio": "PFPersonalReports.diagnosisReport/diagnosisDocument, seis itens e até3 prioridades, mesmo contexto e fontes, filtros explícitos, estático sem formulário/texto livre; captura atual ao exportar",
+    "impressao": "Botões do card05 e página quando05 ativo usam documento compacto completo independente do detalhe aberto; idioma atual e bloqueio por conta/epoch antes de imprimir",
+    "ausencia": "Máscara apenas em diagnosisData: receita/despesa sem registros não comprovam zero; sobra/excesso/status e pendências sem base não confirmados; zero explícito preservado; demais fontes/fórmulas intactas",
+    "preservacao": "Layout/CSS/fontes/ícones, voltar ao topo, relatórios analíticos anteriores e modos Resumido/Completo, questionário, dados/store/nuvem/Gemini preservados",
+    "limites": "Validação local fictícia; testes físicos e servidor real não presumidos; integração final do diagnóstico permanece apósE05"
   }
 }

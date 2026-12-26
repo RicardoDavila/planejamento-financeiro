@@ -181,11 +181,15 @@ function spendingGuidance(base,f,plan,today,percent=10){
 }
 /* E04.04.02: projeção somente leitura das fontes centrais. */
 function diagnosisData(base,f,plan,today,legacy=null){
- const guidance=spendingGuidance(base,f,plan,today),d=guidance.data;if(!d.available)return {available:false};
+ const guidance=spendingGuidance(base,f,plan,today),original=guidance.data;if(!original.available)return {available:false};
+ // Ausência de registros não comprova zero. Máscara apenas nesta projeção do diagnóstico.
+ const d={...original,income:{...original.income},planned:{...original.planned}},observed=v=>v.rows.length+v.unknownRows.length>0;
+ d.income.confirmed=d.income.confirmed&&observed(d.income);d.planned.confirmed=d.planned.confirmed&&observed(d.planned);
+ if(!d.income.confirmed||!d.planned.confirmed)d.surplus=null;if(!d.planned.confirmed)d.excess=null;
  const allowed=type=>(!f.type||f.type===type)&&(!f.auto?.type||f.auto.type===type)&&(!f.auto?.types||f.auto.types.includes(type));
  const partial=t=>window.PFQuickDate?.partial?window.PFQuickDate.partial(t):fold(t.status).includes('parcial')||['pagamentoParcial','recebimentoParcial','valorPago','valorRecebido','valorLiquidado','valorPendente','saldoPendente','pagamentos','recebimentos','baixas'].some(k=>Array.isArray(t[k])?t[k].length>0:typeof t[k]==='number'?t[k]!==0:Boolean(t[k]));
  const inv=d.ledger.groups[2].metrics,rows=[...d.pending.rows,...inv.open.rows],unknown=[...d.pending.unknownRows,...inv.open.unknownRows],invalidInvestment=base.some(t=>t.tipo==='Investimentos'&&allowed('Investimentos')&&accepts(hasKnownAmount(t)?t:{...t,valor:0},{...d.filter,auto:{},...(!hasKnownAmount(t)?{min:null,max:null}:{})})&&(!f.auto?.rubric||rubric(t)===f.auto.rubric)&&!valid(t.vencimento));
- const investmentUncertain=inv.inferred.lineCount>0||inv.futureSettlement.lineCount>0||invalidInvestment||[...inv.planned.rows,...inv.actual.rows,...inv.planned.unknownRows,...inv.actual.unknownRows].some(partial),billsMeasure=ledgerMeasure(base,rows,unknown),bills={...billsMeasure,applicable:allowed('Despesa')||allowed('Investimentos'),confirmed:billsMeasure.confirmed&&d.pending.confirmed&&!investmentUncertain};
+ const investmentUncertain=inv.inferred.lineCount>0||inv.futureSettlement.lineCount>0||invalidInvestment||[...inv.planned.rows,...inv.actual.rows,...inv.planned.unknownRows,...inv.actual.unknownRows].some(partial),billsMeasure=ledgerMeasure(base,rows,unknown),bills={...billsMeasure,applicable:allowed('Despesa')||allowed('Investimentos'),confirmed:billsMeasure.confirmed&&d.pending.confirmed&&!investmentUncertain&&(d.planned.rows.length+d.planned.unknownRows.length+inv.planned.lineCount+inv.actual.lineCount>0)};
  for(const [key,test]of [['overdue',t=>t.vencimento<today],['today',t=>t.vencimento===today],['future',t=>t.vencimento>today]])bills[key]={...ledgerMeasure(base,rows.filter(test),unknown.filter(test)),applicable:bills.applicable,confirmed:bills.confirmed};
  const reserve=reserveState(plan,{account:f.account,person:f.person,from:today,to:today},today,{monthly:null},legacy),reserveGoal=reserve.confirmed?goalStatus(reserve.selected):goalStatus(null),reserveView={...reserve,...reserveGoal,sufficient:reserve.confirmed&&reserveGoal.gap!==null?reserveGoal.gap===0:null};
  const capacity={value:null,confirmed:false,applicable:true,months:d.months,reason:'Dados insuficientes',source:'Recebimentos menos despesas e aportes pagos, pela fonte central de caixa.'},content=!!(f.type||f.rubric||f.subItem||f.status||f.search||f.min!=null||f.max!=null||Object.keys(f.auto||{}).some(k=>!['from','to'].includes(k)));
@@ -198,7 +202,7 @@ function diagnosisData(base,f,plan,today,legacy=null){
   if(samples.every(m=>m.complete)){const result=samples.reduce((n,m)=>n+m.totals.result,0),value=Math.round(result/samples.length);if(Number.isSafeInteger(result)&&Number.isSafeInteger(value)){capacity.value=value;capacity.confirmed=true;capacity.reason='Estimativa sobre meses completos atestados, com recebimentos e pagamentos confirmados. Não é garantia de disponibilidade.';}}
   else capacity.reason='Há meses sem receitas ou despesas confirmadas, saídas pendentes ou dados não confirmados.';
  }
- return {available:true,spending:d,spendingStatus:guidance.status,bills,reserve:reserveView,capacity,situation:d.surplus===null?'Dados insuficientes':d.surplus>=0?'Suas receitas previstas cobrem suas despesas':'Suas despesas previstas superam suas receitas'};
+ return {available:true,spending:d,spendingStatus:d.excess===null?'Sem comparação confirmada':guidance.status,bills,reserve:reserveView,capacity,situation:d.surplus===null?'Dados insuficientes':d.surplus>=0?'Suas receitas previstas cobrem suas despesas':'Suas despesas previstas superam suas receitas'};
 }
 /* E04.04.03: prioridades locais sobre projeções já calculadas, sem gravação. */
 function diagnosisGuidance(z,preferences={}){
