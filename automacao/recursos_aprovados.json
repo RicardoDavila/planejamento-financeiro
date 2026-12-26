@@ -1234,5 +1234,12 @@
     "reserva": "Consulta existente oficial atual por conta/pessoa, sem somar adicionais; schema só guarda saldo consolidado, histórico/retiradas não informados e sem migração",
     "preservacao": "Mesmo formulário cenário, cálculos, taxas, respostas, acesso Dashboard/Planejamento, temas/CSS; atalhos diretos de simulação abrem o formulário interno; sem gravação",
     "proximo": "C02 integrar reserva/histórico conforme modelo; C03 cenário/meta/orientações e integração Card01; C04 PDF/regressões; integração final diagnóstico na E05.04"
+  },
+  "reserva_acumulacao_106": {
+    "item": "E05.01 / C02 — Executivo p.10; Anexo C pp.49/51",
+    "fonte": "accumulationReserve lê apenas a seleção oficial de diagnosisData; saldo consolidado sem somar aportes ou inferir saldo inicial",
+    "ui": "Saldo, meta, restante, percentual, barra limitada100, excedente, nome e data da posição; detalhes identificam inicial/adicionais/retiradas/planejado ausentes; atalho ao planejamento original",
+    "limite": "Sem migração ou escrita; histórico e gráfico real não criados sem movimentos canônicos; proposta técnica documentada",
+    "atualizacao": "Render/refresh/store/nuvem existentes, sem timers adicionais; cenários e fontes anteriores preservados"
   }
 }

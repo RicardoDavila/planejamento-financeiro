@@ -226,6 +226,12 @@ function diagnosisGuidance(z,preferences={}){
  return {items:items.sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id)).slice(0,3)};
 }
 /* E05.01 / Anexo C01: indicadores de leitura; cenário e fontes financeiras preservados. */
+/* E05.01 / C02: somente leitura da posição consolidada canônica, sem migração. */
+function accumulationReserve(reserve){
+ const confirmed=!!reserve?.confirmed,g=confirmed?reserve.selected:null;
+ const reason=confirmed?'Saldo consolidado oficial':reserve?.conflict?'Confira a conciliação da reserva':reserve?.multiple?'Selecione a ficha primária da reserva':reserve?.stale?'Confira a ficha primária selecionada':'Cadastre ou selecione a reserva no planejamento';
+ return {confirmed,mode:'consolidated',reason,current:confirmed?reserve.current:null,target:confirmed?reserve.target:null,gap:confirmed?reserve.gap:null,progress:confirmed?reserve.progress:null,barPercent:confirmed?reserve.barPercent:null,excess:confirmed?reserve.excess:null,date:g?.date||null,name:g?.name||null,initial:null,additions:null,withdrawals:null,plannedDeposit:null,history:null,evolution:null,historyAvailable:false};
+}
 function accumulationData(base,f,plan,today,diagnosis=null){
  const source=spendingData(base,f,plan,today);if(!source.available)return {available:false};
  const z=diagnosis||diagnosisData(base,f,plan,today),c=z.capacity,mean={confirmed:false,income:null,expense:null,difference:null,capacity:null,afterContributions:c.confirmed?c.value:null,count:0,months:[],reason:c.reason};
@@ -234,7 +240,7 @@ function accumulationData(base,f,plan,today,diagnosis=null){
   const n=c.samples.length,ir=c.samples.reduce((v,s)=>v+s.totals.income,0),er=c.samples.reduce((v,s)=>v+s.totals.expense,0),income=Math.round(ir/n),expense=Math.round(er/n),difference=income-expense;
   if([ir,er,income,expense,difference].every(Number.isSafeInteger))Object.assign(mean,{confirmed:true,income,expense,difference,capacity:Math.max(0,difference),count:n,months:c.samples.map(s=>s.month),reason:'Médias dos mesmos meses completos encerrados e atestados, com receitas e despesas confirmadas.'});
  }
- return {available:true,from:source.filter.from,to:source.filter.to,income:source.income,expense:source.planned,surplus:source.surplus,received:{...source.ledger.groups[0].metrics.actual,applicable:source.income.applicable},paid:source.paid,mean,reserve:z.reserve,history:null,withdrawals:null,plannedDeposit:null,diagnosis:z};
+ return {available:true,from:source.filter.from,to:source.filter.to,income:source.income,expense:source.planned,surplus:source.surplus,received:{...source.ledger.groups[0].metrics.actual,applicable:source.income.applicable},paid:source.paid,mean,reserve:z.reserve,reserveDetails:accumulationReserve(z.reserve),history:null,withdrawals:null,plannedDeposit:null,diagnosis:z};
 }
 function totals(rows){const income=sum(rows.filter(t=>t.tipo==='Receita')),expense=sum(rows.filter(t=>t.tipo==='Despesa')),investment=sum(rows.filter(t=>t.tipo==='Investimentos'));return {income,expense,investment,surplus:income-expense,result:income-expense-investment,saving:income>0?(income-expense)/income*100:null,rows};}
 function previousRange(from,to,today,basis='realizado'){if(!valid(from)||!valid(to)||from>to)throw Error('Período inválido.');let n=0;if(from.endsWith('-01-01')&&to===from.slice(0,4)+'-12-31')n=12;else if(from.slice(8)==='01'&&to===monthEnd(to)){const span=(Number(to.slice(0,4))-Number(from.slice(0,4)))*12+Number(to.slice(5,7))-Number(from.slice(5,7))+1;if([1,3,6].includes(span))n=span;}
@@ -374,7 +380,7 @@ function economy(base,f,plan,today,percent=10){
  return {rows,unknown,total,identity,paid:sum(paidRows),pending:sum(pendingRows),other:sum(otherRows),fixed,variable,subscriptions,unclassified:sum(unclassifiedRows),unclassifiedCount:unclassifiedRows.length+unknown.length,behaviorComplete,subscriptionComplete,subscriptionUnknownCount:subscriptionUnknown.length+unknown.length,eligible,eligibilityUnknown,projection,financial:sum(financialRows),financialComplete:!financialUnknown.length&&identity.confirmed,largest,leading:groupsNow[0]||null,top,comparison,simulation,suggestions:suggestions.slice(0,3),empty:!hasRows};
 }
 
-window.PFAnalysisMath={accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+window.PFAnalysisMath={accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();
