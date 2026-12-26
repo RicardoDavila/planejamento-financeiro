@@ -1226,5 +1226,13 @@
     "ausencia": "Máscara apenas em diagnosisData: receita/despesa sem registros não comprovam zero; sobra/excesso/status e pendências sem base não confirmados; zero explícito preservado; demais fontes/fórmulas intactas",
     "preservacao": "Layout/CSS/fontes/ícones, voltar ao topo, relatórios analíticos anteriores e modos Resumido/Completo, questionário, dados/store/nuvem/Gemini preservados",
     "limites": "Validação local fictícia; testes físicos e servidor real não presumidos; integração final do diagnóstico permanece apósE05"
+  },
+  "acumulacao_105": {
+    "item": "E05.01 — Executivo p.10; Anexo C pp.47–52, subetapa01 p.51",
+    "escopo": "Título, cinco cards internos preservando sete conteúdos e indicadores de consulta; cinco cards externos originais mantidos",
+    "fonte": "accumulationData reutiliza spendingData e diagnosisData; médias dos mesmos samples completos encerrados/atestados, capacidade antes dos aportes=max0 diferença das médias; após aportes separado",
+    "reserva": "Consulta existente oficial atual por conta/pessoa, sem somar adicionais; schema só guarda saldo consolidado, histórico/retiradas não informados e sem migração",
+    "preservacao": "Mesmo formulário cenário, cálculos, taxas, respostas, acesso Dashboard/Planejamento, temas/CSS; atalhos diretos de simulação abrem o formulário interno; sem gravação",
+    "proximo": "C02 integrar reserva/histórico conforme modelo; C03 cenário/meta/orientações e integração Card01; C04 PDF/regressões; integração final diagnóstico na E05.04"
   }
 }

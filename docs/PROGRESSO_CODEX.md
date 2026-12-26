@@ -717,3 +717,8 @@ Executivo p.9; Anexo F pp.61–63, subetapa03 p.63. Até3 orientações com moti
 ## V5.1.104 — E04.04.04 — Relatórios e testes
 
 Executivo p.9; Anexo F pp.61–63, subetapa04 p.63. PDF/impressão do item05: seis itens, até3 prioridades, filtros e fontes, idioma atual, saída estática sem formulário/contexto livre; dados atuais ao clique e guarda de conta. Banco vazio não comprova zero/equilíbrio/limite cumprido; zero explícito preservado, qualificação somente no diagnóstico.314 testes completos, verificador e geração oficial aprovados. Capturas fictícias1200/390 claro/escuro; prévia real e PDF português3páginas, renderizado/inspecionado; en/es automáticos, não físicos. Relatório docs/E04_04_04_DIAGNOSTICO_RELATORIOS_104.md. Próxima E05.01 Acumulação, Executivo p.10 e Anexo C pp.47–52; final do diagnóstico na E05.04. Dados/CSS/store/nuvem/Gemini preservados; nada publicado.
+
+
+## V5.1.105 — E05.01 / C01 — Acumulação
+
+Executivo p.10; Anexo C pp.47–52, subetapa01 p.51. Item02 renomeado, cinco partes internas para sete conteúdos; cinco cards principais e formulário/cenário único preservados. Projeção de leitura com previstos/realizados e médias dos mesmos meses completos encerrados/atestados; capacidade antes dos aportes separada da após aportes. Reserva oficial consolidada, histórico/retiradas não informados e sem migração.318 testes, verificador/geração, fontes/hashes/dependências/reconstrução; dez capturas fictícias1200/390 claro/escuro. Relatório docs/E05_01_C01_ACUMULACAO_INDICADORES_105.md. Próxima E05.01/C02 reserva e histórico (C49/51), depoisC03 cenário eC04 PDF; final diagnóstico naE05.04. Nada publicado.
