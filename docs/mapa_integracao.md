@@ -1495,3 +1495,8 @@ Executivo p.9; Anexo F pp.61–63, subetapa01 na p.63. Seis cards no item05 — 
 ## V5.1.102 — E04.04.02 — Integração
 
 Executivo p.9; Anexo F pp.61–63, subetapa02 p.63. Seis cards conectados às fontes centrais, contas pendentes detalhadas, reserva atual por conta/pessoa e capacidade mensal somente em meses completos encerrados e atestados. Nova projeção de consulta; funções canônicas anteriores, armazenamento, nuvem, CSS e assistentes preservados. Relatório: docs/E04_04_02_DIAGNOSTICO_INTEGRACAO_102.md. Validação final de 306 testes, verificador, geração oficial e reconstrução incremental; evidências privadas fictícias. Próxima03 orientações/personalização, depois04 relatórios/testes; integração final apósE05. Nada publicado pelo Codex.
+
+
+## V5.1.103 — E04.04.03 — Orientações e personalização
+
+Executivo p.9; Anexo F pp.61–63, subetapa03 p.63. Até3 orientações com motivo/valor/fonte/ação; mesmas fontes V102, sem cálculos ou gravações novas. Perguntas opcionais nos mesmos campos do assistente, acesso direto0/6/7/8, respostas somente de sessão, retorno e isolamento. Layout/CSS, fórmulas do questionário, nuvem e Gemini preservados. Relatório docs/E04_04_03_DIAGNOSTICO_ORIENTACOES_103.md. Fechamento:310 testes completos, verificador, geração oficial, hashes e reconstrução; evidências fictícias privadas. Próxima E04.04.04 relatórios/testes; final apósE05. Nada publicado pelo Codex.

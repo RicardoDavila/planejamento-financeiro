@@ -1210,5 +1210,13 @@
     "capacidade": "Mesma projeção no diagnóstico e simulador; caixa recebido menos despesas e aportes pagos em meses completos encerrados/atestados, com ambos os lados confirmados, sem saídas pendentes; não soma hipóteses",
     "preservacao": "Nenhuma gravação durante consulta ou preenchimento de aporte; assistente local/Gemini, CSS e transporte intactos",
     "proximo": "E04.04.03 — orientações e personalização;04 relatórios/testes; integração final apósE05"
+  },
+  "diagnostico_103": {
+    "item": "E04.04.03 — Executivo p.9; Anexo F pp.61–63, subetapa03 p.63",
+    "orientacoes": "Até3 prioridades determinísticas, motivo/valor/fonte/ação: atraso, hoje, déficit previsto, excesso confirmado, déficit após aportes, reserva, futuro, hipótese de despesa, capacidade e dados; sem valores inventados",
+    "personalizacao": "Mesmos campos/mesmo formulário original, acesso direto validado a passos0/6/7/8, retorno ao diagnóstico, respostas em memória; contexto livre não transferido às orientações",
+    "fontes": "diagnosisGuidance lê diagnosisData existente; não altera cálculos, limites, reserva ou capacidade; hipóteses identificadas e separadas",
+    "preservacao": "Sem gravar lançamentos/fichas, sem API/Gemini, CSS/timer/store/nuvem; limpeza original por conta/bloqueio; outras consultas recolhidas acessíveis",
+    "proximo": "E04.04.04 — relatórios e testes; integração final apósE05"
   }
 }
