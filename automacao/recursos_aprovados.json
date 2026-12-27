@@ -1250,5 +1250,12 @@
     "card01": "Escolha explícita substitui aporte por hipótese mensal de um mês completo encerrado elegível; nunca soma à reserva/capacidade; indisponível sem base",
     "meta": "Sem rendimento ceil(restante/aporte); com taxa hipotética mesmo futureValue mensal até600; meta atingida0, meta inválida/sem aporte positivo/limite =>sem previsão",
     "preservacao": "futureValue, store/nuvem/backup/classificações/reserva anteriores intactos; comparações de renda/ações preservadas em detalhes; reset por conta/bloqueio; nenhum timer ou escrita novo"
+  },
+  "acumulacao_relatorio_108": {
+    "item": "E05.01 / C04 — Executivo p.10; Anexo C p.51",
+    "fonte": "Renderer estático lê accumulationData, accumulationTarget e futureValue existentes; contexto atual ao clique e rascunho atual validado, sem reutilizar projeção de entrada inválida",
+    "saida": "Cinco seções preservam sete conteúdos, filtros/data/conta/pessoa, fontes oficiais e hipóteses separadas; histórico real ausente identificado; gráfico só de projeção",
+    "sessao": "Guardas de autenticação/valores/conta/epoch antes de gerar e antes de imprimir; sem notas ou contexto livre do assistente",
+    "preservacao": "Demais relatórios, estilos globais, cálculos, cenário/store/nuvem e demais rotas de impressão preservados; sem novo timer"
   }
 }

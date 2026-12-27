@@ -1,8 +1,8 @@
 {
   "pessoal": [
-    "Simulador de acumulação com origem dos valores, recálculo automático, restauração das referências e previsão da meta; economia potencial só por escolha explícita."
+    "PDF e impressão da acumulação com filtros, reserva oficial, origem dos valores, cenário atual e previsão da meta; saída estática sem controles."
   ],
   "distribuicao": [
-    "Simulador de acumulação com origem dos valores, recálculo automático, restauração das referências e previsão da meta; economia potencial só por escolha explícita."
+    "PDF e impressão da acumulação com filtros, reserva oficial, origem dos valores, cenário atual e previsão da meta; saída estática sem controles."
   ]
 }
