@@ -346,8 +346,13 @@
     "pf-fixed-income-script": [
       "function annualRate",
       "function calculate",
-      "Confirme as premissas",
-      "confirm:false",
+      "function read",
+      "function selectView",
+      "delete values.confirm",
+      ">Calcular</button>",
+      "if(!chosen.length)",
+      "months>600",
+      "rates[key]>100",
       "252"
     ],
     "pf-planning-guide-script": [
@@ -1257,5 +1262,12 @@
     "saida": "Cinco seções preservam sete conteúdos, filtros/data/conta/pessoa, fontes oficiais e hipóteses separadas; histórico real ausente identificado; gráfico só de projeção",
     "sessao": "Guardas de autenticação/valores/conta/epoch antes de gerar e antes de imprimir; sem notas ou contexto livre do assistente",
     "preservacao": "Demais relatórios, estilos globais, cálculos, cenário/store/nuvem e demais rotas de impressão preservados; sem novo timer"
+  },
+  "renda_fixa_simplificacao_109": {
+    "item": "E05.03 / subetapa01 — Executivo p.10; Anexo E p.60",
+    "escopo": "Calcular sem caixa de confirmação ou consentimento fictício; quatro cards fechados por padrão; resultado abre após cálculo; invalidar após edição sem pedir reconfirmação",
+    "preservacao": "read mantém validações financeiras; annualRate/point/calculate sem alterações; controlador de taxas só muda textos, preservando consulta/restauração/manual; zero/vazio e bruto/poder de compra preservados",
+    "impressao": "Resultado armazenado é incluído na impressão mesmo com card fechado; demais rotas intactas",
+    "proximo": "Subetapa02 — taxas ao lado dos investimentos e integração de capital livre/mensal conforme fontes existentes; depois03 PDF/responsividade; não usar reserva como capital"
   }
 }

@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),e={window:{}};vm.createContext(e);for(const n of ['analise_financeira_core.js','renda_fixa.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+n,'utf8'),e);const C=e.window.PFAnalysisMath,R=e.window.PFFixedIncome;
+const data={initial:'2000',deposit:'500',months:'12',products:['fixed'],fixed:'0',ipca:''},before=JSON.stringify(data),x=R.calculate(data,C);assert.equal(x.rows[0].value,800000);assert.equal(x.rows[0].interest,0);assert.equal(x.rows[0].real,null);assert(!Object.hasOwn(x.config,'confirm'));assert.equal(JSON.stringify(data),before);
+for(const confirm of [true,false,undefined,'on'])assert.equal(JSON.stringify(R.calculate({...data,confirm},C)),JSON.stringify(x));
+for(const bad of [{fixed:''},{fixed:null},{months:0},{months:1.5},{months:601},{initial:''},{deposit:''},{deposit:-1},{fixed:101},{products:[]}])assert.throws(()=>R.calculate({...data,...bad},C));
+assert.equal(R.calculate({...data,initial:0,deposit:0},C).rows[0].value,0);
+for(const annual of [0,5,10,100]){const result=R.calculate({...data,fixed:annual},C).rows[0];const monthly=Math.pow(1+annual/100,1/12)-1;let value=2000;for(let month=0;month<12;month++)value=value*(1+monthly)+500;assert.equal(result.value,Math.round(value*100));assert.equal(result.deposits,800000);}
+console.log('PASS E05.03/01: cálculo sem consentimento, falsa/ausente confirmação ignorada, FV8000, zero/vazio, taxa ausente, limites, equivalência independente e dados imutáveis.');

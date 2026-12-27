@@ -34,13 +34,13 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=req
 
  const fixedData={initial:'100',deposit:'10',months:'12',product:['fixed'],fixed:'0',ipca:'',confirm:'on'};
  assert(root.innerHTML.includes('Simulador de Renda Fixa'));
- const missingConfirm={...fixedData};delete missingConfirm.confirm;submit('pa-fixed-form',missingConfirm);assert(!root.innerHTML.includes('<h3>Comparação bruta de renda fixa</h3>'));
+ const missingConfirm={...fixedData};delete missingConfirm.confirm;submit('pa-fixed-form',missingConfirm);assert(root.innerHTML.includes('<h3>Comparação bruta de renda fixa</h3>'));assert(!root.innerHTML.includes('name="confirm" type="checkbox" required')); 
  submit('pa-fixed-form',fixedData);assert(root.innerHTML.includes('<h3>Comparação bruta de renda fixa</h3>'));assert(root.innerHTML.includes('R$ 220,00'));assert(root.innerHTML.includes('Inflação não informada'));
  api.showPlanning();api.showInvestments({source:'planning'});assert(root.innerHTML.includes('<h3>Comparação bruta de renda fixa</h3>'));
- // An edit invalidates the previous calculation and clears confirmation without rebuilding fields.
+ // An edit invalidates the previous calculation and does not require reconfirmation or rebuild fields.
  let stale='',checked=true;const rfForm={values:{...fixedData,deposit:'20'},querySelector:()=>({set checked(v){checked=v;}})};
  const originalQuery=root.querySelector.bind(root);root.querySelector=selector=>selector==='#pa-fixed-results'?{set innerHTML(v){stale=v;}}:originalQuery(selector);
- root.events.input({target:{name:'deposit',closest:()=>rfForm}});assert.equal(checked,false);assert(stale.includes('Premissas alteradas'));
+ root.events.input({target:{name:'deposit',closest:()=>rfForm}});assert.equal(checked,true,'O editor não deve consultar ou alterar uma confirmação');assert(stale.includes('Valores ou taxas alterados'));
  root.querySelector=originalQuery;api.refresh();assert(!root.innerHTML.includes('<h3>Comparação bruta de renda fixa</h3>'));
  submit('pa-fixed-form',{...fixedData,initial:'0',deposit:'0'});assert(root.innerHTML.includes('<h3>Comparação bruta de renda fixa</h3>'));assert(root.innerHTML.includes('R$ 0,00'));
  assert.equal(JSON.stringify(await store.read('fixture')),saved);assert.equal(JSON.stringify(env.transacoes),financial);
