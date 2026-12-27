@@ -1,8 +1,8 @@
 {
   "pessoal": [
-    "Reserva no simulador integrada à posição consolidada oficial, com data, progresso e excedente; histórico ausente identificado sem inventar movimentos."
+    "Simulador de acumulação com origem dos valores, recálculo automático, restauração das referências e previsão da meta; economia potencial só por escolha explícita."
   ],
   "distribuicao": [
-    "Reserva no simulador integrada à posição consolidada oficial, com data, progresso e excedente; histórico ausente identificado sem inventar movimentos."
+    "Simulador de acumulação com origem dos valores, recálculo automático, restauração das referências e previsão da meta; economia potencial só por escolha explícita."
   ]
 }

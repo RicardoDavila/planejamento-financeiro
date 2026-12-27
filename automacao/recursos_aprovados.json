@@ -1232,7 +1232,7 @@
     "escopo": "Título, cinco cards internos preservando sete conteúdos e indicadores de consulta; cinco cards externos originais mantidos",
     "fonte": "accumulationData reutiliza spendingData e diagnosisData; médias dos mesmos samples completos encerrados/atestados, capacidade antes dos aportes=max0 diferença das médias; após aportes separado",
     "reserva": "Consulta existente oficial atual por conta/pessoa, sem somar adicionais; schema só guarda saldo consolidado, histórico/retiradas não informados e sem migração",
-    "preservacao": "Mesmo formulário cenário, cálculos, taxas, respostas, acesso Dashboard/Planejamento, temas/CSS; atalhos diretos de simulação abrem o formulário interno; sem gravação",
+    "preservacao": "Formulário único e cenários compartilhados; C03 autoriza simplificação, fonte automática explícita e recálculo; fórmulas, temas/CSS e dados preservados",
     "proximo": "C02 integrar reserva/histórico conforme modelo; C03 cenário/meta/orientações e integração Card01; C04 PDF/regressões; integração final diagnóstico na E05.04"
   },
   "reserva_acumulacao_106": {
@@ -1241,5 +1241,14 @@
     "ui": "Saldo, meta, restante, percentual, barra limitada100, excedente, nome e data da posição; detalhes identificam inicial/adicionais/retiradas/planejado ausentes; atalho ao planejamento original",
     "limite": "Sem migração ou escrita; histórico e gráfico real não criados sem movimentos canônicos; proposta técnica documentada",
     "atualizacao": "Render/refresh/store/nuvem existentes, sem timers adicionais; cenários e fontes anteriores preservados"
+  },
+  "cenario_acumulacao_107": {
+    "item": "E05.01 / C03 — Executivo p.10; Anexo C pp.50/51",
+    "formulario": "Único cenário em sessão; títulos simples, prazo6/12/24/36/60/120/240 e personalizado1..600, taxa inicial0% ao mês em opções avançadas; critério de renda preservado",
+    "fontes": "Reserva oficial e capacidade antes dos aportes válida; sem mensal planejado/histórico no modelo atual, não inventar valores; sem reserva confirmada, zero inicial explicitamente hipotético",
+    "edicao": "Recálculo sem substituir inputs; vírgula decimal, centavos; fonte mudou avisa sem sobrescrever; restaurar explícito só initial/deposit preservando taxa/prazo",
+    "card01": "Escolha explícita substitui aporte por hipótese mensal de um mês completo encerrado elegível; nunca soma à reserva/capacidade; indisponível sem base",
+    "meta": "Sem rendimento ceil(restante/aporte); com taxa hipotética mesmo futureValue mensal até600; meta atingida0, meta inválida/sem aporte positivo/limite =>sem previsão",
+    "preservacao": "futureValue, store/nuvem/backup/classificações/reserva anteriores intactos; comparações de renda/ações preservadas em detalhes; reset por conta/bloqueio; nenhum timer ou escrita novo"
   }
 }

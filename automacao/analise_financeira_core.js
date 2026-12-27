@@ -232,6 +232,22 @@ function accumulationReserve(reserve){
  const reason=confirmed?'Saldo consolidado oficial':reserve?.conflict?'Confira a conciliação da reserva':reserve?.multiple?'Selecione a ficha primária da reserva':reserve?.stale?'Confira a ficha primária selecionada':'Cadastre ou selecione a reserva no planejamento';
  return {confirmed,mode:'consolidated',reason,current:confirmed?reserve.current:null,target:confirmed?reserve.target:null,gap:confirmed?reserve.gap:null,progress:confirmed?reserve.progress:null,barPercent:confirmed?reserve.barPercent:null,excess:confirmed?reserve.excess:null,date:g?.date||null,name:g?.name||null,initial:null,additions:null,withdrawals:null,plannedDeposit:null,history:null,evolution:null,historyAvailable:false};
 }
+/* E05.01 / C03: projeção de cenário sem gravação. */
+function accumulationScenarioSource(a){
+ const initial=a.reserveDetails?.confirmed?a.reserveDetails.current:null,deposit=a.mean?.confirmed?a.mean.capacity:null;
+ return {initial,deposit,initialOrigin:initial===null?'Sem reserva confirmada; zero é hipótese manual':'Reserva oficial consolidada',depositOrigin:deposit===null?'Escolha manual; sem base mensal confirmada':'Capacidade estimada antes dos aportes'};
+}
+function accumulationTarget(initial,deposit,target,rate=0){
+ const no=reason=>({months:null,reason});
+ if(!Number.isSafeInteger(target)||target<=0)return no('Meta positiva não informada');
+ if(!Number.isSafeInteger(initial)||initial<0)return no('Saldo inicial não informado');
+ if(initial>=target)return {months:0,reason:'Meta atingida'};
+ if(!Number.isSafeInteger(deposit)||deposit<=0)return no('Sem previsão sem aporte positivo');
+ if(!Number.isFinite(rate)||rate<0||rate>10)return no('Taxa inválida');
+ if(rate===0){const months=Math.ceil((target-initial)/deposit);return months<=600?{months,reason:'Sem rendimento'}:no('Meta não atingida em 600 meses');}
+ for(let n=1;n<=600;n++){const result=futureValue(initial,deposit,n,rate);if(!result)return no('Projeção excede o limite numérico');if(result.value>=target)return {months:n,reason:'Rendimento hipotético ao mês'};}
+ return no('Meta não atingida em 600 meses');
+}
 function accumulationData(base,f,plan,today,diagnosis=null){
  const source=spendingData(base,f,plan,today);if(!source.available)return {available:false};
  const z=diagnosis||diagnosisData(base,f,plan,today),c=z.capacity,mean={confirmed:false,income:null,expense:null,difference:null,capacity:null,afterContributions:c.confirmed?c.value:null,count:0,months:[],reason:c.reason};
@@ -380,7 +396,7 @@ function economy(base,f,plan,today,percent=10){
  return {rows,unknown,total,identity,paid:sum(paidRows),pending:sum(pendingRows),other:sum(otherRows),fixed,variable,subscriptions,unclassified:sum(unclassifiedRows),unclassifiedCount:unclassifiedRows.length+unknown.length,behaviorComplete,subscriptionComplete,subscriptionUnknownCount:subscriptionUnknown.length+unknown.length,eligible,eligibilityUnknown,projection,financial:sum(financialRows),financialComplete:!financialUnknown.length&&identity.confirmed,largest,leading:groupsNow[0]||null,top,comparison,simulation,suggestions:suggestions.slice(0,3),empty:!hasRows};
 }
 
-window.PFAnalysisMath={accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+window.PFAnalysisMath={accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();

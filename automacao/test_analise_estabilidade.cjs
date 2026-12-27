@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const code=fs.readFileSync(__dirname+'/analise_financeira.js','utf8');
-const render=code.slice(code.indexOf('function render('),code.indexOf('function mount('));
+const render=code.slice(code.indexOf('function analysisRenderKey('),code.indexOf('function mount('));
 const navigation=code.slice(code.indexOf('let synchronizationFocusPending='),code.indexOf('function openSynchronization('));
 let writes=0,mounts=0,content='',dark=true,rows=[],date='2026-11-14';
 const root={set innerHTML(v){writes++;content=v},get innerHTML(){return content}};
