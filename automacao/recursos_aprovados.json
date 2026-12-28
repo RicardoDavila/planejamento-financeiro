@@ -1276,5 +1276,11 @@
     "fontes": "Schema atual não contém capital livre nem aporte mensal destinado a investimentos. Fallback0 editável com ausência explícita; não usar patrimônio, reserva, banco, capacidade ou economia simulada. Não criar cadastro paralelo. Fonte real de aportes: Receita Recebida.",
     "preservacao": "Fórmulas/read/controlador de consulta e restauração preservados; status observável sem escrita financeira; metadados mantidos no resultado",
     "proximo": "Subetapa03 — validação resultados/PDF/impressão/responsividade"
+  },
+  "renda_fixa_conferencia_111": {
+    "item": "E05.03 / subetapa03 — Executivo p.10; Anexo E p.60",
+    "impressao": "Somente resultado calculado e compatível com campos atuais; sem cálculo/rascunho divergente/taxa inválida não abre impressão. Data do cálculo e origem dos valores no resultado; taxas/metadados/avisos preservados. CSS apenas do documento impresso e só renda fixa.",
+    "preservacao": "number/read/annualRate/point/calculate, índices oficiais, modelos, estilos da aplicação e persistência preservados; sem dados reais no ensaio",
+    "fechamento": "Concluir E05.03 após suite/geração e PDF nativo inspecionado; capital livre/aporte não cadastrados permanecem fallback explícito da02. Próxima E05.04; histórico real reserva C02 continua pendente."
   }
 }
