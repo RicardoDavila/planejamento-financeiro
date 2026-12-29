@@ -1287,5 +1287,11 @@
     "referencia": "E06.01, Executivo p.11; Anexo pp.24–25 /16-B",
     "interface": "Fluxo de Caixa; datas visíveis no mesmo formulário; Agrupar por acessível; opções de gráfico/exibição do saldo recolhidas; metodologia existente recolhida; avisos de saldo não confirmado e previsão visíveis.",
     "preservacao": "Modelo, centavos, datas efetivas, saldos, aportes, transferências, filtros, persistência e relatórios preservados. Opções trimestral/semestral/anual mantidas. Outras telas conservam filtros avançados existentes."
+  },
+  "fluxo_caixa_16cd_113": {
+    "referencia": "E06.02 /16-C–D — Executivo p.11; Anexo p.25",
+    "resumo": "Cinco cards do mesmo modelo/escopo; despesas e aportes discriminados; falta de abertura ou registros não vira saldo bancário/zero confirmado. Cadastro de abertura existente.",
+    "grafico": "Um mês/dia: duas barras monetárias; vários períodos: opções existentes e lacunas nulas. Percentuais somente entre meses inteiros consecutivos, com observações e base anterior não zero; tabela percentual recolhida. Período parcial explícito.",
+    "preservacao": "Núcleo, saldos, datas efetivas, filtros, armazenamento, relatórios canônicos, previsão, aparência e outras áreas mantidos; tabela existente apenas omite grupos sem observações nesta rodada."
   }
 }

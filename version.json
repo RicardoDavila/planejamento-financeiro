@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.112",
-  "name": "V5.1.112",
+  "version": "V5.1.113",
+  "name": "V5.1.113",
   "channel": "pessoal",
   "notes": [
-    "Fluxo de Caixa com nomes simples, datas acessíveis e opções do gráfico recolhidas, preservando filtros e cálculos."
+    "Fluxo de Caixa com cinco indicadores e gráfico adaptável ao período, distinguindo despesas, aportes e ausência de registros sem alterar os cálculos."
   ]
 }
