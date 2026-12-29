@@ -7,7 +7,7 @@ const checks=`
  assert(html.includes('<form id="pa-filter-form">'));assert(html.includes('<div id="pa-filter-extra" hidden>'));
  assert.equal((html.match(/name="from"/g)||[]).length,1);assert.equal((html.match(/name="to"/g)||[]).length,1);
  assert(html.indexOf('name="to"')<html.indexOf('id="pa-filter-extra"'));assert(html.includes('<details data-pa-cash-options>'));
- for(const t of ['Agrupar por','Exibição do saldo','Saldo inicial do período','Resultado do período','Saldo final estimado','Recebimentos atrasados','Saldo inicial não confirmado'])assert(html.includes(t),t);
+ for(const t of ['Agrupar por','Exibição do saldo','Saldo no início do período','Resultado do período','Saldo final calculado','Recebimentos atrasados','Saldo inicial não confirmado'])assert(html.includes(t),t);
  for(const value of ['daily','weekly','monthly','quarterly','semiannual','annual'])assert(html.includes('value="'+value+'"'));
  for(const value of ['daily','weekly','monthly']){root.events.change({target:{id:'pa-granularity',value}});assert.equal((await api.reportContext()).filter.granularity,value);}
  root.events.submit({preventDefault(){},target:{id:'pa-filter-form',values:{from:'2026-11-03',to:'2026-11-20',account:'Todas',person:'Todas',type:'Despesa',rubric:'',subItem:'',status:'',search:'',min:'',max:'',basis:'realizado',excludeTransfers:'on'}}});

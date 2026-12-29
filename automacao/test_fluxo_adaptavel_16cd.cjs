@@ -3,11 +3,11 @@ const e={window:{},console};vm.createContext(e);for(const n of ['meses_multiplos
 const source=fs.readFileSync(path.join(__dirname,'analise_financeira.js'),'utf8'),C=e.window.PFAnalysisMath;
 function fn(name){const a=source.indexOf('function '+name+'(');assert(a>=0);let b=source.indexOf('\nfunction ',a+1);if(b<0)b=source.length;return source.slice(a,b).replace(/\nlet flowType=[\s\S]*$/,'');}
 Object.assign(e,{C,filter:null,colors:['#00D7E8'],mobile:()=>false,today:()=> '2026-12-31',cash:v=>v==null?'Não informado':(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),esc:v=>String(v??'').replace(/[<>&"]/g,'?'),fmtDate:v=>v,head:()=>'<h2>Fluxo de Caixa</h2>',hit:()=>'',flowType:'linhas',forecastView:()=>'',detail:()=>''});
-for(const name of ['plot','cashDisplay','cashCards','cashSection'])vm.runInContext(fn(name),e);
+for(const name of ['plot','cashDisplay','cashOpeningRecord','cashCards','cashSection'])vm.runInContext(fn(name),e);
 const row=(id,tipo,valor,d)=>({id,tipo,valor,vencimento:d,dataPg:d,status:tipo==='Receita'?'Recebido':'Pago',tipoPessoa:'PF',conta:'A',categoria:'Exemplo'});
 const base={from:'2026-11-01',to:'2026-11-30',account:'Todas',person:'Todas',basis:'realizado',excludeTransfers:true,granularity:'monthly',auto:{}},plan=C.defaultPlan();plan.openings=[{id:'o',account:'Todas',person:'Todas',date:base.from,balance:1000000}];
 const rows=[row(1,'Receita',8000,'2026-11-05'),row(2,'Despesa',5500,'2026-11-10'),row(3,'Investimentos',1000,'2026-11-15')],original=JSON.stringify({rows,plan});
-const render=(r=rows,f=base,p=plan)=>{e.filter=f;const m=C.model(r,f,p,'2026-12-31'),d=e.cashDisplay(m),html=e.cashSection(m);return {m,d,html}};
+const render=(r=rows,f=base,p=plan)=>{e.filter=f;e.plan=p;const m=C.model(r,f,p,'2026-12-31'),d=e.cashDisplay(m),html=e.cashSection(m);return {m,d,html}};
 const section=(h,key)=>h.match(new RegExp('data-pa-cash-card="'+key+'"[\\s\\S]*?</article>'))?.[0]||'';
 let q=render();assert.equal((q.html.match(/data-pa-cash-card=/g)||[]).length,5);
 for(const [k,v] of Object.entries({opening:'10.000,00',income:'8.000,00',out:'6.500,00',result:'1.500,00',closing:'11.500,00'}))assert(section(q.html,k).includes(v),k);

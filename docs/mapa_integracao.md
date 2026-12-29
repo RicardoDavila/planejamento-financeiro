@@ -1565,3 +1565,8 @@ Executivo p.11; Anexo pp.24–25. Fluxo de Caixa com rótulos simples, datas ace
 ## V5.1.113 — E06.02 /16-C–D concluída
 
 Executivo p.11; Anexo p.25. Cinco cards do Fluxo de Caixa, despesas/aportes separados, resumo mensal/diário e evolução preservada; lacunas não ligadas e ausência não vira zero. Percentuais somente entre meses inteiros consecutivos com base válida. 340 testes completos PASS; geração oficial, verificador e ensaio visual fictício PC/celular nos dois temas. Núcleos, dados, CSS, persistência e relatórios canônicos preservados. Relatório `docs/E06_02_16CD_FLUXO_CAIXA_113.md`. Pacote cumulativo111/112, limite90; nada publicado pelo Codex. Próxima E06.03 /16-E–F, Executivo p.11; Anexo pp.25–26.
+
+
+## V5.1.114 — melhoria de saldo inicial solicitada pelo usuário
+
+Consulta automática de data/valor do cadastro; botão reutiliza o editor com ID e campos preenchidos. Zero apenas como padrão não salvo na ausência de cadastro no escopo; fórmulas/valores/CSS intactos. Rótulos simplificados e explicação do transporte automático. 8 testes direcionados PASS, geração/verificador; suíte completa não repetida a pedido do usuário. Relatório `docs/MELHORIA_SALDO_INICIAL_114.md`. Próxima E06.03 /16-E–F, Executivo p.11; Anexo pp.25–26.

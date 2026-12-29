@@ -1293,5 +1293,11 @@
     "resumo": "Cinco cards do mesmo modelo/escopo; despesas e aportes discriminados; falta de abertura ou registros não vira saldo bancário/zero confirmado. Cadastro de abertura existente.",
     "grafico": "Um mês/dia: duas barras monetárias; vários períodos: opções existentes e lacunas nulas. Percentuais somente entre meses inteiros consecutivos, com observações e base anterior não zero; tabela percentual recolhida. Período parcial explícito.",
     "preservacao": "Núcleo, saldos, datas efetivas, filtros, armazenamento, relatórios canônicos, previsão, aparência e outras áreas mantidos; tabela existente apenas omite grupos sem observações nesta rodada."
+  },
+  "saldo_inicial_consulta_114": {
+    "autorizacao": "Melhoria solicitada diretamente pelo usuário após E06.02; testes somente necessários.",
+    "consulta": "Data/valor do registro canônico do período, ou registro mais recente no mesmo escopo se não houver abertura aplicável; consulta independente dos filtros de conteúdo. Botão encaminha o ID ao editor existente.",
+    "zero": "R$0 somente como padrão de cadastro não salvo quando não há abertura no escopo; não converte abertura calculada nula em zero e não grava automaticamente.",
+    "preservacao": "Fórmulas/modelos, valores cadastrados, armazenamento, banco, nuvem, CSS/layout, outros cadastros e relatórios canônicos preservados. Receitas recebidas somente no realizado; outras bases continuam explicitamente identificadas."
   }
 }

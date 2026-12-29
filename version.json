@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.113",
-  "name": "V5.1.113",
+  "version": "V5.1.114",
+  "name": "V5.1.114",
   "channel": "pessoal",
   "notes": [
-    "Fluxo de Caixa com cinco indicadores e gráfico adaptável ao período, distinguindo despesas, aportes e ausência de registros sem alterar os cálculos."
+    "Fluxo de Caixa mostra data e valor do saldo inicial cadastrado, abre sua edição e simplifica os títulos sem alterar fórmulas ou dados."
   ]
 }
