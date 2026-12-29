@@ -1,0 +1,5 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
+function check(code){for(const [lang,expected] of [['pt','Receitas recebidas'],['en','Received income'],['es','Ingresos cobrados']]){const storage={getItem:()=>lang},e={window:{localStorage:storage,pfdLocal:storage},document:{readyState:'loading',addEventListener(){}}};vm.createContext(e);vm.runInContext(code,e);assert.equal(e.window.PFI18n.translate('Receitas recebidas'),expected,lang);}}
+check(fs.readFileSync(path.join(__dirname,'idiomas.js'),'utf8'));
+for(const file of ['index.html','distribuicao/app.html','teste-gemini/app.html']){const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8'),scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]),code=scripts.find(s=>s.includes('function bootFinancialLanguage('));assert(code,file);check(code);}
+console.log('PASS glossário compartilhado: PT/EN/ES e três canais preservam Receitas recebidas / Received income / Ingresos cobrados.');

@@ -782,3 +782,8 @@ Executivo p.11; Anexo p.25. Cinco cards do Fluxo de Caixa, despesas/aportes sepa
 ## V5.1.114 — melhoria de saldo inicial solicitada pelo usuário
 
 Consulta automática de data/valor do cadastro; botão reutiliza o editor com ID e campos preenchidos. Zero apenas como padrão não salvo na ausência de cadastro no escopo; fórmulas/valores/CSS intactos. Rótulos simplificados e explicação do transporte automático. 8 testes direcionados PASS, geração/verificador; suíte completa não repetida a pedido do usuário. Relatório `docs/MELHORIA_SALDO_INICIAL_114.md`. Próxima E06.03 /16-E–F, Executivo p.11; Anexo pp.25–26.
+
+
+## Correção de publicação114 — glossário compartilhado
+
+Removida duplicação de Receitas recebidas que sobrescrevia Received income e bloqueava o teste de respostas do assistente. Verbete canônico reutilizado; sete testes direcionados, verificador e geração PASS. Sem mudança de fórmulas/dados/CSS/editor/versão. Relatório `docs/CORRECAO_PUBLICACAO_114.md`. Complemento do pacote114; próximo E06.03 permanece.

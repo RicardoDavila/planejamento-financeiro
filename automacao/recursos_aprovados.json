@@ -1298,6 +1298,7 @@
     "autorizacao": "Melhoria solicitada diretamente pelo usuário após E06.02; testes somente necessários.",
     "consulta": "Data/valor do registro canônico do período, ou registro mais recente no mesmo escopo se não houver abertura aplicável; consulta independente dos filtros de conteúdo. Botão encaminha o ID ao editor existente.",
     "zero": "R$0 somente como padrão de cadastro não salvo quando não há abertura no escopo; não converte abertura calculada nula em zero e não grava automaticamente.",
-    "preservacao": "Fórmulas/modelos, valores cadastrados, armazenamento, banco, nuvem, CSS/layout, outros cadastros e relatórios canônicos preservados. Receitas recebidas somente no realizado; outras bases continuam explicitamente identificadas."
+    "preservacao": "Fórmulas/modelos, valores cadastrados, armazenamento, banco, nuvem, CSS/layout, outros cadastros e relatórios canônicos preservados. Receitas recebidas somente no realizado; outras bases continuam explicitamente identificadas.",
+    "traducao": "Reutilizar a entrada canônica Receitas recebidas → Received income / Ingresos cobrados; não sobrescrever o glossário compartilhado do assistente. Regressão nos três idiomas e canais."
   }
 }
