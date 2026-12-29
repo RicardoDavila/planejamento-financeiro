@@ -113,3 +113,6 @@ body.pf-mobile-layout.pf-analysis-open #pfMobileShell{height:auto!important;min-
  #pfAnalysisPage .pa-economy-table .pa-economy-label{display:block;margin-bottom:5px;font-weight:700;color:var(--pa-muted)}
  #pfAnalysisPage .pa-economy-table .pa-economy-money{white-space:nowrap;word-break:normal;overflow-wrap:normal}
 }
+
+/* E06.01 /16-B: preserve the existing filter grid and its hidden controls. */
+#pa-filter-extra{display:contents}#pa-filter-extra[hidden]{display:none!important}

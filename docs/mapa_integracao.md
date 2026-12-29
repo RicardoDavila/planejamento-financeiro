@@ -1550,3 +1550,13 @@ Executivo p.10; Anexo E p.60. Impressão somente de resultado calculado compatí
 ## E05.04 — Fechamento integrado sobre V5.1.111
 
 Executivo p.10; E04.04 p.9; Anexo F61–63. Análise confirmou integração já implementada, sem alteração funcional/versionamento. Novos ensaios cruzam diagnóstico, acumulação, renda fixa, assistente e relatórios: mesma fonte de reserva/limites/amostras; distinguir antes/depois dos aportes; hipóteses não alteram dados reais; edição/recebimento do planejamento atualizam fontes preservando cenários, aviso de origem e limpeza da sessão. PC/celular automatizados, sem banco/servidor físico. Suíte completa/verificador/geração/hashes e reconstrução no ESTADO.json. JavaScript de produção/HTML/CSS/versão111/gerador/nuvem intactos. Relatório docs/E05_04_FECHAMENTO_INTEGRADO_111.md. Fechamento E04.04/E05.04 conferido; ausências de capital/aporte próprio e histórico real C02 permanecem explícitas. Próxima E06.01/16-A–B, Executivo p.11/Anexo24–27, diagnóstico do Fluxo de Caixa antes de editar. Pacote opcional só testes/documentação, limite90; nada publicado pelo Codex.
+
+
+## E06.01 /16-A — diagnóstico concluído sobre V5.1.111
+
+Executivo p.11; Anexo Técnico pp.24–27. Mapa, contratos, lacunas e plano mínimo em `docs/E06_01_16A_DIAGNOSTICO_FLUXO_CAIXA_111.md`. Quatro testes Node, fixture fictícia e verificador PASS; hashes de execução iguais ao fechamento E05.04. Sem alteração funcional, nova versão ou publicação. Próximo 16-B (nomes e controles); E06.01 ainda em andamento.
+
+
+## V5.1.112 — E06.01 /16-B concluído
+
+Executivo p.11; Anexo pp.24–25. Fluxo de Caixa com rótulos simples, datas acessíveis no mesmo formulário e opções técnicas/metodologia recolhidas; avisos relevantes mantidos. Fórmulas, modelos, armazenamento, nuvem e relatórios canônicos preservados. Relatório `docs/E06_01_16B_FLUXO_CAIXA_112.md`; resultados finais no ESTADO.json da entrega. Próximo E06.02 /16-C–D: cinco indicadores e gráfico adaptável, sem presumir zero na ausência de registros.

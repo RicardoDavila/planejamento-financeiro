@@ -1282,5 +1282,10 @@
     "impressao": "Somente resultado calculado e compatível com campos atuais; sem cálculo/rascunho divergente/taxa inválida não abre impressão. Data do cálculo e origem dos valores no resultado; taxas/metadados/avisos preservados. CSS apenas do documento impresso e só renda fixa.",
     "preservacao": "number/read/annualRate/point/calculate, índices oficiais, modelos, estilos da aplicação e persistência preservados; sem dados reais no ensaio",
     "fechamento": "Concluir E05.03 após suite/geração e PDF nativo inspecionado; capital livre/aporte não cadastrados permanecem fallback explícito da02. Próxima E05.04; histórico real reserva C02 continua pendente."
+  },
+  "fluxo_caixa_16b_112": {
+    "referencia": "E06.01, Executivo p.11; Anexo pp.24–25 /16-B",
+    "interface": "Fluxo de Caixa; datas visíveis no mesmo formulário; Agrupar por acessível; opções de gráfico/exibição do saldo recolhidas; metodologia existente recolhida; avisos de saldo não confirmado e previsão visíveis.",
+    "preservacao": "Modelo, centavos, datas efetivas, saldos, aportes, transferências, filtros, persistência e relatórios preservados. Opções trimestral/semestral/anual mantidas. Outras telas conservam filtros avançados existentes."
   }
 }

@@ -1,9 +1,8 @@
 {
-  "version": "V5.1.19",
-  "name": "V5.1.19",
+  "version": "V5.1.112",
+  "name": "V5.1.112",
   "channel": "pessoal",
   "notes": [
-    "Etapa 35: amplia as traduções da interface para inglês e espanhol, incluindo mensagens, gráficos, simuladores e relatórios.",
-    "Preserva nomes e textos cadastrados, valores, filtros, cores e dados financeiros ao trocar o idioma."
+    "Fluxo de Caixa com nomes simples, datas acessíveis e opções do gráfico recolhidas, preservando filtros e cálculos."
   ]
 }
