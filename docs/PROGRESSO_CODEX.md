@@ -963,3 +963,27 @@ No PC e celular, usar conta de teste e cópias conferidas para validar a retomad
 offline, edições concorrentes, troca de conta e ausência de duplicatas. Conferir
 IDs, totais e histórico antes de publicar. Não houve acesso ao Supabase real.
 Para voltar ao código anterior, reverter o commit desta etapa e gerar novamente.
+
+## Plano Mestre Rev. 6 — 03.1 (p. 11)
+
+Base 068b48f. O formulário já aguardava o editor e conferia o registro salvo.
+Em uma edição, um retorno sem gravação podia deixar o registro antigo passar
+nessa comparação. Foi reproduzido esse caso isolado, sem atribuir a ele todos
+os relatos de conflito. Agora a prévia exige também alteração do token local.
+A confirmação local continua separada da confirmação de envio à nuvem.
+
+O botão Atualizar prévia não grava. Reconstrói as datas e compara o original,
+a conta e o conteúdo salvo com a memória da janela. Mantém seleção, descrição
+e centavos nas datas compatíveis e desmarca coincidências. Exige confirmação
+explícita do novo lote. Troca de conta, original alterado ou memória desatualizada
+exigem reabrir no contexto correto. A proteção transacional permanece ativa.
+
+O teste de formulário cobre retorno silencioso, alteração da referência,
+duplicação, ajustes, cancelamento e cliques repetidos. Edge em perfil isolado
+com componentes da geração oficial, larguras solicitadas 1150 e 390 pixels,
+original fictício em 31/12/2026 e doze vencimentos de janeiro a dezembro de
+2027. Conferidos datas, valores, status pendente, atualização e cancelamento.
+A gravação protegida e a classificação PF/PJ foram validadas em testes separados.
+Ainda falta o fluxo completo com conta de teste no PC e celular e sincronização
+real. Para desfazer, reverter o commit desta etapa sem alterar o banco.
+Próximo item 03.2, filtros do card de dívidas e compromissos.
