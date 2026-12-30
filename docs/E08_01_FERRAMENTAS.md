@@ -1,6 +1,6 @@
 # E08.01 — Calendário financeiro e calculadora
 
-Plano Executivo p. 13 e Anexo Técnico pp. 3 e 23. O mapa descreve os componentes existentes e os pontos de integração das próximas etapas. Nenhum atalho fixo foi instalado nesta etapa.
+Plano Executivo p. 13 e Anexo Técnico pp. 3 e 23. O mapa descreve os componentes existentes e os pontos de integração das próximas etapas. A E08.02 acrescentou os atalhos descritos ao final deste mapa.
 
 ## Fontes e comportamento
 
@@ -59,3 +59,12 @@ node automacao/test_ferramentas_auxiliares.cjs $pasta
 ```
 
 A cobertura inclui abertura, fechamento, dias e quantidades, valores, detalhes, virada do ano, fevereiro comum e bissexto, cálculo por teclado e liberação das teclas após fechar. Posicionamento, cópia, toque físico e uso simultâneo dependem da integração posterior.
+
+
+## E08.02 — Acesso rápido e cópia
+
+As fontes são `automacao/ferramentas_auxiliares.js` e `automacao/ferramentas_auxiliares.css`. O gerador em `aplicar_voltar_topo.py` inclui o par apenas em páginas com as duas janelas originais. `aplicar_recorrencia.py` preserva a sequência recorrência, atalhos e Voltar ao topo. Os dois módulos Python, os dois fontes novos, os idiomas e os HTMLs correspondentes devem acompanhar a atualização.
+
+Os botões ficam empilhados na borda inferior direita. A proteção de valores oculta o acesso ao calendário. O visor da calculadora permanece somente leitura. O botão de cópia aguarda a resposta da área de transferência e, em caso de bloqueio, seleciona o resultado para cópia manual. O atalho Ctrl+C não zera a conta. A cópia não preenche campos nem grava lançamentos.
+
+O teste `node automacao/test_ferramentas_auxiliares.cjs` também simula a permissão e a recusa da área de transferência, os estados de autenticação e proteção, o retorno ao campo de origem e a ocultação na Ajuda. Ele aceita a pasta de geração como argumento. A prévia usa um painel fictício simplificado com as duas janelas. O comportamento simultâneo e a adaptação a obstáculos em cada tela pertencem à E08.03.

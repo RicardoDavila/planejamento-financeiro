@@ -7502,7 +7502,7 @@ function fecharAcoesMobile(){
         state.waiting = false;
         state.justPercent = false;
         updateDisplay();
-        setTimeout(() => document.getElementById('calcDisplay')?.focus(), 50);
+        setTimeout(() => document.getElementById('calcDisplay')?.focus({preventScroll:true}), 50);
     };
 
     window.fecharCalculadora = function() {
@@ -7618,7 +7618,8 @@ function fecharAcoesMobile(){
 
     document.addEventListener('keydown', function(e) {
         const modal = document.getElementById('modalCalculadora');
-        if (!modal || modal.classList.contains('hidden')) return;
+        if (!modal || modal.classList.contains('hidden') || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'Enter' && e.target?.closest?.('button')) return;
         if (/^[0-9]$/.test(e.key)) { digit(e.key); e.preventDefault(); }
         else if (e.key === ',' || e.key === '.') { decimal(); e.preventDefault(); }
         else if (['+','-','*','/'].includes(e.key)) { chooseOperator(e.key); e.preventDefault(); }
@@ -11977,6 +11978,9 @@ const catalogue=[
 ["* Mês parcial", "* Partial month", "* Mes parcial"],
 ["Conferir valores e lacunas", "Review values and gaps", "Revisar valores y lagunas"],
 ["Base anterior", "Previous base", "Base anterior"],
+["Copiar resultado", "Copy result", "Copiar resultado"],
+["Resultado copiado", "Result copied", "Resultado copiado"],
+["Resultado selecionado. Use a opção Copiar.", "Result selected. Use Copy.", "Resultado seleccionado. Usa Copiar."],
 ["Risco de saldo negativo na projeção datada", "Risk of negative balance in the dated projection", "Riesgo de saldo negativo en la proyección fechada"],
 ["Hipótese do fluxo existente em ", "Existing cash-flow assumption on ", "Hipótesis del flujo existente en "],
 ["; confira datas e disponibilidade.", "; check dates and availability.", "; revise fechas y disponibilidad."],
@@ -30375,6 +30379,125 @@ function install(){const form=$('formLancamento');if(!form||!$('vencimento'))ret
  const refresh=()=>{options.hidden=!check.checked;const duration=options.querySelector('[data-repeat-duration]'),custom=options.querySelector('[data-repeat-custom]');duration.disabled=!check.checked;custom.disabled=!check.checked||duration.value!=='custom';options.querySelector('[data-repeat-custom-label]').hidden=duration.value!=='custom';if(save)save.textContent=check.checked?'Salvar original e revisar repetições':caption;};check.addEventListener('change',refresh);options.querySelector('[data-repeat-duration]').addEventListener('change',refresh);form.addEventListener('reset',()=>queueMicrotask(refresh));new MutationObserver(refresh).observe($('modal'),{attributes:true,attributeFilter:['class']});refresh();
  form.addEventListener('submit',async event=>{if(!check.checked)return;event.preventDefault();event.stopImmediatePropagation();if(saving)return;saving=true;if(save)save.disabled=true;try{permitted();const select=options.querySelector('[data-repeat-duration]'),months=P.duration(select.value==='custom'?options.querySelector('[data-repeat-custom]').value:select.value);if(!form.checkValidity()){form.reportValidity();return;}const who=owner();if(typeof window.ehAdministrador!=='function'||await window.ehAdministrador()!==true)throw Error('A geração de repetições exige perfil de Administrador. Desmarque a repetição para salvar normalmente.');permitted();if(owner()!==who)throw Error('A conta mudou. Reabra o formulário.');const before=new Set(transacoes.map(r=>String(r.id))),edit=$('editId').value;await window.salvarLancamento(event);permitted();if(owner()!==who)throw Error('A conta mudou. Confira o original antes de continuar.');const candidates=edit?transacoes.filter(r=>String(r.id)===edit):transacoes.filter(r=>!before.has(String(r.id)));if(candidates.length!==1)throw Error('O original não foi confirmado. Confira o formulário.');const original=candidates[0],persisted=JSON.parse(stamp().raw||'null');if(!Array.isArray(persisted)||JSON.stringify(persisted.find(r=>String(r.id)===String(original.id)))!==JSON.stringify(original))throw Error('O salvamento do original não foi confirmado.');returnFocus=save;open(original,months);}catch(e){alert(e.message)}finally{saving=false;if(save)save.disabled=false;}},true);
  window.addEventListener('storage',()=>{if(snapshot&&!current()){error('O banco mudou. Cancele e reabra a prévia.');dialog.querySelector('[data-repeat-confirm]').disabled=true;}});const privacy=()=>{if(snapshot&&(!owner()||owner()!==snapshot.owner)){epoch++;snapshot=null;session=null;operation=null;dialog.querySelector('[data-repeat-host]').replaceChildren();dialog.close();}};window.addEventListener('pagehide',privacy);new MutationObserver(privacy).observe(document.body,{attributes:true,attributeFilter:['class']});window.PFMonthlyRepeatUI={open,cancel};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
+</script>
+<style id="pf-quick-tools-style">html body #pfQuickTools{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:210}
+html body #pfQuickTools[hidden],html body #pfQuickTools button[hidden],body.auth-pendente #pfQuickTools{display:none!important}
+html body #pfQuickTools button,html body #pfCopyResult{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:manipulation;border:1px solid var(--dash-line,#c5cbd3)!important;background:var(--dash-card,#eef0f3)!important;color:var(--dash-accent,#007d91)!important;font:600 13px 'Space Grotesk','DM Sans',Arial,sans-serif!important}
+html body #pfQuickTools button{width:40px!important;height:40px!important;padding:0!important;border-radius:50%!important;font-size:17px!important;box-shadow:0 2px 8px #10273a20}
+html body #pfCopyResult{margin-top:6px;border-radius:8px!important;padding:6px 10px!important}
+#pfCopyStatus{display:inline-block;font-size:12px;margin:4px 6px}
+html body.dark-mode :is(#pfQuickTools button,#pfCopyResult){background:var(--dash-card,#181b21)!important;color:var(--dash-accent,#00e5ff)!important}
+html body :is(#pfQuickTools button,#pfCopyResult):is(:hover,:focus-visible){outline:2px solid var(--dash-accent,#007d91);outline-offset:2px}
+@media(max-width:900px),(pointer:coarse){
+ html body #pfQuickTools{bottom:calc(82px + env(safe-area-inset-bottom));right:max(6px,env(safe-area-inset-right))}
+ html body #pfQuickTools button{width:44px!important;height:44px!important}
+}
+@media print{html body #pfQuickTools,html body #pfQuickTools button,html body #pfCopyResult,html body #pfCopyStatus,html body #modalCalculadora,html body #modalCalendarioFinanceiro{display:none!important}}
+</style>
+<script id="pf-quick-tools-script">/* Ferramentas financeiras. Uma instância por aplicativo, sem escrita no cadastro. */
+(()=>{
+'use strict';
+function install(){
+ const $=id=>document.getElementById(id),body=document.body;
+ const calendar=$('modalCalendarioFinanceiro'),calc=$('modalCalculadora'),display=$('calcDisplay');
+ if(!calendar||!calc||!display||$('pfQuickTools'))return;
+ const dock=document.createElement('div');
+ dock.id='pfQuickTools';dock.className='no-print';dock.hidden=true;
+ const views=new Set(['dashboard','entries','cadastro','new','charts','analysis','tools']);
+ function allowed(){
+  try{
+   if(typeof protecaoAutenticada==='undefined'||protecaoAutenticada!==true||body.classList.contains('auth-pendente'))return false;
+   window.pfdAssert?.();return true;
+  }catch{return false;}
+ }
+ const visible=n=>!!n?.getClientRects().length;
+ const eligible=()=>views.has(body.dataset.pfDashView)||body.classList.contains('pf-mobile-layout')||
+  visible($('formLancamento'))||visible($('pfBankAudit'))||visible($('pfAnalysisPage'));
+ const protectedPanel=()=>$('painelGerencial')?.classList.contains('pf-painel-oculto');
+ const isCal=()=>calendar.classList.contains('aberto'),isCalc=()=>!calc.classList.contains('hidden');
+ function button(label,icon){
+  const b=document.createElement('button');b.type='button';b.title=label;b.setAttribute('aria-label',label);
+  const i=document.createElement('i');i.className='fa-solid fa-'+icon;i.setAttribute('aria-hidden','true');b.append(i);return b;
+ }
+ const calKey=button('Calendário financeiro','calendar-days'),calcKey=button('Calculadora','calculator');
+ for(const [b,modal] of [[calKey,calendar],[calcKey,calc]]){
+  b.setAttribute('aria-controls',modal.id);b.setAttribute('aria-haspopup','dialog');dock.append(b);
+ }
+ body.append(dock);
+ // Mesmos símbolos dos cartões quando a fonte de ícones não estiver disponível.
+ function checkIcons(){
+  if(document.fonts&&[...document.fonts].some(f=>f.family.includes('Font Awesome')&&f.status==='loaded'))return;
+  for(const [key,symbol] of [[calKey,'📅'],[calcKey,'🧮']]){
+   const icon=key.firstElementChild;icon.className='';icon.textContent=symbol;
+  }
+ }
+ if(document.fonts)document.fonts.ready.then(checkIcons);
+ const copy=button('Copiar resultado','copy'),status=document.createElement('span');
+ copy.id='pfCopyResult';copy.className='no-print';copy.append(' Copiar resultado');
+ status.id='pfCopyStatus';status.className='no-print';status.setAttribute('role','status');
+ display.after(copy,status);
+ let origin=null,active=null,attempt=0;
+ function clear(){attempt++;if(status.textContent)status.textContent='';}
+ copy.onclick=async()=>{
+  if(!allowed()||!isCalc())return;
+  const value=display.value,token=++attempt;
+  try{
+   await navigator.clipboard.writeText(value);
+   if(token===attempt&&allowed()&&isCalc()&&value===display.value)status.textContent='Resultado copiado';
+  }catch{
+   if(token!==attempt||!allowed()||!isCalc()||value!==display.value)return;
+   display.focus({preventScroll:true});display.select();
+   status.textContent='Resultado selecionado. Use a opção Copiar.';
+  }
+ };
+ function refresh(){
+  const ok=allowed(),privateView=protectedPanel();
+  if((!ok||privateView)&&isCal()){
+   window.fecharCalendarioFinanceiro();
+   $('cal45Grid').replaceChildren();$('cal45Detail').replaceChildren();
+  }
+  if(!ok&&isCalc())window.fecharCalculadora();
+  const opened=isCal()||isCalc();
+  dock.hidden=!ok||opened||!eligible()||!!$('pfIaDialog')?.open;
+  calKey.hidden=!!privateView;
+  if(!isCalc())clear();
+  if(active&&!opened){
+   active=null;
+   if(ok&&origin?.isConnected&&visible(origin))origin.focus({preventScroll:true});
+   origin=null;
+  }
+ }
+ function open(b,modal,fn){
+  refresh();if(dock.hidden||b.hidden||typeof fn!=='function')return;
+  if(!origin||!origin.isConnected)origin=b;
+  fn();
+  active=modal;
+  refresh();
+  if(modal===calendar)calendar.querySelector('button[onclick*="fecharCalendarioFinanceiro"]')?.focus({preventScroll:true});
+ }
+ for(const b of [calKey,calcKey])b.addEventListener('pointerdown',()=>{
+  const el=document.activeElement;origin=el&&el!==body&&!dock.contains(el)?el:b;
+ });
+ calKey.onclick=()=>open(calKey,calendar,window.abrirCalendarioFinanceiro);
+ calcKey.onclick=()=>open(calcKey,calc,window.abrirCalculadora);
+ calc.addEventListener('click',e=>{if(e.target.closest('[data-calc]'))clear();});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&active&&(isCal()||isCalc())){
+   e.preventDefault();e.stopImmediatePropagation();
+   if(active===calendar)window.fecharCalendarioFinanceiro();else window.fecharCalculadora();
+   return;
+  }
+  if(isCalc()&&!e.ctrlKey&&!e.metaKey&&/^(?:[0-9,.+*/%=c-]|Backspace|Enter)$/i.test(e.key))clear();
+ },true);
+ const watch=new MutationObserver(refresh);
+ for(const el of [body,calendar,calc,$('painelGerencial'),$('pfIaDialog'),$('formLancamento')?.closest('.fixed')]){
+  if(el)watch.observe(el,{attributes:true,attributeFilter:['class','data-pf-dash-view','open','hidden','aria-hidden']});
+ }
+ document.addEventListener('click',()=>requestAnimationFrame(refresh),true);
+ window.addEventListener('pageshow',refresh);refresh();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();

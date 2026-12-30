@@ -10,8 +10,9 @@ def aplicar_recorrencia(html):
   code=(ROOT/'automacao'/name).read_text(encoding='utf-8')
   if './isolamento.js'in html:code=code.replace('localStorage','pfdLocal')
   blocks.append('<'+tag+' id="'+ident+'">'+code+'</'+tag+'>\n')
- # Voltar ao topo é o último bloco canônico; conservar o ponto fixo dos dois compositores.
- anchor=html.find('<style id="pf-back-top-style">')
+ # Os atalhos e Voltar ao topo formam o último bloco do aplicativo.
+ anchor=html.find('<style id="pf-quick-tools-style">')
+ if anchor<0:anchor=html.find('<style id="pf-back-top-style">')
  if anchor>=0:return html[:anchor]+''.join(blocks)+html[anchor:]
  head,tail=html.rsplit('</body>',1)
  return head+''.join(blocks)+'</body>'+tail

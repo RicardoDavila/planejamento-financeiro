@@ -863,3 +863,11 @@ Plano Executivo p. 13 e Anexo Técnico pp. 3 e 23. [Mapa e comandos de verifica�
 Verificador aprovado, 344 testes aprovados e geração oficial em pasta vazia. O novo teste executou os dois componentes nos fontes e nos três HTMLs gerados com dados fictícios e DOM simulado. Conferência visual da integração e toque físico pendentes. Sem publicação ou mudança de versão.
 
 Próxima E08.02, dois atalhos discretos e cópia do resultado sem gravação automática. Manter a conferência com o PC antes da publicação.
+
+## E08.02 — Atalhos fixos e cópia do resultado
+
+Plano Executivo p. 13 e Anexo Técnico p. 23. Reutilizadas as janelas existentes com botões empilhados na borda inferior direita. A calculadora permite copiar o visor, com confirmação após sucesso ou seleção para cópia manual se houver bloqueio. Nenhum lançamento é criado pela cópia. [Mapa atualizado](E08_01_FERRAMENTAS.md).
+
+Corrigida a ordem dos módulos de recorrência, atalhos e retorno ao topo após quatro falhas de reaplicação. Verificador aprovado, 344 testes aprovados na execução final e geração em pasta vazia com os dois fontes conferidos nos três aplicativos. Testes de área de transferência simulados. No Edge, prévia fictícia com painel simplificado, temas claro e escuro, calendário, calculadora e dois retornos com foco, filtro, texto e rolagem preservados. Sem celular físico, gravação financeira, alteração de versão ou publicação.
+
+Próxima E08.03, movimentação e uso simultâneo no PC quando compatíveis e adaptação aos controles no celular. Sincronização real com o PC ainda pendente antes da publicação.

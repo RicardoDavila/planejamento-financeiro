@@ -19,6 +19,8 @@
     "teste-gemini/graficos.html"
   ],
   "blocos_aplicativo": {
+    "pf-quick-tools-script": ["pfQuickTools", "pfCopyResult", "navigator.clipboard.writeText", "window.abrirCalendarioFinanceiro", "window.abrirCalculadora"],
+    "pf-quick-tools-style": ["#pfQuickTools", "@media print"],
     "pf-ajuste-painel-gerencial": [
       "#painelGerencial",
       "#periodoPainelGerencial",

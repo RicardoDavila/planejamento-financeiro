@@ -1,0 +1,13 @@
+html body #pfQuickTools{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:210}
+html body #pfQuickTools[hidden],html body #pfQuickTools button[hidden],body.auth-pendente #pfQuickTools{display:none!important}
+html body #pfQuickTools button,html body #pfCopyResult{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:manipulation;border:1px solid var(--dash-line,#c5cbd3)!important;background:var(--dash-card,#eef0f3)!important;color:var(--dash-accent,#007d91)!important;font:600 13px 'Space Grotesk','DM Sans',Arial,sans-serif!important}
+html body #pfQuickTools button{width:40px!important;height:40px!important;padding:0!important;border-radius:50%!important;font-size:17px!important;box-shadow:0 2px 8px #10273a20}
+html body #pfCopyResult{margin-top:6px;border-radius:8px!important;padding:6px 10px!important}
+#pfCopyStatus{display:inline-block;font-size:12px;margin:4px 6px}
+html body.dark-mode :is(#pfQuickTools button,#pfCopyResult){background:var(--dash-card,#181b21)!important;color:var(--dash-accent,#00e5ff)!important}
+html body :is(#pfQuickTools button,#pfCopyResult):is(:hover,:focus-visible){outline:2px solid var(--dash-accent,#007d91);outline-offset:2px}
+@media(max-width:900px),(pointer:coarse){
+ html body #pfQuickTools{bottom:calc(82px + env(safe-area-inset-bottom));right:max(6px,env(safe-area-inset-right))}
+ html body #pfQuickTools button{width:44px!important;height:44px!important}
+}
+@media print{html body #pfQuickTools,html body #pfQuickTools button,html body #pfCopyResult,html body #pfCopyStatus,html body #modalCalculadora,html body #modalCalendarioFinanceiro{display:none!important}}

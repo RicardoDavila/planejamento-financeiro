@@ -7,6 +7,7 @@ function element(){
   setAttribute(k,v){this[k]=v},appendChild(el){this.children.push(el)},focus(){this.focused=true},
   set innerHTML(value){this.children=[];this.content=value},get innerHTML(){return this.content}};
 }
+(async()=>{
 for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']){
  const html=fs.readFileSync(path.join(root,name),'utf8');
  const els={},events={};
@@ -46,5 +47,43 @@ for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  for(const key of ['1','2','+','3','Enter','Escape'])events.keydown({key,preventDefault(){}});
  assert.equal(els.calcDisplay.value,'15');assert(els.modalCalculadora.classList.contains('hidden'));
  events.keydown({key:'2',preventDefault(){assert.fail('teclado capturado após fechar')}});
+ // Executa o módulo embutido sobre as mesmas funções usadas acima.
+ const moduleText=html.match(/<script id="pf-quick-tools-script">([\s\S]*?)<\/script>/)[1];
+ const normalize=t=>t.replace(/\r\n/g,'\n');
+ assert.equal(normalize(moduleText),normalize(fs.readFileSync(path.join(__dirname,'ferramentas_auxiliares.js'),'utf8')));
+ const listener={},controls={};
+ function node(){
+  return Object.assign(element(),{dataset:{},isConnected:true,append(...nodes){this.children.push(...nodes)},
+   after(...nodes){for(const n of nodes)controls[n.id]=n},getClientRects:()=>[{}],contains:()=>false,
+   addEventListener(key,fn){this[key]=fn},replaceChildren(){this.children=[]},querySelector:()=>null});
+ }
+ Object.assign(els.calcDisplay,{after:node().after,select(){this.selected=true}});
+ Object.assign(els.modalCalculadora,{addEventListener:node().addEventListener});
+ els.modalCalendarioFinanceiro.querySelector=()=>null;
+ els.cal45Detail.replaceChildren=els.cal45Grid.replaceChildren=node().replaceChildren;
+ els.painelGerencial=node();
+ const body=node();body.dataset.pfDashView='entries';
+ Object.assign(document,{body,createElement:node,addEventListener:(key,fn)=>listener[key]=fn});
+ let refresh,copied;
+ Object.assign(ctx,{protecaoAutenticada:false,addEventListener(){},MutationObserver:class{constructor(fn){refresh=fn}observe(){}},
+  navigator:{clipboard:{writeText:async value=>{copied=value}}}});
+ vm.runInContext(moduleText,ctx);
+ const dock=body.children[0],[calendarKey,calculatorKey]=dock.children;
+ assert(dock.hidden);ctx.protecaoAutenticada=true;refresh();assert(!dock.hidden);
+ els.painelGerencial.classList.add('pf-painel-oculto');refresh();calendarKey.onclick();
+ assert(calendarKey.hidden);assert.equal(els.modalCalendarioFinanceiro['aria-hidden'],'true');
+ els.painelGerencial.classList.remove('pf-painel-oculto');refresh();calendarKey.onclick();
+ assert.equal(els.modalCalendarioFinanceiro['aria-hidden'],'false');
+ listener.keydown({key:'Escape',preventDefault(){},stopImmediatePropagation(){}});refresh();assert(!dock.hidden);
+ const input=node();input.value='rascunho';document.activeElement=input;
+ calculatorKey.pointerdown();calculatorKey.onclick();
+ for(const key of ['7','+','2','Enter'])events.keydown({key,preventDefault(){}});
+ events.keydown({key:'c',ctrlKey:true});
+ await controls.pfCopyResult.onclick();assert.equal(copied,'9');assert.equal(controls.pfCopyStatus.textContent,'Resultado copiado');
+ ctx.navigator.clipboard.writeText=async()=>{throw Error('bloqueado')};
+ await controls.pfCopyResult.onclick();assert(els.calcDisplay.selected);assert.match(controls.pfCopyStatus.textContent,/selecionado/);
+ ctx.fecharCalculadora();refresh();assert(input.focused);assert.equal(input.value,'rascunho');
+ body.dataset.pfDashView='help';refresh();assert(dock.hidden);
  console.log('PASS',name,'calendário por vencimento, detalhes, virada do ano, calculadora e teclado');
 }
+})().catch(error=>{console.error(error);process.exitCode=1});
