@@ -50,6 +50,16 @@ const transaction=ready&&window.PFAuditTransactionFactory?.create({
 function startRecovery(){if(recoveryStarted)return;recoveryStarted=true;const run=()=>{notice('Existe uma correção interrompida. A recuperação local está sendo verificada; não altere os dados.');transaction?.recoverBoot().then(()=>location.reload()).catch(()=>notice('Recuperação pendente. Feche as outras janelas do aplicativo e recarregue. Se continuar bloqueado, preserve os dados e solicite conferência das cópias.'));};if(window.document?.body)run();else window.document?.addEventListener('DOMContentLoaded',run,{once:true});}
 const api={
  blockRead,
+ failedSave(uncertain){
+  if(!binding)return;
+  if(uncertain||binding.blocked||readBlocked){
+   binding.blocked=true;
+   notice('Não foi possível confirmar a gravação. Envio bloqueado. Recarregue e confira os lançamentos antes de tentar novamente.');
+   return;
+  }
+  if(binding.savedMemory&&binding.owner&&binding.owner===currentOwner())binding.set(JSON.parse(binding.savedMemory));
+  notice('A alteração não foi salva. Confira o espaço disponível e recarregue para ver os lançamentos salvos.');
+ },
  janelaBloqueada:()=>readBlocked||!!binding?.blocked,
  revalidarJanela(owner,rows){
   if(readBlocked||!ready||!binding?.blocked||binding.loading||binding.memoryRestoreFailed||!owner||

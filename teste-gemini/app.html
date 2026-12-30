@@ -176,6 +176,16 @@ const transaction=ready&&window.PFAuditTransactionFactory?.create({
 function startRecovery(){if(recoveryStarted)return;recoveryStarted=true;const run=()=>{notice('Existe uma correção interrompida. A recuperação local está sendo verificada; não altere os dados.');transaction?.recoverBoot().then(()=>location.reload()).catch(()=>notice('Recuperação pendente. Feche as outras janelas do aplicativo e recarregue. Se continuar bloqueado, preserve os dados e solicite conferência das cópias.'));};if(window.document?.body)run();else window.document?.addEventListener('DOMContentLoaded',run,{once:true});}
 const api={
  blockRead,
+ failedSave(uncertain){
+  if(!binding)return;
+  if(uncertain||binding.blocked||readBlocked){
+   binding.blocked=true;
+   notice('Não foi possível confirmar a gravação. Envio bloqueado. Recarregue e confira os lançamentos antes de tentar novamente.');
+   return;
+  }
+  if(binding.savedMemory&&binding.owner&&binding.owner===currentOwner())binding.set(JSON.parse(binding.savedMemory));
+  notice('A alteração não foi salva. Confira o espaço disponível e recarregue para ver os lançamentos salvos.');
+ },
  janelaBloqueada:()=>readBlocked||!!binding?.blocked,
  revalidarJanela(owner,rows){
   if(readBlocked||!ready||!binding?.blocked||binding.loading||binding.memoryRestoreFailed||!owner||
@@ -4822,13 +4832,50 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
         function salvarLocalStorage() {
             window.pfdAssert();
             const dados = normalizarTransacoes(transacoes);
+            const armazenamento = pfdLocal;
+            const gravados = [];
+            let incerta = false;
+            try {
+                const texto = JSON.stringify(dados);
+                const plano = [
+                    [CHAVE_BANCO_MESTRE, texto],
+                    [getChaveStorageAtual(), texto],
+                    [CHAVE_ULTIMA_ALTERACAO_LOCAL, new Date().toISOString()],
+                    ['pf_alteracao_token', crypto.randomUUID()]
+                ].map(([chave, valor]) => ({chave, valor, anterior: armazenamento.getItem(chave)}));
+                for (const item of plano) {
+                    if (armazenamento.getItem(item.chave) !== item.anterior) {
+                        incerta = true;
+                        throw Error('Os dados mudaram durante a gravação.');
+                    }
+                    gravados.push(item);
+                    armazenamento.setItem(item.chave, item.valor);
+                    if (armazenamento.getItem(item.chave) !== item.valor) throw Error('Gravação não confirmada.');
+                }
+                if (plano.some(item => armazenamento.getItem(item.chave) !== item.valor)) throw Error('Gravação incompleta.');
+            } catch (erro) {
+                // Nunca desfazer uma alteração de outra janela.
+                try {
+                    if (gravados.some(({chave, valor, anterior}) => {
+                        const atual = armazenamento.getItem(chave);
+                        return atual !== valor && atual !== anterior;
+                    })) incerta = true;
+                } catch { incerta = true; }
+                for (const {chave, valor, anterior} of gravados.reverse()) {
+                    if (incerta) break;
+                    try {
+                        const atual = armazenamento.getItem(chave);
+                        if (atual === anterior) continue;
+                        if (atual !== valor) { incerta = true; break; }
+                        if (anterior === null) armazenamento.removeItem(chave);
+                        else armazenamento.setItem(chave, anterior);
+                        if (armazenamento.getItem(chave) !== anterior) { incerta = true; break; }
+                    } catch { incerta = true; break; }
+                }
+                window.PFAuditProtection?.failedSave(incerta);
+                throw erro;
+            }
             transacoes = dados;
-            // O banco mestre é a fonte persistente principal.
-            pfdLocal.setItem(CHAVE_BANCO_MESTRE, JSON.stringify(dados));
-            // Mantém também uma cópia mensal por compatibilidade com versões anteriores.
-            pfdLocal.setItem(getChaveStorageAtual(), JSON.stringify(dados));
-            pfdLocal.setItem(CHAVE_ULTIMA_ALTERACAO_LOCAL, new Date().toISOString());
-            pfdLocal.setItem('pf_alteracao_token',crypto.randomUUID());
             agendarSincronizacaoNuvem();
         }
 

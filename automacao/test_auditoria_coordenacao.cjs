@@ -9,9 +9,10 @@ function fixture(channel,shared,options={}){let owner='A',fault=0,writes=0;const
  if(!map.has(prefix+master)){map.set(prefix+master,JSON.stringify([row(1),row(2)]));map.set(prefix+'pf_alteracao_token','ORIGINAL');map.set(prefix+history,'[]');}
  if(options.setup)options.setup(env);
  if(options.engine){vm.runInContext(read('automacao/analise_financeira_core.js'),env);vm.runInContext(read('automacao/auditoria_banco_core.js'),env);vm.runInContext(read('automacao/auditoria_transacao.js'),env);}
- vm.runInContext(read('automacao/auditoria_protecao_boot.js'),env);
+ const html=options.site?fs.readFileSync(path.join(options.site,channel),'utf8'):read(channel);
+ vm.runInContext(html.split('<script id="pf-audit-protection-boot">')[1].split('</script>')[0],env);
  if(frame)vm.runInContext(read(path.dirname(channel)+'/isolamento.js'),env);
- const html=read(channel),names=['normalizarTransacoes','carregarTransacoes','salvarLocalStorage','getChaveStorageAtual','registrarHistorico','obterHistorico','atualizarCampoInline','atualizarStatusDespesasAutomaticamente'];
+ const names=['normalizarTransacoes','carregarTransacoes','salvarLocalStorage','getChaveStorageAtual','registrarHistorico','obterHistorico','atualizarCampoInline','atualizarStatusDespesasAutomaticamente'];
  vm.runInContext('let transacoes;const dadosPadraoCompletos=[];'+names.map(n=>extract(html,n)).join('\n'),env);
  const prelude=html.match(/\/\* pf-audit-preload-guard \*\/[\s\S]*?\/\* \/pf-audit-preload-guard \*\//)?.[0];assert(prelude,'prelude');vm.runInContext(prelude,env);if(!options.skipLoad)vm.runInContext('transacoes=carregarTransacoes();',env);
  return {env,map,store,prefix,metrics,getRows:()=>JSON.parse(vm.runInContext('JSON.stringify(transacoes)',env)),setRows:r=>vm.runInContext('transacoes='+JSON.stringify(r),env),owner:v=>owner=v,failNextMonth(){const original=Storage.prototype.setItem;let failed=false;Storage.prototype.setItem=function(k,v){if(!failed&&String(k).match(/planejamento_financeiro_\d{4}_\d{2}$/)){failed=true;throw Error('Quota simulada')}return original.call(this,k,v)};},get:k=>store.getItem(prefix+k)};

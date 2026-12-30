@@ -14,6 +14,7 @@ class AuditoriaProtecaoTests(unittest.TestCase):
   self.assertEqual(r.returncode,0,r.stdout+r.stderr)
  def test_adaptador_nativo_simulado(self):self.run_node('test_auditoria_protecao.cjs')
  def test_interface_sem_leitura_financeira(self):self.run_node('test_auditoria_protecao_ui.cjs')
+ def test_gravacao_segura(self):self.run_node('test_gravacao_segura.cjs')
  def test_coordenacao_e_rollback_com_gravadores_reais(self):self.run_node('test_auditoria_coordenacao.cjs')
  def test_motor_de_correcao_e_recuperacao(self):self.run_node('test_auditoria_transacao.cjs')
  def test_correcao_integrada(self):self.run_node('test_auditoria_correcao_integrada.cjs')

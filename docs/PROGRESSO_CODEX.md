@@ -915,3 +915,28 @@ Antes de publicar, conferir visualmente o aplicativo completo e validar no PC
 e celular com bases de teste. Para desfazer a mudança de código, reverter o
 commit desta etapa sem alterar dados. A versão anterior tem o defeito de leitura,
 portanto não a abrir sobre uma base suspeita.
+
+## Plano Mestre Rev. 6 — 02.2 (p. 10)
+
+Base local 2d8a865. Uma falha de quota na segunda escrita de salvarLocalStorage
+deixava o mestre atualizado com o token anterior. A rotina agora verifica mestre,
+cópia mensal, data de alteração e token antes de agendar sincronização. Se uma
+escrita falhar, tenta repor os valores anteriores em ordem inversa. Ao detectar
+valor de terceiro ou reversão incerta, interrompe a reversão e bloqueia a janela.
+Conferir as cópias antes de continuar nesse caso. A restauração da memória depende
+da identidade da conta. Mantidos o isolamento por conta, os interceptadores de
+Storage e fetch, as verificações de pendências e o diário da auditoria.
+
+Validação com dados fictícios nas fontes e na geração oficial pelo teste
+test_gravacao_segura.cjs (14 casos por canal). Conferidos também os testes de
+aliases, instalação repetida, bloqueio de envio, recuperação de auditoria em nova
+instância, edição concorrente e reversão da data de pagamento. No Edge isolado,
+a falha injetada na cópia mensal preservou os valores ao recarregar. A nova
+tentativa gravou as duas cópias e agendou uma sincronização simulada.
+
+Limites — o diário persistente da auditoria cobre as operações próprias dela.
+A reversão da gravação comum usa memória e exige que o navegador continue em
+execução. Fechamento forçado entre escritas e concorrência simultânea entre
+aparelhos ainda precisam de validação. Não houve teste com contas reais.
+Para desfazer o código, reverter o commit desta etapa sem tocar nos dados.
+Próximo item 02.3, revisar armazenamento e sincronização entre aparelhos.

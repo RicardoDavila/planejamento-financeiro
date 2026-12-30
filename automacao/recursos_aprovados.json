@@ -1,4 +1,8 @@
 {
+  "gravacao_segura_02_2": {
+    "regra": "Confirmar mestre, mês, data e token antes de agendar envio. Reverter falhas observáveis sem substituir alterações concorrentes. Bloquear janela se o resultado for incerto.",
+    "teste": "automacao/test_gravacao_segura.cjs"
+  },
   "leitura_segura_02_1": {
     "regra": "Só migrar se a chave mestre estiver ausente. Preservar lista vazia e bloquear gravação e envio financeiro em caso de leitura inválida, sem substituir o original.",
     "teste": "automacao/test_leitura_segura.cjs"

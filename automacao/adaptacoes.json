@@ -81,8 +81,8 @@
       "line": 4505
     },
     {
-      "context": "        }\n\n        // ==================== FIM SUPABASE ====================\n\n        function salvarLocalStorage() {\n            const dados = normalizarTransacoes(transacoes);\n            transacoes = dados;\n            // O banco mestre é a fonte persistente principal.\n            pfdLocal.setItem(CHAVE_BANCO_MESTRE, JSON.stringify(dados));\n            // Mantém também uma cópia mensal por compatibilidade com versões anteriores.\n",
-      "replacement": "        }\n\n        // ==================== FIM SUPABASE ====================\n\n        function salvarLocalStorage() {\n            window.pfdAssert();\n            const dados = normalizarTransacoes(transacoes);\n            transacoes = dados;\n            // O banco mestre é a fonte persistente principal.\n            pfdLocal.setItem(CHAVE_BANCO_MESTRE, JSON.stringify(dados));\n            // Mantém também uma cópia mensal por compatibilidade com versões anteriores.\n",
+      "context": "        }\n\n        // ==================== FIM SUPABASE ====================\n\n        function salvarLocalStorage() {\n            const dados = normalizarTransacoes(transacoes);\n            const armazenamento = pfdLocal;\n",
+      "replacement": "        }\n\n        // ==================== FIM SUPABASE ====================\n\n        function salvarLocalStorage() {\n            window.pfdAssert();\n            const dados = normalizarTransacoes(transacoes);\n            const armazenamento = pfdLocal;\n",
       "line": 4656
     },
     {
