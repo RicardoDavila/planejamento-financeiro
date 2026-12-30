@@ -45,7 +45,7 @@ function install(){if(window.PFClassificationCloudRuntime||!preserveTransport())
   status(box,'Sincronizando as classificações…');const result=await execute(()=>engine.sync({resolution,expected:resolution?comparison.expected:null}));check(who);comparison=null;await api()?.reloadPlanning?.();window.PFExpenseCriteria?.refreshAfterSync?.();const target=panel();target?.querySelectorAll('[data-classification-resolve]').forEach(b=>b.hidden=true);const detail=target?.querySelector('[data-classification-cloud-comparison]');if(detail){detail.replaceChildren();detail.hidden=true;}status(target,result.kind==='received'?'Classificações recebidas da nuvem. Reabra as configurações antes de editar.':result.kind==='sent'?'Cópia das classificações enviada. Alterações feitas depois do envio continuam locais.':'Classificações iguais à cópia da nuvem.');
  }catch(error){if(owner()!==who)return;const target=panel();if(error.code==='PF_CLASSIFICATION_CONFLICT'){comparison={who,expected:{remoteToken:error.comparison.remoteToken,localSignature:error.comparison.localSignature}};if(target)showComparison(target,error.comparison);}status(target,error.message);}
  });
- window.PFClassificationCloudRuntime={engine,readRemote,writeRemote,transportPreserved:true,remember};
+ window.PFClassificationCloudRuntime={engine,sync:()=>execute(()=>engine.sync({})),confere:async(snapshot,who)=>{check(who);const atual=await store.read(who);check(who);return X.stable(X.extract(atual.data))===X.stable(snapshot);},readRemote,writeRemote,transportPreserved:true,remember};
 }
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install()}
 })();

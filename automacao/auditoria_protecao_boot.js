@@ -39,6 +39,16 @@ const transaction=ready&&window.PFAuditTransactionFactory?.create({
 });
 function startRecovery(){if(recoveryStarted)return;recoveryStarted=true;const run=()=>{notice('Existe uma correção interrompida. A recuperação local está sendo verificada; não altere os dados.');transaction?.recoverBoot().then(()=>location.reload()).catch(()=>notice('Recuperação pendente. Feche as outras janelas do aplicativo e recarregue. Se continuar bloqueado, preserve os dados e solicite conferência das cópias.'));};if(window.document?.body)run();else window.document?.addEventListener('DOMContentLoaded',run,{once:true});}
 const api={
+ janelaBloqueada:()=>!!binding?.blocked,
+ revalidarJanela(owner,rows){
+  if(!ready||!binding?.blocked||binding.loading||binding.memoryRestoreFailed||!owner||
+     binding.scope!==currentScope()||binding.owner!==owner||currentOwner()!==owner||pending(binding.scope)||
+     !Array.isArray(rows)||JSON.stringify(binding.get())!==JSON.stringify(rows)||
+     rawGet.call(backend,binding.master)!==JSON.stringify(rows))
+      throw Error('A janela continua bloqueada. Recarregue e confira a recuperação pendente.');
+  remember();binding.blocked=false;
+  window.document?.getElementById?.('pf-audit-stale-window')?.remove();
+ },
  bindMemory(get,set){if(binding)return;const s=currentScope();binding={scope:s,master:(s==='pessoal'?'':s)+'planejamento_financeiro_banco_mestre_v1',get,set,raw:null,savedMemory:null,loading:true,blocked:false,owner:null};},
  beforeLoad(){if(!ready){if(backend&&rawGet&&rawKey&&anyPending())throw Error('Proteção indisponível com recuperação pendente. Carregamento bloqueado.');return;}const s=currentScope();if(pending(s)){if(transaction)startRecovery();throw Error('Recuperação de auditoria pendente. Carregamento bloqueado antes de ler o banco.');}if(binding){if(binding.blocked)refuse(s,'Esta janela permanece bloqueada. Recarregue o aplicativo.');if(!binding.loading)check(binding.master);binding.loading=true;remember();}},
  afterLoad(){if(binding){remember();binding.loading=false;binding.owner=currentOwner();}},

@@ -72,6 +72,7 @@
                 const backup={sistema:'Planejamento Financeiro',finalidade:'Backup antes de receber dados da nuvem',user_id:owner,data_backup:new Date().toISOString(),local:localAntes,nuvem:remote};
                 // Se a cópia de segurança não puder ser gravada, interrompe antes da troca.
                 localStorage.setItem('pf_backup_antes_receber_nuvem_'+owner,JSON.stringify(backup));
+                if(localStorage.getItem('pf_backup_antes_receber_nuvem_'+owner)!==JSON.stringify(backup))throw Error('Não foi possível validar o backup local.');
                 const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json;charset=utf-8'}));
                 const link=document.createElement('a');link.href=url;link.download='backup_celular_e_nuvem_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
                 if(!window.confirm('Confira se o arquivo backup_celular_e_nuvem foi baixado.\n\nCom o backup salvo, confirme para receber os dados da nuvem neste dispositivo. Se o download não terminou, cancele.'))return false;
@@ -82,11 +83,15 @@
                 if(pfComparacaoRecebimento(current?.payload)!==pfComparacaoRecebimento(remote.payload))throw Error('O conteúdo da nuvem mudou durante a comparação. Nenhum dado foi substituído.');
                 if(pfComparacaoRecebimento(localAntes)!==pfComparacaoRecebimento(coletarPacoteNuvem()))throw Error('Os dados locais mudaram durante a comparação. Nenhum dado foi substituído.');
                 antes=Object.fromEntries(metadata.map(k=>[k,localStorage.getItem(k)]));
+                pfRevalidarJanelaSync(current);
                 aplicando=true;aplicarPacoteNuvem(current.payload);
                 localStorage.setItem(CHAVE_ULTIMA_SINCRONIZACAO,current.updated_at);
                 localStorage.setItem(CHAVE_ULTIMA_ALTERACAO_LOCAL,current.updated_at);
                 localStorage.setItem('pf_alteracao_confirmada',localStorage.getItem('pf_alteracao_token')||'');
-                pfSalvarBaseFinanceiraConfirmada(current.payload,owner,current.updated_at);
+                if(!pfDadosFinanceirosIguais(current.payload,coletarPacoteNuvem())||
+                   !pfMesmaVersao(localStorage.getItem(CHAVE_ULTIMA_SINCRONIZACAO),current.updated_at)||
+                   !pfSalvarBaseFinanceiraConfirmada(current.payload,owner,current.updated_at))
+                    throw Error('Falha ao validar a cópia local e a versão recebida.');
                 concluido=true;aplicando=false;
                 popularSelectsDinamicos();renderTable();atualizarPainelGerencial();atualizarInfoBanco();verificarContasVencendoHoje();
                 atualizarStatusNuvem('Dados da nuvem recebidos neste dispositivo. A cópia anterior foi preservada no backup.',true);

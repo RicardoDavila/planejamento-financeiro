@@ -13,5 +13,21 @@ function fixture(){const map=new Map(),calls=[];class Storage{get length(){retur
  await test(async()=>{const f=fixture();f.env.crypto={randomUUID:()=> 'COLLISION'};f.store.setItem('pf_audit_selftest_teste-COLLISION_value','ORIGINAL');f.install();await assert.rejects(()=>f.env.PFAuditProtection.verify(),/Colisão/);assert.equal(f.store.getItem('pf_audit_selftest_teste-COLLISION_value'),'ORIGINAL')});
  await test(async()=>{const f=fixture();f.install();const current=f.env.Storage.prototype.setItem;f.install();assert.equal(f.env.Storage.prototype.setItem,current)});
  await test(async()=>{const f=fixture();f.install();f.store.setItem('pf_audit_pending_v1:teste-isolado','{}');await f.env.fetch(new URL('https://example.invalid/rest/v1/planejamento_financeiro_sync'),{method:'PATCH'});assert.equal(f.calls.length,1);assert.throws(()=>f.store.clear(),/pendente/)});
+ await test(async()=>{
+  const f=fixture(),key='planejamento_financeiro_banco_mestre_v1',marker='pf_audit_pending_v1:pessoal';
+  let rows=[{id:1}];f.env.PFPersonalAnalysis={authenticatedOwner:()=> 'A'};
+  f.map.set(key,JSON.stringify(rows));f.install();
+  const guard=f.env.PFAuditProtection;
+  guard.bindMemory(()=>rows,v=>rows=v);guard.afterLoad();
+  f.map.set(marker,'{}');
+  assert.throws(()=>f.store.setItem(key,'[]'),/pendente/);
+  assert.throws(()=>guard.revalidarJanela('A',rows));
+  f.map.delete(marker);
+  assert.throws(()=>guard.revalidarJanela('B',rows));
+  f.map.set(key,'[]');assert.throws(()=>guard.revalidarJanela('A',rows));
+  assert(guard.janelaBloqueada());
+  f.map.set(key,JSON.stringify(rows));guard.revalidarJanela('A',rows);
+  assert(!guard.janelaBloqueada());f.store.setItem(key,'[]');
+ });
  console.log('PASS native protection: '+cases+' cases; Storage prototype/aliases, prefixes, preload, financial send guard, temporary diagnostics/cleanup/collision/no locks/unavailable/idempotence. Native APIs simulated.');
 })().catch(e=>{console.error(e);process.exitCode=1});

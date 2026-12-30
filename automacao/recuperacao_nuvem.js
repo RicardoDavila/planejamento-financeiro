@@ -26,6 +26,10 @@
                 );
                 if (!confirmar) return;
                 const backup = {sistema:'Planejamento Financeiro', finalidade:'Cópias antes da recuperação da nuvem', user_id:window.pfdAssert(), data_backup:new Date().toISOString(), local, nuvem:remoto};
+                const chaveBackup='pf_backup_antes_recuperar_nuvem_'+backup.user_id;
+                const copia=JSON.stringify(backup);
+                pfdLocal.setItem(chaveBackup,copia);
+                if(pfdLocal.getItem(chaveBackup)!==copia)throw Error('Falha ao validar o backup local das duas cópias.');
                 const url = URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json;charset=utf-8'}));
                 const link = document.createElement('a');
                 link.href=url;link.download='backup_conflito_nuvem_'+new Date().toISOString().slice(0,10)+'.json';

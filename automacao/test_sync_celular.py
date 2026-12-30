@@ -16,3 +16,4 @@ class SincronizacaoCelularTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             file=pathlib.Path(temp)/'pessoal.html';file.write_text(html,encoding='utf-8')
             subprocess.run(['node',str(gerar.ROOT/'automacao/test_sync_celular.cjs'),str(file)],check=True)
+            subprocess.run(['node',str(gerar.ROOT/'automacao/test_sync_integrado.cjs'),str(file)],check=True)

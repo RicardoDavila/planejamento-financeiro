@@ -1,5 +1,9 @@
 {
   "descricao": "Recursos aprovados que devem permanecer nas próximas versões; revisar este contrato quando uma mudança autorizada substituir um recurso.",
+  "sincronizacao_por_registro": {
+    "regra": "Conciliar por ID com base confirmada da conta, exclusão registrada, backup relido e versão condicional. Preservar conflitos e botões individuais.",
+    "janela": "Exigir conta, versão, conteúdo local e remoto coincidentes e ausência de recuperação pendente antes de revalidar."
+  },
   "aplicativos": [
     "index.html",
     "distribuicao/app.html",

@@ -13,6 +13,31 @@ def corrigir_sincronizacao(html, distribuicao=False):
     if html.count(marker)!=1:
         raise ValueError('Não foi possível localizar a sincronização compartilhada.')
     html=html.replace(marker,helper+marker,1)
+    start=html.index('                if(remote?.payload&&!pfMesmaVersao(remote.updated_at,known))')
+    end=html.index('                const headers=',start)
+    merge="""                const original=coletarPacoteNuvem(),token=localStorage.getItem('pf_alteracao_token')||'';
+                let payload=original;
+                if(remote?.payload&&!pfMesmaVersao(remote.updated_at,known)){
+                    const base=pfLerBaseFinanceiraConfirmada();
+                    if(!base||base.user_id!==session.user.id||pfInstanteNuvem(remote.updated_at)<=pfInstanteNuvem(known))
+                        throw Error('Conflito de sincronização: falta uma base comum válida. Os dados locais foram preservados.');
+                    payload=pfConciliarLancamentos(base.financeiro,original,remote.payload,m=>window.prompt(m));
+                    pfBackupConciliacao(session.user.id,original,remote);
+                }
+"""
+    html=html[:start]+merge.replace('localStorage',storage)+html[end:]
+    anchor="                localStorage.setItem(CHAVE_ULTIMA_SINCRONIZACAO,rows[0].updated_at);"
+    verify="""                if(pfIdContaSync()!==session.user.id||known!==(localStorage.getItem(CHAVE_ULTIMA_SINCRONIZACAO)||'')||
+                   token!==(localStorage.getItem('pf_alteracao_token')||'')||pfComparacaoRecebimento(original)!==pfComparacaoRecebimento(coletarPacoteNuvem()))
+                    throw Error('Há alterações pendentes. Sincronize novamente.');
+                if(payload!==original){
+                    if(!pfDadosFinanceirosIguais(payload,rows[0].payload))throw Error('Resposta divergente da nuvem.');
+                    aplicarPacoteNuvem(payload);
+                    if(!pfDadosFinanceirosIguais(payload,coletarPacoteNuvem()))throw Error('Confira a cópia local antes de continuar.');
+                }
+"""
+    if html.count(anchor.replace('localStorage',storage))!=1:raise ValueError('Confirmação de envio não localizada.')
+    html=html.replace(anchor.replace('localStorage',storage),(verify+anchor).replace('localStorage',storage),1)
     old="if(pfTemAlteracoesLocais()){await salvarPacoteNuvem();return 'enviado';}"
     new="if(pfTemAlteracoesLocais()){if(await pfConfirmarCopiasIguais(remote))return 'enviado';await salvarPacoteNuvem();return 'enviado';}"
     if html.count(old)!=1:
@@ -36,6 +61,13 @@ def corrigir_sincronizacao(html, distribuicao=False):
     html=html.replace('            const operation=async()=>{', "            const operation=async()=>{\n                if(pfRecebendoDadosNuvem)throw Error('Recebimento da nuvem em andamento. Aguarde a conclusão.');",1)
     html=html.replace("localStorage.setItem('pf_alteracao_confirmada',token);".replace('localStorage',storage),"localStorage.setItem('pf_alteracao_confirmada',token);pfSalvarBaseFinanceiraConfirmada(payload,session.user.id,rows[0].updated_at);".replace('localStorage',storage),1)
     html=html.replace(marker,marker+"\n            if(pfRecebendoDadosNuvem)throw Error('Recebimento da nuvem em andamento. Aguarde a conclusão.');",1)
+    anchor="            if(!remote?.payload){await salvarPacoteNuvem();return 'enviado';}"
+    html=html.replace(anchor,anchor+"""
+            pfRevalidarJanelaSync(remote);
+            const referencia=pfLerBaseFinanceiraConfirmada();
+            if(referencia&&pfInstanteNuvem(remote.updated_at)<pfInstanteNuvem(referencia.version))
+                throw Error('Conflito a resolver. A leitura da nuvem está desatualizada.');
+""",1)
     anchor="            atualizarStatusNuvem('Banco da sua conta carregado neste dispositivo.',true);return 'carregado';"
     html=html.replace(anchor,"            pfSalvarBaseFinanceiraConfirmada(remote.payload,pfIdContaSync(),remote.updated_at);\n"+anchor,1)
     # O envio agendado passa pela mesma reconciliação da sincronização manual.
@@ -58,4 +90,6 @@ def corrigir_sincronizacao(html, distribuicao=False):
         region=html[a:b].replace('const detalhe = resumirErroSupabase(e);','const detalhe = pfDetalheFalhaLoginNuvem(e);')
         html=html[:a]+region+html[b:]
         html=re.sub(r"const CURRENT_VERSION='V[0-9.]+';", "const CURRENT_VERSION='"+PERSONAL_VERSION+"';",html)
+    html=html.replace("badge.textContent=ok?'Online':","badge.textContent=navigator.onLine===false?'Aguardando conexão':/conflito/i.test(texto)?'Conflito a resolver':ok?'Online':",1)
+    html=html.replace("el('cloud').textContent=/sincronizando/i.test(raw)?","el('cloud').textContent=/aguardando conexão|conflito/i.test(raw)?raw:/sincronizando/i.test(raw)?",1)
     return html
