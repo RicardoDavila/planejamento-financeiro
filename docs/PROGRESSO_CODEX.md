@@ -855,3 +855,11 @@ Plano Executivo p. 12 e Anexo Técnico p. 3. As legendas de impressão têm marc
 Verificador aprovado, 343 testes aprovados e geração oficial em pasta vazia. JS e CSS conferidos nos três aplicativos gerados. No Edge isolado, dados fictícios, dois temas, foco nos dois retornos, seleção com eventos de toque simulados e conferência do PDF de setembro a dezembro em duas páginas. A prévia destaca o gráfico mensal no topo. Sem teste em celular físico, impressora física ou dados pessoais. Sem mudança de versão ou envio ao GitHub.
 
 Próxima E08.01, mapear calendário, calculadora e páginas elegíveis, Plano Executivo p. 13 e Anexo Técnico pp. 3 e 23. Manter a conferência da sincronização com o PC antes da publicação.
+
+## E08.01 — Mapeamento das ferramentas auxiliares
+
+Plano Executivo p. 13 e Anexo Técnico pp. 3 e 23. [Mapa e comandos de verificação](E08_01_FERRAMENTAS.md). Localizados os componentes originais, origens dos valores, páginas elegíveis, teclado e obstáculos. Reproduzido nos três aplicativos o salto de 31 de janeiro para março. Corrigida a troca de mês usando dia 1 como referência interna, sem alterações nos lançamentos ou na aparência.
+
+Verificador aprovado, 344 testes aprovados e geração oficial em pasta vazia. O novo teste executou os dois componentes nos fontes e nos três HTMLs gerados com dados fictícios e DOM simulado. Conferência visual da integração e toque físico pendentes. Sem publicação ou mudança de versão.
+
+Próxima E08.02, dois atalhos discretos e cópia do resultado sem gravação automática. Manter a conferência com o PC antes da publicação.

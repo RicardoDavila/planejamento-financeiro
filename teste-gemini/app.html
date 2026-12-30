@@ -7248,7 +7248,7 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
             if(m){m.classList.remove('aberto');m.setAttribute('aria-hidden','true');}
         }
         function calendarioV45Mes(delta){
-            calendarioV45Data.setMonth(calendarioV45Data.getMonth()+delta);
+            calendarioV45Data.setMonth(calendarioV45Data.getMonth()+delta, 1);
             renderCalendarioV45();
         }
         function cal45Iso(d){

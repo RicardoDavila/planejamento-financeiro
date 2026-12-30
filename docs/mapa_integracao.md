@@ -71,7 +71,7 @@ Os nove grupos acima são o inventário solicitado pelo plano; não representam 
 | Relatórios/PDF/impressão | `reportContext/resolveContext/managerialData/dashboardSummaryData/cashData/analysisData` em `automacao/relatorios_pessoais.js:8`; `PFPeriodReport` em `resumo_periodo.js` | Consumidores recebem contexto e calculador da origem; saídas não foram geradas. Preservar modos Resumido/Completo |
 | Auditoria/conferência | `automacao/conferencia_banco.js:7` compare; qualidade de `PFAnalysisMath.model`; revisão do Dashboard | Base completa versus filtrada e política de bloqueio não foram validadas em execução |
 | Assistentes | `assistente_planejamento.js` (guia local de dez passos), `assistente_consultas.js`, `assistente_respostas.js`, `assistente_janela.js` | Guia usa respostas de sessão; funções de consulta e IA do cabeçalho são superfícies distintas. Nenhuma IA externa foi acionada |
-| Calendário e calculadora | `index.html:7372` abrirCalendarioFinanceiro; `:7390` renderCalendarioV45; `:7420` detalhes; recursos existentes na interface | Apenas localização inicial; integração transversal e comportamento móvel reservados à etapa 13 |
+| Calendário e calculadora | [Mapa E08.01](E08_01_FERRAMENTAS.md) | Componentes originais nos três HTMLs. Ações e Ferramentas continua disponível. |
 | Notas | `notas_core.js`, `notas_ui.js`, `notas_privadas.js`, `notas_supabase.sql` | Domínio separado das finanças conforme AGENTS; conteúdo privado não lido nem incluído |
 | Empacotamento | `automacao/aplicar_dashboard.py:44`, `:58` embute módulos; `gerar.py:53` generate | Alvos do app: index.html, distribuicao/app.html e teste-gemini/app.html; outros HTMLs são entradas, gráficos ou demonstrações. Não regenerados |
 
