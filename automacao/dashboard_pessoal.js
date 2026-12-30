@@ -101,7 +101,22 @@ const dashboardCards=[
  ['8','🛡️','Reserva de Emergência — Progresso','Simule a cobertura da reserva e acesse o simulador compartilhado.'],
  ['9','🔭','Perspectiva Pessoal','Essenciais, custos, fontes de renda e economia simulada.']
 ];
-function dashboardGrid(){return '<div id="pdp-overview" class="pdp-navigation-grid" role="group" aria-label="Seções do Dashboard Pessoal">'+dashboardCards.map(([id,icon,title,description])=>'<button type="button" class="pdp-navigation-card pdp-card" id="pdp-card-'+id+'" data-pdp-open="'+id+'" aria-expanded="'+(activeSection===id)+'" aria-controls="pdp-section-'+id+'"><span class="pdp-navigation-icon" aria-hidden="true">'+icon+'</span><strong><span>'+(id==='ledger'?'02':String(Number(id)>1?Number(id)+1:1).padStart(2,'0'))+' — </span><span>'+title+'</span></strong><small>'+description+'</small></button>').join('')+'</div>';}
+const dashboardGroups=[
+ ['Visão geral','1','ledger'],
+ ['Saúde financeira','2','9'],
+ ['Fluxo de caixa','3','6'],
+ ['Receitas e despesas','4','5'],
+ ['Custos e reserva','7','8']
+];
+function dashboardGrid(){
+ const card=id=>{
+  const [,icon,title,description]=dashboardCards.find(entry=>entry[0]===id);
+  return '<button type="button" class="pdp-navigation-card pdp-card" id="pdp-card-'+id+'" data-pdp-open="'+id+'" aria-expanded="'+(activeSection===id)+'" aria-controls="pdp-section-'+id+'" aria-describedby="pdp-description-'+id+'" title="'+esc(description)+'"><span class="pdp-navigation-icon" aria-hidden="true">'+icon+'</span><strong>'+esc(title)+'</strong></button><small hidden id="pdp-description-'+id+'">'+esc(description)+'</small>';
+ };
+ return '<div id="pdp-overview" class="pdp-navigation-grid" role="group" aria-label="Seções do Dashboard Pessoal">'+dashboardGroups.map(([title,...ids])=>
+  '<section class="pdp-navigation-group" aria-labelledby="pdp-group-'+ids[0]+'"><h3 id="pdp-group-'+ids[0]+'">'+esc(title)+'</h3>'+ids.map(card).join('')+'</section>'
+ ).join('')+'</div>';
+}
 const closePanel=()=>'<div class="pdp-section-return"><button type="button" data-pdp-close-section>↑ Voltar à visão geral</button></div></section>';
 const label=(n,title)=>(n>1?closePanel():'')+'<section class="pdp-section-panel" data-pdp-panel="'+n+'" id="pdp-section-'+n+'" role="region" aria-labelledby="pdp-heading-'+n+'"'+(activeSection===String(n)?'':' hidden')+'><h2 class="pdp-section" id="pdp-heading-'+n+'" tabindex="-1"><span>'+String(n>1?n+1:n).padStart(2,'0')+'</span>'+title+'</h2>';
 function selectDashboardSection(id){
@@ -113,7 +128,26 @@ function selectDashboardSection(id){
  else{$('pdp-card-'+lastSection)?.focus({preventScroll:true});$('pdp-overview')?.scrollIntoView({behavior:'smooth',block:'start'});}
  // These charts are responsive SVGs, not Chart.js canvases: no instance to resize or update.
 }
-function dashboardKeys(e){const card=e.target.closest('[data-pdp-open]');if(!card)return false;const keys=['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'];if(!keys.includes(e.key))return false;const cards=[...root.querySelectorAll('[data-pdp-open]')],index=cards.indexOf(card),columns=typeof getComputedStyle==='function'?getComputedStyle($('pdp-overview')).gridTemplateColumns.split(' ').filter(Boolean).length:3,step=e.key==='ArrowDown'?columns:e.key==='ArrowUp'?-columns:e.key==='ArrowLeft'?-1:1,next=e.key==='Home'?0:e.key==='End'?cards.length-1:(index+step+cards.length)%cards.length;e.preventDefault();cards[next]?.focus();return true;}
+function dashboardKeys(e){
+ const card=e.target.closest('[data-pdp-open]');
+ if(!card||!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(e.key))return false;
+ const cards=[...root.querySelectorAll('[data-pdp-open]')];
+ e.preventDefault();
+ if(e.key==='Home'||e.key==='End'){cards[e.key==='Home'?0:cards.length-1].focus();return true;}
+ // A primeira linha tem duas colunas, as demais podem ter duas ou quatro.
+ const vertical=e.key==='ArrowDown'||e.key==='ArrowUp';
+ const direction=e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1;
+ const positions=cards.map(button=>{
+  const r=button.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  return {button,axis:vertical?y:x,cross:vertical?x:y};
+ });
+ const origin=positions.find(p=>p.button===card);
+ const candidates=positions.filter(p=>p!==origin&&(vertical||Math.abs(p.cross-origin.cross)<2));
+ const ahead=candidates.filter(p=>(p.axis-origin.axis)*direction>2);
+ const nearest=(ahead.length?ahead:candidates).sort((a,b)=>direction*(a.axis-b.axis)||Math.abs(a.cross-origin.cross)-Math.abs(b.cross-origin.cross))[0];
+ nearest?.button.focus();
+ return true;
+}
 function metricIdentity(name){const i=filtered?.identities,n=fold(name);if(!i)return null;if(/receitas previstas/.test(n))return i.plannedIncome;if(/total de despesas/.test(n))return i.plannedExpense;if(/receitas? recebidas?|concentra|fontes de renda/.test(n))return i.income;if(/despesas? pagas?/.test(n))return i.expense;if(/resultado financeiro/.test(n))return i.comparison;if(/resultado do periodo|taxa de poupanca/.test(n))return i.result;if(/compromisso|recebive|vencid/.test(n))return i.pending;if(/investimento$/.test(n))return i.investment;if(/custo financeiro no periodo|media mensal/.test(n))return i.financial;if(/custo financeiro/.test(n))return i.expense;if(/gastos essenciais|meta \(/.test(n))return i.essential;if(/essenciais/.test(n))return i.essentialPaid;return null;}
 function metric(name,value,sub,color='cyan'){const identity=metricIdentity(name);if(identity&&!identity.confirmed){sub+=' · Valores derivados das linhas, sem conciliação dos IDs. '+value;value='Não confirmado';}if(sub.includes('da renda recebida')&&filtered?.identities&&!filtered.identities.income.confirmed)sub='Percentual da renda: Não confirmado';if(/reserva de emergencia|situacao atual/.test(fold(name))&&filtered?.identities&&!filtered.identities.essential.confirmed)sub='Cobertura: Não confirmado';return '<article class="pdp-card pdp-kpi" tabindex="0" role="button" data-pdp-metric="'+esc(name)+'"><div class="pdp-label">'+esc(name)+'</div><div class="pdp-value '+color+'">'+esc(value)+'</div><p class="pdp-note">'+esc(sub)+'</p></article>'}
 function chartCard(id,title,series,defaultType,options={}){charts[id]=series;const identity=filtered?.identities?.[({1:'comparison',2:'expense',3:'pending',4:'result',5:'financial'})[id]];if(identity&&!identity.confirmed){title+=' · Não confirmado';if(options.interpretation)options={...options,interpretation:'Valores derivados das linhas, sem conciliação dos IDs.'};}return window.PFAnalysisMath.identityNotice(identity)+label(Number(id)+2,title+(options.period?' · '+options.period:''))+'<article class="pdp-card" data-pdp-chart="'+id+'"><div class="pdp-chartbar"><label>Tipo de gráfico <select data-pdp-type="'+id+'">'+[['padrao','Padrão (original)'],['linhas','Linhas'],['areas','Áreas'],['colunas','Colunas'],['barras','Barras horizontais'],['pizza','Pizza (circular)'],['rosca','Rosca'],['dispersao','Dispersão']].map(([v,t])=>'<option value="'+v+'"'+((types[id]||defaultType)===v?' selected':'')+'>'+t+'</option>').join('')+'</select></label><div class="pdp-actions"><button data-pdp-detail="'+id+'">👁️ Ver pontos e lançamentos</button><button class="pdp-primary" data-pdp-print="'+id+'">📄 Salvar em PDF</button><button data-pdp-print="'+id+'">🖨️ Imprimir</button></div></div>'+(options.summary||'')+'<div class="pdp-legend">'+series.map((s,i)=>'<span><i style="background:'+(s.color||['#00FF87','#FF4D6A','#00E5FF'][i%3])+'"></i>'+esc(s.label)+'</span>').join('')+'</div>'+(options.comparison?'<div class="pdp-comparison-chart" tabindex="0" aria-label="Gráfico mensal; role para ver todos os meses">':'')+(String(id)==='2'?chart(series,types[id]||defaultType,options).replace(/(<text\b[^>]*)(>)(Essenciais|Discricionárias|Não classificado|Custo financeiro)(<\/text>)/g,'$1 data-pf-i18n-ui$2$3$4'):chart(series,types[id]||defaultType,options))+(options.comparison?'</div>':'')+(options.interpretation||'')+(['2','3'].includes(String(id))?(window.PFChartPercentages?.participation(series.flatMap(s=>s.values.flatMap(v=>v.rows||[])),{open:true})||''):'')+'</article>'}

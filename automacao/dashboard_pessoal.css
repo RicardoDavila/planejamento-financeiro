@@ -39,13 +39,18 @@ html body .pf-inline-detail:not([open]),html body .pf-inline-detail[hidden]{disp
 }
 /* Etapa40: navigation, scoped to desktop Dashboard; existing KPI styles are untouched. */
 @media(min-width:901px) and (pointer:fine){
-#pfPersonalDashboard .pdp-navigation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0;scroll-margin-top:20px}
-#pfPersonalDashboard .pdp-navigation-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;padding:22px;white-space:normal;overflow-wrap:anywhere;min-width:0}
-#pfPersonalDashboard .pdp-navigation-icon{font-size:28px}#pfPersonalDashboard .pdp-navigation-card strong{font-family:'DM Sans',Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--dash-ink)}#pfPersonalDashboard .pdp-navigation-card small{font-family:'DM Sans',Arial,sans-serif;font-size:14px;line-height:1.5;color:var(--dash-muted)}
+#pfPersonalDashboard .pdp-navigation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0;scroll-margin-top:20px}
+#pfPersonalDashboard .pdp-navigation-group{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr 1fr;gap:6px;padding:16px;border-radius:14px;border:1px solid var(--dash-line);background:var(--dash-card)}
+#pfPersonalDashboard .pdp-navigation-group:first-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:10px}
+#pfPersonalDashboard .pdp-navigation-group h3{grid-column:1/-1;font:700 16px/1.4 'DM Sans',Arial,sans-serif;color:var(--dash-accent);margin:0 0 6px}
+#pfPersonalDashboard .pdp-navigation-card{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;min-height:71px;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#pfPersonalDashboard .pdp-navigation-group:first-child button{min-height:62px}
+#pfPersonalDashboard .pdp-navigation-icon{font-size:20px;flex:none}
+#pfPersonalDashboard .pdp-navigation-card strong{font-family:'DM Sans',Arial,sans-serif;font-size:15px;line-height:1.35;color:var(--dash-ink)}
 #pfPersonalDashboard .pdp-navigation-card:is(:hover,:focus-visible,[aria-expanded="true"]){border-color:var(--dash-accent);box-shadow:0 0 0 1px var(--dash-accent),0 0 14px color-mix(in srgb,var(--dash-accent) 25%,transparent);outline:2px solid transparent}
 #pfPersonalDashboard .pdp-section-panel[hidden]{display:none!important}#pfPersonalDashboard .pdp-section-panel{min-width:0;scroll-margin-top:18px}#pfPersonalDashboard .pdp-section-return{display:flex;justify-content:flex-end;margin:20px 0}
 #pfPersonalDashboard .pdp-section:focus{outline:2px solid var(--dash-accent);outline-offset:5px}
-@media(max-width:1100px){#pfPersonalDashboard .pdp-navigation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1120px){#pfPersonalDashboard .pdp-navigation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 }
 @media print{#pdp-overview,.pdp-section-return{display:none!important}}
 

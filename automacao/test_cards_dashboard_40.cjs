@@ -19,6 +19,18 @@ function run(coarse,integrated=false){
  click('[data-pdp-open]',nodes['pdp-card-ledger']);assert.deepEqual(visible(),['ledger']);assert(root.innerHTML.includes('data-pdp-ledger-group="02.1"'));
  if(integrated){
   const html=root.innerHTML;
+  const groupsHtml=[...html.matchAll(/<section class="pdp-navigation-group"[^>]*>([\s\S]*?)<\/section>/g)];
+  const pairs=groupsHtml.map(m=>[...m[1].matchAll(/data-pdp-open="([^"]+)"/g)].map(c=>c[1]));
+  assert.deepEqual(pairs,[['1','ledger'],['2','9'],['3','6'],['4','5'],['7','8']]);
+  const positions=[[0,0,2],[2,0,2],[0,1],[0,2],[1,1],[1,2],[2,1],[2,2],[3,1],[3,2]];
+  root.cards.forEach((c,i)=>{
+   const [left,top,width=1]=positions[i];
+   c.getBoundingClientRect=()=>({left:left*100,top:top*80,width:width*100,height:70});
+  });
+  for(const [from,key,to] of [['1','ArrowRight','ledger'],['3','ArrowDown','6'],['6','ArrowRight','5'],['7','ArrowUp','ledger'],['8','ArrowRight','9'],['9','End','8']]){
+   root.events.keydown({key,target:{closest:()=>nodes['pdp-card-'+from]},preventDefault(){}});
+   assert.equal(focus.at(-1),'pdp-card-'+to);
+  }
   const links=[...html.matchAll(/data-pdp-open="([^"]+)"[^>]*aria-controls="([^"]+)"/g)];
   assert.equal(new Set(links.map(m=>m[1])).size,10);
   for(const [,id,target] of links){
@@ -49,5 +61,5 @@ function run(coarse,integrated=false){
  env.protecaoAutenticada=false;timers[dashboardTimer]();assert(!root.innerHTML.includes('data-pdp-open'));assert.equal(JSON.stringify(financial),before);
 }
 run(false);run(true);run(false,true);
-for(const locale of ['en','es']){const env={window:{localStorage:{getItem:()=>locale}},document:{readyState:'loading',addEventListener(){}},console};vm.createContext(env);vm.runInContext(read('idiomas.js'),env);for(const text of ['Resumo Executivo do Período','Saúde Financeira Pessoal — Indicadores','Receitas × Despesas','Composição da Despesa Paga','Concentração de Renda por Cliente','Evolução do Saldo Acumulado','Custo Financeiro — Valores Identificados','Reserva de Emergência — Progresso','Perspectiva Pessoal','Voltar à visão geral'])assert.notEqual(env.window.PFI18n.translate(text),text,text+' / '+locale);}
+for(const locale of ['en','es']){const env={window:{localStorage:{getItem:()=>locale}},document:{readyState:'loading',addEventListener(){}},console};vm.createContext(env);vm.runInContext(read('idiomas.js'),env);for(const text of ['Visão geral','Saúde financeira','Fluxo de caixa','Receitas e despesas','Custos e reserva','Resumo Executivo do Período','Saúde Financeira Pessoal — Indicadores','Receitas × Despesas','Composição da Despesa Paga','Concentração de Renda por Cliente','Evolução do Saldo Acumulado','Custo Financeiro — Valores Identificados','Reserva de Emergência — Progresso','Perspectiva Pessoal','Voltar à visão geral'])assert.notEqual(env.window.PFI18n.translate(text),text,text+' / '+locale);}
 console.log('PASS40: ten ordered panels with integrated overview, alerts above grid, single selection, no navigation rerender, focus/keyboard, filters, chart selection, data/lock, translations and unchanged mobile/touch guard.');

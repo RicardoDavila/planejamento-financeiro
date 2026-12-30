@@ -823,3 +823,11 @@ Plano Executivo p. 12, originais 02 e 12, Anexo Técnico pp. 3, 10–11, 13–14
 A regressão em automacao/test_cards_dashboard_40.cjs abre o Quadro no Dashboard com os módulos de consulta, composição e relatório. Verifica dez destinos distintos, grupos 02.1 a 02.9, 57 detalhes na amostra fictícia, consulta de todo o banco e presença das ações de impressão e PDF. No Edge, abertura dos dez painéis nas duas variantes, nove grupos e detalhe de receitas recebidas. Conferência visual em tema claro e escuro no notebook. A prévia isolada não imprime, não sincroniza e não foi incluída na publicação.
 
 343 testes aprovados, verificador aprovado e geração oficial em pasta vazia. Conferidos os três aplicativos gerados. Sem alteração nos cálculos, dados, versão ou publicação. Próxima decisão na E07.01, escolher a organização visual. Depois E07.02, gráfico mensal por categoria, Plano Executivo p. 12. A conferência da sincronização em dispositivos reais continua pendente.
+
+## E07.01 — organização aprovada e aplicada no Dashboard Pessoal
+
+Plano Executivo p. 12 e Anexo Técnico p. 10. Após o aceite visual, os dez atalhos foram agrupados em Visão geral, Saúde financeira, Fluxo de caixa, Receitas e despesas e Custos e reserva. O Quadro Completo continua em destaque com o Resumo Executivo. Preservados ícones, famílias tipográficas, paleta, filtros, impressão e detalhes. A largura do notebook determina se os quatro grupos inferiores ocupam uma ou duas linhas. Atalhos por teclado adaptados às posições reais dos cartões. Navegação móvel independente.
+
+Atualizados dashboard_pessoal.js, dashboard_pessoal.css, idiomas.js, contrato, testes e HTMLs correspondentes. Verificador aprovado, 343 testes aprovados e geração oficial em pasta vazia com conferência dos três aplicativos. No Edge com dados fictícios, conferidos os dois temas, as duas disposições, dez destinos, consulta e retorno do foco. O foco automático não foi observado no iframe isolado da prévia, mas foi confirmado em 10 de 10 retornos na página de teste direta. A regressão verifica os nove grupos e 57 detalhes da amostra. Sem gravação financeira, alteração de versão ou publicação.
+
+Próxima E07.02, gráfico mensal por categoria, Plano Executivo p. 12. Manter a validação da sincronização real antes da publicação.

@@ -1292,6 +1292,10 @@
     "interface": "Fluxo de Caixa; datas visíveis no mesmo formulário; Agrupar por acessível; opções de gráfico/exibição do saldo recolhidas; metodologia existente recolhida; avisos de saldo não confirmado e previsão visíveis.",
     "preservacao": "Modelo, centavos, datas efetivas, saldos, aportes, transferências, filtros, persistência e relatórios preservados. Opções trimestral/semestral/anual mantidas. Outras telas conservam filtros avançados existentes."
   },
+  "dashboard_e07_01": {
+    "regra": "Cinco grupos no Dashboard Pessoal do computador. Resumo e Quadro Completo no topo, depois Saúde financeira, Fluxo de caixa, Receitas e despesas e Custos e reserva. Manter dez destinos, ícones, famílias de fontes, paleta e navegação por teclado.",
+    "preservacao": "Manter os nove grupos 02.1 a 02.9 do Quadro, detalhe de indicadores, filtros, impressão, PDF e retorno ao cartão. A navegação móvel continua independente."
+  },
   "fluxo_caixa_16h": {
     "regra": "Com filtros e datas equivalentes, conferir receitas, despesas, aportes e resultado no Dashboard, Análise, gráfico, tabela e relatório. Conferir saldos inicial e final onde aplicáveis. Preservar rolagem interna e foco por teclado nas tabelas."
   },
