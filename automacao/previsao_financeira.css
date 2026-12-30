@@ -11,3 +11,21 @@
 .pf-forecast-grid dl>div:last-child{border-top:1px solid var(--pa-line,var(--dash-line,#667788));margin-top:5px}
 .pf-forecast-grid dd{margin:0 0 0 auto;font-weight:700;font-variant-numeric:tabular-nums}
 .pf-forecast-grid article>details{font-size:13px}
+
+/* 16-H: manter os valores legíveis e a rolagem dentro de cada tabela. */
+@media screen{
+ .pf-forecast-panel summary,#pa-cash summary{min-height:44px;line-height:1.5;padding-block:11px;box-sizing:border-box}
+ .pf-forecast-panel :is(button,select,input:not([type=checkbox])),#pa-cash :is(button,select){min-height:44px}
+ .pf-forecast-panel .pf-forecast-chart svg text{fill:currentColor;font:14px Arial,sans-serif}
+ .pf-forecast-chart .pdp-gridline{stroke:var(--pa-line,var(--dash-line,#64748b))}
+ .pf-forecast-table,#pa-cash .pa-tablewrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ .pf-forecast-table:focus-visible,#pa-cash .pa-tablewrap:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ .pf-forecast-table :is(th,td){overflow-wrap:normal}
+ #pa-cash .pa-tablewrap th,.pf-forecast-table th{font-size:12px;line-height:1.5;color:var(--pa-ink,var(--dash-ink,inherit))}
+ @media(max-width:700px){
+  .pf-forecast-table :is(td,th),#pa-cash .pa-tablewrap :is(td,th){white-space:nowrap}
+ }
+ @media(max-width:899px){
+  .pf-forecast-panel .pf-forecast-chart svg text{font-size:13px}
+ }
+}

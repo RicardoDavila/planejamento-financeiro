@@ -1292,6 +1292,9 @@
     "interface": "Fluxo de Caixa; datas visíveis no mesmo formulário; Agrupar por acessível; opções de gráfico/exibição do saldo recolhidas; metodologia existente recolhida; avisos de saldo não confirmado e previsão visíveis.",
     "preservacao": "Modelo, centavos, datas efetivas, saldos, aportes, transferências, filtros, persistência e relatórios preservados. Opções trimestral/semestral/anual mantidas. Outras telas conservam filtros avançados existentes."
   },
+  "fluxo_caixa_16h": {
+    "regra": "Com filtros e datas equivalentes, conferir receitas, despesas, aportes e resultado no Dashboard, Análise, gráfico, tabela e relatório. Conferir saldos inicial e final onde aplicáveis. Preservar rolagem interna e foco por teclado nas tabelas."
+  },
   "fluxo_caixa_16g": {
     "previsao": "Aberta ao entrar no fluxo, preservando a escolha de recolher. Cada prazo acumulado usa os totais oficiais do próprio horizonte com receitas, despesas, aportes e movimento líquido.",
     "saldo": "Exibir saldo final somente com abertura disponível. Alertar para fechamento negativo. Não somar horizontes ou incluir liquidações já realizadas."

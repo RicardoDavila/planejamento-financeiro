@@ -805,3 +805,13 @@ Plano Executivo p. 11 e Anexo Técnico p. 26. O Fluxo de Caixa abre a previsão 
 Fontes de previsão JS/CSS, catálogo de idiomas, contrato, testes, três aplicativos e duas entradas atualizados. Conferidos exemplos fictícios no Edge em modo claro, notebook e largura simulada de 390 px. Saldo inicial R$ 6.249,00 e projeções de R$ 6.319,00, R$ 4.319,00 e -R$ 481,00. Geração oficial limpa e verificador aprovados. A suíte de 342 testes encontrou uma divergência nas traduções das entradas. Após sincronização, quatro testes de previsão e idiomas passaram, incluindo 18 cenários de previsão.
 
 Próxima subetapa após aprovação, 16-H, Anexo Técnico p. 26. Conferência transversal dos totais, temas, acessibilidade e impressão. Sem validação em celular físico ou Supabase real. Preservar a pendência de sincronização entre dispositivos antes de publicar.
+
+## E06.04 — 16-H concluído localmente
+
+Plano Executivo p. 11 e Anexo Técnico p. 26. Base local 2304a7c. Sem mudança de versão pública, fórmulas, dados ou sincronização. Ajustes no gráfico da previsão em larguras estreitas, contraste nos dois temas, controles, foco e rolagem interna das tabelas. Fontes em automacao/analise_financeira.js, dashboard_pessoal.js, previsao_financeira.js e previsao_financeira.css, sincronizadas nos três aplicativos. Contrato e regressão test_fluxo_16h.cjs chamada por test_fluxo_caixa_relatorio.py.
+
+Conferência com dados fictícios de dezembro, em reais. Receitas 7.110, despesas 2.611, aportes 750 e resultado 3.749. Abertura 2.500 e fechamento realizado 6.249. Confronto entre o modelo do Dashboard, análise, pontos do gráfico, tabela e relatório em cada agrupamento. Saldos verificados quando disponíveis. No PDF, o saldo condicional que inclui pendências tem outro escopo. Impressão no Edge em seis páginas inspecionadas. As prévias locais e o PDF não integram o repositório.
+
+343 testes aprovados, verificador de recursos e geração oficial V5.1.114 em pasta vazia. Conferidos os três HTMLs gerados. Prévia isolada no Edge, larguras de 390 e 1126 px, temas claro e escuro. Menor contraste de texto medido na amostra da previsão de 4,84 para 1. Controles de expansão com pelo menos 44 px. Rolagem interna confirmada no celular simulado. Sem teste de telefone físico, publicação, cache da versão em produção ou Supabase real. Continua pendente a conferência da sincronização entre dispositivos antes do envio.
+
+Próxima E07.01, Dashboard, gráficos e relatórios. Plano Executivo p. 12, referências técnicas pp. 3, 10–11, 13–14, 16, 18 e 22. Preservar Quadro Completo, nove grupos, dez cards e links de detalhe. Reorganização condicionada a aceite visual.
