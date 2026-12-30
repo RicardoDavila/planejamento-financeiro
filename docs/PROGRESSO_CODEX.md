@@ -891,3 +891,27 @@ Próxima etapa após revisão da prévia, E09.01, validação final e manuais, P
 Plano Executivo p. 14. [Matriz de 40 itens e comandos](E09_MATRIZ_VALIDACAO.md) e [guia para revisão local](E09_GUIA_LOCAL.md). E09.01 e E09.02 conferidas no notebook. Verificador dos recursos preservados, 344 testes aprovados e geração oficial em pasta nova com 29 arquivos, V5.1.114 nos três aplicativos. Executados também testes separados de cache, ferramentas e sincronização simulada sobre a geração. Sem alteração funcional ou de versão.
 
 E09.03 parcial. Conferir instalação, atualização de cache, operação offline e sincronização no PC e celular, mantendo as duas bases protegidas. Confirmar teclado virtual e impressão física. E09.04 em revisão. Guia local de duas páginas conferido em PDF, sem substituir manuais publicados. Não houve acesso ao Supabase real, criação de pacote cumulativo ou publicação. A contagem do futuro pacote depende da comparação com a base remota atualizada e da validação dos arquivos.
+
+## Plano Mestre Rev. 6 — 01 e 02.1 (p. 10)
+
+A triagem do item 01 usou a base local 3a16b4e, conferida com o ZIP do notebook.
+O item 02.1 corrige a abertura nas três versões. Antes, uma leitura inválida podia
+gravar uma lista vazia. Agora só a ausência da chave mestre permite consultar a
+mensal. Uma lista vazia válida permanece vazia. Erros de leitura, JSON inválido,
+estruturas incompatíveis e IDs repetidos preservam a origem e bloqueiam a gravação
+e o envio financeiro na janela. O aviso permite recarregar. Se o erro persistir,
+preservar o armazenamento e verificar uma cópia segura antes de qualquer restauração.
+Recarregar não repara dados corrompidos.
+
+O teste automatizado test_leitura_segura.cjs cobre fontes e pode receber a pasta
+da geração oficial. No Edge isolado, um ensaio com o carregador e a proteção
+extraídos da geração confirmou o alerta, o bloqueio de gravação e envio, e a
+reabertura após repor uma cópia fictícia com dois IDs (17 e 21) e 1.255 centavos.
+Não houve uso de contas reais. A assinatura da região do carregador foi revista
+após comparar as três versões com a adaptação de armazenamento por conta.
+
+Próximo passo local, item 02.2, testar falhas e interrupções de gravação.
+Antes de publicar, conferir visualmente o aplicativo completo e validar no PC
+e celular com bases de teste. Para desfazer a mudança de código, reverter o
+commit desta etapa sem alterar dados. A versão anterior tem o defeito de leitura,
+portanto não a abrir sobre uma base suspeita.

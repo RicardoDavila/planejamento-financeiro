@@ -128,16 +128,26 @@ window.PFAuditTransactionFactory={create(io){
 (()=>{'use strict';if(window.PFAuditProtection)return;
 const markerPrefix='pf_audit_pending_v1:',finance=/^(?:pf_audit_decisions_v1:|planejamento_financeiro_|pf_alteracao_|pf_catalogo_referencias_v3$|pf_rubricas_ocultas$|pf_subitens_ocultos$|rubricas_extras$|subitens_extras$)/;
 let backend,proto,rawGet,rawSet,rawRemove,rawKey,ready=false,failure='',testPrefix=null,testScope=null;
-let binding=null;
+let binding=null,readBlocked=false;
+function blockRead(){
+ readBlocked=true;
+ if(binding){binding.loading=false;binding.blocked=true;}
+ const message='Não foi possível ler os lançamentos. Gravação e sincronização bloqueadas. Recarregue o aplicativo. Se o erro continuar, preserve os dados locais e confira seu backup.';
+ notice(message);
+ throw Error(message);
+}
+function readStorage(key){
+ try{return rawGet.call(backend,key);}catch{return blockRead();}
+}
 const currentScope=()=>typeof window.pfdAssert==='function'?(location.pathname.includes('/teste-gemini/')?'pfd:gemini-teste:v1:':'pfd:v1:')+window.pfdAssert()+':local:':'pessoal';
 const currentOwner=()=>{try{return window.PFPersonalAnalysis?.authenticatedOwner?.()||null}catch{return null}};
 function notice(message){if(!window.document?.body||typeof document.getElementById!=='function'||typeof document.createElement!=='function')return;let n=document.getElementById('pf-audit-stale-window');if(n){if(message){const p=n.querySelector('p');if(p)p.textContent=message;}return;}n=document.createElement('section');n.id='pf-audit-stale-window';n.setAttribute('role','alert');n.style.cssText='position:fixed;inset:12px 12px auto;z-index:2147483647;padding:16px;background:#fff;color:#172b40;border:3px solid #9b2c2c;border-radius:8px';const p=document.createElement('p');p.textContent=message||'Esta janela foi bloqueada porque o banco mudou ou existe recuperação pendente. Nenhuma gravação nova desta janela será aceita. Recarregue para conferir a versão atual.';const b=document.createElement('button');b.type='button';b.textContent='Recarregar aplicativo';b.onclick=()=>location.reload();n.append(p,b);document.body.append(n);}
 function refuse(s,message){if(binding?.scope===s){binding.blocked=true;const who=currentOwner();if(!binding.loading&&binding.owner&&binding.owner===who&&binding.savedMemory){try{binding.set(JSON.parse(binding.savedMemory));}catch{binding.memoryRestoreFailed=true;}}notice();}throw Error(message);}
-function remember(){if(!binding||!ready)return;binding.raw=rawGet.call(backend,binding.master);try{const rows=JSON.parse(binding.raw);binding.savedMemory=Array.isArray(rows)?JSON.stringify(rows):null;}catch{binding.savedMemory=null;}}
+function remember(){if(!binding||!ready)return;binding.raw=readStorage(binding.master);try{const rows=JSON.parse(binding.raw);binding.savedMemory=Array.isArray(rows)?JSON.stringify(rows):null;}catch{binding.savedMemory=null;}}
 const scope=k=>{k=String(k);if(testPrefix&&k.startsWith(testPrefix))return testScope;const m=k.match(/^(pfd:(?:gemini-teste:)?v1:[^:]+:local:)(.*)$/);return finance.test(m?m[2]:k)?m?m[1]:'pessoal':null;};
-const pending=s=>rawGet.call(backend,markerPrefix+encodeURIComponent(s))!==null;
+const pending=s=>readStorage(markerPrefix+encodeURIComponent(s))!==null;
 function anyPending(includeTests=true){for(let i=0;i<backend.length;i++){const k=rawKey.call(backend,i);if(typeof k==='string'&&k.startsWith(markerPrefix)&&(includeTests||!k.slice(markerPrefix.length).startsWith('teste-')))return true;}return false;}
-function check(k){const s=scope(k);if(!s)return;if(pending(s))refuse(s,'Recuperação de auditoria pendente. Gravação financeira bloqueada.');if(binding?.scope===s&&!binding.loading){if(binding.blocked)refuse(s,'Esta janela permanece bloqueada. Recarregue o aplicativo.');if(rawGet.call(backend,binding.master)!==binding.raw)refuse(s,'O banco mudou em outra operação ou janela. Gravação recusada; recarregue o aplicativo.');const who=currentOwner();if(binding.owner&&binding.owner!==who)refuse(s,'A conta mudou. Recarregue antes de gravar.');if(!binding.owner&&who)binding.owner=who;}}
+function check(k){const s=scope(k);if(!s)return;if(readBlocked)blockRead();if(pending(s))refuse(s,'Recuperação de auditoria pendente. Gravação financeira bloqueada.');if(binding?.scope===s&&!binding.loading){if(binding.blocked)refuse(s,'Esta janela permanece bloqueada. Recarregue o aplicativo.');if(readStorage(binding.master)!==binding.raw)refuse(s,'O banco mudou em outra operação ou janela. Gravação recusada; recarregue o aplicativo.');const who=currentOwner();if(binding.owner&&binding.owner!==who)refuse(s,'A conta mudou. Recarregue antes de gravar.');if(!binding.owner&&who)binding.owner=who;}}
 const restore=[];
 try{
  backend=window.localStorage;proto=window.Storage?.prototype;
@@ -165,9 +175,10 @@ const transaction=ready&&window.PFAuditTransactionFactory?.create({
 });
 function startRecovery(){if(recoveryStarted)return;recoveryStarted=true;const run=()=>{notice('Existe uma correção interrompida. A recuperação local está sendo verificada; não altere os dados.');transaction?.recoverBoot().then(()=>location.reload()).catch(()=>notice('Recuperação pendente. Feche as outras janelas do aplicativo e recarregue. Se continuar bloqueado, preserve os dados e solicite conferência das cópias.'));};if(window.document?.body)run();else window.document?.addEventListener('DOMContentLoaded',run,{once:true});}
 const api={
- janelaBloqueada:()=>!!binding?.blocked,
+ blockRead,
+ janelaBloqueada:()=>readBlocked||!!binding?.blocked,
  revalidarJanela(owner,rows){
-  if(!ready||!binding?.blocked||binding.loading||binding.memoryRestoreFailed||!owner||
+  if(readBlocked||!ready||!binding?.blocked||binding.loading||binding.memoryRestoreFailed||!owner||
      binding.scope!==currentScope()||binding.owner!==owner||currentOwner()!==owner||pending(binding.scope)||
      !Array.isArray(rows)||JSON.stringify(binding.get())!==JSON.stringify(rows)||
      rawGet.call(backend,binding.master)!==JSON.stringify(rows))
@@ -176,9 +187,9 @@ const api={
   window.document?.getElementById?.('pf-audit-stale-window')?.remove();
  },
  bindMemory(get,set){if(binding)return;const s=currentScope();binding={scope:s,master:(s==='pessoal'?'':s)+'planejamento_financeiro_banco_mestre_v1',get,set,raw:null,savedMemory:null,loading:true,blocked:false,owner:null};},
- beforeLoad(){if(!ready){if(backend&&rawGet&&rawKey&&anyPending())throw Error('Proteção indisponível com recuperação pendente. Carregamento bloqueado.');return;}const s=currentScope();if(pending(s)){if(transaction)startRecovery();throw Error('Recuperação de auditoria pendente. Carregamento bloqueado antes de ler o banco.');}if(binding){if(binding.blocked)refuse(s,'Esta janela permanece bloqueada. Recarregue o aplicativo.');if(!binding.loading)check(binding.master);binding.loading=true;remember();}},
+ beforeLoad(){if(readBlocked)blockRead();if(!ready){if(backend&&rawGet&&rawKey&&anyPending())throw Error('Proteção indisponível com recuperação pendente. Carregamento bloqueado.');return;}const s=currentScope();if(pending(s)){if(transaction)startRecovery();throw Error('Recuperação de auditoria pendente. Carregamento bloqueado antes de ler o banco.');}if(binding){if(binding.blocked)refuse(s,'Esta janela permanece bloqueada. Recarregue o aplicativo.');if(!binding.loading)check(binding.master);binding.loading=true;remember();}},
  afterLoad(){if(binding){remember();binding.loading=false;binding.owner=currentOwner();}},
- runEntry(action,self,args){if(ready&&binding)check(binding.master);return action.apply(self,args);},
+ runEntry(action,self,args){if(readBlocked)blockRead();if(ready&&binding)check(binding.master);return action.apply(self,args);},
  commitDecision(input){if(!transaction||!window.PFAuditDecisions)throw Error('Registro de decisões indisponível.');return transaction.decide(input);},
  commitCorrection(input){if(!transaction)throw Error('Mecanismo de correção indisponível.');return transaction.commit(input);},
  async restoreTrash(index,operationId){if(!transaction||!window.PFAuditMutation)throw Error('Recuperação protegida indisponível.');const s=currentScope(),p=s==='pessoal'?'':s,owner=currentOwner(),raw=rawGet.call(backend,p+'planejamento_financeiro_banco_mestre_v1'),token=rawGet.call(backend,p+'pf_alteracao_token'),trashRaw=rawGet.call(backend,p+'planejamento_financeiro_lixeira_v1');return transaction.commit({owner,raw,token,request:{kind:'restore',trashIndex:index,operationId},isCurrent:()=>currentOwner()===owner&&currentScope()===s&&rawGet.call(backend,p+'planejamento_financeiro_lixeira_v1')===trashRaw});},
@@ -3900,48 +3911,32 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
         // A base original continua embutida no HTML e é usada na primeira abertura.
         // Bases antigas separadas por mês são migradas sem apagar registros existentes.
         function carregarTransacoes() {
-            let mestre = null;
-            try {
-                const salvoMestre = pfdLocal.getItem(CHAVE_BANCO_MESTRE);
-                if (salvoMestre) {
-                    const parsed = JSON.parse(salvoMestre);
-                    if (Array.isArray(parsed)) mestre = normalizarTransacoes(parsed);
+            // Somente uma chave ausente autoriza a migração mensal.
+            function lerLista(chave) {
+                const texto = pfdLocal.getItem(chave);
+                if (texto === null) return null;
+                const lista = JSON.parse(texto);
+                if (!Array.isArray(lista) || lista.some(t => !t || typeof t !== 'object' || Array.isArray(t))) {
+                    throw Error('Formato de lançamentos inválido.');
                 }
-            } catch (e) {
-                mestre = null;
+                return normalizarTransacoes(lista);
             }
 
-            if (!mestre || mestre.length === 0) {
-                mestre = normalizarTransacoes(dadosPadraoCompletos);
-
-                // Migra, uma única vez, os dados que estavam guardados na chave mensal antiga.
-                try {
-                    const legado = JSON.parse(pfdLocal.getItem(getChaveStorageAtual()) || 'null');
-                    if (Array.isArray(legado) && legado.length > 0) {
-                        const porId = new Map(mestre.map(t => [String(t.id), t]));
-                        legado.forEach(item => {
-                            const t = normalizarTransacoes([item])[0];
-                            const chave = String(t.id);
-                            // Se o mesmo ID existir, preserva a versão que estava no banco do usuário.
-                            porId.set(chave, t);
-                        });
-                        mestre = Array.from(porId.values());
-                    }
-                } catch (e) {}
-
-                pfdLocal.setItem(CHAVE_BANCO_MESTRE, JSON.stringify(mestre));
-            } else {
-                // Garante que o banco mestre contenha os registros originais que possam ter
-                // sido acrescentados ao HTML em uma atualização, sem duplicar IDs.
-                const porId = new Map(mestre.map(t => [String(t.id), t]));
-                normalizarTransacoes(dadosPadraoCompletos).forEach(t => {
-                    if (!porId.has(String(t.id))) porId.set(String(t.id), t);
-                });
-                mestre = Array.from(porId.values());
-                pfdLocal.setItem(CHAVE_BANCO_MESTRE, JSON.stringify(mestre));
+            let mestre;
+            try {
+                const atual = lerLista(CHAVE_BANCO_MESTRE);
+                if (atual !== null && !atual.length) return [];
+                const legado = atual === null ? lerLista(getChaveStorageAtual()) : null;
+                const registros = atual ?? legado ?? [];
+                const ids = new Set(registros.map(t => String(t.id)));
+                if (ids.size !== registros.length) throw Error('Identificadores repetidos.');
+                const novos = normalizarTransacoes(dadosPadraoCompletos).filter(t => !ids.has(String(t.id)));
+                mestre = atual === null ? novos.concat(registros) : registros.concat(novos);
+            } catch {
+                return window.PFAuditProtection.blockRead();
             }
-
-            return JSON.parse(JSON.stringify(mestre));
+            pfdLocal.setItem(CHAVE_BANCO_MESTRE, JSON.stringify(mestre));
+            return mestre;
         }
 
         let transacoes = carregarTransacoes();

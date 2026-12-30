@@ -145,7 +145,7 @@
     {
       "start": "        function carregarTransacoes()",
       "end": "        let transacoes = carregarTransacoes();",
-      "sha256": "ca011c3b3fba2522bd0611c6e413a25609f76050c52ad0f75153a7cb3f9cfefb"
+      "sha256": "3c14bf6bcf18e66ddbc45b9413bfbec3dccd515c6481342a55193ff20e6643a5"
     },
     {
       "start": "        const SUPABASE_URL",

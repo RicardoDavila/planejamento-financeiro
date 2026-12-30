@@ -1,4 +1,8 @@
 {
+  "leitura_segura_02_1": {
+    "regra": "Só migrar se a chave mestre estiver ausente. Preservar lista vazia e bloquear gravação e envio financeiro em caso de leitura inválida, sem substituir o original.",
+    "teste": "automacao/test_leitura_segura.cjs"
+  },
   "descricao": "Recursos aprovados que devem permanecer nas próximas versões; revisar este contrato quando uma mudança autorizada substituir um recurso.",
   "ferramentas_e08_01": {
     "regra": "Reutilizar o calendário por vencimento e a calculadora em memória. Navegar por meses sem pular fevereiro no dia 31.",
