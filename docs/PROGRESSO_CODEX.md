@@ -847,3 +847,11 @@ Plano Executivo p. 12 e Anexo Técnico p. 3. Gerencial, Analítico e Fluxo de Ca
 Verificador aprovado, 343 testes aprovados, incluindo regressão de troca do período, conciliação e modos. Geração em pasta vazia com os três módulos conferidos nos três aplicativos. Prévia local dos três relatórios em dois intervalos fictícios, com inspeção visual do Gerencial no Edge. Sem publicação, alterações financeiras ou mudança de versão.
 
 Próxima E07.04, gráficos, legendas, toque, temas, PDF, impressão e retorno. A sincronização real aguarda conferência com o PC antes da publicação.
+
+## E07.04 — Impressão e retorno dos gráficos
+
+Plano Executivo p. 12 e Anexo Técnico p. 3. As legendas de impressão têm marcas coloridas por borda, independentes da impressão de fundos. A cópia exclui controles de ação e formata gráfico e tabelas para papel. Voltar aos Gráficos devolve o foco ao cartão de origem nas duas telas. Paleta e fontes de tela preservadas.
+
+Verificador aprovado, 343 testes aprovados e geração oficial em pasta vazia. JS e CSS conferidos nos três aplicativos gerados. No Edge isolado, dados fictícios, dois temas, foco nos dois retornos, seleção com eventos de toque simulados e conferência do PDF de setembro a dezembro em duas páginas. A prévia destaca o gráfico mensal no topo. Sem teste em celular físico, impressora física ou dados pessoais. Sem mudança de versão ou envio ao GitHub.
+
+Próxima E08.01, mapear calendário, calculadora e páginas elegíveis, Plano Executivo p. 13 e Anexo Técnico pp. 3 e 23. Manter a conferência da sincronização com o PC antes da publicação.

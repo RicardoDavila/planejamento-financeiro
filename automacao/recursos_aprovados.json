@@ -152,6 +152,8 @@
       "PFGraphicsOverview",
       "PFGraphicsMath",
       "pfgo-evolution-mode",
+      "root.querySelector(origin)?.focus()",
+      "mark.style.borderColor=color",
       "categoryEvolution",
       "matchesAuto",
       "data-go-advanced",
@@ -171,6 +173,7 @@
     "pf-graphics-overview-style": [
       "pfgo-grid2",
       "pfgo-week",
+      "[data-pf-print-graphics] .pfgo-svg",
       "var(--dash-card)",
       "data-pf-dash-view=charts"
     ],

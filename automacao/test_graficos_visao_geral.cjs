@@ -32,3 +32,17 @@ const gap=trend(autumn.filter(t=>t.valor!==0));assert.equal(gap[1].amount,null);
 assert.equal(trend([row('2025-12-01',40),row('2026-01-02',60)],{from:f.from})[0].change,50);
 ctx.window.PFMonthSelection={count:()=>3,contains:(_,key)=>!key.startsWith('2026-10')};
 const skipped=trend(autumn);assert.ok(skipped[1].breakBefore);assert.equal(skipped[1].previous,0);
+
+// E07.04: o retorno mantém o destino e as marcas continuam visíveis sem fundos.
+for(const [view,expected] of [['overview','[data-go-overview]'],['evolutions','[data-go-legacy]']]){
+ const state={view,detailSection:'weekly',back:{},render(){assert.equal(state.view,'hub')},
+  root:{querySelector(selector){return {focus(){state.focus=selector}}}}};
+ vm.runInNewContext(code.slice(code.indexOf('back.onclick='),code.indexOf("document.addEventListener('click'",code.indexOf('back.onclick=')))+'back.onclick()',state);
+ assert.equal(state.focus,expected);assert.equal(state.detailSection,'');
+}
+const marks=[{style:{backgroundColor:'rgb(0, 215, 232)'}},{style:{background:'#F277CD'}}];
+vm.runInNewContext(code.slice(code.indexOf("copy.querySelectorAll('.pfgo-legend"),code.indexOf("copy.querySelectorAll('button')")),{copy:{querySelectorAll(selector){
+ for(const name of ['pfgo-legend','pfge-legend','pfgo-comparison-legend'])assert(selector.includes('.'+name+' i'));
+ return marks;
+}}});
+assert.deepEqual(marks.map(m=>m.style.borderColor),['rgb(0, 215, 232)','#F277CD']);
