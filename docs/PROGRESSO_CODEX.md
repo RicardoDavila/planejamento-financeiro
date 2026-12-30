@@ -987,3 +987,23 @@ A gravação protegida e a classificação PF/PJ foram validadas em testes separ
 Ainda falta o fluxo completo com conta de teste no PC e celular e sincronização
 real. Para desfazer, reverter o commit desta etapa sem alterar o banco.
 Próximo item 03.2, filtros do card de dívidas e compromissos.
+
+## Plano Mestre Rev. 6 — 03.2 (p. 11)
+
+Base 3bdb92e. O card 02 aplicava igualdade literal ao tipo de pessoa, ocultando
+PF e PJ em Todas. A seleção própria das dívidas inclui todas as fichas da
+conta e data de referência em Todas. PF, PJ e Não classificado usam o tipo
+registrado. Fichas gerais antigas com pessoa Todas aparecem na visão geral.
+Editar por essa visão preserva a pessoa da ficha. Mantida a regra de conta
+das fichas e a seleção dos demais cadastros. Nenhum dado foi reclassificado.
+
+Lista, quantidade, saldo, parcelas informadas e cronograma partem da mesma
+seleção. O relatório de análise para PDF e impressão indica pessoa e totais.
+Parcela ausente é sinalizada à parte e zero informado permanece zero.
+
+Conferência com dados fictícios nas três versões geradas, alternância dos
+quatro filtros, outras contas, data futura, ausência de fichas, parcela zero
+e desconhecida. Duas fichas somaram R$ 23.249,09 e R$ 1.048,77 por mês.
+O Edge imprimiu o relatório de teste e o card isolado coube na área de 390 px.
+Falta conferir com o aplicativo completo nos aparelhos reais. Para desfazer,
+reverter o commit desta etapa e gerar novamente.

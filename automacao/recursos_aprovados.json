@@ -1,4 +1,8 @@
 {
+  "dividas_03_2": {
+    "regra": "No card 02, Todas agrega pessoas sem reclassificar fichas. Manter conta e data de referência, distinguir zero de parcela ausente, usar as mesmas dívidas na lista, cronograma e relatório.",
+    "teste": "automacao/test_analise_planejamento_relatorio.cjs"
+  },
   "gravacao_segura_02_2": {
     "regra": "Confirmar mestre, mês, data e token antes de agendar envio. Reverter falhas observáveis sem substituir alterações concorrentes. Bloquear janela se o resultado for incerto.",
     "teste": "automacao/test_gravacao_segura.cjs"

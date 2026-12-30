@@ -20,3 +20,53 @@ assert(!h.includes('<input'));
 const hostile=R.renderDocument({...ctx,rows:rows.map(t=>({...t,categoria:'<img src=x onerror=alert(1)>',descricao:'<script>alert(1)</script>'}))},opt);assert(!hostile.includes('<img'));assert(!hostile.includes('<script>'));assert(hostile.includes('data-pf-i18n-skip'));
 console.log('44.4 PASS: November diagnostics, explicit vs missing targets, separate types/hierarchy, negative/zero prior bases, 3/6-month windows without invented zeros, scoped budgets, goal assumptions/dates, wealth, local savings scenarios, account incompatibility, escape and immutable records/plan.');
 for(const lang of ['en','es']){const l={window:{localStorage:{getItem:()=>lang}},document:{readyState:'loading',addEventListener(){}},console};vm.createContext(l);vm.runInContext(fs.readFileSync(__dirname+'/idiomas.js','utf8'),l);assert.notEqual(l.window.PFI18n.translate('Diagnóstico e saúde financeira'),'Diagnóstico e saúde financeira');assert(l.window.PFI18n.translate('Para a meta cadastrada de 10,00%, faltam R$ 1.349,85 de economia neste recorte. Revise gastos e viabilidade da meta.').startsWith(lang==='en'?'The recorded target':'Para la meta registrada'));}
+
+// Rev. 6, 03.2. Valores fictícios em centavos. Alternar o filtro não altera a ficha.
+{
+ const fixture=structuredClone(debtPlan),sample=fixture.debts[0];
+ const make=(id,person,balance,installment)=>({...sample,id,name:'Ficha '+id,person,balance,installment});
+ const pf=make('municipal','PF',960000,9600),pj=make('empresa','PJ',1364909,95277);
+ fixture.debts=[pf,pj];
+ const run=person=>({...ctx,filter:{...filter,person},plan:fixture});
+ const both=compute(run('Todas'));
+ assert.equal(both.debtTotal,2324909);
+ assert.equal(C.debtSummary(both.debts).installments,104877);
+ fixture.debts.push(make('pendente','Não classificado',100,null),make('geral','Todas',0,0),
+  {...pf,id:'outra',name:'Ficha outra',account:'Outra'},{...pj,id:'futura',name:'Ficha futura',date:'2027-01-01'});
+ const saved=JSON.stringify(fixture);
+ const source=fs.readFileSync(__dirname+'/analise_financeira.js','utf8');
+ const editStart=source.indexOf("if(kind==='debts'&&previous){");
+ const editEnd=source.indexOf("if(kind==='budgets'&&previous",editStart);
+ assert(editStart>0&&editEnd>editStart);
+ const protect=vm.runInNewContext('(previous,filter,record,id=previous.id,kind="debts")=>{'+source.slice(editStart,editEnd)+'return record}',{C});
+ assert.equal(protect(pf,filter,{...pf,person:'Todas'}).person,'PF');
+ assert.equal(protect(pj,filter,{...pj,person:'Todas'}).person,'PJ');
+ assert.throws(()=>protect(pj,{...filter,person:'PF'},{...pj}),/Reabra/);
+ const render=vm.runInNewContext('('+source.slice(source.indexOf('function debts(m)'),source.indexOf('function goalsSection(m)')).trim()+')',
+  {C,selectedDebt:pj.id,head:()=>'',cash:String,esc:String,fmtDate:String,pct:String,progress:()=>'',plot:()=>''});
+ for(const [person,ids,balance,amount] of [
+  ['Todas',['municipal','empresa','pendente','geral'],2325009,104877],
+  ['PJ',['empresa'],1364909,95277],['PF',['municipal'],960000,9600],
+  ['Não classificado',['pendente'],100,null],['Todas',['municipal','empresa','pendente','geral'],2325009,104877]]){
+  const data=run(person),result=compute(data),summary=C.debtSummary(result.debts);
+  assert.deepEqual(Array.from(result.debts,d=>d.id),ids);
+  assert.equal(summary.count,ids.length);
+  assert.equal(summary.balance,balance);
+  assert.equal(summary.installments,amount);
+  const card=render(result),doc=R.renderDocument(data,opt);
+  assert(doc.includes('Quantidade de dívidas: '+ids.length));
+  for(const debt of fixture.debts){
+   assert.equal(card.includes('data-pa-debt="'+debt.id+'"'),ids.includes(debt.id));
+   assert.equal(card.includes('<option value="'+debt.id+'"'),ids.includes(debt.id));
+   assert.equal(doc.includes(debt.name),ids.includes(debt.id));
+  }
+ }
+ assert.equal(JSON.stringify(fixture),saved);
+ assert.equal(C.debtSummary([fixture.debts[3]]).installments,0);
+ fixture.debts=[];
+ const empty=compute(run('Todas'));
+ assert.equal(empty.debtTotal,null);
+ assert.equal(C.debtSummary(empty.debts).installments,null);
+ assert(!render(empty).includes('pa-debt-select'));
+ console.log('PASS card 02, cronograma e impressão nos quatro filtros');
+}
