@@ -797,3 +797,11 @@ A tabela existente exibe abertura, movimentação e fechamento por período, ide
 Verificador aprovado e geração oficial em pasta vazia. A primeira execução de 342 testes apontou dois problemas, ordem da previsão e navegador simulado sem estado de rede. Após os ajustes, os dez testes direcionados passaram, incluindo ambos os casos. Os testes de interface usaram dados fictícios em computador e celular simulados. Pendente conferência visual nos dois temas e em dispositivo físico.
 
 Próxima etapa E06.04, itens 16-G e 16-H, Plano Executivo p. 11 e Anexo Técnico pp. 26–27. Previsão de 30, 60 e 90 dias e revisão transversal.
+
+## E06.04 — 16-G, previsão financeira
+
+Plano Executivo p. 11 e Anexo Técnico p. 26. O Fluxo de Caixa abre a previsão de 30, 60 e 90 dias. Os cartões usam os totais acumulados existentes de cada prazo. Abertura indisponível mantém o aviso sem inventar saldo. Fechamento negativo ganha alerta. O Dashboard mantém a previsão recolhida ao entrar. Alteração local sobre V5.1.114, sem publicação.
+
+Fontes de previsão JS/CSS, catálogo de idiomas, contrato, testes, três aplicativos e duas entradas atualizados. Conferidos exemplos fictícios no Edge em modo claro, notebook e largura simulada de 390 px. Saldo inicial R$ 6.249,00 e projeções de R$ 6.319,00, R$ 4.319,00 e -R$ 481,00. Geração oficial limpa e verificador aprovados. A suíte de 342 testes encontrou uma divergência nas traduções das entradas. Após sincronização, quatro testes de previsão e idiomas passaram, incluindo 18 cenários de previsão.
+
+Próxima subetapa após aprovação, 16-H, Anexo Técnico p. 26. Conferência transversal dos totais, temas, acessibilidade e impressão. Sem validação em celular físico ou Supabase real. Preservar a pendência de sincronização entre dispositivos antes de publicar.

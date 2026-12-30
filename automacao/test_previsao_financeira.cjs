@@ -96,4 +96,24 @@ test('troca de idioma atualiza somente os rótulos do SVG, sem recalcular o cen�
  const html=win.PFCashForecast.render({page:'analysis',owner:'a',signature:'s',scope:[],anchor:'2026-11-29',today:'2026-11-29',isPaid:C.paid,effective:C.day,canBalance:false});assert.ok(html.includes('data-forecast-days="30"'));assert.ok(html.includes('data-forecast-point="0:0"'));assert.ok(!html.includes('data-pdp-point='));
  lang='en';handlers['pf-language-change']();assert.equal(days.textContent,'30 days');assert.equal(point.attrs['aria-label'],'Projected inflows · 30 days · R$ 100,00');
 });
+test('16-G: prazos acumulados com abertura, risco e exclusão dos já realizados',()=>{
+ const ui=ctx.window.PFCashForecast;
+ const scope=[pending('Receita',300,'2027-01-10'),pending('Despesa',100,'2027-01-11'),pending('Investimentos',40,'2027-02-03'),pending('Despesa',400,'2027-03-10'),row('Receita',900,'2026-12-30')];
+ const args={page:'analysis',owner:'demo',signature:'16g',anchor:'2026-12-30',today:'2026-12-30',scope,isPaid:C.paid,effective:C.day,canBalance:true,opening:10000};
+ const html=ui.render(args);
+ assert(html.includes('data-cash-forecast="analysis" open'));
+ const cards=[...html.matchAll(/<article data-forecast-days="(\d+)">([\s\S]*?)<\/article>/g)];
+ assert.deepEqual(cards.map(c=>c[1]),['30','60','90']);
+ for(const [i,value] of ['300,00','260,00','-R$'].entries()){
+  const card=cards[i][2];
+  for(const t of ['Receitas a receber','Despesas a pagar','Aportes previstos','Movimento líquido projetado'])assert(card.includes(t));
+  assert(card.split('Saldo final projetado')[1].includes(value));
+  assert.equal(card.includes('Risco de saldo negativo'),i===2);
+ }
+ assert(cards[2][2].includes('140,00'));
+ const unknown=ui.render({...args,opening:null,signature:'sem abertura'});
+ assert.equal(unknown.split('Sem saldo inicial:').length,4);
+ assert(!unknown.includes('Risco de saldo negativo'));
+ assert(!ui.render({...args,page:'dashboard'}).includes('data-cash-forecast="dashboard" open'));
+});
 console.log(count+' cenários IA-03 aprovados');

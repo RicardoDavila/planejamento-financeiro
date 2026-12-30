@@ -4,3 +4,10 @@
 .pf-forecast-grid>article:hover{border-color:var(--pa-cyan,var(--dash-accent,#007d91));box-shadow:0 0 10px color-mix(in srgb,var(--pa-cyan,var(--dash-accent,#007d91)) 24%,transparent)}
 
 .pf-forecast-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0;font-size:12px}.pf-forecast-legend span{display:inline-flex;gap:6px;align-items:center}.pf-forecast-legend i{display:inline-block;min-width:10px;height:10px;border-radius:3px;border:1px solid #536575}
+
+.pf-forecast-grid article{break-inside:avoid;overflow-wrap:anywhere}
+.pf-forecast-grid dl{font-size:13px;line-height:1.45}
+.pf-forecast-grid dl>div{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between;padding:5px 0}
+.pf-forecast-grid dl>div:last-child{border-top:1px solid var(--pa-line,var(--dash-line,#667788));margin-top:5px}
+.pf-forecast-grid dd{margin:0 0 0 auto;font-weight:700;font-variant-numeric:tabular-nums}
+.pf-forecast-grid article>details{font-size:13px}
