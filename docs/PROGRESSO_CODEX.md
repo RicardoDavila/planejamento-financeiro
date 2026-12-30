@@ -787,3 +787,13 @@ Consulta automática de data/valor do cadastro; botão reutiliza o editor com ID
 ## Correção de publicação114 — glossário compartilhado
 
 Removida duplicação de Receitas recebidas que sobrescrevia Received income e bloqueava o teste de respostas do assistente. Verbete canônico reutilizado; sete testes direcionados, verificador e geração PASS. Sem mudança de fórmulas/dados/CSS/editor/versão. Relatório `docs/CORRECAO_PUBLICACAO_114.md`. Complemento do pacote114; próximo E06.03 permanece.
+
+## E06.03 — Fluxo de caixa, itens 16-E e 16-F
+
+Plano Executivo p. 11, Anexo Técnico pp. 25–26. Base local V5.1.114 com sincronização separada em dc00896 e teste offline em 8c5c99a. Sem push. Ainda falta validar a sincronização real entre dispositivos.
+
+A tabela existente exibe abertura, movimentação e fechamento por período, identifica intervalos parciais e discrimina valores inferidos na base de informados. Sem abertura, mostra movimentação acumulada. Os cards de pendências mostram total, quantidade e vencimento mais próximo. Ver contas reutiliza a consulta e preserva o recorte.
+
+Verificador aprovado e geração oficial em pasta vazia. A primeira execução de 342 testes apontou dois problemas, ordem da previsão e navegador simulado sem estado de rede. Após os ajustes, os dez testes direcionados passaram, incluindo ambos os casos. Os testes de interface usaram dados fictícios em computador e celular simulados. Pendente conferência visual nos dois temas e em dispositivo físico.
+
+Próxima etapa E06.04, itens 16-G e 16-H, Plano Executivo p. 11 e Anexo Técnico pp. 26–27. Previsão de 30, 60 e 90 dias e revisão transversal.

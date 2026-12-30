@@ -27,3 +27,20 @@ q=render([row(16,'Despesa',20,'2026-01-03'),row(17,'Receita',100,'2026-02-03')],
 const bad=render();bad.m.identities.current.result.confirmed=false;assert(e.cashCards(bad.m,bad.d).includes('Não confirmado'));
 assert.equal(JSON.stringify({rows,plan}),original);
 console.log('PASS16CD: five reconciled cards, real zero vs absent data, initial balance, daily/monthly bars, monthly evolution, gaps/discontinuous selection, valid/invalid percentage bases, partial periods, narrowed filters and immutable inputs.');
+{
+ const weekly={...base,from:'2025-12-31',to:'2026-01-07',granularity:'weekly'};
+ const opening=C.defaultPlan();opening.openings=[{...plan.openings[0],date:weekly.from}];
+ const data=[row(52,'Despesa',20,'2026-01-05'),row(51,'Receita',100,'2025-12-31')];
+ const table=render(data,weekly,opening).html.split('<tbody>')[1].split('</tbody>')[0];
+ assert(table.includes('2025-12-31 – 2026-01-04')&&table.includes('2026-01-05 – 2026-01-07'));
+ assert.equal((table.match(/10\.100,00/g)||[]).length,2);
+ assert(table.includes('10.080,00'));assert.equal((table.match(/Parcial/g)||[]).length,2);
+ assert(render(data,weekly,C.defaultPlan()).html.includes('Movimentação acumulada (início em zero)'));
+ const pending=data.map(t=>({...t,dataPg:'',status:'Pendente'}));
+ const result=render(pending,weekly,opening);
+ assert.equal(result.m.rows.length,0);assert.equal((result.html.match(/>Ver contas</g)||[]).length,2);
+ assert(result.html.includes('Vencimento mais próximo em 2026-01-05'));
+ assert(render([],weekly,opening).html.includes('Nenhum recebimento atrasado'));
+ assert(render([{...data[0],dataPg:''}],{...weekly,basis:'informados'},opening).html.includes('Incluído por status'));
+ console.log('PASS16EF: datas, saldos, semanas parciais, inferidos e pendências.');
+}
