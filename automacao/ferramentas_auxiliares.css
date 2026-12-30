@@ -11,3 +11,21 @@ html body :is(#pfQuickTools button,#pfCopyResult):is(:hover,:focus-visible){outl
  html body #pfQuickTools button{width:44px!important;height:44px!important}
 }
 @media print{html body #pfQuickTools,html body #pfQuickTools button,html body #pfCopyResult,html body #pfCopyStatus,html body #modalCalculadora,html body #modalCalendarioFinanceiro{display:none!important}}
+
+/* As janelas ficam acima do cadastro, sem bloquear a página no PC. */
+html body #pfQuickTools{z-index:10081}
+html body :is(#modalCalendarioFinanceiro,#modalCalculadora){z-index:10082!important}
+html body :is(#modalCalendarioFinanceiro,#modalCalculadora)[data-pf-paused="true"]{display:none!important}
+@media screen and (min-width:901px) and (pointer:fine){
+ html body :is(#modalCalendarioFinanceiro,#modalCalculadora)[data-pf-floating="true"]{
+  position:fixed!important;inset:12px auto auto 12px;height:auto!important;padding:0!important;
+  background:transparent!important;box-sizing:border-box;border-radius:18px;box-shadow:0 8px 32px #10182a40
+ }
+ html body #modalCalendarioFinanceiro[data-pf-floating="true"]{width:min(760px,calc(100% - 450px))}
+ html body #modalCalculadora[data-pf-floating="true"]{width:360px;left:auto;right:64px}
+ html body #modalCalculadora[data-pf-floating="true"]>div{width:100%;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+ html body #modalCalendarioFinanceiro[data-pf-floating="true"] .cal45-card{overscroll-behavior:contain}
+ html body :is(#modalCalendarioFinanceiro,#modalCalculadora)[data-pf-front="true"]{z-index:10083!important}
+ [data-pf-floating="true"] [data-pf-drag]{cursor:grab;touch-action:none;user-select:none}
+ [data-pf-floating="true"] [data-pf-drag]:active{cursor:grabbing}
+}

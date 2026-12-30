@@ -53,7 +53,7 @@ for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  assert.equal(normalize(moduleText),normalize(fs.readFileSync(path.join(__dirname,'ferramentas_auxiliares.js'),'utf8')));
  const listener={},controls={};
  function node(){
-  return Object.assign(element(),{dataset:{},isConnected:true,append(...nodes){this.children.push(...nodes)},
+  return Object.assign(element(),{dataset:{},style:{removeProperty(){}},isConnected:true,append(...nodes){this.children.push(...nodes)},
    after(...nodes){for(const n of nodes)controls[n.id]=n},getClientRects:()=>[{}],contains:()=>false,
    addEventListener(key,fn){this[key]=fn},replaceChildren(){this.children=[]},querySelector:()=>null});
  }
@@ -62,27 +62,62 @@ for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  els.modalCalendarioFinanceiro.querySelector=()=>null;
  els.cal45Detail.replaceChildren=els.cal45Grid.replaceChildren=node().replaceChildren;
  els.painelGerencial=node();
+ const handle=node();handle.setPointerCapture=id=>{handle.capture=id};
+ const calcHandle=node();
+ els.tituloCalculadora={parentElement:{parentElement:calcHandle}};
+ for(const panel of [els.modalCalculadora,els.modalCalendarioFinanceiro]){
+  Object.assign(panel,{dataset:{},style:{removeProperty(k){delete this[k]}},getAttribute(k){return this[k]},
+   getBoundingClientRect:()=>({left:12,top:12,width:480,height:520}),
+   contains(n){return n===this||this===els.modalCalculadora&&n===els.calcDisplay},
+   addEventListener:node().addEventListener,querySelector:()=>handle});
+ }
  const body=node();body.dataset.pfDashView='entries';
- Object.assign(document,{body,createElement:node,addEventListener:(key,fn)=>listener[key]=fn});
+ Object.assign(document,{documentElement:{clientWidth:1100},body,createElement:node,addEventListener:(key,fn)=>listener[key]=fn});
  let refresh,copied;
- Object.assign(ctx,{protecaoAutenticada:false,addEventListener(){},MutationObserver:class{constructor(fn){refresh=fn}observe(){}},
+ Object.assign(ctx,{matchMedia:()=>({matches:true}),innerHeight:700,protecaoAutenticada:false,addEventListener(){},MutationObserver:class{constructor(fn){refresh=fn}observe(){}},
   navigator:{clipboard:{writeText:async value=>{copied=value}}}});
  vm.runInContext(moduleText,ctx);
  const dock=body.children[0],[calendarKey,calculatorKey]=dock.children;
+ dock.style={removeProperty(k){delete this[k]}};
  assert(dock.hidden);ctx.protecaoAutenticada=true;refresh();assert(!dock.hidden);
  els.painelGerencial.classList.add('pf-painel-oculto');refresh();calendarKey.onclick();
  assert(calendarKey.hidden);assert.equal(els.modalCalendarioFinanceiro['aria-hidden'],'true');
  els.painelGerencial.classList.remove('pf-painel-oculto');refresh();calendarKey.onclick();
  assert.equal(els.modalCalendarioFinanceiro['aria-hidden'],'false');
- listener.keydown({key:'Escape',preventDefault(){},stopImmediatePropagation(){}});refresh();assert(!dock.hidden);
+ listener.keydown({key:'Escape',target:els.modalCalendarioFinanceiro,preventDefault(){},stopImmediatePropagation(){}});refresh();assert(!dock.hidden);
  const input=node();input.value='rascunho';document.activeElement=input;
  calculatorKey.pointerdown();calculatorKey.onclick();
  for(const key of ['7','+','2','Enter'])events.keydown({key,preventDefault(){}});
  events.keydown({key:'c',ctrlKey:true});
+ events.keydown({key:'5',target:input,preventDefault(){assert.fail('atalho no formulário')}});
+ calendarKey.onclick();assert(!dock.hidden);assert.equal(els.modalCalendarioFinanceiro['aria-hidden'],'false');
+ assert(!els.modalCalculadora.classList.contains('hidden'));
+ handle.pointerdown({button:0,pointerId:8,clientX:30,clientY:30,target:{closest:()=>null},preventDefault(){}});
+ handle.pointermove({pointerId:8,clientX:3000,clientY:-10});
+ assert.equal(els.modalCalendarioFinanceiro.style.left,'612px');
+ assert.equal(els.modalCalendarioFinanceiro.style.top,'8px');
+ handle.lostpointercapture();
+ calculatorKey.onclick();assert.equal(els.calcDisplay.value,'9');
+ els.modalCalendarioFinanceiro.pointerdown();
+ listener.keydown({key:'Escape',target:els.modalCalendarioFinanceiro,preventDefault(){},stopImmediatePropagation(){}});
+ refresh();assert.equal(els.modalCalendarioFinanceiro['aria-hidden'],'true');
+ assert(!els.modalCalculadora.classList.contains('hidden'));
  await controls.pfCopyResult.onclick();assert.equal(copied,'9');assert.equal(controls.pfCopyStatus.textContent,'Resultado copiado');
  ctx.navigator.clipboard.writeText=async()=>{throw Error('bloqueado')};
  await controls.pfCopyResult.onclick();assert(els.calcDisplay.selected);assert.match(controls.pfCopyStatus.textContent,/selecionado/);
- ctx.fecharCalculadora();refresh();assert(input.focused);assert.equal(input.value,'rascunho');
+ document.activeElement=els.calcDisplay;ctx.fecharCalculadora();refresh();assert(input.focused);assert.equal(input.value,'rascunho');
+ ctx.matchMedia=()=>({matches:false});
+ let frame;ctx.requestAnimationFrame=fn=>{frame=fn;return 1};
+ ctx.getComputedStyle=()=>({bottom:'82px'});
+ dock.getBoundingClientRect=()=>({left:340,width:44,height:96});
+ const foot={getBoundingClientRect:()=>({top:550})};
+ document.elementsFromPoint=(x,y)=>y>=550?[{closest:()=>foot}]:[];
+ refresh();frame();assert.equal(dock.style.translate,'0px -76px');
+ const amount={matches:()=>true,textContent:'R$ 312,00',closest:()=>null};
+ document.createRange=()=>({selectNodeContents(){},getClientRects:()=>[{left:284,right:355,top:530,bottom:544}]});
+ document.elementsFromPoint=(x,y)=>y>=550?[{closest:()=>foot}]:x>284?[amount]:[];
+ refresh();frame();assert.equal(dock.style.translate,'-106px -76px');
+ calculatorKey.onclick();assert(dock.hidden);ctx.fecharCalculadora();refresh();
  body.dataset.pfDashView='help';refresh();assert(dock.hidden);
  console.log('PASS',name,'calendário por vencimento, detalhes, virada do ano, calculadora e teclado');
 }

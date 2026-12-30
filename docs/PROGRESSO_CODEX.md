@@ -871,3 +871,11 @@ Plano Executivo p. 13 e Anexo Técnico p. 23. Reutilizadas as janelas existentes
 Corrigida a ordem dos módulos de recorrência, atalhos e retorno ao topo após quatro falhas de reaplicação. Verificador aprovado, 344 testes aprovados na execução final e geração em pasta vazia com os dois fontes conferidos nos três aplicativos. Testes de área de transferência simulados. No Edge, prévia fictícia com painel simplificado, temas claro e escuro, calendário, calculadora e dois retornos com foco, filtro, texto e rolagem preservados. Sem celular físico, gravação financeira, alteração de versão ou publicação.
 
 Próxima E08.03, movimentação e uso simultâneo no PC quando compatíveis e adaptação aos controles no celular. Sincronização real com o PC ainda pendente antes da publicação.
+
+## E08.03 — Janelas móveis no PC e posicionamento no celular
+
+Plano Executivo p. 13 e Anexo Técnico p. 23. [Mapa das ferramentas](E08_01_FERRAMENTAS.md). Calendário e calculadora simultâneos em telas compatíveis, arraste, Alt com setas, fechamento independente e teclado limitado à calculadora. Na tela estreita os atalhos procuram espaço livre junto a controles e valores.
+
+Verificador aprovado, 344 testes aprovados, geração em pasta vazia com fontes e teclado conferidos nos três canais. Prévia local no Edge com dados fictícios, arraste simulado, fechamento, teclado e visualização móvel de 390 px. Não houve teste em celular físico, mudança de versão, gravação financeira ou publicação.
+
+Próxima E08.04, verificar impressão e PDF, teclado, toque, temas e três canais. Validar a sincronização real com o PC antes da publicação.

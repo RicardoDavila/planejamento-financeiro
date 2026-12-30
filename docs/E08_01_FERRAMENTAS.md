@@ -68,3 +68,13 @@ As fontes são `automacao/ferramentas_auxiliares.js` e `automacao/ferramentas_au
 Os botões ficam empilhados na borda inferior direita. A proteção de valores oculta o acesso ao calendário. O visor da calculadora permanece somente leitura. O botão de cópia aguarda a resposta da área de transferência e, em caso de bloqueio, seleciona o resultado para cópia manual. O atalho Ctrl+C não zera a conta. A cópia não preenche campos nem grava lançamentos.
 
 O teste `node automacao/test_ferramentas_auxiliares.cjs` também simula a permissão e a recusa da área de transferência, os estados de autenticação e proteção, o retorno ao campo de origem e a ocultação na Ajuda. Ele aceita a pasta de geração como argumento. A prévia usa um painel fictício simplificado com as duas janelas. O comportamento simultâneo e a adaptação a obstáculos em cada tela pertencem à E08.03.
+
+## E08.03 — Uso simultâneo e tela estreita
+
+Em telas a partir de 901 px com ponteiro preciso e fora do layout móvel, as duas janelas podem ficar abertas sobre a página. O cabeçalho permite arrastar, e Alt com as setas move a janela em foco em passos de 20 px. A posição é limitada pela área disponível e dura até fechar a janela. Selecionar um atalho já aberto traz a ferramenta para a frente sem zerar o visor ou reiniciar o calendário. Escape dentro da ferramenta fecha a janela ativa.
+
+A calculadora só processa teclas originadas nela. O código do teclado e o foco ao abrir ficam nos três HTMLs originais. O restante da integração continua nos dois fontes de ferramentas em automacao.
+
+Em modo móvel, só uma ferramenta fica visível por vez. Ao estreitar a tela com duas abertas, a outra fica temporariamente oculta. A posição dos atalhos é recalculada na rolagem e no redimensionamento, considerando a área visível, os controles sob os botões e o texto monetário. Se a faixa estiver totalmente ocupada, o conjunto pode ficar oculto até voltar a haver espaço. Voltar ao topo mantém seu cálculo independente.
+
+O teste de ferramentas inclui os limites do arraste, separação do teclado, preservação de resultado, fechamento independente e obstáculos móveis. A prévia em 390 px usa controles de navegação e assistente simulados. Conferir o toque, teclado virtual e a impressão na revisão E08.04.
