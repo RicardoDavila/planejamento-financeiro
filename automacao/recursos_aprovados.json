@@ -151,6 +151,8 @@
     "pf-graphics-overview-script": [
       "PFGraphicsOverview",
       "PFGraphicsMath",
+      "pfgo-evolution-mode",
+      "categoryEvolution",
       "matchesAuto",
       "data-go-advanced",
       "data-go-pick",

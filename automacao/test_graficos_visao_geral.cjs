@@ -22,3 +22,13 @@ assert.equal(M.model([row('2026-11-20',20)],{...f,basis:'previsto'},'2026-11-13'
 assert.equal(m.referenceRevenue,200000);assert.equal(cross.referenceRevenue,200000);
 assert.equal(JSON.stringify(data),original);console.log('PASS Visão Geral: centavos, 12 meses, janeiro/novembro, DT PG/vencimento, filtros combinados, autofiltros, percentuais N/D, ranking, semana sem futuro realizado, recorrência e imutabilidade.');
 
+
+const autumn=[row('2026-08-02',80),row('2026-09-02',100),row('2026-10-02',0),row('2026-11-02',90),row('2026-12-02',120),row('2026-09-03',500,'SALÁRIO',{tipo:'Receita',status:'Recebido'})];
+const trend=(records,opts={})=>M.model(records,{...f,from:'2026-09-01',...opts},'2026-12-15').categoryEvolution[0].values;
+const [sep,oct,nov,dec]=trend(autumn);
+assert.equal(sep.share,20);assert.equal(sep.change,25);assert.equal(oct.amount,0);assert.equal(oct.change,-100);
+assert.equal(nov.change,null);assert.equal(dec.share,null);assert.equal(dec.amount,12000);assert.ok(dec.partial);
+const gap=trend(autumn.filter(t=>t.valor!==0));assert.equal(gap[1].amount,null);assert.equal(gap[2].previous,null);
+assert.equal(trend([row('2025-12-01',40),row('2026-01-02',60)],{from:f.from})[0].change,50);
+ctx.window.PFMonthSelection={count:()=>3,contains:(_,key)=>!key.startsWith('2026-10')};
+const skipped=trend(autumn);assert.ok(skipped[1].breakBefore);assert.equal(skipped[1].previous,0);

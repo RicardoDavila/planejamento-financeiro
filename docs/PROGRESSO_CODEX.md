@@ -831,3 +831,11 @@ Plano Executivo p. 12 e Anexo Técnico p. 10. Após o aceite visual, os dez atal
 Atualizados dashboard_pessoal.js, dashboard_pessoal.css, idiomas.js, contrato, testes e HTMLs correspondentes. Verificador aprovado, 343 testes aprovados e geração oficial em pasta vazia com conferência dos três aplicativos. No Edge com dados fictícios, conferidos os dois temas, as duas disposições, dez destinos, consulta e retorno do foco. O foco automático não foi observado no iframe isolado da prévia, mas foi confirmado em 10 de 10 retornos na página de teste direta. A regressão verifica os nove grupos e 57 detalhes da amostra. Sem gravação financeira, alteração de versão ou publicação.
 
 Próxima E07.02, gráfico mensal por categoria, Plano Executivo p. 12. Manter a validação da sincronização real antes da publicação.
+
+## E07.02 — Evolução mensal por categoria
+
+Plano Executivo p. 12 e Anexo Técnico p. 3. Na amostra de setembro a dezembro, o percentual não existia quando faltava renda positiva. O gráfico também tratava ausência de despesa como zero. Mantido o percentual inicial e adicionados R$ e variação mensal. A referência usa o mês civil anterior com os mesmos filtros de categoria, mesmo fora da seleção, sem alterar os totais. Meses parciais recebem asterisco. A tabela permite conferir bases e lacunas.
+
+Verificador aprovado, 343 testes passaram e os três aplicativos da geração oficial em pasta vazia contêm o módulo atualizado. Prévia isolada no Edge com dados fictícios, percentual no tema escuro e valores e variação no claro. Sem conferência da base pessoal, publicação ou mudança de versão.
+
+Próxima E07.03, relatórios, Plano Executivo p. 12. Validar a sincronização real com o PC antes de publicar.
