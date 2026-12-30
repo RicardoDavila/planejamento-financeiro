@@ -20,6 +20,23 @@ async function test(file){
   return {ok:true,json:async()=>[structuredClone(row)]};
  }};
  env.window=env;vm.runInNewContext(html.slice(start,end),env);
+ if(require('path').basename(require('path').dirname(file))==='teste-gemini'){
+  let reads=0;
+  env.carregarPacoteNuvem=async()=>{reads++;return structuredClone(row)};
+  await assert.rejects(env.salvarPacoteNuvem(),/bloqueado/);
+  env.parent.PF_IA_DEMO=true;
+  await env.pfSincronizarConta();
+  assert.equal(reads,0);
+  assert.equal(values.size,0);
+  env.parent.PF_IA_DEMO=false;
+  await env.pfSincronizarConta();
+  assert.equal(reads,1);
+  assert.equal(storage.getItem('known'),row.updated_at);
+  await assert.rejects(env.salvarPacoteNuvem(),/bloqueado/);
+  assert.equal(calls,0);
+  console.log('PASS somente leitura e demonstração isolada',file);
+  return;
+ }
  const old='2026-01-01T00:00:00Z';storage.setItem('known',old);
  assert(env.pfSalvarBaseFinanceiraConfirmada(base,'A',old));
  local.transacoes.push({id:2,valor:10});row.payload.transacoes.push({id:3,valor:20});
@@ -33,6 +50,50 @@ async function test(file){
  local.transacoes.push({id:4,valor:12});mode='edit';
  await assert.rejects(env.pfSincronizarConta(),/pendentes/);assert(env.pfTemAlteracoesLocais());
  assert.equal(local.transacoes.length,5);
+ // Segundo aparelho independente, mesma conta e mesma nuvem simulada.
+ const phoneMap=new Map(),phoneStore={getItem:k=>phoneMap.get(k)??null,setItem:(k,v)=>phoneMap.set(k,v),removeItem:k=>phoneMap.delete(k)};
+ let phoneLocal=structuredClone(row.payload);
+ const phone={...env,window:null,parent:{pfdUser:{id:'A'}},localStorage:phoneStore,pfdLocal:phoneStore,
+  pfFilaEnvio:Promise.resolve(),pfEnviosPendentes:0,
+  coletarPacoteNuvem:()=>structuredClone(phoneLocal),aplicarPacoteNuvem:p=>{phoneLocal=structuredClone(p)}};
+ phone.window=phone;
+ vm.runInNewContext(html.slice(start,end),phone);
+ phoneStore.setItem('known',row.updated_at);
+ assert(phone.pfSalvarBaseFinanceiraConfirmada(phoneLocal,'A',row.updated_at));
+ const before=calls;
+ phoneLocal.transacoes.push({id:6,valor:17});
+ mode='offline';
+ await assert.rejects(phone.pfSincronizarConta(),/offline/);
+ mode='interrupt';
+ await assert.rejects(phone.pfSincronizarConta(),/interrupted/);
+ assert(phone.pfTemAlteracoesLocais());
+ mode='online';
+ await phone.pfSincronizarConta();
+ await phone.pfSincronizarConta();
+ assert.equal(calls,before+1);
+ assert(!phone.pfTemAlteracoesLocais());
+ await env.pfSincronizarConta();
+ await phone.pfSincronizarConta();
+ for(const data of [local,phoneLocal,row.payload]){
+  assert.deepEqual(Array.from(data.transacoes,t=>t.id).sort(),[1,2,3,4,5,6]);
+  assert.equal(data.transacoes.reduce((sum,t)=>sum+t.valor,0),70);
+ }
+ const snapshot=structuredClone(phoneLocal),known=phoneStore.getItem('known'),writes=calls;
+ phone.carregarPacoteNuvem=async()=>({updated_at:old,payload:base});
+ await assert.rejects(phone.pfSincronizarConta(),/desatualizada/);
+ phone.carregarPacoteNuvem=async()=>({updated_at:known,payload:{}});
+ await assert.rejects(phone.pfSincronizarConta(),/incompleta/);
+ phone.carregarPacoteNuvem=async()=>{phone.parent.pfdUser.id='B';return structuredClone(row)};
+ await assert.rejects(phone.pfSincronizarConta(),/conta mudou/);
+ assert.deepEqual(phoneLocal,snapshot);
+ phone.parent.pfdUser.id='A';
+ phoneLocal.transacoes.push({id:7,valor:10});
+ phone.carregarPacoteNuvem=env.carregarPacoteNuvem;
+ phone.obterHeadersRestNuvem=async()=>{phone.parent.pfdUser.id='B';return {}};
+ await assert.rejects(phone.pfSincronizarConta(),/conta mudou/);
+ assert.equal(phoneStore.getItem('known'),known);
+ assert.equal(phoneStore.getItem('pf_base_financeira_confirmada_B'),null);
+ assert.equal(calls,writes);
  console.log('PASS',file);
 }
 (async()=>{for(const file of process.argv.slice(2))await test(file)})().catch(e=>{console.error(e);process.exitCode=1});

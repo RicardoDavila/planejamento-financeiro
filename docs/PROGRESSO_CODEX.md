@@ -940,3 +940,26 @@ execução. Fechamento forçado entre escritas e concorrência simultânea entre
 aparelhos ainda precisam de validação. Não houve teste com contas reais.
 Para desfazer o código, reverter o commit desta etapa sem tocar nos dados.
 Próximo item 02.3, revisar armazenamento e sincronização entre aparelhos.
+
+## Plano Mestre Rev. 6 — 02.3 (p. 10)
+
+Base a1e4669. As versões pessoal e de distribuição recebem as regras pelo
+gerador oficial. A chave da base confirmada, antes repetida na leitura e na
+gravação, passou a ter uma única definição. Formato, nomes e isolamento por
+conta permanecem iguais. A leitura confere conta e versão e recusa respostas
+sem lista ou sem data. Antes de enviar, o aplicativo confere novamente conta,
+versão, token e conteúdo local após aguardar os cabeçalhos de autenticação.
+
+Se a conexão cair após o servidor aceitar os dados, a próxima leitura pode
+confirmar o pacote coincidente sem repetir a escrita. A comparação inclui o
+histórico e ignora a marca de horário local, como no recebimento com backup.
+Quando as cópias diferem, continuam valendo a conciliação por ID e os bloqueios
+de conflito. O teste integrado simula dois aparelhos e uma nuvem comum, queda
+antes da leitura e após o envio, alteração durante a espera e troca de conta.
+Foram conferidos os seis IDs sem repetição e o total fictício de R$ 70,00.
+A cópia Gemini permaneceu somente leitura e a demonstração sem acesso à nuvem.
+
+No PC e celular, usar conta de teste e cópias conferidas para validar a retomada
+offline, edições concorrentes, troca de conta e ausência de duplicatas. Conferir
+IDs, totais e histórico antes de publicar. Não houve acesso ao Supabase real.
+Para voltar ao código anterior, reverter o commit desta etapa e gerar novamente.

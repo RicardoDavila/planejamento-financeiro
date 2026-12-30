@@ -7,12 +7,13 @@
             if(!userId||!version||String(userId)!==pfIdContaSync())return false;
             const fields=['transacoes','rubricas_ocultas','subitens_ocultos','rubricas_extras','subitens_extras','lixeira','data_abertura_projeto','reserva_emergencia'];
             const financeiro=Object.fromEntries(fields.map(k=>[k,payload?.[k]??(k==='data_abertura_projeto'?'':k==='reserva_emergencia'?null:[])]));
-            try{localStorage.setItem('pf_base_financeira_confirmada_'+userId,JSON.stringify({user_id:String(userId),version,financeiro}));return true;}catch(error){console.warn('Não foi possível guardar a referência de sincronização; mantendo a proteção por versão.',error);return false;}
+            try{localStorage.setItem(pfChaveBaseConfirmada(userId),JSON.stringify({user_id:String(userId),version,financeiro}));return true;}catch(error){console.warn('Não foi possível guardar a referência de sincronização; mantendo a proteção por versão.',error);return false;}
         }
+        function pfChaveBaseConfirmada(owner){return 'pf_base_financeira_confirmada_'+owner;}
         function pfLerBaseFinanceiraConfirmada(){
             try{
                 const owner=pfIdContaSync();if(!owner)return null;
-                const base=JSON.parse(localStorage.getItem('pf_base_financeira_confirmada_'+owner)||'null');
+                const base=JSON.parse(localStorage.getItem(pfChaveBaseConfirmada(owner))||'null');
                 const known=localStorage.getItem(CHAVE_ULTIMA_SINCRONIZACAO)||'';
                 if(!base||base.user_id!==owner||!base.financeiro||!known)return null;
                 if(base.version!==known&&!(typeof pfMesmaVersao==='function'&&pfMesmaVersao(base.version,known)))return null;
@@ -52,6 +53,23 @@
                 pfMostrarDiagnosticoNuvem('Conexão OK: conta, sessão e tabela acessíveis.'+counts+(changed?' Há alterações locais aguardando confirmação de envio.':' Há dados diferentes na nuvem que podem ser recebidos.')+' Use Sincronizar agora para executar a transferência; testar conexão apenas verifica o acesso.',true);
                 return {estado:changed?'envio_pendente':'recebimento_pendente'};
             }catch(error){pfMostrarDiagnosticoNuvem('Falha no diagnóstico: '+resumirErroSupabase(error)+'. Nenhum lançamento foi substituído.');return {estado:'erro'};}
+        }
+        function pfValidarLeituraSync(remote,conta){
+            if(!conta||conta!==pfIdContaSync())throw Error('A conta mudou durante a leitura.');
+            if(!remote)return;
+            if(!remote.updated_at||!Array.isArray(remote.payload?.transacoes))
+                throw Error('Resposta incompleta da nuvem. Os dados locais foram preservados.');
+            const known=localStorage.getItem(CHAVE_ULTIMA_SINCRONIZACAO);
+            if(known&&pfInstanteNuvem(remote.updated_at)<pfInstanteNuvem(known))
+                throw Error('Conflito a resolver. A leitura da nuvem está desatualizada.');
+        }
+        function pfConfirmarRetomadaSync(remote,conta){
+            if(pfComparacaoRecebimento(coletarPacoteNuvem())!==pfComparacaoRecebimento(remote.payload))return false;
+            localStorage.setItem(CHAVE_ULTIMA_SINCRONIZACAO,remote.updated_at);
+            localStorage.setItem('pf_alteracao_confirmada',localStorage.getItem('pf_alteracao_token')||'');
+            pfSalvarBaseFinanceiraConfirmada(remote.payload,conta,remote.updated_at);
+            atualizarStatusNuvem('Dados já confirmados na nuvem.',true);
+            return true;
         }
         function pfComparacaoRecebimento(p){const c={...p};delete c.atualizado_localmente_em;return JSON.stringify(pfCanonicoSync(c));}
         async function receberDadosNuvemComBackup(){

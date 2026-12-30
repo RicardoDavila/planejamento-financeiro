@@ -15,7 +15,8 @@ def corrigir_sincronizacao(html, distribuicao=False):
     html=html.replace(marker,helper+marker,1)
     start=html.index('                if(remote?.payload&&!pfMesmaVersao(remote.updated_at,known))')
     end=html.index('                const headers=',start)
-    merge="""                const original=coletarPacoteNuvem(),token=localStorage.getItem('pf_alteracao_token')||'';
+    merge="""                pfValidarLeituraSync(remote,session.user.id);
+                const original=coletarPacoteNuvem(),token=localStorage.getItem('pf_alteracao_token')||'';
                 let payload=original;
                 if(remote?.payload&&!pfMesmaVersao(remote.updated_at,known)){
                     const base=pfLerBaseFinanceiraConfirmada();
@@ -61,13 +62,35 @@ def corrigir_sincronizacao(html, distribuicao=False):
     html=html.replace('            const operation=async()=>{', "            const operation=async()=>{\n                if(pfRecebendoDadosNuvem)throw Error('Recebimento da nuvem em andamento. Aguarde a conclusão.');",1)
     html=html.replace("localStorage.setItem('pf_alteracao_confirmada',token);".replace('localStorage',storage),"localStorage.setItem('pf_alteracao_confirmada',token);pfSalvarBaseFinanceiraConfirmada(payload,session.user.id,rows[0].updated_at);".replace('localStorage',storage),1)
     html=html.replace(marker,marker+"\n            if(pfRecebendoDadosNuvem)throw Error('Recebimento da nuvem em andamento. Aguarde a conclusão.');",1)
+    # Impedir que uma resposta atrasada atravesse a troca de conta.
+    inicio=html.index(marker)
+    pos=html.index('            await pfFilaEnvio;',inicio)
+    html=html[:pos]+"""            const contaLeitura=pfIdContaSync();
+            if(!contaLeitura)throw Error('Entre novamente na conta.');
+"""+html[pos:]
+    envio="headers.Prefer='return=representation';"
+    pos=html.index(envio,html.index('        async function salvarPacoteNuvem()'))+len(envio)
+    html=html[:pos]+"""
+                if(pfIdContaSync()!==session.user.id)throw Error('A conta mudou antes do envio.');
+                if(known!==(localStorage.getItem(CHAVE_ULTIMA_SINCRONIZACAO)||'')||
+                   token!==(localStorage.getItem('pf_alteracao_token')||'')||
+                   pfComparacaoRecebimento(original)!==pfComparacaoRecebimento(coletarPacoteNuvem()))
+                    throw Error('Há alterações pendentes. Sincronize novamente.');
+""".replace('localStorage',storage)+html[pos:]
     anchor="            if(!remote?.payload){await salvarPacoteNuvem();return 'enviado';}"
-    html=html.replace(anchor,anchor+"""
+    if html.count(anchor)!=1:raise ValueError('Leitura da conta não localizada.')
+    html=html.replace(anchor,"""            pfValidarLeituraSync(remote,contaLeitura);
+"""+anchor+"""
             pfRevalidarJanelaSync(remote);
             const referencia=pfLerBaseFinanceiraConfirmada();
             if(referencia&&pfInstanteNuvem(remote.updated_at)<pfInstanteNuvem(referencia.version))
                 throw Error('Conflito a resolver. A leitura da nuvem está desatualizada.');
 """,1)
+    # Uma confirmação perdida não exige repetir o envio do mesmo pacote.
+    ponto='            if(pfTemAlteracoesLocais()){if(await pfConfirmarCopiasIguais(remote))'
+    if html.count(ponto)!=1:raise ValueError('Conciliação automática não localizada.')
+    html=html.replace(ponto,"""            if(pfTemAlteracoesLocais()&&pfConfirmarRetomadaSync(remote,contaLeitura))return 'enviado';
+""".replace('localStorage',storage)+ponto,1)
     anchor="            atualizarStatusNuvem('Banco da sua conta carregado neste dispositivo.',true);return 'carregado';"
     html=html.replace(anchor,"            pfSalvarBaseFinanceiraConfirmada(remote.payload,pfIdContaSync(),remote.updated_at);\n"+anchor,1)
     # O envio agendado passa pela mesma reconciliação da sincronização manual.
