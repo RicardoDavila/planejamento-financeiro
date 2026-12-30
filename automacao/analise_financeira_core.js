@@ -396,7 +396,17 @@ function economy(base,f,plan,today,percent=10){
  return {rows,unknown,total,identity,paid:sum(paidRows),pending:sum(pendingRows),other:sum(otherRows),fixed,variable,subscriptions,unclassified:sum(unclassifiedRows),unclassifiedCount:unclassifiedRows.length+unknown.length,behaviorComplete,subscriptionComplete,subscriptionUnknownCount:subscriptionUnknown.length+unknown.length,eligible,eligibilityUnknown,projection,financial:sum(financialRows),financialComplete:!financialUnknown.length&&identity.confirmed,largest,leading:groupsNow[0]||null,top,comparison,simulation,suggestions:suggestions.slice(0,3),empty:!hasRows};
 }
 
-window.PFAnalysisMath={accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+// Uma nova faixa substitui apenas o recorte temporal anterior.
+function reportScope(ctx,opt){
+ const same=opt.from===ctx.filter.from&&opt.to===ctx.filter.to;
+ const auto={...(ctx.filter.auto||{})};
+ if(!same){delete auto.from;delete auto.to;}
+ const f={...ctx.filter,auto,from:opt.from,to:opt.to,months:same?ctx.filter.months:null};
+ if(auto.from&&auto.from>f.from)f.from=auto.from;
+ if(auto.to&&auto.to<f.to)f.to=auto.to;
+ return f;
+}
+window.PFAnalysisMath={reportScope,accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();

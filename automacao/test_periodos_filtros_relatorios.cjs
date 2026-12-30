@@ -67,3 +67,20 @@ const longMissing={...ctx,rows:[make(301,'Receita',100,'2026-11-01'),make(302,'D
 for(const granularity of ['daily','weekly','monthly']){const flow=snapshot(ctx,{...opt,granularity}).cash.flow;assert.equal(flow.at(-1).cumulative,109000);assert.equal(flow.reduce((n,p)=>n+p.result,0),109000);assert.equal(flow[0].from,'2026-11-01');assert.equal(flow.at(-1).to,'2026-11-15');assert.equal(flow.length,granularity==='daily'?15:granularity==='weekly'?3:1);}
 console.log('44.6 PASS: '+cases.length+' independent ID cases × three models × two origins; time windows, filters, transfers, forecast, balances, comparison bases, leap day, invalid dates and immutable data.');
 if(process.env.PF_REPORT_MATRIX_OUTPUT)fs.writeFileSync(process.env.PF_REPORT_MATRIX_OUTPUT,JSON.stringify({fixture:'deterministic fictitious',unit:'BRL cents',cases:results},null,2));
+
+// E07.03: o filtro de datas do gráfico só permanece no período original.
+{
+ const frozen=freeze({...ctx,filter:{...filter,auto:{from:'2026-11-02',to:'2026-11-02'},months:null}});
+ const day=R.cashSnapshot(frozen,opt);
+ assert.equal(day.f.from,'2026-11-02');assert.equal(day.f.to,day.f.from);
+ const next={...opt,from:'2026-11-01',to:'2026-11-07'};
+ const week=R.cashSnapshot(frozen,next);
+ assert.deepEqual(Array.from(week.real,t=>t.id).sort((a,b)=>a-b),[1,2,3,4,5,12]);
+ assert.equal(frozen.filter.auto.from,'2026-11-02');
+ for(const kind of ['dashboard','analysis','cash']){
+  const html=R.renderContent(frozen,{...next,kind});
+  assert.ok(html.includes('07/11/2026'),kind);
+ }
+ const changed=C.reportScope({...ctx,filter:{...filter,auto:{...frozen.filter.auto,rubric:'Moradia'}}},next);
+ assert.equal(changed.auto.rubric,'Moradia');assert.equal(changed.auto.from,undefined);
+}

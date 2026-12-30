@@ -417,6 +417,8 @@
       "Incluir análise automática do período",
       "opt.comments=v.has('comments')",
       "reportRows",
+      "function reportSnapshot(raw,opt)",
+      "C.reportScope(ctx,opt)",
       "function reportContext(ctx)",
       "function resolveContext(page)",
       "Conferência dos critérios",

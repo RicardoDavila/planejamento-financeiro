@@ -839,3 +839,11 @@ Plano Executivo p. 12 e Anexo Técnico p. 3. Na amostra de setembro a dezembro, 
 Verificador aprovado, 343 testes passaram e os três aplicativos da geração oficial em pasta vazia contêm o módulo atualizado. Prévia isolada no Edge com dados fictícios, percentual no tema escuro e valores e variação no claro. Sem conferência da base pessoal, publicação ou mudança de versão.
 
 Próxima E07.03, relatórios, Plano Executivo p. 12. Validar a sincronização real com o PC antes de publicar.
+
+## E07.03 — Períodos e filtros dos relatórios
+
+Plano Executivo p. 12 e Anexo Técnico p. 3. Gerencial, Analítico e Fluxo de Caixa compartilham a seleção de registros, datas, contas, tipos e situação, com totais do núcleo financeiro. O Resumo por Período usa a mesma regra de datas, mantendo sua previsão por vencimento. Trocar o período limpa somente o recorte temporal anterior. No intervalo original, o cabeçalho reflete a interseção com o autofiltro. Preservados os modos Resumido e Completo e a apresentação existente.
+
+Verificador aprovado, 343 testes aprovados, incluindo regressão de troca do período, conciliação e modos. Geração em pasta vazia com os três módulos conferidos nos três aplicativos. Prévia local dos três relatórios em dois intervalos fictícios, com inspeção visual do Gerencial no Edge. Sem publicação, alterações financeiras ou mudança de versão.
+
+Próxima E07.04, gráficos, legendas, toque, temas, PDF, impressão e retorno. A sincronização real aguarda conferência com o PC antes da publicação.

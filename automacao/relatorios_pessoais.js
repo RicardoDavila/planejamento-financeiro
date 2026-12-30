@@ -8,7 +8,7 @@ const api=k=>k==='dashboard'?window.PFPersonalDashboard:window.PFPersonalAnalysi
 function reportContext(ctx){
  return {...ctx,filter:{...ctx.filter,account:ctx.filter.account||'Todas',excludeTransfers:ctx.filter.excludeTransfers!==false,auto:{...(ctx.filter.auto||{})}},isPaid:C.paid,date:C.day,
   calculate(rows,f,plan){
-   const valid=rows.filter(t=>t&&!discarded(t)&&t.valor!==null&&t.valor!==undefined&&t.valor!==''&&Number.isFinite(Number(t.valor))&&Number.isSafeInteger(C.amount(t)));
+   const valid=rows.filter(t=>C.isActiveRecord(t)&&C.hasKnownAmount(t));
    const scoped=f.overdue?valid.filter(t=>!C.paid(t)&&C.valid(t.vencimento)&&t.vencimento<ctx.today):valid;
    const m=C.model(scoped,{...f,basis:'realizado'},plan||C.defaultPlan(),ctx.today,ctx.legacyReserve),v=m.real;
    for(const key of ['income','expense','investment','result'])if(!Number.isSafeInteger(v[key]))throw Error('Valores fora do limite seguro do relatório.');
@@ -56,7 +56,7 @@ function insightText(x,m){
  return x.text||x.detail||x.description||'';
 }
 
-const discarded=t=>t.deleted===true||t.excluido===true||t.cancelado===true||/^(cancelad[oa]|excluid[oa]|deleted)$/.test(C.fold(t.status));
+const discarded=t=>!C.isActiveRecord(t);
 function close(){serial++;panel?.remove();panel=null;context=null;report='';if(child&&!child.closed){try{child.close()}catch{}}child=null;}
 async function valid(){const x=await api(origin)?.reportContext?.();return x&&context&&x.owner===context.owner?x:null;}
 function table(headers,rows){return rows.length?'<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p>Nenhum lançamento encontrado para estes filtros.</p>';}
@@ -172,7 +172,18 @@ function managerialSummary(ctx,opt,s){
 
 
 /* 44.3: cash scenarios are ephemeral report inputs, never ledger updates. */
-function cashSnapshot(raw,opt){const ctx=reportContext(raw),selected=ctx.rows.filter(t=>!discarded(t)&&(!opt.accounts.length||opt.accounts.includes(C.account(t)))&&(!opt.type||t.tipo===opt.type)),f={...ctx.filter,from:opt.from,to:opt.to,months:opt.from===ctx.filter.from&&opt.to===ctx.filter.to?ctx.filter.months:null,granularity:opt.granularity||'monthly'};if(opt.accounts.length===1&&f.account==='Todas')f.account=opt.accounts[0];const m=ctx.calculate(selected,f,ctx.plan);return {ctx,selected,f,m,...reportRows(ctx,m,opt)};}
+function reportSnapshot(raw,opt){
+ const ctx=reportContext(raw),clean=ctx.rows.filter(C.isActiveRecord);
+ const selected=clean.filter(t=>(!opt.accounts.length||opt.accounts.includes(C.account(t)))&&(!opt.type||t.tipo===opt.type));
+ const f=C.reportScope(ctx,opt);
+ if(C.valid(opt.from)&&C.valid(opt.to)&&opt.from<=opt.to&&(!C.valid(f.from)||!C.valid(f.to)||f.from>f.to))throw Error('O autofiltro não pertence ao período selecionado.');
+ f.year=Number(f.from.slice(0,4));
+ f.granularity=opt.granularity||'monthly';
+ if(opt.accounts.length===1&&f.account==='Todas')f.account=opt.accounts[0];
+ const m=ctx.calculate(selected,f,ctx.plan);
+ return {ctx,clean,selected,f,m,...reportRows(ctx,m,opt)};
+}
+function cashSnapshot(raw,opt){return reportSnapshot(raw,opt);}
 function cashBounds(ctx,f){const from=f.auto?.from&&f.auto.from>f.from?f.auto.from:f.from,to=f.auto?.to&&f.auto.to<f.to?f.auto.to:f.to;return {from,to,reference:ctx.today<to?ctx.today:to};}
 function cashData(ctx,opt,s){
  const {from,to,reference}=cashBounds(ctx,s.f),receipts=s.pending.filter(t=>t.tipo==='Receita').map((row,i)=>({key:String(i),row})),keys=opt.cashReceipts===undefined?receipts.map(x=>x.key):opt.cashReceipts;
@@ -277,10 +288,12 @@ function strategicReport(ctx,opt,s){
 }
 function analysisControls(){return '<fieldset><legend>Premissas da análise — somente neste relatório</legend><div class="pfr-grid"><label>Histórico comparável<select name="analysisHistoryMonths"><option value="3">3 meses</option><option value="6">6 meses</option><option value="12">12 meses</option></select></label><label>Base da economia simulada<select name="analysisCutBasis"><option value="actual">Despesas realizadas</option><option value="planned">Despesas previstas</option></select></label><label>Redução simulada nas despesas (%)<input type="number" name="analysisCutRate" min="0" max="100" step="0.1" value="0"></label><label>Periodicidade de aporte aos objetivos<select name="analysisGoalFrequency"><option value="">Não informada</option><option value="weekly">Semanal — hipótese do relatório</option><option value="monthly">Mensal — hipótese do relatório</option><option value="quarterly">Trimestral — hipótese do relatório</option><option value="annual">Anual — hipótese do relatório</option></select></label><label>Primeiro aporte aos objetivos<input type="date" name="analysisFirstContribution"></label></div><p>Objetivos só recebem projeções com periodicidade e data válidas. Nenhuma premissa é gravada no cadastro.</p></fieldset>';}
 
-function renderContent(ctx,opt){ctx=reportContext(ctx);const clean=ctx.rows.filter(t=>!discarded(t)),selected=clean.filter(t=>(!opt.accounts.length||opt.accounts.includes(C.account(t)))&&(!opt.type||t.tipo===opt.type));const f={...ctx.filter,from:opt.from,to:opt.to,months:opt.from===ctx.filter.from&&opt.to===ctx.filter.to?ctx.filter.months:null,year:Number(opt.from.slice(0,4)),granularity:opt.granularity||'monthly'};if(opt.accounts.length===1&&f.account==='Todas')f.account=opt.accounts[0];let m=ctx.calculate(selected,f,ctx.plan),real,pending,prior;
-real=m.realized;pending=m.pending;prior=m.prior;
+function renderContent(raw,opt){
+ const {ctx,clean,selected,f,m,real,pending}=reportSnapshot(raw,opt);
+ opt={...opt,from:f.from,to:f.to};
+let prior=m.prior;
 if(!ctx.calculate(selected,{...f,...m.priorRange,auto:Object.fromEntries(Object.entries(f.auto||{}).filter(([key])=>!['from','to'].includes(key)))},ctx.plan).realized.length)prior=null;
-({real,pending}=reportRows(ctx,m,opt));const r=sum(real.filter(t=>t.tipo==='Receita')),d=sum(real.filter(t=>t.tipo==='Despesa')),inv=sum(real.filter(t=>t.tipo==='Investimentos')),net=r-d-inv;const categories=groups(real.filter(t=>t.tipo==='Despesa'),C.rubric),incomeCategories=groups(real.filter(t=>t.tipo==='Receita'),C.rubric);let opening=opt.status==='all'&&!opt.type&&opt.accounts.length<=1&&!f.overdue?m.opening:null;const closing=opening==null?null:opening+net,evidence=reportEvidence(ctx,opt,selected,f,m,real,pending,opening);
+const {income:r,expense:d,investment:inv,result:net}=C.totals(real);const categories=groups(real.filter(t=>t.tipo==='Despesa'),C.rubric),incomeCategories=groups(real.filter(t=>t.tipo==='Receita'),C.rubric);let opening=opt.status==='all'&&!opt.type&&opt.accounts.length<=1&&!f.overdue?m.opening:null;const closing=opening==null?null:opening+net,evidence=reportEvidence(ctx,opt,selected,f,m,real,pending,opening);
 let html='<header><p>Planejamento Financeiro Pessoal</p><h1>'+names[opt.kind]+'</h1><p>'+dt(opt.from)+' a '+dt(opt.to)+' · Emitido em '+new Date().toLocaleString('pt-BR')+'</p></header>'+(window.PFMonthSelection?.note(f)||'')+'<p><strong>Fonte:</strong> '+esc(ctx.source)+'<br><strong>Contas:</strong> '+esc(opt.accounts.join(', ')||ctx.filter.account||'Todas disponíveis')+'<br><strong>Filtros herdados:</strong> '+esc([ctx.filter.person||'Todas as pessoas',ctx.filter.account||'Todas as contas',ctx.filter.type,ctx.filter.rubric,ctx.filter.subItem,ctx.filter.search?('Busca: '+ctx.filter.search):'',ctx.filter.status,ctx.filter.excludeTransfers?'Transferências internas excluídas':''].filter(Boolean).join(' · '))+'<br><strong>Movimentação:</strong> '+esc(opt.type||'Todas')+' · <strong>Situação:</strong> '+esc({all:'Todas',paid:'Liquidadas',pending:'Pendentes',overdue:'Vencidas'}[opt.status])+'</p>';
 const identity=C.recordIdentity(ctx.rows,selected.filter(t=>real.includes(t)||pending.includes(t)));html+=C.contractNotice(m.contracts)+'<p>Base dos valores previstos neste relatório: realizado confirmado + pendências, como fluxo. A previsão por vencimento está no Resumo Financeiro por Período.</p>'+C.identityNotice(identity);if(!identity.confirmed)html+='<p><strong>Não confirmado</strong> · <span>Valores derivados das linhas, sem conciliação dos IDs.</span></p>';
 if(opt.kind==='analysis')return html+strategicReport(ctx,opt,{selected,f,m,real,pending,r,d,inv,net,categories,opening,evidence});
