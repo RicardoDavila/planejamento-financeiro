@@ -815,3 +815,11 @@ Conferência com dados fictícios de dezembro, em reais. Receitas 7.110, despesa
 343 testes aprovados, verificador de recursos e geração oficial V5.1.114 em pasta vazia. Conferidos os três HTMLs gerados. Prévia isolada no Edge, larguras de 390 e 1126 px, temas claro e escuro. Menor contraste de texto medido na amostra da previsão de 4,84 para 1. Controles de expansão com pelo menos 44 px. Rolagem interna confirmada no celular simulado. Sem teste de telefone físico, publicação, cache da versão em produção ou Supabase real. Continua pendente a conferência da sincronização entre dispositivos antes do envio.
 
 Próxima E07.01, Dashboard, gráficos e relatórios. Plano Executivo p. 12, referências técnicas pp. 3, 10–11, 13–14, 16, 18 e 22. Preservar Quadro Completo, nove grupos, dez cards e links de detalhe. Reorganização condicionada a aceite visual.
+
+## E07.01 — Dashboard Pessoal, conferência e proposta visual
+
+Plano Executivo p. 12, originais 02 e 12, Anexo Técnico pp. 3, 10–11, 13–14, 16, 18 e 22. Base a7cc493. A versão do aplicativo continua com os dez cartões na ordem atual. O protótipo local de navegação agrupa os dez acessos em cinco temas e mantém Quadro Completo e Resumo Executivo em destaque. Aguardando aceite visual antes de reorganizar o produto.
+
+A regressão em automacao/test_cards_dashboard_40.cjs abre o Quadro no Dashboard com os módulos de consulta, composição e relatório. Verifica dez destinos distintos, grupos 02.1 a 02.9, 57 detalhes na amostra fictícia, consulta de todo o banco e presença das ações de impressão e PDF. No Edge, abertura dos dez painéis nas duas variantes, nove grupos e detalhe de receitas recebidas. Conferência visual em tema claro e escuro no notebook. A prévia isolada não imprime, não sincroniza e não foi incluída na publicação.
+
+343 testes aprovados, verificador aprovado e geração oficial em pasta vazia. Conferidos os três aplicativos gerados. Sem alteração nos cálculos, dados, versão ou publicação. Próxima decisão na E07.01, escolher a organização visual. Depois E07.02, gráfico mensal por categoria, Plano Executivo p. 12. A conferência da sincronização em dispositivos reais continua pendente.
