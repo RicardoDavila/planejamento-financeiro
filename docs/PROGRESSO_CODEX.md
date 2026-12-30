@@ -885,3 +885,9 @@ Próxima E08.04, verificar impressão e PDF, teclado, toque, temas e três canai
 Plano Executivo p. 13 e Anexo Técnico p. 23. [Resultados e limites da conferência](E08_01_FERRAMENTAS.md). Ampliados os testes e o contrato, sem alteração funcional. Verificador aprovado e 344 testes aprovados. Geração oficial em pasta vazia, teste de ferramentas repetido nos três HTMLs gerados. No Edge, conferidos teclado, toque simulado, temas e seis impressões com dados fictícios. Pendentes celular, impressora física e sincronização com o PC. Sem publicação ou mudança de versão.
 
 Próxima etapa após revisão da prévia, E09.01, validação final e manuais, Plano Executivo p. 14. Manter o pacote cumulativo e a publicação para depois da conferência com o PC.
+
+## E09 — Verificação local sobre dc2be3c
+
+Plano Executivo p. 14. [Matriz de 40 itens e comandos](E09_MATRIZ_VALIDACAO.md) e [guia para revisão local](E09_GUIA_LOCAL.md). E09.01 e E09.02 conferidas no notebook. Verificador dos recursos preservados, 344 testes aprovados e geração oficial em pasta nova com 29 arquivos, V5.1.114 nos três aplicativos. Executados também testes separados de cache, ferramentas e sincronização simulada sobre a geração. Sem alteração funcional ou de versão.
+
+E09.03 parcial. Conferir instalação, atualização de cache, operação offline e sincronização no PC e celular, mantendo as duas bases protegidas. Confirmar teclado virtual e impressão física. E09.04 em revisão. Guia local de duas páginas conferido em PDF, sem substituir manuais publicados. Não houve acesso ao Supabase real, criação de pacote cumulativo ou publicação. A contagem do futuro pacote depende da comparação com a base remota atualizada e da validação dos arquivos.
