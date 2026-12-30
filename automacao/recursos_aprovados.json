@@ -20,7 +20,7 @@
   ],
   "blocos_aplicativo": {
     "pf-quick-tools-script": ["pfQuickTools", "pfCopyResult", "handle.setPointerCapture", "document.elementsFromPoint", "pfFloating", "navigator.clipboard.writeText", "window.abrirCalendarioFinanceiro", "window.abrirCalculadora"],
-    "pf-quick-tools-style": ["#pfQuickTools", "@media print"],
+    "pf-quick-tools-style": ["#pfQuickTools", "#pfCopyStatus", "body.dark-mode", "@media print", "#modalCalculadora", "#modalCalendarioFinanceiro"],
     "pf-ajuste-painel-gerencial": [
       "#painelGerencial",
       "#periodoPainelGerencial",

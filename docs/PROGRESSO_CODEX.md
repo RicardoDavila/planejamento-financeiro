@@ -879,3 +879,9 @@ Plano Executivo p. 13 e Anexo Técnico p. 23. [Mapa das ferramentas](E08_01_FERR
 Verificador aprovado, 344 testes aprovados, geração em pasta vazia com fontes e teclado conferidos nos três canais. Prévia local no Edge com dados fictícios, arraste simulado, fechamento, teclado e visualização móvel de 390 px. Não houve teste em celular físico, mudança de versão, gravação financeira ou publicação.
 
 Próxima E08.04, verificar impressão e PDF, teclado, toque, temas e três canais. Validar a sincronização real com o PC antes da publicação.
+
+## E08.04 — Revisão das ferramentas nos três canais
+
+Plano Executivo p. 13 e Anexo Técnico p. 23. [Resultados e limites da conferência](E08_01_FERRAMENTAS.md). Ampliados os testes e o contrato, sem alteração funcional. Verificador aprovado e 344 testes aprovados. Geração oficial em pasta vazia, teste de ferramentas repetido nos três HTMLs gerados. No Edge, conferidos teclado, toque simulado, temas e seis impressões com dados fictícios. Pendentes celular, impressora física e sincronização com o PC. Sem publicação ou mudança de versão.
+
+Próxima etapa após revisão da prévia, E09.01, validação final e manuais, Plano Executivo p. 14. Manter o pacote cumulativo e a publicação para depois da conferência com o PC.

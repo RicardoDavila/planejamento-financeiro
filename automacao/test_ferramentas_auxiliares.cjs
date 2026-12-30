@@ -51,6 +51,17 @@ for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  const moduleText=html.match(/<script id="pf-quick-tools-script">([\s\S]*?)<\/script>/)[1];
  const normalize=t=>t.replace(/\r\n/g,'\n');
  assert.equal(normalize(moduleText),normalize(fs.readFileSync(path.join(__dirname,'ferramentas_auxiliares.js'),'utf8')));
+ // E08.04: contrato das duas paletas e da impressão, inclusive nas versões geradas.
+ const styles=Array.from(html.matchAll(/<style id="pf-quick-tools-style">([\s\S]*?)<\/style>/g));
+ assert.equal(styles.length,1,name);
+ const css=normalize(styles[0][1]);
+ assert.equal(css,normalize(fs.readFileSync(path.join(__dirname,'ferramentas_auxiliares.css'),'utf8')));
+ assert(css.includes('body.dark-mode'));assert(css.includes('var(--dash-card,'));
+ const print=css.match(/@media print\s*\{([^{}]+)\{display:none!important\}/);
+ assert(print,name+' sem isolamento da impressão');
+ for(const id of ['pfQuickTools','pfCopyResult','pfCopyStatus','modalCalculadora','modalCalendarioFinanceiro']){
+  assert(print[1].split(',').some(selector=>selector.trim().endsWith('#'+id)),name+' '+id);
+ }
  const listener={},controls={};
  function node(){
   return Object.assign(element(),{dataset:{},style:{removeProperty(){}},isConnected:true,append(...nodes){this.children.push(...nodes)},
@@ -97,6 +108,13 @@ for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  assert.equal(els.modalCalendarioFinanceiro.style.left,'612px');
  assert.equal(els.modalCalendarioFinanceiro.style.top,'8px');
  handle.lostpointercapture();
+ const modalCal=els.modalCalendarioFinanceiro;
+ modalCal.keydown({key:'ArrowRight',altKey:true,preventDefault(){}});
+ assert.equal(modalCal.style.left,'32px');
+ modalCal.keydown({key:'ArrowDown',altKey:true,preventDefault(){}});
+ assert.equal(modalCal.style.top,'32px');
+ const inputKey={target:input,key:'Enter',preventDefault(){assert.fail('Enter do formulário interceptado')}};
+ events.keydown(inputKey);
  calculatorKey.onclick();assert.equal(els.calcDisplay.value,'9');
  els.modalCalendarioFinanceiro.pointerdown();
  listener.keydown({key:'Escape',target:els.modalCalendarioFinanceiro,preventDefault(){},stopImmediatePropagation(){}});
@@ -117,8 +135,20 @@ for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  document.createRange=()=>({selectNodeContents(){},getClientRects:()=>[{left:284,right:355,top:530,bottom:544}]});
  document.elementsFromPoint=(x,y)=>y>=550?[{closest:()=>foot}]:x>284?[amount]:[];
  refresh();frame();assert.equal(dock.style.translate,'-106px -76px');
- calculatorKey.onclick();assert(dock.hidden);ctx.fecharCalculadora();refresh();
+ calculatorKey.pointerdown({pointerType:'touch'});calculatorKey.onclick();assert(dock.hidden);
+ for(const [calc,value] of [['digit','8'],['op','*'],['digit','5'],['equals','']]){
+  const target={closest:selector=>selector==='[data-calc]'?{dataset:{calc,value}}:null};
+  events.click({target,pointerType:'touch'});
+ }
+ assert.equal(els.calcDisplay.value,'40');
+ listener.keydown({key:'Escape',target:els.calcDisplay,preventDefault(){},stopImmediatePropagation(){}});
+ refresh();assert(!dock.hidden);assert(els.modalCalculadora.classList.contains('hidden'));
+ calendarKey.pointerdown({pointerType:'touch'});calendarKey.onclick();
+ assert(dock.hidden);assert.equal(modalCal['aria-modal'],'true');
+ els.cal45Grid.children.find(el=>el.className.includes('today')).onclick();
+ assert(els.cal45Detail.innerHTML.includes('Exemplo 0'));
+ ctx.fecharCalendarioFinanceiro();refresh();assert(!dock.hidden);
  body.dataset.pfDashView='help';refresh();assert(dock.hidden);
- console.log('PASS',name,'calendário por vencimento, detalhes, virada do ano, calculadora e teclado');
+ console.log('PASS',name,'calendário por vencimento, detalhes, calculadora, teclado, toque simulado, temas e CSS de impressão');
 }
 })().catch(error=>{console.error(error);process.exitCode=1});

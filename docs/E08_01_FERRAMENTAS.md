@@ -78,3 +78,9 @@ A calculadora só processa teclas originadas nela. O código do teclado e o foco
 Em modo móvel, só uma ferramenta fica visível por vez. Ao estreitar a tela com duas abertas, a outra fica temporariamente oculta. A posição dos atalhos é recalculada na rolagem e no redimensionamento, considerando a área visível, os controles sob os botões e o texto monetário. Se a faixa estiver totalmente ocupada, o conjunto pode ficar oculto até voltar a haver espaço. Voltar ao topo mantém seu cálculo independente.
 
 O teste de ferramentas inclui os limites do arraste, separação do teclado, preservação de resultado, fechamento independente e obstáculos móveis. A prévia em 390 px usa controles de navegação e assistente simulados. Conferir o toque, teclado virtual e a impressão na revisão E08.04.
+
+## E08.04 — Revisão da impressão, temas e entradas
+
+O teste de ferramentas também compara o CSS embutido com a fonte, verifica os seletores de impressão, a navegação por Alt e setas, a separação do Enter no formulário, as teclas acionadas por clique, os detalhes do dia e o fechamento com Escape. O contrato preserva os seletores de tema e impressão.
+
+Na conferência local do Edge, a página de ensaio isolou o calendário, a calculadora e os atalhos de cada HTML gerado com uma lista de 12 lançamentos fictícios. Para cada canal, foram comparadas as renderizações das impressões com ambas as ferramentas abertas e fechadas. O aviso de cópia foi simulado para confirmar sua ausência no papel. Os seis PDFs renderizados em PNG a 820 px pelo pdftoppm produziram imagens idênticas de uma página. O mesmo cenário nos três canais produziu capturas idênticas por configuração em desktop claro, desktop escuro e largura móvel de 390 px. A comparação se refere aos componentes isolados, sem acesso a contas ou lançamentos reais.
