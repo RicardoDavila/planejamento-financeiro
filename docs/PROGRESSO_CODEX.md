@@ -1359,3 +1359,9 @@ Falta conferir as nove telas completas, filtros e totais integrados, celular rea
 Amostra fictícia de 01 a 05/11/2026. Gerencial, Analítico e Fluxo de Caixa renderizados pelo módulo local para as contas A, B e Todas. Nove PDFs no Chrome, 39 páginas conferidas em miniatura no leitor do Windows, sem páginas em branco. Conferência ampliada da primeira página dos três gerenciais. Resultado após aportes de R$ 750 na A e R$ 220 na B, total de R$ 970 (receitas de R$ 1.300, despesas de R$ 280 e aportes de R$ 50).
 
 O fluxo indicou saldos não informados com transferências excluídas. Na base de controle sem transferências, saldo inicial de R$ 500 e final de R$ 1.470, sendo R$ 1.050 na A e R$ 420 na B. Sem alteração de cálculo. Geração oficial e 357 testes aprovados. PDFs de demonstração fora do repositório. Ainda faltam telas completas autenticadas, filtros pela interface e celular real.
+
+## Rev6 — 09.2 — Filtros de Gráficos no Chrome
+
+Na Visão Geral isolada com dados fictícios, dezembro mostrou R$ 1.480 e o filtro Moradia reduziu o total para R$ 910. Após limpar, novembro mostrou R$ 1.490 e novembro com dezembro apresentou média de R$ 1.485. A seleção permaneceu ao voltar e o foco retornou ao atalho. Conferidos modos escuro e claro a 1600 × 1000. Corrigida a legenda para 1 mês. Geração verificada em três páginas e 358 testes aprovados.
+
+A prévia local cobre somente a Visão Geral no desktop. Continuam pendentes a conferência das telas autenticadas e do celular real.

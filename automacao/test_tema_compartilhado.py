@@ -99,3 +99,15 @@ for(const kind of ["overdue","payable"])for(const rows of [[],[{vencimento:"2026
             html = (HERE.parent / page).read_text(encoding="utf8")
             self.assertEqual(html.count(css.strip()), 1, page)
             self.assertEqual(html.count("background:var(--pf-area-edge,transparent)"), 1, page)
+
+    def test_legenda_da_media_mensal(self):
+        import subprocess
+        for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
+            html = (HERE.parent / page).read_text(encoding="utf8")
+            expr = html.split("média/mês · '+", 1)[1].split("+'</text>", 1)[0]
+            subprocess.run(["node", "-"], input="""
+const label = m => """ + expr + """;
+for(const [meanMonths,expected] of [[1,"1 mês"],[2,"2 meses"],[12,"12 meses"]]){
+ require("assert/strict").equal(label({meanMonths}),expected);
+}
+""", encoding="utf8", check=True)
