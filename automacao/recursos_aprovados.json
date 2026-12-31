@@ -1,4 +1,8 @@
 {
+  "recuperacao_local_05_1": {
+    "regra": "Código somente em memória após envio, dez minutos, cinco tentativas e uso único. Cancelamento, reenvio e mudança de configuração invalidam o pedido. Não exibir nem registrar erros brutos.",
+    "teste": "automacao/test_recuperacao_local.cjs"
+  },
   "receitas_04_4": {
     "regra": "Receitas a receber no cartão, autofiltro, detalhamento e relatório. Apenas receitas pendentes por vencimento no recorte, com datas inválidas sinalizadas na auditoria.",
     "teste": "automacao/test_cards_dashboard_40.cjs"

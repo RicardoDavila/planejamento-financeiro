@@ -1100,3 +1100,27 @@ os mesmos três IDs. Testados PF/PJ, período, vencidos, data inválida,
 receita recebida, despesa e lista vazia com dados fictícios.
 Pendente conferência visual em dispositivos reais. Sem publicação.
 Para desfazer a mudança de interface e contrato, reverter este commit.
+
+## Rev6 — 05.1 | Recuperação de senha local (anexo, página 7)
+
+Antes, o navegador persistia o código antes de o envio terminar e exibia
+a resposta bruta do serviço em caso de erro. Agora a recuperação local
+usa aleatoriedade do navegador e mantém o código apenas na memória da aba
+após o envio. Validade de dez minutos e limite local de cinco erros por
+código. Recarregar, voltar ao login ou solicitar outro envio invalida o
+pedido anterior. O código é consumido antes de iniciar a gravação.
+A confirmação de sucesso depende da releitura da credencial.
+
+A assinatura de acesso em adaptacoes.json foi atualizada após conferir a
+assinatura normalizada da base 79e1bea e os contextos do adaptador.
+Testes locais com serviço simulado nos três canais verificam falha no envio,
+expiração, limite, mudança de configuração, cancelamento, resposta atrasada
+e uso único. Nenhum envio real ou alteração em produção. Para reverter o
+código, reverter o commit completo, incluindo o contrato e a assinatura.
+
+Limites e pendências de 05.1: a proteção local não substitui validação em
+serviço autorizado e não impede adulteração do cliente. Não foi alterada
+a recuperação de conta Supabase. Conferir perfis, RLS, armazenamento privado,
+console e fluxo real em ambiente autorizado. CSP preservada nesta etapa.
+Há manipuladores inline e dependências de eval em relatorios_modos.js,
+idiomas.js e moedas.js. Revisão de exibição segura e 05.2 ainda em aberto.

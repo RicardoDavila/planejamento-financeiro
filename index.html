@@ -3562,7 +3562,8 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
         const CHAVE_PROTECAO_ACESSO = (location.protocol === 'file:') ? 'pf_protecao_acesso_teste_local_v1' : 'pf_protecao_acesso_v1';
         let protecaoAutenticada = false;
         let modoConfigInicial = false;
-        let codigoRecuperacaoAtual = null;
+        let codigoRecuperacaoAtual = null, sequenciaRecuperacao = 0;
+        try { sessionStorage.removeItem('pf_codigo_recuperacao'); } catch {}
         const PBKDF2_ITERACOES = 120000;
 
         function obterConfigProtecao() {
@@ -3583,6 +3584,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
         function mensagemAuth(id,texto,tipo='erro') { const el=document.getElementById(id); if(!el)return; el.textContent=texto; el.className='text-xs mt-3 '+(tipo==='ok'?'text-emerald-600':'text-red-600'); }
         function alternarVisibilidadeSenha(id,btn){ const el=document.getElementById(id); if(!el)return; el.type=el.type==='password'?'text':'password'; btn.innerHTML=el.type==='password'?'<i class="fa-solid fa-eye"></i>':'<i class="fa-solid fa-eye-slash"></i>'; }
         function mostrarLoginAcesso(){
+            limparRecuperacaoLocal();
             if(!obterConfigProtecao()?.ativo){ abrirConfiguracaoSeguranca(true); return; }
             document.getElementById('authLoginView').classList.remove('hidden');
             document.getElementById('authRecoveryView').classList.add('hidden');
@@ -3690,16 +3692,31 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
             document.getElementById('authSenha').value='';
             iniciarAplicacao();
         }
-        function gerarCodigo6(){ return String(Math.floor(100000+Math.random()*900000)); }
+        function gerarCodigo6(){
+            const random=new Uint32Array(1);
+            do { crypto.getRandomValues(random); } while(random[0]>=Math.floor(2**32/900000)*900000);
+            return String(100000+random[0]%900000);
+        }
+        function limparRecuperacaoLocal(){
+            sequenciaRecuperacao++;
+            codigoRecuperacaoAtual=null;
+            for(const id of ['recoveryCode','recoveryNewPassword','recoveryConfirmPassword']){
+                const campo=document.getElementById(id);
+                if(campo)campo.value='';
+            }
+            document.getElementById('recoveryCodeArea')?.classList.add('hidden');
+            mensagemAuth('recoveryMsg','');
+        }
         async function enviarCodigoRecuperacao(){
             const cfg=obterConfigProtecao(), email=document.getElementById('recoveryEmail').value.trim().toLowerCase();
             if(!cfg?.ativo) return mensagemAuth('recoveryMsg','A proteção ainda não foi configurada.');
             if(email!==cfg.email) return mensagemAuth('recoveryMsg','O e-mail informado não corresponde ao e-mail de recuperação cadastrado.');
             if(!cfg.emailjsPublicKey||!cfg.emailjsServiceId||!cfg.emailjsTemplateId) return mensagemAuth('recoveryMsg','O envio automático ainda não está configurado. Abra “Segurança e Acesso” após entrar no sistema e informe os dados do EmailJS.');
+            limparRecuperacaoLocal();
+            const pedido=++sequenciaRecuperacao;
             try {
                 if(window.emailjs) emailjs.init({publicKey:cfg.emailjsPublicKey}); else throw new Error('Serviço de e-mail indisponível.');
-                const codigo=gerarCodigo6(); codigoRecuperacaoAtual={codigo,expira:Date.now()+10*60*1000};
-                sessionStorage.setItem('pf_codigo_recuperacao',JSON.stringify(codigoRecuperacaoAtual));
+                const codigo=gerarCodigo6();
                 const destinatario = String(cfg.email || email || '').trim().toLowerCase();
                 // Template OTP novo: substitui automaticamente o template anterior de redefinição por link.
                 const templateRecuperacao = cfg.emailjsTemplateId === 'template_r0jgzjj' ? 'template_txy2pic' : cfg.emailjsTemplateId;
@@ -3713,24 +3730,53 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                     expires_in:'10 minutos',
                     time:'10 minutos'
                 });
-                document.getElementById('recoveryCodeArea').classList.remove('hidden'); mensagemAuth('recoveryMsg','Código enviado para o e-mail cadastrado. Ele expira em 10 minutos.','ok');
-            } catch(e){
-                console.error('EmailJS - falha no envio:', e);
-                let detalhe = '';
-                if (e && e.text) detalhe = String(e.text);
-                else if (e && e.message) detalhe = String(e.message);
-                else if (e) detalhe = JSON.stringify(e);
-                if (detalhe.length > 220) detalhe = detalhe.slice(0,220) + '...';
-                mensagemAuth('recoveryMsg','Não foi possível enviar o código. EmailJS: ' + (detalhe || 'erro desconhecido') + ' Verifique o serviço Gmail e o template.');
+                if(pedido!==sequenciaRecuperacao)return;
+                if(JSON.stringify(obterConfigProtecao())!==JSON.stringify(cfg))
+                    return mensagemAuth('recoveryMsg','A configuração mudou. Volte ao login e solicite outro código.');
+                codigoRecuperacaoAtual={codigo,expira:Date.now()+600000,restantes:5,cfg:JSON.stringify(cfg)};
+                document.getElementById('recoveryCodeArea').classList.remove('hidden');
+                mensagemAuth('recoveryMsg','Confira seu e-mail e digite o código nesta aba em até 10 minutos. Se recarregar a página, peça outro código.','ok');
+            } catch {
+                if(pedido===sequenciaRecuperacao)mensagemAuth('recoveryMsg','Não foi possível enviar o código. Verifique sua conexão e tente novamente.');
             }
         }
         async function redefinirSenhaComCodigo(){
-            const registro=JSON.parse(sessionStorage.getItem('pf_codigo_recuperacao')||'null'), codigo=document.getElementById('recoveryCode').value.trim(), nova=document.getElementById('recoveryNewPassword').value, conf=document.getElementById('recoveryConfirmPassword').value, cfg=obterConfigProtecao();
-            if(!registro||Date.now()>registro.expira) return mensagemAuth('recoveryMsg','Código expirado. Solicite um novo código.');
-            if(codigo!==registro.codigo) return mensagemAuth('recoveryMsg','Código de verificação inválido.');
-            if(nova.length<6) return mensagemAuth('recoveryMsg','A nova senha deve ter pelo menos 6 caracteres.');
-            if(nova!==conf) return mensagemAuth('recoveryMsg','A confirmação da nova senha não confere.');
-            const cred=await criarCredencial(nova); cfg.salt=cred.salt; cfg.hash=cred.hash; cfg.ativo=true; cfg.alteradoEm=new Date().toISOString(); salvarConfigProtecao(cfg); sessionStorage.removeItem('pf_codigo_recuperacao'); codigoRecuperacaoAtual=null; mostrarLoginAcesso(); document.getElementById('authSenha').value=nova; document.getElementById('authRecoveryView').classList.add('hidden'); document.getElementById('authLoginView').classList.remove('hidden'); mensagemAuth('authErro','Senha redefinida. Digite a nova senha para entrar.','ok'); document.getElementById('authSenha').value='';
+            const registro=codigoRecuperacaoAtual, cfg=obterConfigProtecao();
+            if(!registro)return mensagemAuth('recoveryMsg','Solicite um código e aguarde o envio antes de continuar.');
+            if(Date.now()>=registro.expira||!cfg?.ativo||registro.cfg!==JSON.stringify(cfg)){
+                limparRecuperacaoLocal();
+                return mensagemAuth('recoveryMsg','Código expirado ou inválido. Solicite um novo código.');
+            }
+            const codigo=document.getElementById('recoveryCode').value.trim();
+            if(!codigo)return mensagemAuth('recoveryMsg','Digite o código enviado ao seu e-mail.');
+            if(codigo!==registro.codigo){
+                if(--registro.restantes===0){
+                    limparRecuperacaoLocal();
+                    return mensagemAuth('recoveryMsg','Limite de tentativas atingido. Solicite outro código.');
+                }
+                return mensagemAuth('recoveryMsg','Código incorreto. Confira o último e-mail recebido. Tentativas restantes: '+registro.restantes);
+            }
+            const nova=document.getElementById('recoveryNewPassword').value, conf=document.getElementById('recoveryConfirmPassword').value;
+            if(nova.length<6)return mensagemAuth('recoveryMsg','A nova senha deve ter pelo menos 6 caracteres.');
+            if(nova!==conf)return mensagemAuth('recoveryMsg','A confirmação da nova senha não confere.');
+            codigoRecuperacaoAtual=null;
+            const pedido=sequenciaRecuperacao;
+            try {
+                const cred=await criarCredencial(nova);
+                if(pedido!==sequenciaRecuperacao)return;
+                if(Date.now()>=registro.expira||JSON.stringify(obterConfigProtecao())!==registro.cfg)throw new Error();
+                cfg.salt=cred.salt; cfg.hash=cred.hash; cfg.alteradoEm=new Date().toISOString();
+                salvarConfigProtecao(cfg);
+                const gravado=obterConfigProtecao();
+                if(gravado?.hash!==cred.hash||gravado.salt!==cred.salt)throw new Error();
+            } catch {
+                if(pedido!==sequenciaRecuperacao)return;
+                limparRecuperacaoLocal();
+                return mensagemAuth('recoveryMsg','Não foi possível confirmar a alteração. Volte ao login ou solicite um novo código.');
+            }
+            mostrarLoginAcesso();
+            document.getElementById('authSenha').value='';
+            mensagemAuth('authErro','Senha redefinida. Digite a nova senha para entrar.','ok');
         }
         async function salvarConfiguracaoInterna(){
             const cfg=obterConfigProtecao(); if(!cfg)return;

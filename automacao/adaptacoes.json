@@ -140,7 +140,7 @@
     {
       "start": "        const CHAVE_PROTECAO_ACESSO",
       "end": "        const dadosPadraoCompletos",
-      "sha256": "f2b3918a3eba51be66659cce20965106bc988376855c20234c5b2a38e7931934"
+      "sha256": "147bac6730edb342ef305628515928f07304d28a253eb8357e39e89855f1333f"
     },
     {
       "start": "        function carregarTransacoes()",
