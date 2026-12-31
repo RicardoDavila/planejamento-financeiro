@@ -10,6 +10,15 @@ for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  assert.deepEqual(JSON.parse(map.get('rubricas_extras')),['NOVA RUBRICA']);
  assert.equal(vm.runInContext("adicionarNovoSubItemPrompt('Internet',avisar)",context),'Internet');
  assert.deepEqual(JSON.parse(map.get('subitens_extras')),['Internet']);
+ let perguntas=0;
+ context.alert=context.avisar;
+ context.prompt=()=>{perguntas++;return null};
+ context.adicionarNovaRubricaPrompt();
+ context.adicionarNovaRubricaPrompt(undefined,context.avisar);
+ assert.equal(perguntas,1);assert.deepEqual(JSON.parse(map.get('rubricas_extras')),['NOVA RUBRICA']);
+ context.prompt=()=>{perguntas++;return ' educação '};
+ assert.equal(context.adicionarNovaRubricaPrompt(),'EDUCAÇÃO');
+ assert.equal(perguntas,2);assert.deepEqual(JSON.parse(map.get('rubricas_extras')),['NOVA RUBRICA','EDUCAÇÃO']);
  assert.equal(JSON.stringify(rows),original);
  const rename=html.match(/function gcRenomear\([^)]*\)\{[^\n]+\}/)[0];
  context.document={getElementById:()=>({value:'ORIGEM'})};context.gcAplicar=(action,from,to)=>{assert.equal(action,'renomear');assert.equal(from,'ORIGEM');if(!to.trim())throw Error('Nome obrigatório');return 0;};

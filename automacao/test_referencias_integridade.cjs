@@ -1,12 +1,12 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'..');
+const root=process.argv[2]||path.resolve(__dirname,'..');
 function extract(source,name){const start=source.indexOf('        function '+name+'(');assert(start>=0,name);const end=/^        \}\r?$/m.exec(source.slice(start));assert(end,name);return source.slice(start,start+end.index+end[0].length);}
 function environment(relative){
  const source=fs.readFileSync(path.join(root,relative),'utf8');
  const map=new Map(),alerts=[];
  const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))};
  const context=vm.createContext({console,crypto,window:{pfdAssert:()=>{}},localStorage:storage,pfdLocal:storage,alert:m=>alerts.push(m),obterDataLocalISO:()=> '2026-11-07',getChaveStorageAtual:()=> 'mensal',agendarSincronizacaoNuvem:()=>{},popularSelectsDinamicos:()=>{},renderTable:()=>{},obterLixeira:()=>[],obterHistorico:()=>[],XLSX:{utils:{sheet_to_json:rows=>rows}}});
- const names=['gerarIdTexto','pfLerCatalogoReferencias','pfGuardarCatalogoReferencias','obterTabelasReferencia','pfLerLinhasExcel','corrigirOrtografiaLancamento','corrigirSubItemLancamento','corrigirRubricaLancamento','corrigirCamposLancamento','normalizarTransacoes','atualizarStatusDespesasAutomaticamente','validarBackup','executarRestauracaoBackup','salvarLocalStorage','getRubricasCadastradas','getSubItensCadastrados','montarBackupCompleto','coletarPacoteNuvem','aplicarPacoteNuvem'];
+ const names=['importFromExcel','gerarIdTexto','pfLerCatalogoReferencias','pfGuardarCatalogoReferencias','obterTabelasReferencia','pfLerLinhasExcel','corrigirOrtografiaLancamento','corrigirSubItemLancamento','corrigirRubricaLancamento','corrigirCamposLancamento','normalizarTransacoes','atualizarStatusDespesasAutomaticamente','validarBackup','executarRestauracaoBackup','salvarLocalStorage','getRubricasCadastradas','getSubItensCadastrados','montarBackupCompleto','coletarPacoteNuvem','aplicarPacoteNuvem'];
  vm.runInContext(`let transacoes=[];let DATA_ABERTURA_PROJETO='2026-01-01';const CHAVE_DATA_ABERTURA='abertura',CHAVE_BANCO_MESTRE='mestre',CHAVE_ULTIMA_ALTERACAO_LOCAL='alteracao',CHAVE_LIXEIRA='lixeira',CHAVE_HISTORICO='historico';${names.map(n=>extract(source,n)).join('\n')}`,context);
  return {context,map,alerts,run:code=>JSON.parse(JSON.stringify(vm.runInContext(code,context)))};
 }
@@ -14,6 +14,30 @@ const schema=[['tipos','idTipo','tipo','ID_Tipo','Tipo'],['rubricas','idRubrica'
 function check(data){for(const [key,id,name,idcol,namecol] of schema){const table=data.tabelas[key],map=new Map(table.map(r=>[r[idcol],r[namecol]]));assert.equal(map.size,table.length);for(const t of data.transacoes)assert.equal(map.get(t[id]),t[name]);}}
 for(const relative of ['index.html','distribuicao/app.html','teste-gemini/app.html']){
  const a=environment(relative);
+ const excel=environment(relative),ctx=excel.context;
+ const original={id:70,valor:25,categoria:'Investimento',subItem:'Supermercado',descricao:'Internete',tipo:'Despesa'};
+ ctx.original=original;
+ excel.run('transacoes=normalizarTransacoes([original])');
+ const before=excel.run('transacoes');
+ for(const key of ['categoria','subItem','descricao'])assert.equal(before[0][key],original[key]);
+ let backups=0,saves=0;
+ ctx.baixarBackupJSON=()=>backups++;ctx.salvarLocalStorage=()=>saves++;
+ ctx.console={error(){}};
+ ctx.FileReader=class{readAsArrayBuffer(){this.onload({target:{result:new ArrayBuffer(0)}})}};
+ const load=rows=>{
+  ctx.XLSX.read=()=>({SheetNames:['Lancamentos_DB'],Sheets:{Lancamentos_DB:rows}});
+  ctx.importFromExcel({target:{files:[{}],value:'arquivo'}});
+ };
+ for(const row of [{ID_Item:70,Valor:''},{ID_Item:71,Valor:'incorreto'},{ID_Item:0,Valor:1}]){
+  load([{ID_Item:72,Valor:4},row]);assert.deepEqual(excel.run('transacoes'),before);
+ }
+ assert.equal(backups,0);assert.equal(saves,0);
+ load([{ID_Item:71,Valor:0},{ID_Item:72,Valor:' '},{ID_Item:73,Valor:'12,34',Rubrica:'Educação'}]);
+ assert.equal(backups,1);assert.equal(saves,1);
+ assert.deepEqual(excel.run('transacoes.map(t=>t.valor)'),[25,0,null,12.34]);
+ assert.equal(excel.run('transacoes[3].categoria'),'Educação');
+ assert.equal(excel.run('transacoes[0].subItem'),'Supermercado');
+ assert(extract(fs.readFileSync(path.join(root,relative),'utf8'),'exportToExcel').includes("Valor: t.valor ?? ''"));
  const fixture={sistema:'Planejamento Financeiro',transacoes:[{id:1234567890123,tipo:'Receita',categoria:'EMPRESA',subItem:'Receita',descricao:'Cadastro de teste',valor:12.34,vencimento:'2026-12-20',dataPg:'',status:'Não Recebido',observacao:'Observação preservada',tipoPessoa:'PJ',tipoPessoaManual:true,recorrente:true}],tabelas:{rubricas:[{ID_Rubrica:'RUB-999',Rubrica:'Cadastro sem movimento'}]},rubricas_ocultas:['EMPRESA'],subitens_ocultos:[],rubricas_extras:[],subitens_extras:[]};
  a.context.input=fixture;vm.runInContext('executarRestauracaoBackup(input)',a.context);
  assert(a.alerts.at(-1).includes('Banco restaurado com sucesso'));

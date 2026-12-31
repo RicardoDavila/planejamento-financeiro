@@ -4021,9 +4021,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 item.status = item.status ? String(item.status) : (item.tipo === 'Receita' ? 'Não Recebido' : 'Pendente');
                 item.observacao = item.observacao ? String(item.observacao) : '';
 
-                // Corrige a ortografia dos quatro campos principais em todo
-                // carregamento/salvamento do banco.
-                corrigirCamposLancamento(item);
+                // A leitura e a gravação não devem reescrever nomes históricos.
 
                 if (item.tipo === 'Receita' && item.status === 'Pendente') item.status = 'Não Recebido';
                 // IDs permanentes das tabelas de referência. Se o valor for alterado,
@@ -4273,7 +4271,12 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 if (!Number.isSafeInteger(id) || id <= 0) throw new Error(`ID_Item inválido na linha ${index + 2}.`);
                 if (ids.has(id)) throw new Error(`ID_Item duplicado na planilha: ${id}. Nenhum lançamento foi importado.`);
                 ids.add(id);
-                const result = { ...row, ID_Item: id };
+                const bruto = row.Valor ?? row.valor;
+                const vazio = bruto == null || (typeof bruto === 'string' && !bruto.trim());
+                const decimal = typeof bruto === 'string' && /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(bruto.trim());
+                const valor = vazio ? null : typeof bruto === 'number' ? bruto : decimal ? Number(bruto.trim().replace(',', '.')) : NaN;
+                if (!vazio && !Number.isFinite(valor)) throw new Error('Valor inválido na linha ' + (index + 2) + '. Confira a coluna Valor e tente novamente.');
+                const result = { ...row, ID_Item: id, Valor: valor };
                 campos.forEach(([, campoId, campoNome], i) => {
                     // Nomes preenchidos preservam a compatibilidade com exportações antigas.
                     if (String(result[campoNome] ?? '').trim()) return;
@@ -4319,7 +4322,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 SubItem: t.subItem || '',
                 ID_Descricao: gerarIdTexto('DSC', t.descricao),
                 Descricao: t.descricao || '',
-                Valor: t.valor || 0,
+                Valor: t.valor ?? '',
                 ID_Status: gerarIdTexto('STA', t.status),
                 Status: t.status || '',
                 Observacao: t.observacao || ''
@@ -4359,10 +4362,13 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                     const rows = pfLerLinhasExcel(workbook, nomeAba);
                     if (!rows.length) throw new Error('A planilha de lançamentos está vazia.');
 
-                    // Backup automático antes de alterar a base atual.
-                    baixarBackupJSON('backup_automatico_antes_importacao');
-
                     const porId = new Map(transacoes.map(t => [String(t.id), t]));
+                    rows.forEach((row, index) => {
+                        const anterior = porId.get(String(row.ID_Item));
+                        if (row.Valor === null && anterior?.valor != null)
+                            throw new Error('Valor em branco na linha ' + (index + 2) + '. Preencha o valor para atualizar o lançamento existente.');
+                    });
+                    baixarBackupJSON('backup_automatico_antes_importacao');
                     let maiorId = Math.max(0, ...transacoes.map(t => Number(t.id) || 0));
                     let processados = 0;
 
@@ -4381,7 +4387,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                             vencimento: row.Vencimento || row.vencimento || '',
                             dataPg: row.DataPagamento || row.dataPg || '',
                             tipo, categoria, subItem, descricao,
-                            valor: Number(row.Valor ?? row.valor) || 0,
+                            valor: row.Valor,
                             status: row.Status || row.status || (tipo === 'Receita' ? 'Não Recebido' : 'Pendente'),
                             observacao: row.Observacao || row.observacao || '',
                             idTipo: row.ID_Tipo || gerarIdTexto('TIP', tipo),

@@ -1160,3 +1160,22 @@ informa a confirmação. Distribuição delega a saída a pfdLogout. Sem mudanç
 nesses fluxos. Pendentes testes de saída reais, verificações de permissões,
 revisão dos relatórios, rubricas e diagnósticos. Para desfazer, reverter o
 commit completo com o adaptador e sua assinatura protegida.
+
+## Rev6 — 05.2 | Rubricas e Excel (anexo, página 7)
+
+O cadastro existente distingue ausência de argumento de cancelamento com
+arguments.length. Foram adicionados testes de abertura, cancelamento e
+gravação. O leitor Excel já rejeitava IDs inválidos e repetidos.
+
+Retirada a correção ortográfica em massa da normalização de registros.
+A edição explícita mantém suas regras. Não há restauração retroativa de
+nomes já gravados. Na importação, validar a coluna Valor antes de gravar.
+Aceitar zero, decimal numérico ou texto com vírgula ou ponto decimal sem
+separador de milhar. Valor vazio fica ausente em registro novo. Interromper
+a importação se o vazio substituiria um valor conhecido ou se o conteúdo
+não for numérico. Na exportação, não converter ausência em zero.
+
+Verificações com lançamentos e planilhas simulados nos três canais e
+importação simulada nas versões geradas. Sem uso de arquivos financeiros
+reais. Ainda conferir arquivo XLSX real de teste e interface dos dispositivos.
+Não houve publicação. Para desfazer a alteração de código, reverter o commit.

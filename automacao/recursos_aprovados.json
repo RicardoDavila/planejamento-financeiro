@@ -1,4 +1,8 @@
 {
+  "rubricas_excel_05_2": {
+    "regra": "Normalizar sem correção ortográfica em massa. Preservar ausência e zero no Excel. Rejeitar valor inválido e atualização em branco sobre valor existente antes da gravação. Distinguir cadastro sem argumento de cancelamento.",
+    "testes": ["automacao/test_referencias_integridade.cjs", "automacao/test_cadastro_formularios.cjs"]
+  },
   "email_recuperacao_05_2": {
     "regra": "Validar formato e confirmar o e-mail de recuperação local no cadastro ou na troca. Cancelar não grava. Preservar endereço anterior quando não houver troca.",
     "teste": "automacao/test_email_recuperacao.cjs"
