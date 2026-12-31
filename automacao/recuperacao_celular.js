@@ -117,7 +117,7 @@
             }catch(error){
                 if(aplicando&&localAntes){
                     try{aplicarPacoteNuvem(localAntes);for(const [k,v]of Object.entries(antes||{})){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}}
-                    catch(rollbackError){console.error('Falha ao restaurar a cópia local; preserve o backup baixado.',rollbackError);}
+                    catch(rollbackError){console.error('Falha ao restaurar a cópia local. Preserve o backup baixado.');}
                 }
                 atualizarStatusNuvem((concluido?'Dados recebidos; falha ao atualizar a tela: ':'Falha ao receber os dados: ')+error.message);
                 alert((concluido?'Os dados foram recebidos, mas a tela precisa ser atualizada. ':'Não foi possível concluir o recebimento. Preserve o backup e os dados deste dispositivo. ')+error.message);return false;

@@ -1,4 +1,8 @@
 {
+  "diagnosticos_impressao_05_2": {
+    "regra": "Não registrar objetos de sessão ou erros brutos nos fluxos revisados. Preservar a prévia do relatório pessoal e permitir nova tentativa após falha de impressão.",
+    "teste": "automacao/test_diagnosticos_impressao.cjs"
+  },
   "rubricas_excel_05_2": {
     "regra": "Normalizar sem correção ortográfica em massa. Preservar ausência e zero no Excel. Rejeitar valor inválido e atualização em branco sobre valor existente antes da gravação. Distinguir cadastro sem argumento de cancelamento.",
     "testes": ["automacao/test_referencias_integridade.cjs", "automacao/test_cadastro_formularios.cjs"]

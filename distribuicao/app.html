@@ -4350,8 +4350,20 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                     renderTable();
                     alert(`Importação Excel concluída. ${processados} lançamento(s) processado(s), sem duplicação de IDs.`);
                 } catch(err) {
-                    console.error(err);
-                    alert('Erro ao processar o ficheiro Excel: ' + err.message);
+                    const motivo = String(err?.message || '');
+                    const linha = /^(?:Valor inválido na linha |Valor em branco na linha |ID_Item inválido na linha )(\d{1,7})\./.exec(motivo);
+                    if (linha) {
+                        const coluna = motivo.startsWith('ID_Item') ? 'ID_Item' : 'Valor';
+                        alert('Confira a coluna ' + coluna + ' na linha ' + linha[1] + ' e importe a planilha novamente.');
+                    } else if (motivo.startsWith('ID_Item duplicado')) {
+                        alert('Há identificadores repetidos. Confira a coluna ID_Item da planilha.');
+                    } else if (motivo.startsWith('Referência ausente ou ambígua')) {
+                        alert('Confira os códigos e nomes nas tabelas de referência da planilha.');
+                    } else if (motivo === 'A planilha de lançamentos está vazia.') {
+                        alert(motivo);
+                    } else {
+                        alert('Não foi possível concluir a importação. Confira a planilha e o espaço disponível no dispositivo.');
+                    }
                 }
                 event.target.value = '';
             };
@@ -4496,7 +4508,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 document.getElementById('modalContinuarRestauracao').style.display = 'flex';
             } catch (err) {
                 alert('Não foi possível concluir o backup de segurança. A restauração foi cancelada.');
-                console.error(err);
+                console.error('Falha ao criar o backup de segurança.');
             }
         }
 
@@ -4539,8 +4551,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                     renderTable();
                     alert(`Banco restaurado com sucesso: ${transacoes.length} lançamento(s), IDs preservados e sem duplicação.`);
             } catch(err) {
-                console.error(err);
-                alert('Erro ao restaurar o backup: ' + err.message);
+                alert('Não foi possível restaurar o backup. Confira o arquivo e o espaço disponível no dispositivo.');
             }
         }
 
@@ -4554,8 +4565,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                     validarBackup(conteudo);
                     executarRestauracaoBackup(conteudo);
                 } catch(err) {
-                    console.error(err);
-                    alert('Erro ao ler o backup: ' + err.message);
+                    alert('Não foi possível ler o backup. Selecione um arquivo JSON válido do Planejamento Financeiro.');
                 } finally {
                     event.target.value = '';
                 }
@@ -4659,8 +4669,8 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 if (document.getElementById('supabaseRecoveryPasswordConfirm')) document.getElementById('supabaseRecoveryPasswordConfirm').value = '';
                 setTimeout(() => fecharRecuperacaoSupabase(), 2200);
             } catch (e) {
-                console.error('Supabase - falha ao atualizar senha:', e);
-                mensagemSupabaseRecuperacao('Não foi possível alterar a senha: ' + (e?.message || 'erro desconhecido'), false);
+                console.error('Supabase - falha ao atualizar senha.');
+                mensagemSupabaseRecuperacao('Não foi possível alterar a senha. Confira a conexão e solicite outro link de recuperação.', false);
             } finally {
                 if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-key mr-1"></i> Salvar nova senha'; }
             }
@@ -4689,7 +4699,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 try {
                     const { data } = await supabaseCliente.auth.getSession();
                     if (data?.session) mostrarRecuperacaoSupabase('O link foi validado. Escolha uma nova senha para a conta de sincronização.');
-                } catch(e) { console.warn('Recuperação Supabase:', e); }
+                } catch(e) { console.warn('Recuperação Supabase.'); }
             }, 250);
         }
 
@@ -4801,8 +4811,9 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
             const url = REST_SYNC_URL + '?select=payload,updated_at&user_id=eq.' + encodeURIComponent(session.user.id) + '&limit=1';
             const resposta = await fetch(url, { method: 'GET', headers, cache: 'no-store' });
             if (!resposta.ok) {
-                const texto = await resposta.text();
-                throw new Error('Supabase REST ' + resposta.status + ': ' + (texto || resposta.statusText));
+                const falha = new Error('Não foi possível consultar a nuvem. Confira a conexão e a sessão da conta.');
+                falha.status = resposta.status;
+                throw falha;
             }
             const linhas = await resposta.json();
             return Array.isArray(linhas) && linhas.length ? linhas[0] : null;
@@ -4970,7 +4981,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
             }catch(error){
                 if(aplicando&&localAntes){
                     try{aplicarPacoteNuvem(localAntes);for(const [k,v]of Object.entries(antes||{})){if(v===null)pfdLocal.removeItem(k);else pfdLocal.setItem(k,v);}}
-                    catch(rollbackError){console.error('Falha ao restaurar a cópia local; preserve o backup baixado.',rollbackError);}
+                    catch(rollbackError){console.error('Falha ao restaurar a cópia local. Preserve o backup baixado.');}
                 }
                 atualizarStatusNuvem((concluido?'Dados recebidos; falha ao atualizar a tela: ':'Falha ao receber os dados: ')+error.message);
                 alert((concluido?'Os dados foram recebidos, mas a tela precisa ser atualizada. ':'Não foi possível concluir o recebimento. Preserve o backup e os dados deste dispositivo. ')+error.message);return false;
@@ -5065,16 +5076,24 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                     const session = await obterSessaoNuvem();
                     if (session) await pfSincronizarConta();
                 } catch (e) {
-                    console.error('Erro ao salvar na nuvem:', e);
+                    console.error('Erro ao salvar na nuvem.');
                     atualizarStatusNuvem('Falha na sincronização. Alteração salva neste dispositivo; sincronização pendente. '+e.message);
                 }
             }, 700);
         }
 
         function resumirErroSupabase(e) {
-            if (!e) return 'erro desconhecido';
-            const partes = [e.message, e.details, e.hint, e.code].filter(Boolean);
-            return partes.join(' | ') || String(e);
+            const texto = String(e?.message || '');
+            if (e?.code === 'invalid_credentials' || /invalid login credentials/i.test(texto))
+                return 'Confira o e-mail e a senha da conta de sincronização.';
+            if (/^Conflito|^O banco remoto mudou/i.test(texto))
+                return 'Conflito de sincronização. Preserve as duas cópias e confira a versão da nuvem antes de continuar.';
+            if (e?.status === 429) return 'Aguarde alguns minutos antes de tentar novamente.';
+            if (e?.status === 401) return 'Confira a sessão em Testar conexão da nuvem.';
+            if (e?.status === 403 || e?.code === '42501') return 'A conta não tem acesso a esta operação. Confira o perfil conectado.';
+            if (/failed to fetch|network|offline|timeout/i.test(texto))
+                return 'Confira a conexão com a internet e tente novamente.';
+            return 'Use Testar conexão da nuvem para conferir a conta e tente novamente.';
         }
 
 
@@ -5180,7 +5199,7 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 atualizarInfoBanco();
                 registrarHistorico('SINCRONIZAÇÃO', '', 'Banco mestre recarregado sem substituir os dados.');
             } catch (e) {
-                console.error('Erro ao sincronizar banco:', e);
+                console.error('Erro ao sincronizar banco.');
                 alert('Não foi possível sincronizar o banco de dados. Os dados atuais foram mantidos.');
             }
         }
@@ -7745,7 +7764,7 @@ function fecharAcoesMobile(){
                         atualizarStatusNuvem('Banco atualizado automaticamente pela nuvem.', true);
                     }
                 }
-            } catch(e) { console.warn('Sincronização automática:', e); atualizarStatusNuvem('Falha na sincronização automática: '+e.message); }
+            } catch(e) { console.warn('Sincronização automática.'); atualizarStatusNuvem('Falha na sincronização automática: '+e.message); }
         }, 15000);
 
         window.onload = function() {
@@ -8176,10 +8195,10 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     alertOriginal(message);
   };
   window.addEventListener('error', function (event) {
-    console.error('[V4.9.9-TESTE] Erro JavaScript:', event.message, event.filename, event.lineno);
+    console.error('Falha ao executar uma ação do aplicativo.');
   });
   window.addEventListener('unhandledrejection', function (event) {
-    console.error('[V4.9.9-TESTE] Promise rejeitada:', event.reason);
+    console.error('Uma operação do aplicativo não foi concluída.');
   });
 })();
 
@@ -8495,7 +8514,7 @@ body.dark-mode .pf-filtro-item > label {
    const safeTitle=item.label.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
    body.innerHTML='<iframe class="pf-help-pdf-frame" title="'+safeTitle+'" src="'+safeUrl+'"></iframe>';
    informar('Documento autorizado.');
-  }catch(err){if(novaAba&&!novaAba.closed)novaAba.close();console.error('Falha ao abrir manual protegido:',err);informar(err&&err.message?err.message:'Não foi possível abrir o documento. Verifique a sessão e as permissões no Supabase.');}
+  }catch(err){if(novaAba&&!novaAba.closed)novaAba.close();console.error('Falha ao abrir manual protegido.');informar('Não foi possível abrir o documento. Confira a conexão e se a sua conta tem acesso ao manual.');}
  }
  document.addEventListener('click',function(e){const a=e.target.closest('[data-pf-manual-index]');if(!a)return;e.preventDefault();const item=manuals[Number(a.getAttribute('data-pf-manual-index'))];if(!item)return;pfAbrirManualProtegido(item,null);});
  window.pfShowCurrentVersion=function(){show('Versão atual do projeto','<p><strong>'+CURRENT_VERSION+'</strong></p><p>Planejamento Financeiro · Aplicativo Web / PWA</p><p>Versão identificada no arquivo de distribuição carregado.</p>');closeMenu();};
@@ -30628,7 +30647,8 @@ function diagnosisReport(ctx,preferences={}){
 function diagnosisDocument(ctx,preferences={}){const lang=window.PFI18n?.getLanguage?.()||'pt-BR',title=window.PFI18n?.translate('Diagnóstico financeiro')||'Diagnóstico financeiro';return '<!doctype html><html lang="'+esc(lang)+'"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>'+printStyles()+'.pfr-diagnosis dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pfr-diagnosis dt{font-weight:bold}.pfr-diagnosis dd{margin:3px 0;overflow-wrap:anywhere}.pfr-diagnosis article{break-inside:avoid}.pfr-diagnosis section{break-inside:auto}.pfr-diagnosis h2{break-after:avoid}.pfr-diagnosis table{width:100%}</style></head><body>'+preparePaper(diagnosisReport(ctx,preferences),'analysis')+'</body></html>';}
 function printStyles(){const lang=window.PFI18n?.getLanguage?.()||'pt-BR',page=lang==='en'?'Page':lang==='es'?'Página':'Página';return printCss+paperCss+'@page{@top-left{content:"Planejamento Financeiro"}@bottom-right{content:"'+page+' " counter(page) " / " counter(pages)}}';}
 
-document.addEventListener('click',async e=>{const open=e.target.closest('[data-pf-reports]');if(open){if(panel){close();return}origin=open.dataset.pfReports;panel=document.createElement('section');panel.id='pfPersonalReports';panel.className='pfr-panel';open.closest('.pdp-document-actions,.pa-nav').after(panel);menu();return}if(!panel)return;const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-pfr-close'))close();else if(b.hasAttribute('data-pfr-back')){report='';menu()}else if(b.dataset.pfrKind)await configure(b.dataset.pfrKind);else if(b.hasAttribute('data-pfr-print')){if(!await valid()){close();return}child=window.open('','_blank');if(!child){document.getElementById('pfr-status').textContent='Permita a janela de impressão para continuar.';return}child.document.open();const printable='<!doctype html><html lang="'+esc(window.PFI18n?.getLanguage?.()||'pt-BR')+'"><head><meta charset="utf-8"><title>Relatório financeiro</title><style>'+printStyles()+(document.getElementById('pf-chart-percent-style')?.textContent||'')+'</style></head><body>'+report+'</body></html>';child.document.write(window.PFI18n?.decorate?.(printable)||printable);child.document.close();child.focus();child.print();}});
+document.addEventListener('click',async e=>{const open=e.target.closest('[data-pf-reports]');if(open){if(panel){close();return}origin=open.dataset.pfReports;panel=document.createElement('section');panel.id='pfPersonalReports';panel.className='pfr-panel';open.closest('.pdp-document-actions,.pa-nav').after(panel);menu();return}if(!panel)return;const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-pfr-close'))close();else if(b.hasAttribute('data-pfr-back')){report='';menu()}else if(b.dataset.pfrKind)await configure(b.dataset.pfrKind);else if(b.hasAttribute('data-pfr-print')){if(!await valid()){close();return}child=window.open('','_blank');if(!child){document.getElementById('pfr-status').textContent='Permita a janela de impressão para continuar.';return}try{child.document.open();const printable='<!doctype html><html lang="'+esc(window.PFI18n?.getLanguage?.()||'pt-BR')+'"><head><meta charset="utf-8"><title>Relatório financeiro</title><style>'+printStyles()+(document.getElementById('pf-chart-percent-style')?.textContent||'')+'</style></head><body>'+report+'</body></html>';child.document.write(window.PFI18n?.decorate?.(printable)||printable);child.document.close();child.focus();child.print();}
+catch{try{child.close()}catch{}child=null;document.getElementById('pfr-status').textContent='Não foi possível imprimir. Confira as permissões do navegador e tente novamente.';}}});
 function periodInvalidate(){if(child&&!child.closed){try{child.close()}catch{}}report='';const preview=document.getElementById('pfr-preview');if(preview)preview.innerHTML='';const status=document.getElementById('pfr-status');if(status)status.textContent='Opções alteradas. Gere novamente o resumo por período.';}
 document.addEventListener('input',e=>{if(panel&&e.target.form?.elements?.kind?.value==='period')periodInvalidate();});
 document.addEventListener('change',e=>{if(panel&&e.target.form?.elements?.kind?.value==='period'){window.PFPeriodReport.change(e,context);periodInvalidate();return;}if(e.target.name==='cashReceipts'&&panel){const date=e.target.closest('.pfr-cash-choice')?.querySelector('input[type="date"]');if(date)date.disabled=!e.target.checked;}if((e.target.name==='comments'||['analysisHistoryMonths','analysisCutRate','analysisCutBasis','analysisGoalFrequency','analysisFirstContribution'].includes(e.target.name)||e.target.name==='cashReceipts'||e.target.name?.startsWith('cashDate_'))&&panel){if(report){if(child&&!child.closed){try{child.close()}catch{}}report='';document.getElementById('pfr-preview').innerHTML='';document.getElementById('pfr-status').textContent='Atualizando a análise automática do relatório.';e.target.form.requestSubmit();}return;}if(e.target.name!=='preset'||!panel)return;const form=e.target.form,v=e.target.value,t=context.today,y=t.slice(0,4),month=Number(t.slice(5,7));let from=context.filter.from,to=context.filter.to;if(v==='custom')return;if(v==='today')from=to=t;if(v==='week'){from=C.add(t,-6);to=t}if(v==='month'){from=C.monthStart(t);to=C.monthEnd(t)}if(v==='year'){from=y+'-01-01';to=y+'-12-31'}if(v==='quarter'||v==='semester'){const n=v==='quarter'?3:6,start=Math.floor((month-1)/n)*n+1;from=y+'-'+String(start).padStart(2,'0')+'-01';to=C.monthEnd(y+'-'+String(start+n-1).padStart(2,'0')+'-01')}form.elements.from.value=from;form.elements.to.value=to;});

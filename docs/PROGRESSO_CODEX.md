@@ -1179,3 +1179,24 @@ Verificações com lançamentos e planilhas simulados nos três canais e
 importação simulada nas versões geradas. Sem uso de arquivos financeiros
 reais. Ainda conferir arquivo XLSX real de teste e interface dos dispositivos.
 Não houve publicação. Para desfazer a alteração de código, reverter o commit.
+
+## Rev6 — 05.2 | Relatórios pessoais e mensagens de erro
+
+A impressão já orientava sobre bloqueio da janela. A falha na escrita
+da página de impressão interrompia a ação sem orientar o usuário. Agora
+fecha a janela incompleta e permite repetir a tentativa mantendo a prévia.
+Preservados conteúdo, estilos e modos Resumido e Completo.
+
+Nos fluxos revisados de sessão, nuvem, backup, Excel e manuais, foram
+retirados objetos de erro e de sessão dos registros de console. A consulta
+financeira não inclui o corpo de erro REST na mensagem. O resumo distingue
+acesso, conexão, limite de tentativas e conflito. Mantidos os mecanismos de
+conflito e diagnóstico. O alerta Excel mostra coluna e linha para os erros
+locais de valor e ID inválido. Sem alteração de dados ou permissões.
+
+Testes isolados nas três versões e na geração oficial com falha simulada
+de escrita, repetição, janela bloqueada e mensagens sintéticas. Não houve
+impressão física, uso de conta real ou auditoria completa de bibliotecas.
+Continuam pendentes validação visual, saída nos dispositivos, perfis, RLS,
+Storage dos manuais e sincronização real. Para desfazer, reverter o commit
+completo, incluindo adaptador, assinatura e fontes dos scripts.
