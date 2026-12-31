@@ -14,3 +14,8 @@
 - Não inclua bancos de dados, backups pessoais, credenciais ou demonstrações locais no pacote de publicação. Não modifique dados financeiros em tarefas de layout.
 - Informe com precisão o que foi testado automaticamente e o que depende de conferência visual. Não declare publicação feita sem verificar o resultado no GitHub.
 - Todo pacote para envio ao GitHub deve ter no máximo 90 arquivos. Prefira atualização incremental sobre a base conferida, sem reenviar arquivos inalterados nem omitir dependências. Antes da entrega, confira contagem, caminhos, hashes e reconstrução da base com o pacote. Se for indispensável ultrapassar 90 no total, divida em pacotes numerados com até 90 arquivos cada e instruções claras. Critério permanente solicitado pelo usuário para evitar retrabalho.
+
+## Tema compartilhado — Rev6 09.1
+
+- Use a Home real como referência. Centralize estilos de navegação do desktop em `automacao/paleta_projeto.css`, com prefixo `--pf-nav-`. Preserve o brilho ciano no mouse e no foco de teclado sem deslocar cartões. Sincronize os três HTMLs.
+- Mantenha dimensões e tipografia específicas nos módulos do Dashboard. Preserve os tons semânticos de indicadores, alertas e ações destrutivas para distinguir seus significados. Não aplique o destaque de navegação à impressão ou à barra móvel.

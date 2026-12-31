@@ -1303,3 +1303,9 @@ Em Análises comparativas e na comparação de rubricas com o mês anterior, abr
 O exemplo simulado de R$ 200 de aumento com R$ 120 em Transporte passou. Nas três páginas geradas, a comparação de dezembro e janeiro repassou os totais filtrados de R$ 100 e R$ 150. Conferência visual em tela real pendente.
 
 Sem alteração de dados financeiros ou chamada externa. Gemini opcional depende de autorização separada. Integrações do item 08.3 adiadas. Para desfazer, reverta o commit desta etapa.
+
+## Rev6 — 09.1 — Primeira parte, navegação da Home e Dashboard pessoal
+
+A paleta existente fornece fundo, superfície, bordas, texto e ações pelos grupos de variáveis pf16 e pf16-v. A Home define formato, espaçamento, títulos e transição em dashboard_referencia.css. O Dashboard pessoal mantém os próprios botões, indicadores e estados de seleção em dashboard_pessoal.css. O brilho de navegação usa a cor de hover da paleta e a sombra dos cartões do Dashboard pessoal. A Home deixa de subir 3 px ao passar o mouse. O escopo é tela desktop com ponteiro preciso.
+
+A geração oficial em pasta vazia confirmou uma definição do brilho em cada página e ausência do deslocamento anterior. Conferir visualmente mouse e Tab em ambos os temas, celular, monitor grande e impressão na etapa 09.2. Continuar o mapeamento de cores dos indicadores e das telas internas antes de considerar a etapa 09 concluída.

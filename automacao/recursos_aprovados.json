@@ -1,4 +1,8 @@
 {
+  "tema_09_1": {
+    "regra": "Home e Dashboard pessoal compartilham destaque ciano de navegação sem deslocar cartões, no mouse e teclado.",
+    "teste": "automacao/test_tema_compartilhado.py"
+  },
   "explicacao_local_08_1": {
     "regra": "Entender este gráfico nas comparações mensais usa os totais e lançamentos filtrados, sem envio externo. Não indicar rubrica sem conciliação ou em caso de empate. Preservar sinal das despesas no saldo e avisar sobre meses parciais.",
     "teste": "automacao/test_graficos_comparativos.cjs"
