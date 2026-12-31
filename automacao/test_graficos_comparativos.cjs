@@ -33,3 +33,27 @@ console.log('PASS: comparação em centavos, dezembro/janeiro, ano bissexto, fil
 // D-01: a receita de 25 só é realizada ao atingir dataPg, inclusive agrupada por vencimento.
 assert(!make().periods[1].incomeRows.some(t=>t.id===7));
 assert.equal(make(filter,'2026-01','2026-01-20').periods[1].income,122522);
+
+// Rev6 08.1: a explicação recebe somente as linhas do recorte do gráfico.
+{
+ const A=require('./assistente_consultas.js'),explain=A.chartExplanation;
+ const t=(categoria,valor,tipo='Despesa')=>({categoria,valor,tipo,descricao:'descrição particular',id:'não mostrar'});
+ const ref={before:10000,after:30000,kind:'expenses',actual:true,until:'10/03/2026',partial:true,
+  previous:[t('Transporte',60),t('Casa',40)],current:[t('Transporte',180),t('Casa',120)]};
+ const original=JSON.stringify(ref),message=explain(ref).replace(/\s/g,' ');
+ assert.match(message,/10\/03\/2026.*despesas pagas subiram R\$ 200,00/);
+ assert.match(message,/Transporte.*R\$ 120,00/);assert.match(message,/parcial/);
+ assert(!/particular|não mostrar/.test(message));assert.equal(JSON.stringify(ref),original);
+ assert.match(explain({...ref,current:[]}),/Não há base/);
+ assert.match(explain({...ref,current:[],previous:[]}),/Não há lançamentos/);
+ assert.match(explain({...ref,confirmed:false}),/não estão confirmados/);
+ assert.match(explain({...ref,after:31000}),/Falta detalhamento/);
+ assert.match(explain({...ref,current:[t('Transporte',160),t('Casa',140)]}),/empate/);
+ assert.match(explain({...ref,current:ref.previous,after:10000}),/não mudaram/);
+ assert.match(explain({...ref,previous:ref.current,current:ref.previous,before:30000,after:10000}),/caíram/);
+ assert.match(explain({...ref,kind:'balance',before:10000,after:5000,previous:[t('Salário',100,'Receita')],current:[t('Salário',100,'Receita'),t('Casa',50)]}),/caiu.*Casa/);
+ ctx.window.PFAssistantQueries=A;
+ const testRows=[row(9001,'Despesa',60,'2025-12-10',{categoria:'<Transporte>'}),row(9002,'Despesa',180,'2026-01-10',{categoria:'<Transporte>'})];
+ const output=G.render(testRows,{...filter,basis:'realizado',person:'Todas',account:'Todas',auto:{}},{mode:'expenses',month:'2026-01'},'2026-01-15',u);
+ assert(output.includes('Entender este gráfico'));assert(!output.includes('<Transporte>'));assert(output.includes('&lt;Transporte&gt;'));
+}

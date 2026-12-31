@@ -30,6 +30,55 @@ const online=[
  ['↗','Interpretar projeções financeiras','Diferencie previsão cadastrada de garantia.','Interprete o saldo previsto do resumo autorizado. Diferencie valores cadastrados de resultados garantidos. Não invente saldo bancário, rentabilidade ou projeções futuras sem dados.']
 ];
 function cards(mode,range){return (mode==='gemini'?online:local).map(([icon,label,description,question])=>({icon,label,description,question:range&&question==='Compare com o mês anterior'?'Compare com o período anterior':question}));}
+// Os totais e as linhas vêm do gráfico já filtrado. Não refazer a consulta por vencimento.
+function chartExplanation({before,after,previous=[],current=[],kind,actual=false,until='',partial=false,future=false,confirmed=true}){
+ const money=n=>(Math.abs(n)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ const balance=kind==='balance',income=kind==='income';
+ const name=balance?(actual?'O resultado realizado':'O saldo previsto'):income?(actual?'As receitas recebidas':'As receitas previstas'):(actual?'As despesas pagas':'As despesas por vencimento');
+ const change=after-before;
+ if(!confirmed||![before,after,change].every(Number.isSafeInteger))return 'Os totais não estão confirmados. Confira os valores e os identificadores dos lançamentos antes de comparar.';
+ if(!previous.length&&!current.length)return 'Não há lançamentos detalhados para esta comparação. Confira o período e os filtros selecionados.';
+ const prefix=future?'Na previsão, ':until?'Até '+until+', ':'';
+ const subject=prefix?name[0].toLowerCase()+name.slice(1):name;
+ const verb=balance?(change>0?'subiu':'caiu'):(change>0?'subiram':'caíram');
+ const first=prefix+subject+(change?' '+verb+' '+money(change):balance?' não mudou':' não mudaram')+' em relação ao período anterior.';
+ const check=future?'Confira os vencimentos antes de contar com esses valores.':partial?'Confira as datas antes de comparar meses inteiros, pois o recorte é parcial.':actual?'Confira as datas de pagamento e recebimento antes de avaliar o mês inteiro.':'Confira os vencimentos e os filtros antes de interpretar a diferença.';
+ if(!previous.length||!current.length)return 'Um dos períodos não tem lançamentos visíveis. Não há base para confirmar a variação. '+check;
+ const deltas=new Map();
+ let complete=true;
+ function group(rows,sign){
+  let total=0;
+  for(const t of rows){
+   const raw=t?.valor,label=String(t?.categoria??'').trim(),amount=Math.round(Number(raw)*100)*(balance&&t?.tipo==='Despesa'?-1:1);
+   if(!label||raw==null||String(raw).trim()===''||!Number.isSafeInteger(amount)||!['Receita','Despesa'].includes(t.tipo)){complete=false;continue;}
+   total+=amount;
+   deltas.set(label,(deltas.get(label)||0)+sign*amount);
+   if(!Number.isSafeInteger(total)||!Number.isSafeInteger(deltas.get(label)))complete=false;
+  }
+  return total;
+ }
+ const prev=group(previous,-1),now=group(current,1);
+ let second='Falta detalhamento para identificar a principal rubrica.';
+ if(complete&&prev===before&&now===after){
+  const ranked=[...deltas].filter(([,v])=>v&&(!change||Math.sign(v)===Math.sign(change))).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  if(!change)second=ranked.length?'As mudanças entre as rubricas se compensaram.':'Os totais por rubrica também ficaram iguais.';
+  else if(ranked.length>1&&ranked[0][1]===ranked[1][1])second='Houve empate entre as rubricas que mais contribuíram.';
+  else if(ranked.length){
+   const [label,n]=ranked[0];
+   second='A maior contribuição para '+(change>0?'a alta':'a queda')+' veio de “'+label+'”, com '+money(n)+'.';
+  }
+ }
+ return first+' '+second+' '+check;
+}
+function showChartExplanation(panel,options){
+ if(!panel||typeof document==='undefined'||!panel.appendChild)return;
+ document.getElementById('pf-month-explanation')?.remove();
+ if(!options)return;
+ const box=document.createElement('details'),title=document.createElement('summary'),body=document.createElement('p');
+ box.id='pf-month-explanation';box.className='mt-3 text-sm';title.className='cursor-pointer font-semibold';
+ title.textContent='Entender este gráfico';body.className='mt-2';body.textContent=chartExplanation(options);
+ box.append(title,body);panel.appendChild(box);
+}
 function install(core){
  if(!core||core.pfQuickQueries)return;core.pfQuickQueries=true;
  const original=core.answer.bind(core),norm=core.norm,fmt=core.money;
@@ -96,8 +145,16 @@ function install(core){
   return original(question,rows,period,now);
  }
  core.answer=answer;
- root.PFAssistantQueries={cards,series,answer,referencePeriod,recognizes};
+ root.PFAssistantQueries={cards,series,answer,referencePeriod,recognizes,chartExplanation,showChartExplanation};
 }
-const api={cards,install};if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof document!=='undefined'&&document.addEventListener){
+ const clear=event=>{
+  if(event.type==='pagehide'||event.target?.id?.startsWith('grafico')||event.target?.closest?.('[data-pf-person], [data-pf-quick], #filtrosGraficos'))document.getElementById('pf-month-explanation')?.remove();
+ };
+ document.addEventListener('input',clear,true);
+ document.addEventListener('change',clear,true);
+ root.addEventListener?.('pagehide',clear);
+}
+const api={cards,install,chartExplanation,showChartExplanation};if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else {root.PFAssistantQueries=api;install(root.PFAssistenteCore);}
 })(typeof window==='undefined'?globalThis:window);

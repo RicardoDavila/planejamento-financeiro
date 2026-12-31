@@ -1,4 +1,8 @@
 {
+  "explicacao_local_08_1": {
+    "regra": "Entender este gráfico nas comparações mensais usa os totais e lançamentos filtrados, sem envio externo. Não indicar rubrica sem conciliação ou em caso de empate. Preservar sinal das despesas no saldo e avisar sobre meses parciais.",
+    "teste": "automacao/test_graficos_comparativos.cjs"
+  },
   "balancetes_07_4": {
     "regra": "Excel dos balancetes a partir da prévia autorizada, com oito abas, valores numéricos, recorte e ressalvas. Bloquear exportação após troca de conta. PDF sem controles.",
     "teste": "automacao/test_resumo_periodo_ui_41.cjs"

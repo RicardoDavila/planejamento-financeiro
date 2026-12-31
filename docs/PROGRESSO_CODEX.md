@@ -1295,3 +1295,11 @@ canais e rotas simuladas de desktop e celular. Edge em página local isolada
 com a biblioteca real, gravação em memória e conferência dos totais.
 Abertura no Excel instalado, download no celular, impressão física e
 movimentações reais não foram testados. Para desfazer, reverter o commit.
+
+## Rev6 — 08.1 — Explicação local dos gráficos mensais
+
+Em Análises comparativas e na comparação de rubricas com o mês anterior, abra **Entender este gráfico**. A explicação usa os totais exibidos e os lançamentos filtrados. Indica a variação, destaca a rubrica quando os detalhes conferem e orienta o que verificar. Em caso de empate, não atribui a mudança a uma única rubrica.
+
+O exemplo simulado de R$ 200 de aumento com R$ 120 em Transporte passou. Nas três páginas geradas, a comparação de dezembro e janeiro repassou os totais filtrados de R$ 100 e R$ 150. Conferência visual em tela real pendente.
+
+Sem alteração de dados financeiros ou chamada externa. Gemini opcional depende de autorização separada. Integrações do item 08.3 adiadas. Para desfazer, reverta o commit desta etapa.

@@ -22,6 +22,13 @@ html+=type==='barras'?u.bars(items,'comparison'):type==='rosca'?ring(items,u):u.
 if(['barras','rosca'].includes(type))html=window.PFChartPercentages?.enhance(html,series,{cartesian:false})||html;
 if(type==='rosca')html+='<p class="pfgo-note">A rosca mostra a participação dos valores comparados na soma dos dois meses; não representa o saldo.</p>';
 html+='<div class="pfgo-tablewrap"><table><thead><tr>'+['Indicador','Anterior · '+label(a.key),'Atual · '+label(b.key),'Diferença (R$)','Variação (%)'].map(s=>'<th>'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+kinds.map(type=>{const key=type==='Receita'?'income':'expense',delta=type==='Receita'?data.income:data.expenses;return '<tr><td>'+type+'s</td><td>'+money(a[key])+'</td><td>'+money(b[key])+'</td><td>'+money(delta.difference)+'</td><td>'+pct(delta.percent)+'</td></tr>';}).join('')+(mode==='balance'?'<tr><td>Receitas − Despesas</td><td>'+money(a.net)+'</td><td>'+money(b.net)+'</td><td>'+money(data.net.difference)+'</td><td>—</td></tr>':'')+'</tbody></table></div>';
+const explain=window.PFAssistantQueries?.chartExplanation;
+if(explain){
+ const selected=p=>kinds.flatMap(type=>type==='Receita'?p.incomeRows:p.expenseRows);
+ const key=mode==='balance'?'net':mode==='expenses'?'expense':'income';
+ const message=explain({kind:mode,actual:filter.basis==='realizado',before:a[key],after:b[key],previous:selected(a),current:selected(b),partial:data.inProgress,future:data.future,confirmed:identity.confirmed});
+ html+='<details class="pfgo-note"><summary class="cursor-pointer font-semibold">Entender este gráfico</summary><p>'+esc(message)+'</p></details>';
+}
 if(data.inProgress)html+='<p class="pfgo-warning">Mês atual da comparação em andamento: os valores podem estar incompletos em relação ao mês anterior.</p>';
 if(data.future)html+='<p class="pfgo-warning">O mês escolhido é futuro. Os valores refletem os registros e a base selecionada; não representam confirmação de entradas ou saídas futuras.</p>';
 if(!data.periods.some(p=>kinds.some(type=>(type==='Receita'?p.incomeRows:p.expenseRows).length)))html+='<p class="pfgo-warning">Sem lançamentos para a comparação e os filtros selecionados. Zero exibido significa ausência de registros neste recorte, não garantia de mês completo.</p>';
