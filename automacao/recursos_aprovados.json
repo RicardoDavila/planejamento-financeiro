@@ -1235,7 +1235,7 @@
     "roteiro": "PDF pré-classificação p.1 itens2–3 e p.2 item4.E",
     "privacidade": "Regras privadas em expenseRules opcional no planejamento da conta; nenhum dado pessoal no código público",
     "prioridade": "Perfil existente e qualquer escolha manual do formulário impedem sobrescrita; limpeza explícita preservada; editar não modifica regra/histórico",
-    "correspondencia": "Tipo Despesa, rubrica, subitem e descrição exatos; sem descrição só com par inequívoco; receitas/investimentos excluídos",
+    "correspondencia": "Item 06.1. Despesa, rubrica, subitem e descrição exatos. Regra PF/PJ do escopo tem prioridade sobre a geral de mesma precisão. Padrão de par apenas com defaultForPair explícito. Sem descrição só com par inequívoco. Receitas e investimentos excluídos.",
     "persistencia": "Importação explícita transacional com cópia anterior e restauração isolada; backup e sincronização integral do planejamento existentes"
   },
   "controle_97": {

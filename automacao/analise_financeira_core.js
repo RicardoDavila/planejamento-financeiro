@@ -30,13 +30,26 @@ function checkedDate(v){if(!valid(v))throw Error('Data inválida no planejamento
 /* Regras privadas, exatas e independentes das escolhas de cada lançamento. */
 function validateExpenseRules(value){
  if(!value||value.version!==1||Object.keys(value).some(k=>!['version','rules'].includes(k))||!Array.isArray(value.rules)||value.rules.length>1000)throw Error('Arquivo de regras de despesas inválido.');
- const ids=new Set(),keys=new Set(),rules=value.rules.map(r=>{if(!r||Object.keys(r).some(k=>!['id','type','rubric','subItem','description','profile'].includes(k))||r.type!=='Despesa')throw Error('Regra de despesa inválida.');const id=text(r.id,100,true),rubric=text(r.rubric,200,true).normalize('NFC'),subItem=text(r.subItem,200).normalize('NFC'),description=text(r.description,1000).normalize('NFC'),key=JSON.stringify([r.type,rubric,subItem,description]);if(ids.has(id)||keys.has(key))throw Error('Há regras repetidas ou ambíguas.');ids.add(id);keys.add(key);const profile=validateExpenseProfile(r.profile);if(!profile||profile.manual||!['fixed','variable'].includes(profile.behavior)||!['yes','no'].includes(profile.subscription)||!['monthly','annual','temporary','eventual'].includes(profile.frequency)||JSON.stringify(Object.keys(r.profile).sort())!==JSON.stringify(['version','behavior','subscription','frequency'].sort()))throw Error('Perfil da regra inválido.');return {id,type:'Despesa',rubric,subItem,description,profile};});return {version:1,rules};
+ const ids=new Set(),keys=new Set(),rules=value.rules.map(r=>{if(!r||Object.keys(r).some(k=>!['id','type','rubric','subItem','description','profile','person','defaultForPair'].includes(k))||r.type!=='Despesa')throw Error('Regra de despesa inválida.');const id=text(r.id,100,true),rubric=text(r.rubric,200,true).normalize('NFC'),subItem=text(r.subItem,200).normalize('NFC'),description=text(r.description,1000).normalize('NFC'),key=JSON.stringify([r.type,rubric,subItem,description,r.person||'',r.defaultForPair===true]);
+ if(r.person!==undefined&&!['PF','PJ'].includes(r.person))throw Error('Pessoa da regra inválida.');
+ if(r.defaultForPair!==undefined&&(r.defaultForPair!==true||description!==''))throw Error('O padrão de rubrica e subitem deve ter descrição vazia.');
+ if(ids.has(id)||keys.has(key))throw Error('Há regras repetidas ou ambíguas.');ids.add(id);keys.add(key);const profile=validateExpenseProfile(r.profile);if(!profile||profile.manual||!['fixed','variable'].includes(profile.behavior)||!['yes','no'].includes(profile.subscription)||!['monthly','annual','temporary','eventual'].includes(profile.frequency)||JSON.stringify(Object.keys(r.profile).sort())!==JSON.stringify(['version','behavior','subscription','frequency'].sort()))throw Error('Perfil da regra inválido.');return {id,type:'Despesa',rubric,subItem,description,profile,...(r.person?{person:r.person}:{}),...(r.defaultForPair?{defaultForPair:true}:{})};});return {version:1,rules};
 }
 function expenseSuggestion(row,value){
  if(row?.tipo!=='Despesa'||row.classificacaoDespesa!==undefined||value===undefined)return null;
  const rules=validateExpenseRules(value).rules,norm=v=>String(v??'').normalize('NFC').trim(),rubric=norm(row.categoria),subItem=norm(row.subItem),description=norm(row.descricao),pair=rules.filter(r=>r.rubric===rubric&&r.subItem===subItem);
- const absent=v=>!v||v==='Sem descrição';if(absent(description)){if(pair.length!==1||!absent(pair[0].description))return null;return {ruleId:pair[0].id,profile:JSON.parse(JSON.stringify(pair[0].profile))};}
- const matches=pair.filter(r=>r.description===description);return matches.length===1?{ruleId:matches[0].id,profile:JSON.parse(JSON.stringify(matches[0].profile))}:null;
+ const who=norm(row.tipoPessoa),known=who==='PF'||who==='PJ';
+ const applicable=pair.filter(r=>!r.person||!known||r.person===who);
+ const absent=v=>!v||v==='Sem descrição';
+ const exact=applicable.filter(r=>!r.defaultForPair&&(absent(description)?absent(r.description):r.description===description));
+ const candidates=exact.length?exact:applicable.filter(r=>r.defaultForPair);
+ if(!known&&candidates.some(r=>r.person))return null;
+ const specific=candidates.filter(r=>r.person===who);
+ const matches=specific.length?specific:candidates;
+ if(matches.length!==1)return null;
+ // Uma descrição ausente não autoriza escolher entre regras específicas diferentes.
+ if(absent(description)&&applicable.some(r=>!r.defaultForPair&&!absent(r.description)))return null;
+ return {ruleId:matches[0].id,profile:JSON.parse(JSON.stringify(matches[0].profile))};
 }
 function validatePlan(input){if(!input||input.version!==1||input.transacoes)throw Error('Selecione um arquivo de planejamento pessoal versão 1; não um banco de lançamentos.');const p=defaultPlan(),ids=new Set();
  for(const kind of ['settings','openings','budgets','snapshots','debts','goals','quickWins']){if(!Array.isArray(input[kind])||input[kind].length>2000)throw Error('Lista inválida ou grande demais no planejamento.');p[kind]=input[kind].map(r=>{if(!r||typeof r!=='object')throw Error('Registro de planejamento inválido.');const id=text(r.id,100,true),key=kind+':'+id;if(ids.has(key))throw Error('Identificador repetido no planejamento.');ids.add(key);const b={id,account:text(r.account,200,true),person:text(r.person,30,true)};if(!['Todas','PF','PJ','Não classificado'].includes(b.person))throw Error('Tipo de pessoa inválido.');

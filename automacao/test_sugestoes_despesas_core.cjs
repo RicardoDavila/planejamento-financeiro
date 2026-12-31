@@ -7,6 +7,19 @@ const rule=(description='Conta')=>({id:'R1',type:'Despesa',rubric:'Casa',subItem
 (async()=>{
  for(const indexed of [false,true]){
   const f=fixture(indexed),C=f.w.PFAnalysisMath,S=f.w.PFPlanningStore;let active='A';const guard=()=>active==='A';
+  const pf={...rule(),person:'PF'},pj={...rule(),person:'PJ',id:'R2',profile:{...rule().profile,behavior:'fixed'}};
+  const fallback={...rule(''),id:'R3',defaultForPair:true};
+  const scopedRules={version:1,rules:[pf,pj,fallback]};
+  assert.equal(C.expenseSuggestion({...row(),tipoPessoa:'PF'},scopedRules).ruleId,'R1');
+  assert.equal(C.expenseSuggestion({...row(),tipoPessoa:'PJ'},scopedRules).ruleId,'R2');
+  assert.equal(C.expenseSuggestion(row(),scopedRules),null);
+  assert.equal(C.expenseSuggestion({...row(),tipoPessoa:'PJ'},{version:1,rules:[pf]}),null);
+  assert.equal(C.expenseSuggestion({...row(),tipoPessoa:'PF',descricao:'Outra'},scopedRules).ruleId,'R3');
+  assert.equal(C.expenseSuggestion({...row(),descricao:'Outra'},{version:1,rules:[rule('')]}),null);
+  assert.equal(C.expenseSuggestion({...row(),tipoPessoa:'PF',classificacaoDespesa:rule().profile},scopedRules),null);
+  for(const invalid of [{...pf,person:'XX'},{...pf,defaultForPair:true},{...fallback,defaultForPair:'sim'}])assert.throws(()=>C.validateExpenseRules({version:1,rules:[invalid]}));
+  const scopedPlan=C.defaultPlan();scopedPlan.expenseRules=scopedRules;
+  assert.deepEqual(clone(C.validatePlan(scopedPlan).expenseRules),clone(scopedRules));
   assert.equal(C.expenseSuggestion(row(),undefined),null);assert.equal(C.expenseSuggestion({...row(),tipo:'Receita'},rules()),null);assert.equal(C.expenseSuggestion({...row(),tipo:'Investimentos'},rules()),null);
   assert.equal(C.expenseSuggestion({...row(),descricao:'Outra'},rules()),null);assert.equal(C.expenseSuggestion({...row(),categoria:'Outra'},rules()),null);assert.equal(C.expenseSuggestion({...row(),subItem:'Outro'},rules()),null);
   assert.equal(C.expenseSuggestion(row(),rules()).profile.behavior,'variable');assert.equal(C.expenseSuggestion({...row(),classificacaoDespesa:{version:1,behavior:'unknown',subscription:'unknown',manual:true}},rules()),null);

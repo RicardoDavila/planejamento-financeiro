@@ -6,6 +6,18 @@ const sample=()=>({version:1,rules:[{id:'R1',type:'Despesa',rubric:'Casa',subIte
 function newEntry(f,key='entry'){const {$}=f;if(key==='entry'){$('editId').value='';$('tipo').value='Despesa';$('categoria').value='Casa';$('subItem').value='Água';$('descricao').value='Conta';$('vencimento').value='2026-12-20';$('valor').value='30';$('status').value='Pendente';$('modal').classList.remove('hidden');}else{$('modalLancamentoRapidoV43').classList.add('aberto');$('modalLancamentoRapidoV43').setAttribute('aria-hidden','false');for(const [id,value]of Object.entries({v43Tipo:'Despesa',v43Categoria:'Casa',v43SubItem:'Água',v43Descricao:'Conta',v43Data:'2026-12-20',v43Valor:'30'}))$(id).value=value;}f.refresh();}
 (async()=>{
  for(const frame of [false,true]){
+  const f=fixture(frame),{env,$,current}=f,bank=current.getItem('master');
+  const r=sample().rules[0];
+  env.plan.expenseRules={version:1,rules:[{...r,person:'PF'},{...r,id:'PJ2',person:'PJ',profile:{...r.profile,behavior:'variable'}}]};
+  const person=$('desktop-edit-person'),form=$('formLancamento'),behavior=$('pfIndividual-entry-behavior');
+  person.value='PF';newEntry(f);await flush();assert.equal(behavior.value,'fixed');
+  assert.equal($('pfIndividual-entry-load-rules').hidden,true);
+  person.value='PJ';form.emit('change',person);await flush();assert.equal(behavior.value,'variable');
+  person.value='Não classificado';form.emit('change',person);await flush();assert.equal(behavior.value,'unknown');
+  behavior.value='fixed';form.emit('change',behavior);person.value='PJ';form.emit('change',person);await flush();
+  assert.equal(behavior.value,'fixed');assert.equal(current.getItem('master'),bank);
+ }
+ for(const frame of [false,true]){
   const f=fixture(frame),{env,$,current}=f;env.plan.expenseRules=sample();const bank=current.getItem('master'),plan=JSON.stringify(env.plan);newEntry(f);await flush();assert.equal($('pfIndividual-entry-behavior').value,'fixed');assert.equal($('pfIndividual-entry-frequency').value,'monthly');assert.equal($('pfIndividual-entry-subscription').value,'yes');assert.equal(current.getItem('master'),bank,'Autofill é apenas rascunho');
   $('pfIndividual-entry-behavior').value='variable';$('formLancamento').emit('change',$('pfIndividual-entry-behavior'));$('descricao').value='Outra';$('formLancamento').emit('input',$('descricao'));$('descricao').value='Conta';$('formLancamento').emit('input',$('descricao'));env.PFIndividualCriteria.refresh();await flush();assert.equal($('pfIndividual-entry-behavior').value,'variable','Manual prevalece após contexto e refresh');env.salvarLancamento({preventDefault(){}});assert.equal(env.transacoes.length,3);assert.equal(env.transacoes[2].classificacaoDespesa.behavior,'variable');assert.equal(env.transacoes[2].classificacaoDespesa.frequency,'monthly');assert.equal(JSON.stringify(env.plan),plan,'Editar não altera regra');
   f.refresh();f.open(env.transacoes[2].id);await flush();assert.equal($('pfIndividual-entry-behavior').value,'variable');for(const field of ['behavior','frequency','subscription']){$('pfIndividual-entry-'+field).value='unknown';$('formLancamento').emit('change',$('pfIndividual-entry-'+field));}env.salvarLancamento({preventDefault(){}});assert.equal(env.transacoes[2].classificacaoDespesa.manual,true);f.refresh();f.open(env.transacoes[2].id);await flush();assert.equal($('pfIndividual-entry-behavior').value,'unknown','Limpeza persistida não recebe regra');assert.equal(JSON.stringify(env.plan),plan);

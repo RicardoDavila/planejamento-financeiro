@@ -1200,3 +1200,31 @@ impressão física, uso de conta real ou auditoria completa de bibliotecas.
 Continuam pendentes validação visual, saída nos dispositivos, perfis, RLS,
 Storage dos manuais e sincronização real. Para desfazer, reverter o commit
 completo, incluindo adaptador, assinatura e fontes dos scripts.
+
+## Rev6 — 06.1 | Sugestões de classificação (anexo, página 8)
+
+O formulário já consulta planningSnapshot da conta. O botão de carga usa
+um arquivo JSON privado pf-expense-suggestion-rules versão 1 com data
+validado por validateExpenseRules. As regras da conta ficam em expenseRules
+no planejamento e usam o backup e a sincronização existentes. Não foi
+carregado nenhum arquivo particular. Não se presumiu que um catálogo externo
+fosse válido. Com regras salvas, o botão de carga fica oculto. Sem regras,
+permanece a opção de carga inicial com confirmação.
+
+Regras exatas antigas continuam sem restrição de pessoa. Uma regra pode
+informar person igual a PF ou PJ. Havendo correspondência exata, a regra
+da pessoa precede a geral. Quando o tipo não está disponível e afeta a
+escolha, o preenchimento fica manual. O rápido não consulta o seletor do
+formulário de fundo. Um padrão de rubrica/subitem precisa ter descrição
+vazia e defaultForPair igual a true. Não se convertem regras antigas em
+padrões. Escolhas manuais e perfis já salvos têm prioridade. Nenhuma
+sugestão grava o lançamento ao ser apresentada.
+
+Regressões de validação, prioridade, troca PF/PJ e rascunho no formulário.
+Exemplo fictício de supermercado nas três versões geradas com regra PF
+variável, mensal e sem assinatura. Nenhuma regra foi aplicada ao PJ.
+Ainda conferir dispositivos reais, administração da importação inicial
+e conta com catálogo particular. Atualizar os dois dispositivos antes
+de usar os novos campos opcionais, pois validadores antigos os rejeitam.
+Antes de reverter este commit, guardar cópia do planejamento com as regras.
+O item 06.2 já consta na revisão conjunta de 04.2 e 04.5.
