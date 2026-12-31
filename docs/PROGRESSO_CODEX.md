@@ -1228,3 +1228,30 @@ e conta com catálogo particular. Atualizar os dois dispositivos antes
 de usar os novos campos opcionais, pois validadores antigos os rejeitam.
 Antes de reverter este commit, guardar cópia do planejamento com as regras.
 O item 06.2 já consta na revisão conjunta de 04.2 e 04.5.
+
+## Rev6 — 07.1 e 07.2 | Primeira rodada de balanços (anexo, páginas 9 e 10)
+
+O resumo de período usa a situação atual para pendências. Foi mantido
+e a nova função statement, no mesmo módulo, usa vencimento e corte para
+reconstruir a pendência de uma quitação posterior. A reconstrução é uma
+estimativa, pois não há uma fotografia histórica de cada alteração.
+
+Entrada na barra da Análise Financeira e em Relatórios no Dashboard.
+Usa as carteiras da conta autorizada, com filtros próprios de período e
+pessoa. Não herda filtros de conteúdo da página. Trimestre corrente por
+padrão. A consulta não grava. O resultado gerencial separa aplicações,
+resgates e retiradas explicitamente identificados. Não se exclui uma
+rubrica apenas pelo nome. Transferências internas sem conciliação
+impedem confirmar o saldo final. Nesta rodada somente abertura registrada
+no início exato, com cobertura mensal confirmada e período completo, pode
+produzir saldo final. Não há reconstrução automática de saldo anterior.
+
+Exemplo de 07.2 conferido em centavos: realizado 25.000 (25%) e projetado
+40.000. Casos simulados de PF, PJ, consolidado, duplicidade, ausência de
+data, mudança de exercício e período, prévia e impressão nas três versões.
+No Edge, formulário isolado com dados fictícios passou na troca de
+trimestre, semestre e ano. Sem abertura do banco real.
+
+Próxima rodada: oito cards, origem dos movimentos, conciliação adicional,
+comparativos, conclusão e exportação Excel. Conferir visual nos dispositivos
+e PDF real. Para desfazer a rodada, reverter o commit completo.

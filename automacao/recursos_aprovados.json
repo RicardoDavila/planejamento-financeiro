@@ -1,4 +1,8 @@
 {
+  "balancetes_07_1_2": {
+    "regra": "Consulta gerencial única de trimestre, semestre e ano, com PF, PJ e consolidado. Realizado por data efetiva, pendências por vencimento no corte, projeção e saldo distintos. Não alterar a base.",
+    "teste": "automacao/test_resumo_periodo_ui_41.cjs"
+  },
   "diagnosticos_impressao_05_2": {
     "regra": "Não registrar objetos de sessão ou erros brutos nos fluxos revisados. Preservar a prévia do relatório pessoal e permitir nova tentativa após falha de impressão.",
     "teste": "automacao/test_diagnosticos_impressao.cjs"

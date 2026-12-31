@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
 (async()=>{
 for(const file of ['index.html','distribuicao/app.html','teste-gemini/app.html'])for(const mobile of [false,true]){
-const html=fs.readFileSync(path.resolve(__dirname,'..',file),'utf8'),handlers={},printed=[],status={textContent:''},preview={innerHTML:''};let owner='A',panel;
+const html=fs.readFileSync(path.resolve(process.argv[2]||path.join(__dirname,'..'),file),'utf8'),handlers={},printed=[],status={textContent:''},preview={innerHTML:''};let owner='A',panel;
 const wrapper=()=>({firstChild:{textContent:''},after(){},remove(){}}),elements={};
 for(const k of ['kind','preset','from','to','granularity','status','graphs','details','comments','compare'])elements[k]={name:k,value:k==='kind'?'period':'',closest:()=>wrapper(),querySelector:()=>({textContent:''})};
 const form={id:'pfr-form',elements,values:{kind:'period',preset:'month',from:'2026-11-01',to:'2026-11-30',granularity:'weekly',status:'all',type:'',graphs:'on',details:'on',compare:'on'}};
@@ -15,7 +15,42 @@ await handlers.click({target:{closest:s=>s==='button'?{dataset:{pfrKind:'period'
 elements.preset.value='week';handlers.change({target:{name:'preset',form}});assert.equal(elements.from.value,'2026-11-30');assert.equal(elements.to.value,'2026-12-06');elements.from.value='2026-11-03';handlers.change({target:{name:'from',form}});assert.equal(elements.preset.value,'custom');
 await handlers.submit({target:form,preventDefault(){}});assert(status.textContent.startsWith('Prévia gerada'));assert(preview.innerHTML.includes('100,00'));assert(preview.innerHTML.includes('pfr-kind-period'));
 const print={target:{closest:s=>s==='button'?{dataset:{},hasAttribute:k=>k==='data-pfr-print'}:null}};await handlers.click(print);assert.equal(printed.length,1);assert(printed[0].includes('Resumo Financeiro por Período'));const body=printed[0].split('<body>')[1].split('</body>')[0];assert.equal(body,preview.innerHTML.split('<article class="pfr-document">')[1].split('</article>')[0]);assert(!/<input|<button|<select|<script/.test(body));
-handlers.input({target:{form,name:'from'}});assert.equal(preview.innerHTML,'');await handlers.submit({target:form,preventDefault(){}});owner='B';await handlers.click(print);assert.equal(printed.length,1);assert.equal(panel.isConnected,false);
+handlers.input({target:{form,name:'from'}});assert.equal(preview.innerHTML,'');await handlers.submit({target:form,preventDefault(){}});// Rev6 07.1–2: mesmo painel, mesma autorização e impressão.
+assert(html.includes('data-pf-statement="1"'));
+elements.kind.value='statement';elements.span={value:'quarter'};elements.part={};
+await handlers.click({target:{closest:s=>s==='button'?{dataset:{pfrKind:'statement'},hasAttribute:()=>false}:null}});
+assert(panel.innerHTML.includes('Balancete Semestral'));assert.equal(elements.part.value,'4');
+const P=env.window.PFPeriodReport;
+assert.equal(P.statementRange('quarter',2024,1).to,'2024-03-31');
+assert.equal(P.statementRange('semester',2026,2).from,'2026-07-01');
+assert.equal(P.statementRange('annual',2026,1).to,'2026-12-31');
+assert.throws(()=>P.statementRange('semester',2026,3));
+const opt={kind:'statement',span:'quarter',year:'2026',part:'1',person:'PF'};
+const row=(id,tipo,valor,dataPg='',extra={})=>({id,tipo,valor,vencimento:'2026-03-31',dataPg,tipoPessoa:'PF',status:dataPg?(tipo==='Receita'?'Recebido':'Pago'):'Pendente',...extra});
+const rows=[row(1,'Receita',100000,'2026-01-01',{vencimento:'2025-12-30'}),row(2,'Despesa',75000,'2026-03-31'),row(3,'Receita',20000,'2026-04-01'),row(4,'Despesa',5000),row(5,'Receita',10,'2026-01-12',{tipoPessoa:'PJ'})];
+const snapshot=JSON.stringify(rows),run=(r,o={})=>P.statement({...ctx,rows:r},{...opt,...o});
+const x=run(rows);assert.deepEqual([x.received,x.spent,x.receivable,x.payable,x.result,x.rate,x.projected],[10000000,7500000,2000000,500000,2500000,25,4000000]);
+assert.equal(run(rows,{person:'PJ'}).result,1000);assert.equal(run(rows,{person:'Todas'}).result,2501000);
+assert.equal(run(rows,{part:'2'}).received,2000000);
+assert.equal(run([rows[1]]).rate,null);assert.equal(run([rows[1]]).result,-7500000);
+assert.equal(run([]).closing,null);assert.equal(run([rows[0],rows[0]]).issues.length,2);
+assert.equal(run([row(6,'Despesa',12,'',{status:'Pago'})]).issues.length,1);
+assert.equal(run([row(7,'Despesa',11,'2026-02-01',{status:'Pendente'})]).issues.length,1);
+assert.equal(run([row(8,'Despesa',8,'2026-02-01',{categoria:'Transferência'})]).spent,800);
+assert.equal(run([row(9,'Despesa',8,'2026-02-01',{transferenciaInterna:true})]).spent,0);
+assert.equal(run(rows,{part:'4'}).partial,true);
+const plan=C.defaultPlan();plan.openings=[{account:'Todas',person:'PF',date:'2026-01-01',balance:10000}];
+plan.settings=[{account:'Todas',person:'PF',coveredMonths:['2026-01','2026-02','2026-03']}];
+const balance=P.statement({...ctx,plan,rows:[...rows,row(10,'Investimentos',20,'2026-01-02'),row(11,'Receita',10,'2026-01-04',{natureza:'Resgate'})]},opt);
+assert.equal(balance.closing,2509000);assert.equal(balance.result,2500000);
+assert.equal(JSON.stringify(rows),snapshot);
+ctx.rows=rows;form.values=opt;
+await handlers.submit({target:form,preventDefault(){}});
+assert(preview.innerHTML.includes('25.000,00')&&preview.innerHTML.includes('40.000,00'),status.textContent);
+await handlers.click(print);assert.equal(printed.length,2);assert(!/<input|<button|<select/.test(printed[1]));
+elements.span.value='semester';handlers.change({target:{form,name:'span'}});assert.equal(elements.part.value,'2');assert.equal(preview.innerHTML,'');
+await handlers.submit({target:form,preventDefault(){}});
+owner='B';await handlers.click(print);assert.equal(printed.length,2);assert.equal(panel.isConnected,false);
 }
 console.log('PASS41 UI: new option after cash, before close; monthly default; Monday/Sunday; explicit custom dates; six embedded desktop/mobile routes; preview/print equality; no interactive markup; stale options invalidate; foreign owner blocks export.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

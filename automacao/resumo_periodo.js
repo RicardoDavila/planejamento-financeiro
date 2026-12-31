@@ -36,5 +36,55 @@ if(x.comparison)h+=sect('Comparação com período anterior equivalente','<p><sp
 if(opt.graphs){const line=(key,label,color,cumulative=false)=>{let acc=0;return {label,color,values:x.series.map(b=>({date:b.from,value:cumulative?(()=>{acc+=b.metrics[key];if(!Number.isSafeInteger(acc))throw Error('Valores fora do limite seguro do relatório.');return acc;})():b.metrics[key]}))};};h+=sect('Gráficos do resumo por período',cashPlot('Evolução de receitas e despesas realizadas',[line('received','Receitas Recebidas','#087443'),line('paidExpense','Despesas Pagas','#b4233a')],true)+cashPlot('Previsto versus realizado',[line('plannedIncome','Receitas Previstas','#0891b2'),line('received','Receitas Recebidas','#087443'),line('plannedExpense','Despesas Previstas','#a16207'),line('paidExpense','Despesas Pagas','#b4233a')],true)+chart('Despesas realizadas por rubrica',C.groups(x.real.filter(t=>t.tipo==='Despesa')).map(g=>[g.label,g.total]),false).replace(/<text x="0"/g,'<text data-pf-i18n-skip x="0"')+cashPlot('Evolução dos resultados acumulados',[line('plannedBalance','Saldo Previsto','#0891b2',true),line('actualBalance','Saldo Realizado','#7c3aed',true)],true)+'<p>Resultados acumulados começam em zero no recorte; não são saldos bancários. Todos os gráficos usam as mesmas bases de data dos indicadores.</p>');}
 if(opt.details){const detailed=x.rows.filter(t=>x.planned.includes(t)||x.real.includes(t)).sort((a,b)=>(C.valid(a.vencimento)?a.vencimento:a.dataPg).localeCompare(C.valid(b.vencimento)?b.vencimento:b.dataPg));h+=sect('Lançamentos incluídos no resumo',analysisTable(['ID','Vencimento','Pagamento / recebimento','Tipo','Rubrica','Subitem','Descrição','Valor','Situação','Conta / carteira','Base incluída'],detailed.map(t=>[String(t.id??'Não informado'),dt(t.vencimento),dt(t.dataPg),t.tipo,C.rubric(t),t.subItem||t.subitem||'—',t.descricao||'Sem descrição',money(C.amount(t)),C.paid(t)?t.tipo==='Receita'?'Recebido':'Pago':t.vencimento<ctx.today?'Vencido':'Pendente',C.account(t),x.planned.includes(t)&&x.real.includes(t)?'Previsão e realização':x.planned.includes(t)?'Somente previsão':'Somente realização']),[4,5,6,9])+'<p>Cada registro aparece uma vez no detalhamento; pode integrar as duas visões com datas distintas, sem somar previsão e realização entre si.</p>');}
 h+=sect('Critérios e conferência',table(['Verificação','Quantidade'],[['Valores ausentes ou inválidos excluídos',x.invalid.length],['Liquidados por status sem data efetiva, no previsto',x.missing.length],['Liquidações datadas no futuro, fora do realizado',x.future.length]])+'<p><span>Data local de referência</span>: '+dt(ctx.today)+' · <span>Fuso horário do dispositivo</span>: '+esc(x.zone)+'. <span>Vencido significa pendente com vencimento anterior à data local de referência; vencimento igual a hoje não é vencido. Datas sem hora são tratadas como dias de calendário.</span></p><p>Registros cancelados ou excluídos não integram os totais. Nenhum lançamento foi alterado ou reclassificado. Valores negativos mantêm o sinal dos ajustes cadastrados. Investimentos permanecem em indicadores próprios.</p>');return h+'<footer>'+title+'</footer></div>';}
-window.PFPeriodReport={title,labels,range,priorRange,scope,statusOK,metrics,select,buckets,data,configure,setRange,change,render};
+// Rev6 07.1–2. Recorte gerencial independente dos filtros de conteúdo da página.
+function statementRange(kind,year,part){
+ const months={quarter:3,semester:6,annual:12}[kind];
+ if(![3,6,12].includes(months)||!/^\d{4}$/.test(String(year))||!Number.isInteger(+part)||part<1||part>12/months)throw Error('Confira o ano e o período.');
+ const first=(part-1)*months+1,date=n=>year+'-'+String(n).padStart(2,'0')+'-01';
+ const from=date(first),to=C.monthEnd(date(first+months-1));
+ if(!C.valid(from)||!C.valid(to))throw Error('Ano inválido.');
+ return {from,to};
+}
+function statement(ctx,opt){
+ const {from,to}=statementRange(opt.span,opt.year,opt.part),today=ctx.today,person=opt.person;
+ if(!C.valid(today)||!['Todas','PF','PJ'].includes(person))throw Error('Confira a data e o tipo de pessoa.');
+ const cut=to<today?to:today,scope={account:'Todas',person},plan=ctx.plan||C.defaultPlan();
+ const inside=d=>C.valid(d)&&d>=from&&d<=to;
+ const actual=[],pending=[],issues=[],internal=[],capital=[],unlinked=[];
+ const byPerson=t=>person==='Todas'||C.person(t)===person;
+ const rows=ctx.rows.filter(t=>C.isActiveRecord(t)&&byPerson(t));
+ const ids=new Map();
+ for(const t of rows){const id=String(t.id??'').trim();ids.set(id,(ids.get(id)||0)+1);}
+ for(const t of rows){
+  const due=inside(t.vencimento),dated=C.valid(t.dataPg),paid=inside(t.dataPg)&&t.dataPg<=cut;
+  if(!due&&!paid){if(!C.valid(t.vencimento)&&!dated)issues.push(t);continue;}
+  const id=String(t.id??'').trim();
+  if(!id||ids.get(id)!==1||!C.hasKnownAmount(t)||!Number.isSafeInteger(C.amount(t))||!['Receita','Despesa','Investimentos'].includes(t.tipo)){issues.push(t);continue;}
+  if((t.dataPg&&!dated)||(!dated&&C.paid(t))||(dated&&(!C.effectivePayment(t,t.dataPg)||!C.fold(t.status)))){issues.push(t);continue;}
+  if(!C.valid(t.vencimento))issues.push(t);
+  if(dated&&!paid&&t.dataPg<=cut)continue;
+  const open=due&&(!dated||t.dataPg>cut);
+  if(!paid&&!open)continue;
+  if(!dated&&!['pendente','nao recebido','nao recebida','a vencer','vencido','vencida','a receber','a pagar','a fazer','em aberto'].includes(C.fold(t.status))){issues.push(t);continue;}
+  if(C.transfer(t)){internal.push(t);continue;}
+  const nature=C.fold(t.natureza);
+  if(t.tipo==='Investimentos'||['aplicacao','resgate','retirada de socio'].includes(nature)){capital.push(t);continue;}
+  if(/transferencia|retirada|resgate|aplicacao/.test(C.fold(t.categoria)))unlinked.push(t);
+  if(paid)actual.push(t);else pending.push(t);
+ }
+ const total=(list,type)=>C.sum(list.filter(t=>t.tipo===type));
+ const received=total(actual,'Receita'),spent=total(actual,'Despesa'),receivable=total(pending,'Receita'),payable=total(pending,'Despesa');
+ const result=received-spent,projected=result+receivable-payable;
+ const settled=capital.filter(t=>inside(t.dataPg)&&t.dataPg<=cut);
+ const redeemed=C.sum(settled.filter(t=>C.fold(t.natureza)==='resgate')),applied=C.sum(settled.filter(t=>!['resgate','retirada de socio'].includes(C.fold(t.natureza)))),withdrawn=C.sum(settled.filter(t=>C.fold(t.natureza)==='retirada de socio'));
+ const coverage=C.settings(plan,scope).coveredMonths||[];
+ const months=[];for(let d=from;d<=to;d=C.add(C.monthEnd(d),1))months.push(d.slice(0,7));
+ const covered=months.every(m=>coverage.includes(m)),partial=today<to;
+ const opening=C.scoped(plan.openings||[],scope).find(o=>o.date===from)?.balance??null;
+ const complete=covered&&!partial&&!issues.length&&!unlinked.length&&!internal.length;
+ const closing=complete&&opening!==null?opening+result+redeemed-applied-withdrawn:null;
+ if(![received,spent,receivable,payable,result,projected,applied,redeemed,withdrawn,opening,closing].every(n=>n===null||Number.isSafeInteger(n)))throw Error('Valores fora do intervalo permitido.');
+ return {from,to,cut,person,received,spent,receivable,payable,result,projected,rate:received?100*result/received:null,opening,closing,actual,pending,capital,applied,redeemed,withdrawn,internal,issues,unlinked,partial,covered,months};
+}
+window.PFPeriodReport={statementRange,statement,title,labels,range,priorRange,scope,statusOK,metrics,select,buckets,data,configure,setRange,change,render};
 })();
