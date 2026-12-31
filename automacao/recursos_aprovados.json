@@ -1,4 +1,8 @@
 {
+  "analise_09_1": {
+    "regra": "Análise Financeira no desktop com títulos roxos e alertas vermelhos. Marcar recebimentos atrasados somente com registros no recorte.",
+    "teste": "automacao/test_tema_compartilhado.py"
+  },
   "graficos_09_1": {
     "regra": "Na Visão Geral de Gráficos, títulos roxos e faixas de despesa, variação e recorrentes. Preservar legendas e filtros dos cartões.",
     "teste": "automacao/test_tema_compartilhado.py"

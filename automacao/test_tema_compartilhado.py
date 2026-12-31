@@ -65,3 +65,22 @@ class TemaCompartilhado(unittest.TestCase):
                 attr = f'data-pfgo-tone="{tone}"'
                 self.assertEqual(html.count("<button " + attr), count, page)
                 self.assertIn(attr + "]){--pfgo-edge:var(--pf16-v-" + color + ")}", css)
+
+    def test_alertas_analise(self):
+        import subprocess
+        css = (HERE / "analise_financeira.css").read_text(encoding="utf8")
+        self.assertIn(".pa-section-head>h2{color:var(--pf16-v-purple)", css)
+        self.assertIn('p[role="alert"]{color:var(--pf16-v-red)', css)
+        for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
+            html = (HERE.parent / page).read_text(encoding="utf8")
+            self.assertEqual(html.count(".pa-card[data-pa-overdue]::before"), 1, page)
+            card = html.split("const pendingCard=", 1)[1].split("\n };", 1)[0]
+            subprocess.run(["node", "-"], input="""
+const assert=require("assert/strict"),today=()=>"2026-01-10",C={valid:()=>true,sum:r=>r.length},cash=String,fmtDate=String,hit=()=>"";
+const pendingCard=""" + card + """};
+for(const kind of ["overdue","payable"])for(const rows of [[],[{vencimento:"2026-01-05"}]]){
+ const html=pendingCard(kind,"Teste",rows);
+ assert.equal(html.includes("data-pa-overdue"),kind==="overdue" && rows.length>0);
+ assert.equal(html.includes("Ver contas"),rows.length>0);
+}
+""", encoding="utf8", check=True)

@@ -1333,3 +1333,9 @@ Na geração oficial em pasta vazia, as três versões passaram nos testes de va
 No desktop, os títulos das seções usam roxo. Os cartões recebem faixa vermelha para a categoria com maior participação nas despesas, ciano para a maior variação mensal e laranja para os recorrentes e seu total. O destaque ciano acompanha o mouse e o foco do teclado.
 
 A comparação com a versão anterior confirmou que o JavaScript mudou apenas nos atributos de estilo. A geração em pasta vazia confirmou uma cópia do CSS e do script nas três páginas principais. Passaram 355 testes. A conferência visual dos temas e da impressão segue pendente. Próxima tela prevista no plano é Análise Financeira.
+
+## Rev6 — 09.1 — Análise Financeira
+
+No desktop, títulos de seção em roxo, brilho ciano nos cartões de navegação e vermelho nos parágrafos identificados como alertas. O Fluxo de Caixa só destaca recebimentos atrasados com faixa vermelha quando existem registros no período.
+
+Passaram 356 testes. Nas três páginas geradas, foram verificados cartões de recebimentos atrasados e contas a pagar com e sem registros, incluindo a presença de Ver contas. Conferência visual nos dois temas e na impressão pendente. Próxima tela prevista no plano é Ferramentas.

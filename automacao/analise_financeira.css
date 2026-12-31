@@ -1,6 +1,13 @@
 /* pf-desktop-only-v511 */
 
 /* Etapa 07: Análise Financeira. O fluxo usa a rolagem externa da página. */
+@media screen and (min-width:901px) and (pointer:fine){
+ #pfAnalysisPage .pa-section-head>h2{color:var(--pf16-v-purple)!important}
+ #pfAnalysisPage .pa-section-card:not(:disabled):is(:hover,:focus-visible){border-color:var(--pf-nav-edge,var(--dash-accent))!important;box-shadow:var(--pf-nav-glow,0 0 0 1px var(--dash-accent))!important}
+ #pfAnalysisPage #pa-cash .pa-card[data-pa-overdue]{position:relative}
+ #pfAnalysisPage #pa-cash .pa-card[data-pa-overdue]::before{content:"";position:absolute;inset:14px auto 14px 0;width:3px;border-radius:3px;background:var(--pf16-v-red);pointer-events:none}
+ #pfAnalysisPage p[role="alert"]{color:var(--pf16-v-red)!important}
+}
 #pfAnalysisPage{--pa-bg:#0a0c10;--pa-card:#181b21;--pa-ink:#e8edf2;--pa-muted:#a4aebb;--pa-line:#33434f;--pa-cyan:#00e5ff;color:var(--pa-ink);background:var(--pa-bg);font-family:'DM Sans',Arial,sans-serif;max-width:1440px;margin:0 auto;padding:24px 28px 100px;box-sizing:border-box;overflow:visible;min-width:0}
 #pfAnalysisPage[hidden]{display:none!important}
 body.pf-analysis-open #layout-workspace,body.pf-analysis-open #pfDashboardNavigation{display:none!important}
