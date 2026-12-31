@@ -84,3 +84,16 @@ for(const kind of ["overdue","payable"])for(const rows of [[],[{vencimento:"2026
  assert.equal(html.includes("Ver contas"),rows.length>0);
 }
 """, encoding="utf8", check=True)
+
+    def test_cores_dos_atalhos_por_area(self):
+        css = (HERE / "areas_cards.css").read_text(encoding="utf8")
+        js = (HERE / "areas_cards.js").read_text(encoding="utf8")
+        for view, color in (("tools", "orange"), ("security", "red"), ("help", "blue")):
+            self.assertIn(f"view:'{view}'", js)
+            selector = f'body[data-pf-dash-view="{view}"] #pfAreaCardsPage'
+            self.assertIn(selector + "{--pf-area-edge:var(--pf16-v-" + color + ")}", css)
+        self.assertIn(".pf-area-card:not(:disabled):is(:hover,:focus-visible)", css)
+        for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
+            html = (HERE.parent / page).read_text(encoding="utf8")
+            self.assertEqual(html.count(css.strip()), 1, page)
+            self.assertEqual(html.count("background:var(--pf-area-edge,transparent)"), 1, page)

@@ -1,4 +1,8 @@
 {
+  "areas_09_1": {
+    "regra": "Faixas dos atalhos no desktop em laranja para Ferramentas, vermelho para Segurança e azul para Ajuda. Manter ícones, comandos originais e destaque ciano dos atalhos ativos.",
+    "teste": "automacao/test_tema_compartilhado.py"
+  },
   "analise_09_1": {
     "regra": "Análise Financeira no desktop com títulos roxos e alertas vermelhos. Marcar recebimentos atrasados somente com registros no recorte.",
     "teste": "automacao/test_tema_compartilhado.py"

@@ -4,6 +4,14 @@
 #pfAreaCardsPage{--area-bg:#fff;--area-ink:#17212b;--area-description:#007d91;--area-line:#d3dee7;max-width:1360px;margin:0 auto;padding:0 0 36px;font-family:'Space Grotesk','DM Sans',Arial,sans-serif;color:var(--area-ink)}
 body.dark-mode #pfAreaCardsPage{--area-bg:#181b21;--area-ink:#fff;--area-description:#00e5ff;--area-line:rgba(0,229,255,.2)}
 #pfAreaCardsPage[hidden]{display:none!important}
+@media screen {
+ body[data-pf-dash-view="tools"] #pfAreaCardsPage{--pf-area-edge:var(--pf16-v-orange)}
+ body[data-pf-dash-view="security"] #pfAreaCardsPage{--pf-area-edge:var(--pf16-v-red)}
+ body[data-pf-dash-view="help"] #pfAreaCardsPage{--pf-area-edge:var(--pf16-v-blue)}
+ #pfAreaCardsPage .pf-area-grid>.pf-area-card{position:relative}
+ #pfAreaCardsPage .pf-area-grid>.pf-area-card::before{content:"";position:absolute;inset:14px auto 14px 0;width:3px;border-radius:3px;background:var(--pf-area-edge,transparent);pointer-events:none}
+ html body.pf-dashboard-shell #pfAreaCardsPage .pf-area-grid>.pf-area-card:not(:disabled):is(:hover,:focus-visible){border-color:var(--pf-nav-edge,var(--area-description))!important;box-shadow:var(--pf-nav-glow,0 0 0 1px var(--area-description))!important}
+}
 #pfAreaCardsPage nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
 #pfAreaCardsPage nav button{background:var(--area-bg);border:1px solid var(--area-line);border-radius:8px;padding:11px 15px;cursor:pointer;font:600 12px 'JetBrains Mono',monospace;color:var(--area-description)}
 #pfAreaCardsPage header{margin-bottom:24px;background:transparent;border:0;padding:0}

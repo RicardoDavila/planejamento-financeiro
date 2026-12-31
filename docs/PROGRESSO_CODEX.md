@@ -1339,3 +1339,9 @@ A comparação com a versão anterior confirmou que o JavaScript mudou apenas no
 No desktop, títulos de seção em roxo, brilho ciano nos cartões de navegação e vermelho nos parágrafos identificados como alertas. O Fluxo de Caixa só destaca recebimentos atrasados com faixa vermelha quando existem registros no período.
 
 Passaram 356 testes. Nas três páginas geradas, foram verificados cartões de recebimentos atrasados e contas a pagar com e sem registros, incluindo a presença de Ver contas. Conferência visual nos dois temas e na impressão pendente. Próxima tela prevista no plano é Ferramentas.
+
+## Rev6 — 09.1 — Ferramentas, Segurança e Ajuda
+
+As três áreas compartilham a grade de atalhos. No desktop, as faixas são laranja em Ferramentas, vermelhas em Segurança e azuis em Ajuda. O destaque ciano de navegação se aplica aos atalhos habilitados.
+
+Passaram 357 testes. A geração oficial em pasta vazia confirmou os estilos e o código original dos comandos nos três HTMLs principais. No Chrome a 1600 × 1000, cartões simulados com os estilos gerados apresentaram as seis cores esperadas nos dois temas, faixas de 3 px e dimensões iguais entre os casos. A etapa 09.2 ainda requer conferência visual das telas completas, celular e impressão.
