@@ -1327,3 +1327,9 @@ A geração em pasta vazia confirmou a folha incorporada e os quatro tipos nas t
 No desktop, Novo Lançamento, Nova Rubrica e Novo Sub-Item recebem faixa ciano. Gerenciar Cadastro recebe faixa laranja. Os quatro atalhos usam o brilho da Home no mouse e no foco pelo teclado. A regra se limita à grade de atalhos e preserva os formulários.
 
 Na geração oficial em pasta vazia, as três versões passaram nos testes de validação, duplicidade, cancelamento e renomeação com dados simulados. Falta conferir visualmente os dois temas. Próxima tela prevista no plano é Gráficos.
+
+## Rev6 — 09.1 — Gráficos, Visão Geral
+
+No desktop, os títulos das seções usam roxo. Os cartões recebem faixa vermelha para a categoria com maior participação nas despesas, ciano para a maior variação mensal e laranja para os recorrentes e seu total. O destaque ciano acompanha o mouse e o foco do teclado.
+
+A comparação com a versão anterior confirmou que o JavaScript mudou apenas nos atributos de estilo. A geração em pasta vazia confirmou uma cópia do CSS e do script nas três páginas principais. Passaram 355 testes. A conferência visual dos temas e da impressão segue pendente. Próxima tela prevista no plano é Análise Financeira.

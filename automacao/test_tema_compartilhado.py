@@ -53,3 +53,15 @@ class TemaCompartilhado(unittest.TestCase):
             html = (HERE.parent / page).read_text(encoding="utf8")
             self.assertEqual(html.count(base + "]::before"), 1, page)
             self.assertEqual(html.count(css.strip()), 1, page)
+
+    def test_graficos_visao_geral(self):
+        css = (HERE / "graficos_visao_geral.css").read_text(encoding="utf8")
+        self.assertIn("#pfGraphicsPage .pfgo-section{color:var(--pf16-v-purple)", css)
+        for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
+            html = (HERE.parent / page).read_text(encoding="utf8")
+            self.assertEqual(html.count(css.strip()), 1, page)
+            for tone, color, count in (("expense", "red", 1), ("range", "cyan", 1),
+                                       ("recurring", "orange", 2)):
+                attr = f'data-pfgo-tone="{tone}"'
+                self.assertEqual(html.count("<button " + attr), count, page)
+                self.assertIn(attr + "]){--pfgo-edge:var(--pf16-v-" + color + ")}", css)

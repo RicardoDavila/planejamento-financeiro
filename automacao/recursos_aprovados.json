@@ -1,4 +1,8 @@
 {
+  "graficos_09_1": {
+    "regra": "Na Visão Geral de Gráficos, títulos roxos e faixas de despesa, variação e recorrentes. Preservar legendas e filtros dos cartões.",
+    "teste": "automacao/test_tema_compartilhado.py"
+  },
   "cadastro_09_1": {
     "regra": "No Cadastro desktop, criação em ciano e gerenciamento em laranja. Brilho da Home no mouse e teclado apenas nos atalhos, sem mudar os formulários.",
     "teste": "automacao/test_tema_compartilhado.py"

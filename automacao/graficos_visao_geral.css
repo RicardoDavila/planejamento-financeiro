@@ -2,6 +2,13 @@
 @media (min-width:901px) and (pointer:fine) {
 @media screen and (min-width:901px){
 html body.pf-dashboard-shell[data-pf-dash-view=charts] #layout-workspace{display:none!important}
+#pfGraphicsPage .pfgo-section{color:var(--pf16-v-purple)!important}
+#pfGraphicsPage .pfgo-card:has(>.pfgo-metric[data-pfgo-tone]){position:relative;--pfgo-edge:var(--pf16-v-purple)}
+#pfGraphicsPage .pfgo-card:has(>[data-pfgo-tone="expense"]){--pfgo-edge:var(--pf16-v-red)}
+#pfGraphicsPage .pfgo-card:has(>[data-pfgo-tone="range"]){--pfgo-edge:var(--pf16-v-cyan)}
+#pfGraphicsPage .pfgo-card:has(>[data-pfgo-tone="recurring"]){--pfgo-edge:var(--pf16-v-orange)}
+#pfGraphicsPage .pfgo-card:has(>.pfgo-metric[data-pfgo-tone])::before{content:"";position:absolute;inset:14px auto 14px 0;width:3px;border-radius:3px;background:var(--pfgo-edge);pointer-events:none}
+#pfGraphicsPage .pfgo-card:has(>.pfgo-metric:is(:hover,:focus-visible)){border-color:var(--pf-nav-edge,var(--dash-accent))!important;box-shadow:var(--pf-nav-glow,0 0 0 1px var(--dash-accent))!important}
 html:has(>body.pf-dashboard-shell[data-pf-dash-view=charts]),html body.pf-dashboard-shell[data-pf-dash-view=charts]{height:auto!important;max-height:none!important;overflow-y:auto!important}
 html body.pf-dashboard-shell[data-pf-dash-view=charts] #appConteudo{height:auto!important;max-height:none!important;overflow:visible!important}
 html body.pf-dashboard-shell[data-pf-dash-view=charts] #pfDashboardNavigation>button{display:none!important}
