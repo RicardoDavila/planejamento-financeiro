@@ -1139,3 +1139,24 @@ das ações da tabela e a preservação do objeto de origem. Não foram exercido
 cliques reais, importação Excel, sincronização nem navegação no celular.
 Continuam pendentes as verificações de acesso no serviço autorizado e a
 manutenção 05.2. Para desfazer este conjunto, reverter o commit completo.
+
+## Rev6 — 05.2 | E-mail de recuperação local e revisão de saída
+
+A regra anterior aceitava dois sinais de @. O primeiro cadastro e a troca
+de endereço agora usam a validação de e-mail do navegador com verificações
+adicionais e confirmação do endereço antes da gravação. O cancelamento
+preserva o cadastro. Optou-se por não exigir nova confirmação ou validação
+do endereço anterior ao alterar apenas a senha. A confirmação não verifica
+existência nem posse da caixa postal. Sem envio real ou mudança no Supabase.
+
+Testes com armazenamento simulado nos três canais e versões geradas.
+No Edge, a função da versão pessoal gerada aceitou dois formatos válidos
+e rejeitou sete inválidos em página isolada. A resposta local confirmou o
+resultado antes de um erro no encerramento do servidor temporário.
+
+Revisão de código da saída pessoal: o bloqueio local antecede window.close
+e a tela orienta fechar manualmente. A conexão com a nuvem é mantida como
+informa a confirmação. Distribuição delega a saída a pfdLogout. Sem mudança
+nesses fluxos. Pendentes testes de saída reais, verificações de permissões,
+revisão dos relatórios, rubricas e diagnósticos. Para desfazer, reverter o
+commit completo com o adaptador e sua assinatura protegida.

@@ -3621,9 +3621,10 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
         function fecharConfiguracaoSeguranca(){ const m=document.getElementById('modalConfiguracaoSeguranca'); m.classList.add('hidden'); m.classList.remove('flex'); }
         async function salvarConfiguracaoSeguranca(){
             const email=document.getElementById('configRecoveryEmail').value.trim().toLowerCase(), senha=document.getElementById('configPassword').value, conf=document.getElementById('configPasswordConfirm').value;
-            if(!/^\S+@\S+\.\S+$/.test(email)) return mensagemAuth('configMsg','Informe um e-mail válido.');
+            if(!emailRecuperacaoValido(email)) return mensagemAuth('configMsg','Confira o endereço de e-mail. Exemplo: nome@exemplo.com');
             if(senha.length<6) return mensagemAuth('configMsg','A senha deve ter pelo menos 6 caracteres.');
             if(senha!==conf) return mensagemAuth('configMsg','A confirmação da senha não confere.');
+            if(!confirmarEmailRecuperacao(email))return;
             const cred=await criarCredencial(senha), cfg={versao:1,ativo:true,email,salt:cred.salt,hash:cred.hash,emailjsPublicKey:document.getElementById('configEmailJsPublicKey').value.trim(),emailjsServiceId:document.getElementById('configEmailJsServiceId').value.trim(),emailjsTemplateId:document.getElementById('configEmailJsTemplateId').value.trim(),criadoEm:new Date().toISOString()};
             salvarConfigProtecao(cfg);
             protecaoAutenticada=true;
@@ -3691,6 +3692,19 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
             document.getElementById('telaProtecaoAcesso').classList.add('hidden');
             document.getElementById('authSenha').value='';
             iniciarAplicacao();
+        }
+        function emailRecuperacaoValido(email){
+            const partes=email.split('@');
+            if(partes.length!==2 || email.length>254)return false;
+            const [nome,dominio]=partes;
+            if(!nome || nome.length>64 || nome.startsWith('.') || nome.endsWith('.') || nome.includes('..'))return false;
+            const campo=document.createElement('input');
+            campo.type='email';
+            campo.value=email;
+            return campo.value===email && campo.validity.valid && dominio.includes('.') && !dominio.endsWith('.');
+        }
+        function confirmarEmailRecuperacao(email){
+            return confirm('Confira o e-mail de recuperação:\n\n'+email+'\n\nVocê tem acesso a esse endereço? Se precisar corrigir, escolha Cancelar.');
         }
         function gerarCodigo6(){
             const random=new Uint32Array(1);
@@ -3782,9 +3796,10 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
             const cfg=obterConfigProtecao(); if(!cfg)return;
             const atual=document.getElementById('configInternaAtual').value, nova=document.getElementById('configInternaNova').value, conf=document.getElementById('configInternaConfirmar').value, email=document.getElementById('configInternaEmail').value.trim().toLowerCase();
             if(!(await validarSenha(atual,cfg))) return mensagemAuth('configInternaMsg','Senha atual incorreta.');
-            if(!/^\S+@\S+\.\S+$/.test(email)) return mensagemAuth('configInternaMsg','Informe um e-mail válido.');
+            if(email!==cfg.email && !emailRecuperacaoValido(email)) return mensagemAuth('configInternaMsg','Confira o endereço de e-mail. Exemplo: nome@exemplo.com');
             if(nova && nova.length<6) return mensagemAuth('configInternaMsg','A nova senha deve ter pelo menos 6 caracteres.');
             if(nova!==conf) return mensagemAuth('configInternaMsg','A confirmação da nova senha não confere.');
+            if(email!==cfg.email && !confirmarEmailRecuperacao(email))return;
             cfg.email=email;
             if(typeof window.ehAdministrador==='function'&&await window.ehAdministrador()){cfg.emailjsPublicKey=document.getElementById('configInternaPublicKey').value.trim(); cfg.emailjsServiceId=document.getElementById('configInternaServiceId').value.trim(); cfg.emailjsTemplateId=document.getElementById('configInternaTemplateId').value.trim();}
             if(nova){ const cred=await criarCredencial(nova); cfg.salt=cred.salt; cfg.hash=cred.hash; }
