@@ -1086,3 +1086,17 @@ isolado. Faltam conferência visual no aplicativo completo e sincronização
 nos dispositivos reais. Não houve alteração no Supabase. Para desfazer o
 código, reverter este commit e preservar uma cópia do planejamento antes
 de abrir uma versão antiga que desconheça os campos opcionais.
+
+## Rev6 — Item 04.4 | página 25 — Receitas a receber
+
+O cartão 03 já filtrava receitas pendentes pelo vencimento. Foram corrigidos
+título, subtítulo, identificação do autofiltro, detalhamento e rótulo no
+relatório. Mantidos o cálculo, a auditoria de datas inválidas e os títulos
+dos compromissos a pagar. Nenhum dado financeiro foi alterado.
+
+Nas três versões geradas, R$ 100 vencidos, R$ 200 vencendo hoje e R$ 300
+a vencer somaram R$ 600. O autofiltro e a seleção do relatório devolveram
+os mesmos três IDs. Testados PF/PJ, período, vencidos, data inválida,
+receita recebida, despesa e lista vazia com dados fictícios.
+Pendente conferência visual em dispositivos reais. Sem publicação.
+Para desfazer a mudança de interface e contrato, reverter este commit.

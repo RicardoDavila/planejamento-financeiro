@@ -72,3 +72,31 @@ function run(coarse,integrated=false){
 run(false);run(true);run(false,true);
 for(const locale of ['en','es']){const env={window:{localStorage:{getItem:()=>locale}},document:{readyState:'loading',addEventListener(){}},console};vm.createContext(env);vm.runInContext(read('idiomas.js'),env);for(const text of ['Visão geral','Saúde financeira','Fluxo de caixa','Receitas e despesas','Custos e reserva','Resumo Executivo do Período','Saúde Financeira Pessoal — Indicadores','Receitas × Despesas','Composição da Despesa Paga','Concentração de Renda por Cliente','Evolução do Saldo Acumulado','Custo Financeiro — Valores Identificados','Reserva de Emergência — Progresso','Perspectiva Pessoal','Voltar à visão geral'])assert.notEqual(env.window.PFI18n.translate(text),text,text+' / '+locale);}
 console.log('PASS40: ten ordered panels with integrated overview, alerts above grid, single selection, no navigation rerender, focus/keyboard, filters, chart selection, data/lock, translations and unchanged mobile/touch guard.');
+
+// Rev6 04.4 — o indicador, o autofiltro e o relatório usam os mesmos recebíveis.
+{
+ const ui=read('dashboard_pessoal.js'),reports=read('relatorios_pessoais.js'),env={window:{}};
+ vm.createContext(env);
+ for(const name of ['analise_financeira_core','dashboard_pessoal','dashboard_revisao'])vm.runInContext(read(name+'.js'),env);
+ const {PFPersonalMath:D,PFPersonalReview:R,PFAnalysisMath:C}=env.window;
+ const today='2026-12-15',f={from:'2026-12-01',to:'2026-12-31',person:'PF'};
+ const data=[14,15,16,17,18,19,32,20].map((day,i)=>({id:i+1,valor:100*(i+1),tipo:'Receita',status:'Pendente',tipoPessoa:'PF',vencimento:'2026-12-'+day,descricao:'Linha '+(i+1)}));
+ data[3].status='Recebido';data[4].tipo='Despesa';data[5].tipoPessoa='PJ';data[5].valor=50;data[7].vencimento='2027-01-20';
+ const m=D.model(data,f,today),a=R.analyze(m,f,today);
+ assert.deepEqual([a.overdueTotal,a.dueTodayTotal,a.futureTotal,m.pendingTotal],[10000,20000,30000,60000]);
+ assert.equal(a.invalidDates.length,1);
+ assert(R.receivables(m,a).includes('Receitas a receber — detalhamento'));
+ assert.equal(D.model(data,{...f,person:'PJ'},today).pendingTotal,5000);
+ assert.equal(D.model(data,{...f,overdue:true},today).pendingTotal,10000);
+ assert.equal(D.model([],f,today).pendingTotal,0);
+ const box={dataset:{}};
+ Object.assign(env,{filtered:m,base:()=>data,fold:s=>s.toLowerCase(),esc:String,cash:String,cents:t=>100*t.valor,revealed:()=>true,$:()=>null,document:{createElement:()=>box}});
+ vm.runInContext(ui.slice(ui.indexOf('function metricDetail('),ui.indexOf('function detail('))+
+ reports.slice(reports.indexOf('function reportRows('),reports.indexOf('function automaticAnalysis(')),env);
+ env.metricDetail('Receitas a receber',{closest:()=>null,after(){}});
+ assert(box.innerHTML.includes('Autofiltro: Receitas a receber'));
+ assert.deepEqual(box.innerHTML.match(/Linha \d/g),['Linha 1','Linha 2','Linha 3']);
+ const report=env.reportRows({page:'dashboard',isPaid:C.paid,today},m,{status:'all'});
+ assert.deepEqual(Array.from(report.pending.filter(t=>t.tipo==='Receita'),t=>t.id),[1,2,3]);
+ assert(ui.includes("metric('Receitas a receber',cash(m.pendingTotal),'Total de receitas ainda não recebidas'"));
+}

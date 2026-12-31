@@ -1,4 +1,8 @@
 {
+  "receitas_04_4": {
+    "regra": "Receitas a receber no cartão, autofiltro, detalhamento e relatório. Apenas receitas pendentes por vencimento no recorte, com datas inválidas sinalizadas na auditoria.",
+    "teste": "automacao/test_cards_dashboard_40.cjs"
+  },
   "reserva_04_3": {
     "regra": "Usar o saldo da reserva principal confirmada, manter a conciliação do legado e calcular a meta com meses fechados, observados, cobertos e classificados. Configuração existente com prazo e meta manual opcionais. Preservar a meta anterior e impedir progresso sem base.",
     "teste": "automacao/test_reserva_principal.cjs"
@@ -153,7 +157,7 @@
     "pf-dashboard-review-script": [
       "PFPersonalReview",
       "function futureValue",
-      "Contas a receber",
+      "Receitas a receber — detalhamento",
       "qualidade dos dados",
       "window.PFAnalysisMath.methodology(f,info)"
     ],
