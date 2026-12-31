@@ -4,10 +4,12 @@ for(const file of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  const values={graficoTipo:'Despesa',graficoRubrica:'Todas',graficoSubItem:'Todos',graficoDataInicio:'2026-01-01',graficoDataFim:'2026-01-31',graficoStatusAvancado:'Pago',graficoValorMin:'20',graficoValorMax:'200'};
  let scrolled=0,updates=0;
  const node=id=>nodes[id]||(nodes[id]={value:values[id]||'',classList:{add(){},remove(){}},getContext(){return {};},scrollIntoView(){scrolled++;}});
- const row=(vencimento,valor,extra={})=>({vencimento,valor,tipo:'Despesa',categoria:'Casa',subItem:'Conta',descricao:'Luz',status:'Pago',...extra});
+ const row=(vencimento,valor,extra={})=>({vencimento,dataPg:vencimento,valor,tipo:'Despesa',categoria:'Casa',subItem:'Conta',descricao:'Luz',status:'Pago',...extra});
  const rows=[row('2025-12-31',100),row('2026-01-01',150),row('2026-01-05',10),row('2026-01-06',250),row('2026-01-07',40,{status:'A Vencer'}),row('2026-01-08',99,{tipo:'Receita'}),row('2026-02-01',90)];
  const before=JSON.stringify(rows),ctx={window:{},document:{getElementById:node},Date,transacoes:rows,abaAtivaGrafico:'totalDespesas',comparativoReceitasDespesasAtivo:true,comparacaoRubricaMesAtiva:false,chartEvolucaoInstance:null,chartRubricasInstance:null,validarPeriodoGraficos:()=>true,validarValoresGraficos:()=>true,atualizarVisibilidadeTipoGrafico(){},mudarAbaGrafico(a){ctx.abaAtivaGrafico=a;updates++;},pfOrdemDespesas:'asc',formatarMoeda:String,Chart:class{constructor(c,config){this.data=config.data;this.options=config.options;}destroy(){}}};
  vm.createContext(ctx);
+ ctx.obterDataLocalISO=()=> '2026-03-15';
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'analise_financeira_core.js'),'utf8'),ctx);
  const a=html.indexOf('        function mostrarResultadoGrafico()'),b=html.indexOf('        let chartEvolucaoInstance',a);
  vm.runInContext(html.slice(a,b),ctx);
  const c=html.indexOf('        function compararRubricaMesAnteriorAtual()'),d=html.indexOf('        function atualizarPainelExecutivoGraficos',c);
@@ -18,6 +20,33 @@ for(const file of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  node('graficoRubrica').value='Casa';node('graficoDescricao').value='  LUZ  ';ctx.compararRubricaMesAnteriorAtual();
  assert.deepEqual(Array.from(ctx.chartRubricasInstance.data.datasets,x=>x.data[0]),[100,150]);
  node('graficoDataInicio').value='2024-02-01';node('graficoDataFim').value='2024-02-29';ctx.compararRubricaMesAnteriorAtual();assert.equal(ctx.chartEvolucaoInstance.data.labels.length,31);
+ const C=ctx.window.PFAnalysisMath;
+ assert.equal(C.chartWindows('2024-03-01','2024-03-31','2024-03-31',true).priorTo,'2024-02-29');
+ assert.equal(C.chartWindows('2025-03-01','2025-03-31','2025-03-30',true).priorTo,'2025-02-28');
+ assert.equal(C.chartWindows('2025-01-05','2025-01-12','2025-02-01',true).priorFrom,'2024-12-05');
+ const sample=(dataPg,valor,extra={})=>row('2026-01-25',valor,{tipo:'Receita',status:'Recebido',dataPg,...extra});
+ ctx.transacoes=[sample('2026-01-10',390),sample('2026-01-20',850),sample('2026-02-08',410),sample('',600),
+  sample('2026-02-11',400),sample('2026-02-01',99,{status:'Não Recebido'}),sample('2026-02-01',99,{descricao:'Outra'}),
+  sample('2026-02-01',99,{subItem:'Outro'}),sample('2026-02-01',99,{categoria:'Outra'})];
+ ctx.abaAtivaGrafico='recRecebidas';
+ ctx.obterDataLocalISO=()=> '2026-02-10';
+ let detail;
+ ctx.window.PFChartExplorer={capture:(key,data)=>{detail=data}};
+ for(const [id,v] of Object.entries({graficoTipo:'Receita',graficoRubrica:'Casa',graficoSubItem:'Conta',graficoDescricao:'LUZ',graficoStatusAvancado:'Todos',graficoValorMin:'',graficoValorMax:'',graficoDataInicio:'2026-02-01',graficoDataFim:'2026-02-28'}))node(id).value=v;
+ ctx.compararRubricaMesAnteriorAtual();
+ const totals=()=>Array.from(ctx.chartRubricasInstance.data.datasets,s=>s.data[0]);
+ assert.deepEqual(totals(),[390,410]);
+ assert.equal(detail.rows.length,2);assert(detail.actual);
+ assert.match(node('variacaoPercentualValor').textContent,/\+5,13%/);
+ assert.match(node('variacaoPercentualDescricao').textContent,/10\/01\/2026.*10\/02\/2026/);
+ assert.equal(ctx.chartEvolucaoInstance.data.datasets[1].data[10],null);
+ ctx.transacoes=[sample('2026-02-08',410)];
+ ctx.compararRubricaMesAnteriorAtual();assert.match(node('variacaoPercentualValor').textContent,/n\/d/);
+ ctx.abaAtivaGrafico='prevReceita';ctx.compararRubricaMesAnteriorAtual();assert.deepEqual(totals(),[410,0]);
+ ctx.abaAtivaGrafico='totalDespesas';node('graficoTipo').value='Despesa';node('graficoStatusAvancado').value='Pago';
+ ctx.transacoes=[row('2026-01-10',315,{dataPg:'2026-02-04'}),row('2026-02-09',85,{dataPg:''})];
+ ctx.compararRubricaMesAnteriorAtual();assert.deepEqual(totals(),[0,315]);
+ ctx.transacoes=rows;
  ctx.limparFiltrosGraficos();const now=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  assert.equal(node('graficoDataInicio').value,iso(new Date(now.getFullYear(),now.getMonth(),1)));assert.equal(node('graficoDataFim').value,iso(new Date(now.getFullYear(),now.getMonth()+1,0)));
  assert.equal(node('graficoStatusAvancado').value,'Todos');assert.equal(node('graficoValorMin').value,'');assert.equal(ctx.comparacaoRubricaMesAtiva,false);

@@ -6599,7 +6599,7 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
             const maximo = document.getElementById('graficoValorMax')?.value || '';
             periodo += ' · Sub-item: '+subitem+(descricao?' · Descrição: '+descricao:'')+(minimo?' · Valor mínimo: '+minimo:'')+(maximo?' · Valor máximo: '+maximo:'')+' · Emitido em '+new Date().toLocaleString('pt-BR');
             const el = document.getElementById('printGraficosPeriodo');
-            if (el) el.innerText = periodo;
+            if (el) el.innerText = comparacaoRubricaMesAtiva ? document.getElementById('variacaoPercentualDescricao').textContent : periodo;
             const titulo = document.getElementById('printGraficosTitulo');
             if (titulo && tipo !== 'Todos') titulo.innerText = `Relatório de ${tipo === 'Despesa' ? 'Despesas' : 'Receitas'} — Gráficos Evolutivos`;
         }
@@ -6767,28 +6767,17 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
             const subItemFiltro = document.getElementById('graficoSubItem').value;
             const descFiltro = (document.getElementById('graficoDescricao').value || '').trim().toLowerCase();
 
-            // O comparativo mensal é contextual:
-            // 1) Se houver Rubrica/Sub-Item/Descrição filtrados, mantém o comportamento
-            //    legado, comparando exatamente esse recorte.
-            // 2) Sem esses filtros, usa a aba/visão ativa:
-            //    Prev Receita, Rec Recebidas, Total de Despesas ou Despesas x Receitas.
-            const temFiltroIndividual =
-                (rubricaFiltro && rubricaFiltro !== 'Todas') ||
-                (subItemFiltro && subItemFiltro !== 'Todos') ||
-                !!descFiltro;
-
-            const contexto = temFiltroIndividual
-                ? 'filtro'
-                : (['prevReceita', 'recRecebidas', 'totalDespesas', 'comparativo', 'totalReceitasDespesas'].includes(abaAtivaGrafico)
-                    ? (abaAtivaGrafico === 'totalReceitasDespesas' ? 'comparativo' : abaAtivaGrafico)
-                    : 'prevReceita');
-
-            // Ao entrar nesta comparação, não manter o comparativo geral anterior.
-            comparativoReceitasDespesasAtivo = false;
-
-            // O mês de referência segue o fim do período, depois o início, depois hoje.
-            const referencia = document.getElementById('graficoDataFim').value || document.getElementById('graficoDataInicio').value;
-            const hoje = referencia ? new Date(referencia + 'T12:00:00') : new Date();
+            const C=window.PFAnalysisMath;
+            const statusFiltro=document.getElementById('graficoStatusAvancado')?.value||'Todos';
+            const contexto=abaAtivaGrafico==='totalReceitasDespesas'?'comparativo':abaAtivaGrafico;
+            const actual=contexto==='recRecebidas'||(contexto==='totalDespesas'&&statusFiltro==='Pago');
+            const today=obterDataLocalISO();
+            const range=C.chartWindows(document.getElementById('graficoDataInicio').value,document.getElementById('graficoDataFim').value,today,actual);
+            if(!range){alert('O período selecionado ainda não tem dias realizados.');return;}
+            const fmt=d=>d.split('-').reverse().join('/');
+            const ranges=fmt(range.priorFrom)+' a '+fmt(range.priorTo)+' × '+fmt(range.from)+' a '+fmt(range.to);
+            comparativoReceitasDespesasAtivo=false;
+            const hoje=new Date(range.to+'T12:00:00');
             const inicioMesAtual = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
             const inicioMesAnterior = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1);
             const diasMesAtual = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();
@@ -6798,12 +6787,10 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
             const nomeMesAnterior = nomesMeses[inicioMesAnterior.getMonth()];
             const nomeMesAtual = nomesMeses[inicioMesAtual.getMonth()];
 
-            const valoresAnterior = Array(31).fill(0);
-            const valoresAtual = Array(31).fill(0);
-            const receitasAnterior = Array(31).fill(0);
-            const receitasAtual = Array(31).fill(0);
-            const despesasAnterior = Array(31).fill(0);
-            const despesasAtual = Array(31).fill(0);
+            const series=(from,to)=>Array.from({length:31},(_,i)=>i+1>=Number(from.slice(8))&&i+1<=Number(to.slice(8))?0:null);
+            const previous=()=>series(range.priorFrom,range.priorTo),current=()=>series(range.from,range.to);
+            const valoresAnterior=previous(),valoresAtual=current(),receitasAnterior=previous(),receitasAtual=current(),despesasAnterior=previous(),despesasAtual=current();
+            const detailRows=[];
 
             // Aplica os mesmos filtros individuais usados pelos gráficos.
             const passaFiltrosIndividuais = (t) => {
@@ -6825,42 +6812,18 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
             };
 
             (Array.isArray(transacoes) ? transacoes : []).forEach(t => {
-                if (!passaFiltrosIndividuais(t)) return;
-                if (!t.vencimento || !/^\d{4}-\d{2}-\d{2}$/.test(t.vencimento)) return;
-
-                const partes = t.vencimento.split('-').map(Number);
-                const ano = partes[0], mes = partes[1] - 1, dia = partes[2];
-                if (dia < 1 || dia > 31) return;
-
-                const valor = Number(t.valor) || 0;
-                const ehMesAnterior = ano === inicioMesAnterior.getFullYear() && mes === inicioMesAnterior.getMonth();
-                const ehMesAtual = ano === inicioMesAtual.getFullYear() && mes === inicioMesAtual.getMonth();
-                if (!ehMesAnterior && !ehMesAtual) return;
-
-                const ehReceita = t.tipo === 'Receita';
-                const ehRecebida = ehReceita && !['Não Recebido','A Vencer','Pendente','Vencido'].includes(t.status);
-                const ehDespesa = t.tipo === 'Despesa';
-
-                // Valores do contexto selecionado.
-                if (contexto === 'filtro') {
-                    // Legado: Rubrica/Sub-Item/Descrição, independentemente da aba.
-                    if (ehMesAnterior) valoresAnterior[dia - 1] += valor;
-                    if (ehMesAtual) valoresAtual[dia - 1] += valor;
-                } else if (contexto === 'prevReceita') {
-                    if (ehReceita) {
-                        if (ehMesAnterior) valoresAnterior[dia - 1] += valor;
-                        if (ehMesAtual) valoresAtual[dia - 1] += valor;
-                    }
-                } else if (contexto === 'recRecebidas') {
-                    if (ehRecebida) {
-                        if (ehMesAnterior) valoresAnterior[dia - 1] += valor;
-                        if (ehMesAtual) valoresAtual[dia - 1] += valor;
-                    }
-                } else if (contexto === 'totalDespesas') {
-                    if (ehDespesa) {
-                        if (ehMesAnterior) valoresAnterior[dia - 1] += valor;
-                        if (ehMesAtual) valoresAtual[dia - 1] += valor;
-                    }
+                if (!C.isActiveRecord(t)||!C.hasKnownAmount(t)||!passaFiltrosIndividuais(t)||window.PFPersonScope&&!window.PFPersonScope.matches(t))return;
+                const date=actual?t.dataPg:t.vencimento;
+                if(!C.valid(date)||actual&&!C.effectivePayment(t,today))return;
+                const ehMesAnterior=date>=range.priorFrom&&date<=range.priorTo;
+                const ehMesAtual=date>=range.from&&date<=range.to;
+                if(!ehMesAnterior&&!ehMesAtual)return;
+                const ehReceita=t.tipo==='Receita',ehDespesa=t.tipo==='Despesa';
+                if(!ehReceita&&!ehDespesa||contexto==='totalDespesas'&&!ehDespesa||contexto!=='comparativo'&&contexto!=='totalDespesas'&&!ehReceita)return;
+                detailRows.push(t);
+                const dia=Number(date.slice(8)),valor=C.amount(t);
+                if(contexto!=='comparativo'){
+                    (ehMesAnterior?valoresAnterior:valoresAtual)[dia-1]+=valor;
                 } else if (contexto === 'comparativo') {
                     // Para o balanço, mantemos receitas e despesas separadas para
                     // permitir visualizar tanto os montantes quanto o saldo mensal.
@@ -6874,19 +6837,22 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
                 }
             });
 
-            const totalAnterior = valoresAnterior.reduce((s, v) => s + v, 0);
-            const totalAtual = valoresAtual.reduce((s, v) => s + v, 0);
+            for(const values of [valoresAnterior,valoresAtual,receitasAnterior,receitasAtual,despesasAnterior,despesasAtual]){
+                values.forEach((v,i)=>{if(v!==null)values[i]=v/100;});
+            }
+            const totalAnterior = valoresAnterior.reduce((s, v) => s + Math.round(v*100), 0)/100;
+            const totalAtual = valoresAtual.reduce((s, v) => s + Math.round(v*100), 0)/100;
 
-            const totalReceitasAnterior = receitasAnterior.reduce((s, v) => s + v, 0);
-            const totalReceitasAtual = receitasAtual.reduce((s, v) => s + v, 0);
-            const totalDespesasAnterior = despesasAnterior.reduce((s, v) => s + v, 0);
-            const totalDespesasAtual = despesasAtual.reduce((s, v) => s + v, 0);
+            const totalReceitasAnterior = receitasAnterior.reduce((s, v) => s + Math.round(v*100), 0)/100;
+            const totalReceitasAtual = receitasAtual.reduce((s, v) => s + Math.round(v*100), 0)/100;
+            const totalDespesasAnterior = despesasAnterior.reduce((s, v) => s + Math.round(v*100), 0)/100;
+            const totalDespesasAtual = despesasAtual.reduce((s, v) => s + Math.round(v*100), 0)/100;
             const saldoAnterior = totalReceitasAnterior - totalDespesasAnterior;
             const saldoAtual = totalReceitasAtual - totalDespesasAtual;
 
             const formatarPercentual = (atual, anterior) => {
-                if (anterior === 0 && atual === 0) return '0,00%';
-                if (anterior === 0) return 'Novo valor';
+
+                if (anterior === 0) return 'n/d';
                 const percentual = ((atual - anterior) / Math.abs(anterior)) * 100;
                 const sinal = percentual > 0 ? '+' : '';
                 return `${sinal}${percentual.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}%`;
@@ -6937,7 +6903,7 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
                 let nomeContexto = 'Rubrica / Sub-Item';
                 if (contexto === 'prevReceita') nomeContexto = 'Prev Receita';
                 if (contexto === 'recRecebidas') nomeContexto = 'Receita Recebida';
-                if (contexto === 'totalDespesas') nomeContexto = 'Total de Despesas';
+                if (contexto === 'totalDespesas') nomeContexto = actual?'Despesas pagas':'Total de Despesas';
                 if (contexto === 'filtro') nomeContexto = rubricaFiltro !== 'Todas' ? rubricaFiltro : (subItemFiltro !== 'Todos' ? subItemFiltro : 'Filtros selecionados');
 
                 datasetsEvolucao = [
@@ -7084,7 +7050,7 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
                     descricao = `Filtros selecionados — ${nomeMesAnterior} para ${nomeMesAtual}`;
                 }
 
-                descricaoVariacao.textContent = descricao;
+                descricaoVariacao.textContent = (actual&&contexto==='totalDespesas'?'Despesas pagas':descricao.split(' — ')[0])+' · '+ranges+(range.multi?' · Comparação mensal pelo último mês selecionado.':'');
 
                 const diferenca = atualIndicador - anteriorIndicador;
                 const sinalValor = diferenca > 0 ? '+' : diferenca < 0 ? '−' : '';
@@ -7100,7 +7066,7 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
                 valorVariacao.title = `Variação absoluta: ${sinalValor}${moedaDif}`;
                 descricaoVariacao.textContent += ` · Variação em valor: ${sinalValor}${moedaDif}`;
                 if (anteriorIndicador === 0 && atualIndicador === 0) {
-                    valorVariacao.textContent = '→ 0,00%';
+                    valorVariacao.textContent = 'n/d (sem base anterior)';
                 } else if (anteriorIndicador === 0) {
                     valorVariacao.textContent = `${seta} n/d (sem base anterior)`;
                     descricaoVariacao.textContent += ' · Não há valor no mês anterior para calcular o percentual.';
@@ -7122,11 +7088,9 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
 
 /* PFCE bridge:start */
             if(typeof window!=='undefined'&&window.PFChartExplorer){
-                const detailRows=transacoes.filter(t=>passaFiltrosIndividuais(t)&&(
-                    contexto==='filtro'||contexto==='comparativo'&&['Receita','Despesa'].includes(t.tipo)||contexto==='prevReceita'&&t.tipo==='Receita'||contexto==='recRecebidas'&&t.tipo==='Receita'&&t.status!=='Não Recebido'||contexto==='totalDespesas'&&t.tipo==='Despesa'));
                 const months=[inicioMesAnterior,inicioMesAtual].map(d=>({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),name:nomesMeses[d.getMonth()]}));
-                window.PFChartExplorer.capture('comparison',{rows:detailRows,months,chart:chartEvolucaoInstance});
-                window.PFChartExplorer.capture('comparisonBars',{rows:detailRows,months,chart:chartRubricasInstance});
+                window.PFChartExplorer.capture('comparison',{rows:detailRows,months,actual,chart:chartEvolucaoInstance});
+                window.PFChartExplorer.capture('comparisonBars',{rows:detailRows,months,actual,chart:chartRubricasInstance});
             }
 /* PFCE bridge:end */
         }
@@ -7281,10 +7245,14 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
             validarValoresGraficos();
             const rubricaFiltro = document.getElementById('graficoRubrica').value;
             const subItemFiltro = document.getElementById('graficoSubItem').value;
-            const descFiltro = document.getElementById('graficoDescricao').value.toLowerCase();
+            const descFiltro = document.getElementById('graficoDescricao').value.trim().toLowerCase();
             const tipoFiltro = document.getElementById('graficoTipo')?.value || 'Todos';
             atualizarVisibilidadeTipoGrafico();
+            const actual=abaAtivaGrafico==='recRecebidas'||(abaAtivaGrafico==='totalDespesas'&&document.getElementById('graficoStatusAvancado')?.value==='Pago');
+            const today=actual?obterDataLocalISO():null;
             const filtradas = transacoes.filter(t => {
+                if(actual&&(!window.PFAnalysisMath.effectivePayment(t,today)||!window.PFAnalysisMath.isActiveRecord(t)||!window.PFAnalysisMath.hasKnownAmount(t)||t.tipo!==(abaAtivaGrafico==='recRecebidas'?'Receita':'Despesa')))return;
+                const date=actual?t.dataPg:t.vencimento;
 /* PFQF bridge:start */
                 if(typeof window!=='undefined'&&window.PFPersonScope&&!window.PFPersonScope.matches(t))return false;
                 if(typeof window!=='undefined'&&window.PFQuickCards&&!window.PFQuickCards.apply([t],'charts').length)return false;
@@ -7301,8 +7269,8 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
                 const matchMin = minAv === '' || minAv == null || (Number(t.valor)||0) >= Number(minAv);
                 const matchMax = maxAv === '' || maxAv == null || (Number(t.valor)||0) <= Number(maxAv);
                 let matchData = !(dataInicio && dataFim && dataInicio > dataFim);
-                if (dataInicio && t.vencimento && t.vencimento < dataInicio) matchData = false;
-                if (dataFim && t.vencimento && t.vencimento > dataFim) matchData = false;
+                if (dataInicio && date && date < dataInicio) matchData = false;
+                if (dataFim && date && date > dataFim) matchData = false;
                 return matchTipo && matchRubrica && matchSubItem && matchDesc && matchStatus && matchMin && matchMax && matchData;
             });
 
@@ -7316,8 +7284,8 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
             const rubricasDespesasMap = {};
 
             filtradas.forEach(t => {
-                if(!t.vencimento || (Number(t.valor)||0)===0)return;
-                const dt = t.vencimento;
+                if(!(actual?t.dataPg:t.vencimento) || (Number(t.valor)||0)===0)return;
+                const dt = actual?t.dataPg:t.vencimento;
                 if (!datasMap[dt]) datasMap[dt] = { prevReceita: 0, recRecebidas: 0, totalDespesas: 0 };
 
                 if (t.tipo === 'Receita') {
@@ -7363,11 +7331,11 @@ body.dark-mode .pf-chart-card canvas {filter:brightness(1.12) contrast(1.08);}
                 tituloRubricas = "Receitas previstas por descrição";
                 datasetsEvolucao.push({ label: 'Prev de Receita (R$)', data: prevReceitaData, borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0 });
             } else if (abaAtivaGrafico === 'recRecebidas') {
-                tituloEvolucao = "Receitas recebidas por vencimento";
+                tituloEvolucao = "Receitas recebidas por data de recebimento";
                 tituloRubricas = "Receitas recebidas por rubrica";
                 datasetsEvolucao.push({ label: 'Rec Recebidas (R$)', data: recRecebidasData, borderColor: '#047857', backgroundColor: 'rgba(4, 120, 87, 0.1)', fill: true, tension: 0 });
             } else if (abaAtivaGrafico === 'totalDespesas') {
-                tituloEvolucao = "Despesas cadastradas por vencimento";
+                tituloEvolucao = actual ? "Despesas pagas por data de pagamento" : "Despesas cadastradas por vencimento";
                 tituloRubricas = "Despesas cadastradas por rubrica";
                 datasetsEvolucao.push({ label: 'Total de Despesas (R$)', data: totalDespesasData, borderColor: '#f43f5e', backgroundColor: 'rgba(244, 63, 94, 0.1)', fill: true, tension: 0 });
             } else if (abaAtivaGrafico === 'comparativo') {
@@ -21613,9 +21581,9 @@ catalogue.push(...[
   "Ingresos previstos (R$)"
  ],
  [
-  "Receitas recebidas por vencimento",
-  "Income received by due date",
-  "Ingresos cobrados por vencimiento"
+  "Receitas recebidas por data de recebimento",
+  "Income by receipt date",
+  "Ingresos por fecha de cobro"
  ],
  [
   "Receitas recebidas por rubrica",
@@ -25776,9 +25744,9 @@ body.pf-mobile-layout #pfMobileShell>header.bar>#pfNotasBtn:not([hidden]){grid-a
   };
   function model(title,labels,series,resolve,additive=true){
    const ui=value=>typeof window!=='undefined'&&typeof window.PFI18n?.translate==='function'?window.PFI18n.translate(String(value)):String(value);
-   return {title:ui(title),labels:labels.map(String),series:series.map((s,j)=>({label:ui(s.label||'Valor'),sourceIndex:s.sourceIndex??j,color:s.color||['#047857','#bd2b20','#2563eb','#7c3aed','#b45309'][j%5],values:s.values.map(v=>Number.isFinite(Number(v))?Number(v):0)})),resolve,additive};
+   return {title:ui(title),labels:labels.map(String),series:series.map((s,j)=>({label:ui(s.label||'Valor'),sourceIndex:s.sourceIndex??j,color:s.color||['#047857','#bd2b20','#2563eb','#7c3aed','#b45309'][j%5],values:s.values.map(v=>v===null?null:Number.isFinite(Number(v))?Number(v):0)})),resolve,additive};
   }
-  function points(m){return m.series.flatMap((s,j)=>s.values.map((v,i)=>({key:j+':'+i,label:m.labels[i]||String(i+1),value:v,series:s.label,color:s.color,i,j})));}
+  function points(m){return m.series.flatMap((s,j)=>s.values.map((v,i)=>({key:j+':'+i,label:m.labels[i]||String(i+1),value:v,series:s.label,color:s.color,i,j})).filter(p=>p.value!==null));}
   function pie(m,j){
    if(!m.additive&&!m.additiveSeries?.[j])return {error:'Saldos acumulados e indicadores derivados não representam partes de um total. O gráfico padrão foi mantido.'};
    const s=m.series[j];if(!s)return {error:'Selecione uma série válida.'};
@@ -25855,7 +25823,6 @@ body.pf-mobile-layout #pfMobileShell>header.bar>#pfNotasBtn:not([hidden]){grid-a
   }
   function pointRows(state,p){return D.rows(state.model.resolve?.(p.j,p.i)||[]);}
   function detail(state,point,overrideRows,passive=false){
-/* desktop-composition-bridge */ if(!payload&&!passive&&window.PFDesktopApproved?.showComposition){if(protectedState(state))return;window.PFDesktopApproved.showComposition(overrideRows||pointRows(state,point),point.label+" · "+point.series);return;}
    if(protectedState(state))return;
    if(state.selection===point.key){state.selection=null;state.detail.hidden=true;return;}
    state.selection=point.key;state.selectionIdentity=JSON.stringify([point.label,point.series]);state.detail.replaceChildren();state.detail.hidden=false;
@@ -25867,8 +25834,8 @@ body.pf-mobile-layout #pfMobileShell>header.bar>#pfNotasBtn:not([hidden]){grid-a
    if(!state.model.additive)state.detail.append(element('p','Indicador derivado: os lançamentos abaixo compõem o cálculo e não devem ser somados como saldos independentes.','pfce-message'));
    if(!records.length){state.detail.append(element('p','Sem lançamentos correspondentes a este ponto no recorte disponível.'));return;}
    state.detail.append(element('p',records.length+' lançamento(s) vinculados. Valores das descrições agrupados dentro de cada tipo e rubrica.'));
-   const scroll=element('div',undefined,'pfce-scroll'),table=element('table'),head=element('thead'),hr=element('tr');for(const h of ['Vencimento','Tipo','Rubrica','Descrição','Status','Valor'])hr.append(element('th',h));head.append(hr);table.append(head);const body=element('tbody');
-   for(const r of records){const tr=element('tr');for(const v of [dateLabel(r.vencimento),r.tipo,r.categoria||'Sem rubrica',r.descricao.trim()||'Sem descrição',r.status,money(r.valor)])tr.append(element('td',v));body.append(tr);}table.append(body);scroll.append(table);state.detail.append(scroll);
+   const scroll=element('div',undefined,'pfce-scroll'),table=element('table'),head=element('thead'),hr=element('tr');for(const h of ['Vencimento','Pagamento / recebimento','Tipo','Rubrica','Descrição','Status','Valor'])hr.append(element('th',h));head.append(hr);table.append(head);const body=element('tbody');
+   for(const r of records){const tr=element('tr');for(const v of [dateLabel(r.vencimento),r.dataPg?dateLabel(r.dataPg):'—',r.tipo,r.categoria||'Sem rubrica',r.descricao.trim()||'Sem descrição',r.status,money(r.valor)])tr.append(element('td',v));body.append(tr);}table.append(body);scroll.append(table);state.detail.append(scroll);
    if(!passive&&!payload&&window.PFQuickCards){
     const field=state.model.groupBy|| (overrideRows&&records.every(r=>r.descricao===point.label)?'descricao':/rubrica/.test(D.norm(state.model.title))?'categoria':/descri/.test(D.norm(state.model.title))?'descricao':null);
     if(field){const values=[...new Set(records.map(r=>String(r[field]??'')))];if(values.length===1)document.dispatchEvent(new CustomEvent('pf-item-focus',{detail:{field,value:values[0],scope:state.source.closest('#modalGraficos')?'charts':'page'}}));}
@@ -26039,19 +26006,20 @@ body.pf-mobile-layout #pfMobileShell>header.bar>#pfNotasBtn:not([hidden]){grid-a
     if(!Chart.$pfChartExplorer){Chart.$pfChartExplorer=true;Chart.register({id:'pfChartExplorer',afterUpdate(){schedule();}});}
     for(const id of ['chartEvolucao','chartRubricas']){
      const canvas=document.getElementById(id),chart=canvas&&Chart.getChart?.(canvas);if(!chart)continue;
-     const comparisonContext=[contexts.comparison,contexts.comparisonBars].find(c=>c?.chart===chart),comparison=!!comparisonContext,context=comparisonContext||contexts.modal||{},records=D.rows(context.rows),labels=(chart.data.labels||[]).map(String),series=(chart.data.datasets||[]).map((s,j)=>({label:s.label||'Valor',sourceIndex:j,values:(s.data||[]).map(v=>typeof v==='object'?v.y:v),color:typeof s.borderColor==='string'?s.borderColor:typeof s.backgroundColor==='string'&&!s.backgroundColor.startsWith('rgba')?s.backgroundColor:colors[j%colors.length]})).filter(s=>chart.isDatasetVisible?.(s.sourceIndex)!==false);
+     const comparisonContext=[contexts.comparison,contexts.comparisonBars].find(c=>c?.chart===chart),comparison=!!comparisonContext,context=comparisonContext||contexts.modal||{},records=D.rows(context.rows),labels=(chart.data.labels||[]).map(String),series=(chart.data.datasets||[]).map((s,j)=>({label:s.label||'Valor',sourceIndex:j,values:(s.data||[]).map(v=>v&&typeof v==='object'?v.y:v),color:typeof s.borderColor==='string'?s.borderColor:typeof s.backgroundColor==='string'&&!s.backgroundColor.startsWith('rgba')?s.backgroundColor:colors[j%colors.length]})).filter(s=>chart.isDatasetVisible?.(s.sourceIndex)!==false);
      const title=document.getElementById(id==='chartEvolucao'?'tituloGraficoEvolucao':'tituloGraficoRubricas')?.textContent||id;
      const resolve=(j,i)=>{
       let rows=D.typeRows(records,series[j]?.label||'');const label=labels[i]||'';
       if(comparison){
        const months=context.months||[],n=D.norm(series[j]?.label+' '+label),month=months.find(m=>n.includes(D.norm(m.name)))||months[j%months.length];
-       if(month)rows=rows.filter(r=>r.vencimento.startsWith(month.key));
-       if(id==='chartEvolucao')rows=rows.filter(r=>Number(r.vencimento.slice(8,10))===Number(label));
+       const date=r=>context.actual?r.dataPg:r.vencimento;
+       if(month)rows=rows.filter(r=>date(r).startsWith(month.key));
+       if(id==='chartEvolucao')rows=rows.filter(r=>Number(date(r).slice(8,10))===Number(label));
        else rows=D.typeRows(rows,label);
        return rows;
       }
       if(chart.$pfGroupBy==='descricao')return records.filter(r=>r.tipo==='Receita'&&(r.descricao.trim()||'Sem descrição')===label);
-      if(/^\d{2}\/\d{2}\/\d{4}$/.test(label))return rows.filter(r=>r.vencimento===label.split('/').reverse().join('-'));
+      if(/^\d{2}\/\d{2}\/\d{4}$/.test(label))return rows.filter(r=>(context.actual?r.dataPg:r.vencimento)===label.split('/').reverse().join('-'));
       if(records.some(r=>(r.categoria||'Outros')===label))return rows.filter(r=>(r.categoria||'Outros')===label);
       return D.typeRows(rows,label);
      };
@@ -26134,7 +26102,7 @@ body.pf-mobile-layout #pfMobileShell>header.bar>#pfNotasBtn:not([hidden]){grid-a
   }
   const api={data:D,refresh,schedule,mount,capture(name,value){
    if(name==='monthly')contexts.monthly={rows:D.rows(value.rows),allRows:D.rows(value.allRows),chosen:value.chosen};
-   else if(name==='modal')contexts.modal={rows:D.rows(value.rows)};
+   else if(name==='modal')contexts.modal={actual:typeof abaAtivaGrafico!=='undefined'&&(abaAtivaGrafico==='recRecebidas'||abaAtivaGrafico==='totalDespesas'&&document.getElementById('graficoStatusAvancado')?.value==='Pago'),rows:D.rows(value.rows)};
    else if(name==='comparison'||name==='comparisonBars')contexts[name]={...value,rows:D.rows(value.rows)};
    schedule();
   }};
@@ -27968,7 +27936,23 @@ function reportScope(ctx,opt){
  if(auto.to&&auto.to<f.to)f.to=auto.to;
  return f;
 }
-window.PFAnalysisMath={reportScope,accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,scopedDebts,debtSummary,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+function effectivePayment(t,today){
+ if(!valid(t.dataPg)||t.dataPg>today)return false;
+ const status=fold(t.status||'');
+ if(!status)return paid(t);
+ return paid({status:t.status});
+}
+function chartWindows(from,to,today,actual){
+ const ref=to||from||today,start=monthStart(ref),end=monthEnd(ref);
+ const first=from&&from>=start?from:start,last=to||end;
+ const cutoff=actual&&last>today?today:last;
+ if(cutoff<first)return null;
+ const priorEnd=add(start,-1),priorStart=monthStart(priorEnd);
+ const full=first===start&&cutoff===end;
+ return {from:first,to:cutoff,priorFrom:first===start?priorStart:shiftMonths(first,-1),
+  priorTo:full?priorEnd:shiftMonths(cutoff,-1),multi:!!from&&from<start};
+}
+window.PFAnalysisMath={effectivePayment,chartWindows,reportScope,accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,scopedDebts,debtSummary,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();
@@ -29937,10 +29921,15 @@ const active=C.isActiveRecord;
 function metrics(planned,real){const p=C.totals(planned),r=C.totals(real),out={plannedIncome:p.income,received:r.income,receivable:C.sum(planned.filter(t=>t.tipo==='Receita'&&!C.paid(t))),plannedExpense:p.expense,paidExpense:r.expense,payable:C.sum(planned.filter(t=>t.tipo==='Despesa'&&!C.paid(t))),plannedInvestment:p.investment,paidInvestment:r.investment,plannedBalance:p.income-p.expense,actualBalance:r.income-r.expense};if(Object.values(out).some(n=>!Number.isSafeInteger(n)))throw Error('Valores fora do limite seguro do relatório.');return out;}
 function metricIdentities(base,planned,real){const type=(rows,name)=>rows.filter(t=>t.tipo===name),open=name=>planned.filter(t=>t.tipo===name&&!C.paid(t)),consumption=rows=>rows.filter(t=>['Receita','Despesa'].includes(t.tipo)),id=rows=>C.recordIdentity(base,rows);return {plannedIncome:id(type(planned,'Receita')),received:id(type(real,'Receita')),receivable:id(open('Receita')),plannedExpense:id(type(planned,'Despesa')),paidExpense:id(type(real,'Despesa')),payable:id(open('Despesa')),plannedInvestment:id(type(planned,'Investimentos')),paidInvestment:id(type(real,'Investimentos')),plannedBalance:id(consumption(planned)),actualBalance:id(consumption(real))};}
 function select(ctx,opt,f,actualTo=ctx.today){const invalid=[],rows=[];for(const t of ctx.rows){if(!active(t))continue;if(!C.hasKnownAmount(t)){invalid.push(t);continue;}if(!C.accepts(t,f)||opt.accounts.length&&!opt.accounts.includes(C.account(t))||opt.type&&t.tipo!==opt.type||!statusOK(t,opt.status,ctx.today)||f.overdue&&!statusOK(t,'overdue',ctx.today))continue;const a=f.auto||{};if(a.rubric&&C.rubric(t)!==a.rubric||a.type&&t.tipo!==a.type||a.types&&!a.types.includes(t.tipo))continue;rows.push(t);}
-const inside=d=>C.valid(d)&&d>=f.from&&d<=f.to&&(window.PFMonthSelection?.contains(f,d)??true),planned=rows.filter(t=>inside(t.vencimento)),real=rows.filter(t=>C.paid(t)&&C.valid(t.dataPg)&&t.dataPg<=actualTo&&inside(t.dataPg));
+const inside=d=>C.valid(d)&&d>=f.from&&d<=f.to&&(window.PFMonthSelection?.contains(f,d)??true),planned=rows.filter(t=>inside(t.vencimento)),real=rows.filter(t=>inside(t.dataPg)&&t.dataPg<=actualTo&&(opt.compare?C.effectivePayment(t,actualTo):C.paid(t)));
 const missing=planned.filter(t=>C.paid(t)&&!C.valid(t.dataPg)),future=rows.filter(t=>C.paid(t)&&C.valid(t.dataPg)&&(inside(t.dataPg)||inside(t.vencimento))&&t.dataPg>ctx.today);return {sourceRows:ctx.rows,contracts:C.consultation(ctx.rows,f,ctx.plan||C.defaultPlan(),ctx.today,ctx.legacyReserve),identities:metricIdentities(ctx.rows,planned,real),identity:C.recordIdentity(ctx.rows,rows.filter(t=>planned.includes(t)||real.includes(t))),rows,planned,real,invalid,missing,future,metrics:metrics(planned,real)};}
 function buckets(selected,f,kind){const out=[];for(let from=f.from;from<=f.to;){const boundary=C.bucketBounds(from,kind)[1],to=boundary<f.to?boundary:f.to;if(window.PFMonthSelection?.intersects(f,from,to)??true){const planned=selected.planned.filter(t=>t.vencimento>=from&&t.vencimento<=to),real=selected.real.filter(t=>t.dataPg>=from&&t.dataPg<=to);out.push({from,to,metrics:metrics(planned,real),identities:metricIdentities(selected.sourceRows||selected.rows,planned,real)});}from=C.add(to,1);}return out;}
-function data(ctx,opt){validate(ctx,opt);const f=scope(ctx,opt);if(f.from>f.to)throw Error('O autofiltro não pertence ao período selecionado.');const current=select(ctx,opt,f),series=buckets(current,f,opt.granularity),actualTo=ctx.today<f.to?ctx.today:f.to;let comparison=null;if(opt.compare){let prior=priorRange(f.from,f.to);const auto={...f.auto};delete auto.from;delete auto.to;const pf={...f,...prior,auto,months:null};const mapped=window.PFMonthSelection?.prior(f,prior);if(mapped)Object.assign(pf,mapped);const cutoff=f.to<=ctx.today?pf.to:actualTo<f.from?(ctx.today<pf.to?ctx.today:pf.to):C.add(pf.from,Math.min(C.diff(f.from,actualTo),C.diff(pf.from,pf.to))),previous=select(ctx,opt,pf,cutoff);comparison={range:{from:pf.from,to:pf.to},actualTo:cutoff,metrics:previous.metrics,rows:Object.keys(labels).map(key=>{const difference=current.metrics[key]-previous.metrics[key];if(!Number.isSafeInteger(difference))throw Error('Valores fora do limite seguro do relatório.');return {key,currentConfirmed:current.identities[key].confirmed,previousConfirmed:previous.identities[key].confirmed,confirmed:current.identities[key].confirmed&&previous.identities[key].confirmed,current:current.metrics[key],previous:previous.metrics[key],difference,percent:previous.metrics[key]===0||actualTo<f.from&&['received','paidExpense','paidInvestment','actualBalance'].includes(key)?null:(current.metrics[key]-previous.metrics[key])/previous.metrics[key]*100};})};}
+function data(ctx,opt){validate(ctx,opt);const f=scope(ctx,opt);if(f.from>f.to)throw Error('O autofiltro não pertence ao período selecionado.');const current=select(ctx,opt,f),series=buckets(current,f,opt.granularity),actualTo=ctx.today<f.to?ctx.today:f.to;let comparison=null;if(opt.compare){let prior=priorRange(f.from,f.to);
+ if(f.from.endsWith('-01')&&f.to===ctx.today&&f.from.slice(0,7)===f.to.slice(0,7)&&f.to!==C.monthEnd(f.to)){
+  const w=C.chartWindows(f.from,f.to,ctx.today,true);
+  prior={from:w.priorFrom,to:w.priorTo};
+ }
+ const auto={...f.auto};delete auto.from;delete auto.to;const pf={...f,...prior,auto,months:null};const mapped=window.PFMonthSelection?.prior(f,prior);if(mapped)Object.assign(pf,mapped);const cutoff=f.to<=ctx.today?pf.to:actualTo<f.from?(ctx.today<pf.to?ctx.today:pf.to):C.add(pf.from,Math.min(C.diff(f.from,actualTo),C.diff(pf.from,pf.to))),previous=select(ctx,opt,pf,cutoff);comparison={range:{from:pf.from,to:pf.to},actualTo:cutoff,metrics:previous.metrics,rows:Object.keys(labels).map(key=>{const difference=current.metrics[key]-previous.metrics[key];if(!Number.isSafeInteger(difference))throw Error('Valores fora do limite seguro do relatório.');return {key,currentConfirmed:current.identities[key].confirmed,previousConfirmed:previous.identities[key].confirmed,confirmed:current.identities[key].confirmed&&previous.identities[key].confirmed,current:current.metrics[key],previous:previous.metrics[key],difference,percent:previous.metrics[key]===0||actualTo<f.from&&['received','paidExpense','paidInvestment','actualBalance'].includes(key)?null:(current.metrics[key]-previous.metrics[key])/previous.metrics[key]*100};})};}
 return {f,...current,series,comparison,actualTo,zone:ctx.timeZone||(typeof Intl!=='undefined'?Intl.DateTimeFormat().resolvedOptions().timeZone:'Fuso do dispositivo')};}
 function configure(form,ctx){const preset=form.elements.preset;preset.innerHTML=[['today','Diário'],['week','Semanal'],['month','Mensal'],['year','Anual'],['custom','Personalizado']].map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('');preset.value='month';const g=form.elements.granularity;g.innerHTML=[['daily','Diário'],['weekly','Semanal'],['monthly','Mensal'],['annual','Anual']].map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('');g.closest('label').firstChild.textContent='Agrupamento';form.elements.status.querySelector('[value="paid"]').textContent='Pago / Recebido';const comments=form.elements.comments?.closest('label');if(comments){form.elements.comments.disabled=true;comments.remove();}const label=document.createElement('label');label.className='pfr-check';label.innerHTML='<input type="checkbox" name="compare"> Comparar com período anterior';form.elements.graphs.closest('label').after(label);setRange(form,ctx);}
 function setRange(form,ctx){const v=form.elements.preset.value;if(v==='custom')return;const p=range(v,ctx.today);for(const k of ['from','to','granularity'])form.elements[k].value=p[k];}
@@ -29953,7 +29942,7 @@ h+=sect('Indicadores por vencimento e realização','<div class="pfr-kpis">'+Obj
 const cols=['plannedIncome','received','plannedExpense','paidExpense','plannedInvestment','paidInvestment','plannedBalance','actualBalance'],headers=['Intervalo',...cols.map(k=>labels[k])],annual=opt.preset==='year'||x.f.from.endsWith('-01-01')&&x.f.to===x.f.from.slice(0,4)+'-12-31',tableSeries=annual?buckets(x,x.f,'monthly'):x.series,rows=tableSeries.map(b=>[b.from===b.to?dt(b.from):dt(b.from)+' a '+dt(b.to),...cols.map(k=>qualify(money(b.metrics[k]),b.identities[k]))]);rows.push(['Total do período',...cols.map(k=>qualify(money(m[k]),x.identities[k]))]);
 if(annual)rows.push(['Média mensal',...cols.map(k=>tableSeries.length?qualify(money(Math.round(m[k]/tableSeries.length)),x.identities[k]):'N/A')]);
 h+=sect('Evolução agrupada do período',table(headers,rows)+'<p>Intervalos sem registros têm zero movimento cadastrado; isso não confirma completude da base. Semanas começam na segunda-feira e terminam no domingo; bordas são limitadas ao período.</p>');
-if(x.comparison)h+=sect('Comparação com período anterior equivalente','<p><span>Período anterior</span>: '+dt(x.comparison.range.from)+' a '+dt(x.comparison.range.to)+'. <span>Realizado atual até</span>: '+(x.actualTo<x.f.from?'N/A':dt(x.actualTo))+'. <span>Realizado anterior até</span>: '+(x.comparison.actualTo<x.comparison.range.from?'N/A':dt(x.comparison.actualTo))+'.</p><p>Previsões e períodos encerrados comparam janelas completas; realizados do período em andamento comparam os dias transcorridos, limitados ao período anterior. Realizado de período ainda não iniciado não gera percentual. Pendências refletem a situação atual dos registros, não uma fotografia histórica.</p>'+table(['Indicador','Período atual','Período anterior','Diferença em reais','Variação percentual'],x.comparison.rows.map(r=>[labels[r.key],qualify(money(r.current),{confirmed:r.currentConfirmed}),qualify(money(r.previous),{confirmed:r.previousConfirmed}),qualify(money(r.difference),{confirmed:r.confirmed}),qualify(percent(r.percent),{confirmed:r.confirmed})]))+'<p>Variação = ((atual − anterior) ÷ anterior) × 100. Base anterior zero: N/A. Percentuais com duas casas decimais.</p>');
+if(x.comparison)h+=sect('Comparação com período anterior equivalente','<p><span>Período anterior</span>: '+dt(x.comparison.range.from)+' a '+dt(x.comparison.range.to)+'. <span>Realizado atual até</span>: '+(x.actualTo<x.f.from?'N/A':dt(x.actualTo))+'. <span>Realizado anterior até</span>: '+(x.comparison.actualTo<x.comparison.range.from?'N/A':dt(x.comparison.actualTo))+'.</p><p>Na comparação, o realizado exige data efetiva e exclui status incompatíveis. Previsões e períodos encerrados comparam janelas completas; realizados do período em andamento comparam os dias transcorridos, limitados ao período anterior. Realizado de período ainda não iniciado não gera percentual. Pendências refletem a situação atual dos registros, não uma fotografia histórica.</p>'+table(['Indicador','Período atual','Período anterior','Diferença em reais','Variação percentual'],x.comparison.rows.map(r=>[labels[r.key],qualify(money(r.current),{confirmed:r.currentConfirmed}),qualify(money(r.previous),{confirmed:r.previousConfirmed}),qualify(money(r.difference),{confirmed:r.confirmed}),qualify(percent(r.percent),{confirmed:r.confirmed})]))+'<p>Variação = ((atual − anterior) ÷ anterior) × 100. Base anterior zero: N/A. Percentuais com duas casas decimais.</p>');
 if(opt.graphs){const line=(key,label,color,cumulative=false)=>{let acc=0;return {label,color,values:x.series.map(b=>({date:b.from,value:cumulative?(()=>{acc+=b.metrics[key];if(!Number.isSafeInteger(acc))throw Error('Valores fora do limite seguro do relatório.');return acc;})():b.metrics[key]}))};};h+=sect('Gráficos do resumo por período',cashPlot('Evolução de receitas e despesas realizadas',[line('received','Receitas Recebidas','#087443'),line('paidExpense','Despesas Pagas','#b4233a')],true)+cashPlot('Previsto versus realizado',[line('plannedIncome','Receitas Previstas','#0891b2'),line('received','Receitas Recebidas','#087443'),line('plannedExpense','Despesas Previstas','#a16207'),line('paidExpense','Despesas Pagas','#b4233a')],true)+chart('Despesas realizadas por rubrica',C.groups(x.real.filter(t=>t.tipo==='Despesa')).map(g=>[g.label,g.total]),false).replace(/<text x="0"/g,'<text data-pf-i18n-skip x="0"')+cashPlot('Evolução dos resultados acumulados',[line('plannedBalance','Saldo Previsto','#0891b2',true),line('actualBalance','Saldo Realizado','#7c3aed',true)],true)+'<p>Resultados acumulados começam em zero no recorte; não são saldos bancários. Todos os gráficos usam as mesmas bases de data dos indicadores.</p>');}
 if(opt.details){const detailed=x.rows.filter(t=>x.planned.includes(t)||x.real.includes(t)).sort((a,b)=>(C.valid(a.vencimento)?a.vencimento:a.dataPg).localeCompare(C.valid(b.vencimento)?b.vencimento:b.dataPg));h+=sect('Lançamentos incluídos no resumo',analysisTable(['ID','Vencimento','Pagamento / recebimento','Tipo','Rubrica','Subitem','Descrição','Valor','Situação','Conta / carteira','Base incluída'],detailed.map(t=>[String(t.id??'Não informado'),dt(t.vencimento),dt(t.dataPg),t.tipo,C.rubric(t),t.subItem||t.subitem||'—',t.descricao||'Sem descrição',money(C.amount(t)),C.paid(t)?t.tipo==='Receita'?'Recebido':'Pago':t.vencimento<ctx.today?'Vencido':'Pendente',C.account(t),x.planned.includes(t)&&x.real.includes(t)?'Previsão e realização':x.planned.includes(t)?'Somente previsão':'Somente realização']),[4,5,6,9])+'<p>Cada registro aparece uma vez no detalhamento; pode integrar as duas visões com datas distintas, sem somar previsão e realização entre si.</p>');}
 h+=sect('Critérios e conferência',table(['Verificação','Quantidade'],[['Valores ausentes ou inválidos excluídos',x.invalid.length],['Liquidados por status sem data efetiva, no previsto',x.missing.length],['Liquidações datadas no futuro, fora do realizado',x.future.length]])+'<p><span>Data local de referência</span>: '+dt(ctx.today)+' · <span>Fuso horário do dispositivo</span>: '+esc(x.zone)+'. <span>Vencido significa pendente com vencimento anterior à data local de referência; vencimento igual a hoje não é vencido. Datas sem hora são tratadas como dias de calendário.</span></p><p>Registros cancelados ou excluídos não integram os totais. Nenhum lançamento foi alterado ou reclassificado. Valores negativos mantêm o sinal dos ajustes cadastrados. Investimentos permanecem em indicadores próprios.</p>');return h+'<footer>'+title+'</footer></div>';}

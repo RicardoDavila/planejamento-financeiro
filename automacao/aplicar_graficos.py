@@ -28,11 +28,9 @@ def aplicar(html):
     region=re.sub(r"            if\(typeof window!=='undefined'&&window.PFChartExplorer\)\{\n[\s\S]*?window.PFChartExplorer.capture\('comparisonBars',\{[^\n]*\}\);\n            \}\n",'',region)
     html=html[:start]+region+html[end:];end=start+len(region)
     comparison="""            if(typeof window!=='undefined'&&window.PFChartExplorer){
-                const detailRows=transacoes.filter(t=>passaFiltrosIndividuais(t)&&(
-                    contexto==='filtro'||contexto==='comparativo'&&['Receita','Despesa'].includes(t.tipo)||contexto==='prevReceita'&&t.tipo==='Receita'||contexto==='recRecebidas'&&t.tipo==='Receita'&&t.status!=='Não Recebido'||contexto==='totalDespesas'&&t.tipo==='Despesa'));
                 const months=[inicioMesAnterior,inicioMesAtual].map(d=>({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),name:nomesMeses[d.getMonth()]}));
-                window.PFChartExplorer.capture('comparison',{rows:detailRows,months,chart:chartEvolucaoInstance});
-                window.PFChartExplorer.capture('comparisonBars',{rows:detailRows,months,chart:chartRubricasInstance});
+                window.PFChartExplorer.capture('comparison',{rows:detailRows,months,actual,chart:chartEvolucaoInstance});
+                window.PFChartExplorer.capture('comparisonBars',{rows:detailRows,months,actual,chart:chartRubricasInstance});
             }
 """
     if "capture('comparison'," not in html[start:end]:

@@ -1007,3 +1007,27 @@ e desconhecida. Duas fichas somaram R$ 23.249,09 e R$ 1.048,77 por mês.
 O Edge imprimiu o relatório de teste e o card isolado coube na área de 390 px.
 Falta conferir com o aplicativo completo nos aparelhos reais. Para desfazer,
 reverter o commit desta etapa e gerar novamente.
+
+## Plano Mestre Rev. 6 — 04.1 (p. 12)
+
+Base 5d5ef7c. O comparativo antigo lia vencimento mesmo na visão de recebimentos
+e usava uma soma genérica ao filtrar rubrica, subitem ou descrição. Agora a
+receita recebida e a despesa filtrada por Pago usam a data efetiva e a regra
+de liquidação compartilhada com o resumo. O status histórico Pago é aceito
+também para receitas. Pendências explícitas, datas ausentes e liquidações
+futuras não entram no realizado. Previsão e total geral de despesas continuam
+por vencimento. O detalhamento distingue vencimento de pagamento/recebimento.
+
+A comparação mensal mostra os dois intervalos e limita o realizado à data de
+corte. Dias fora dos intervalos têm valor nulo. Para um intervalo iniciado
+em outro mês, o gráfico mensal indica que usa o último mês como referência.
+No resumo os intervalos personalizados conservam o período equivalente, com
+tratamento para o recorte do dia 1 até hoje. Sem base anterior não há percentual.
+
+Os testes de gráficos e resumo rodaram nas três versões geradas. Em dados
+fictícios até 10/02/2026, janeiro teve R$ 390,00 e fevereiro R$ 410,00.
+O PDF do resumo impresso pelo Edge confirmou R$ 20,00 de diferença e 5,13%.
+Foram testados também filtros, virada do ano, ano bissexto, dia 31 e ausência
+de data efetiva. Pendente conferir visualmente a navegação e a impressão do
+modal do gráfico nos aparelhos reais. Para desfazer, reverter este commit e
+gerar novamente. O item 04.2 está ligado a 04.5 e 06.2 no plano.

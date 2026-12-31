@@ -417,7 +417,23 @@ function reportScope(ctx,opt){
  if(auto.to&&auto.to<f.to)f.to=auto.to;
  return f;
 }
-window.PFAnalysisMath={reportScope,accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,scopedDebts,debtSummary,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+function effectivePayment(t,today){
+ if(!valid(t.dataPg)||t.dataPg>today)return false;
+ const status=fold(t.status||'');
+ if(!status)return paid(t);
+ return paid({status:t.status});
+}
+function chartWindows(from,to,today,actual){
+ const ref=to||from||today,start=monthStart(ref),end=monthEnd(ref);
+ const first=from&&from>=start?from:start,last=to||end;
+ const cutoff=actual&&last>today?today:last;
+ if(cutoff<first)return null;
+ const priorEnd=add(start,-1),priorStart=monthStart(priorEnd);
+ const full=first===start&&cutoff===end;
+ return {from:first,to:cutoff,priorFrom:first===start?priorStart:shiftMonths(first,-1),
+  priorTo:full?priorEnd:shiftMonths(cutoff,-1),multi:!!from&&from<start};
+}
+window.PFAnalysisMath={effectivePayment,chartWindows,reportScope,accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,scopedDebts,debtSummary,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();

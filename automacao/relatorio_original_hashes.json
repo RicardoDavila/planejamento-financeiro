@@ -12,6 +12,6 @@
   "filtros_e_graficos": {
     "start": "        function atualizarGraficos() {",
     "end": "        let calendarioV45Data = new Date();",
-    "sha256": "dab8305dbae345b33918a8a1fd2ba78dcb8e3c872a78ed0a04d6714d095ca96e"
+    "sha256": "ac26ff3d6e832d59f6984fb5769fb6fa7878614f096dda9c834da56560952b5e"
   }
 }

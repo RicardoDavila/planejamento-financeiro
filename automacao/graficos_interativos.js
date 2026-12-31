@@ -20,9 +20,9 @@
   };
   function model(title,labels,series,resolve,additive=true){
    const ui=value=>typeof window!=='undefined'&&typeof window.PFI18n?.translate==='function'?window.PFI18n.translate(String(value)):String(value);
-   return {title:ui(title),labels:labels.map(String),series:series.map((s,j)=>({label:ui(s.label||'Valor'),sourceIndex:s.sourceIndex??j,color:s.color||['#047857','#bd2b20','#2563eb','#7c3aed','#b45309'][j%5],values:s.values.map(v=>Number.isFinite(Number(v))?Number(v):0)})),resolve,additive};
+   return {title:ui(title),labels:labels.map(String),series:series.map((s,j)=>({label:ui(s.label||'Valor'),sourceIndex:s.sourceIndex??j,color:s.color||['#047857','#bd2b20','#2563eb','#7c3aed','#b45309'][j%5],values:s.values.map(v=>v===null?null:Number.isFinite(Number(v))?Number(v):0)})),resolve,additive};
   }
-  function points(m){return m.series.flatMap((s,j)=>s.values.map((v,i)=>({key:j+':'+i,label:m.labels[i]||String(i+1),value:v,series:s.label,color:s.color,i,j})));}
+  function points(m){return m.series.flatMap((s,j)=>s.values.map((v,i)=>({key:j+':'+i,label:m.labels[i]||String(i+1),value:v,series:s.label,color:s.color,i,j})).filter(p=>p.value!==null));}
   function pie(m,j){
    if(!m.additive&&!m.additiveSeries?.[j])return {error:'Saldos acumulados e indicadores derivados não representam partes de um total. O gráfico padrão foi mantido.'};
    const s=m.series[j];if(!s)return {error:'Selecione uma série válida.'};
@@ -110,8 +110,8 @@
    if(!state.model.additive)state.detail.append(element('p','Indicador derivado: os lançamentos abaixo compõem o cálculo e não devem ser somados como saldos independentes.','pfce-message'));
    if(!records.length){state.detail.append(element('p','Sem lançamentos correspondentes a este ponto no recorte disponível.'));return;}
    state.detail.append(element('p',records.length+' lançamento(s) vinculados. Valores das descrições agrupados dentro de cada tipo e rubrica.'));
-   const scroll=element('div',undefined,'pfce-scroll'),table=element('table'),head=element('thead'),hr=element('tr');for(const h of ['Vencimento','Tipo','Rubrica','Descrição','Status','Valor'])hr.append(element('th',h));head.append(hr);table.append(head);const body=element('tbody');
-   for(const r of records){const tr=element('tr');for(const v of [dateLabel(r.vencimento),r.tipo,r.categoria||'Sem rubrica',r.descricao.trim()||'Sem descrição',r.status,money(r.valor)])tr.append(element('td',v));body.append(tr);}table.append(body);scroll.append(table);state.detail.append(scroll);
+   const scroll=element('div',undefined,'pfce-scroll'),table=element('table'),head=element('thead'),hr=element('tr');for(const h of ['Vencimento','Pagamento / recebimento','Tipo','Rubrica','Descrição','Status','Valor'])hr.append(element('th',h));head.append(hr);table.append(head);const body=element('tbody');
+   for(const r of records){const tr=element('tr');for(const v of [dateLabel(r.vencimento),r.dataPg?dateLabel(r.dataPg):'—',r.tipo,r.categoria||'Sem rubrica',r.descricao.trim()||'Sem descrição',r.status,money(r.valor)])tr.append(element('td',v));body.append(tr);}table.append(body);scroll.append(table);state.detail.append(scroll);
    if(!passive&&!payload&&window.PFQuickCards){
     const field=state.model.groupBy|| (overrideRows&&records.every(r=>r.descricao===point.label)?'descricao':/rubrica/.test(D.norm(state.model.title))?'categoria':/descri/.test(D.norm(state.model.title))?'descricao':null);
     if(field){const values=[...new Set(records.map(r=>String(r[field]??'')))];if(values.length===1)document.dispatchEvent(new CustomEvent('pf-item-focus',{detail:{field,value:values[0],scope:state.source.closest('#modalGraficos')?'charts':'page'}}));}
@@ -282,19 +282,20 @@
     if(!Chart.$pfChartExplorer){Chart.$pfChartExplorer=true;Chart.register({id:'pfChartExplorer',afterUpdate(){schedule();}});}
     for(const id of ['chartEvolucao','chartRubricas']){
      const canvas=document.getElementById(id),chart=canvas&&Chart.getChart?.(canvas);if(!chart)continue;
-     const comparisonContext=[contexts.comparison,contexts.comparisonBars].find(c=>c?.chart===chart),comparison=!!comparisonContext,context=comparisonContext||contexts.modal||{},records=D.rows(context.rows),labels=(chart.data.labels||[]).map(String),series=(chart.data.datasets||[]).map((s,j)=>({label:s.label||'Valor',sourceIndex:j,values:(s.data||[]).map(v=>typeof v==='object'?v.y:v),color:typeof s.borderColor==='string'?s.borderColor:typeof s.backgroundColor==='string'&&!s.backgroundColor.startsWith('rgba')?s.backgroundColor:colors[j%colors.length]})).filter(s=>chart.isDatasetVisible?.(s.sourceIndex)!==false);
+     const comparisonContext=[contexts.comparison,contexts.comparisonBars].find(c=>c?.chart===chart),comparison=!!comparisonContext,context=comparisonContext||contexts.modal||{},records=D.rows(context.rows),labels=(chart.data.labels||[]).map(String),series=(chart.data.datasets||[]).map((s,j)=>({label:s.label||'Valor',sourceIndex:j,values:(s.data||[]).map(v=>v&&typeof v==='object'?v.y:v),color:typeof s.borderColor==='string'?s.borderColor:typeof s.backgroundColor==='string'&&!s.backgroundColor.startsWith('rgba')?s.backgroundColor:colors[j%colors.length]})).filter(s=>chart.isDatasetVisible?.(s.sourceIndex)!==false);
      const title=document.getElementById(id==='chartEvolucao'?'tituloGraficoEvolucao':'tituloGraficoRubricas')?.textContent||id;
      const resolve=(j,i)=>{
       let rows=D.typeRows(records,series[j]?.label||'');const label=labels[i]||'';
       if(comparison){
        const months=context.months||[],n=D.norm(series[j]?.label+' '+label),month=months.find(m=>n.includes(D.norm(m.name)))||months[j%months.length];
-       if(month)rows=rows.filter(r=>r.vencimento.startsWith(month.key));
-       if(id==='chartEvolucao')rows=rows.filter(r=>Number(r.vencimento.slice(8,10))===Number(label));
+       const date=r=>context.actual?r.dataPg:r.vencimento;
+       if(month)rows=rows.filter(r=>date(r).startsWith(month.key));
+       if(id==='chartEvolucao')rows=rows.filter(r=>Number(date(r).slice(8,10))===Number(label));
        else rows=D.typeRows(rows,label);
        return rows;
       }
       if(chart.$pfGroupBy==='descricao')return records.filter(r=>r.tipo==='Receita'&&(r.descricao.trim()||'Sem descrição')===label);
-      if(/^\d{2}\/\d{2}\/\d{4}$/.test(label))return rows.filter(r=>r.vencimento===label.split('/').reverse().join('-'));
+      if(/^\d{2}\/\d{2}\/\d{4}$/.test(label))return rows.filter(r=>(context.actual?r.dataPg:r.vencimento)===label.split('/').reverse().join('-'));
       if(records.some(r=>(r.categoria||'Outros')===label))return rows.filter(r=>(r.categoria||'Outros')===label);
       return D.typeRows(rows,label);
      };
@@ -377,7 +378,7 @@
   }
   const api={data:D,refresh,schedule,mount,capture(name,value){
    if(name==='monthly')contexts.monthly={rows:D.rows(value.rows),allRows:D.rows(value.allRows),chosen:value.chosen};
-   else if(name==='modal')contexts.modal={rows:D.rows(value.rows)};
+   else if(name==='modal')contexts.modal={actual:typeof abaAtivaGrafico!=='undefined'&&(abaAtivaGrafico==='recRecebidas'||abaAtivaGrafico==='totalDespesas'&&document.getElementById('graficoStatusAvancado')?.value==='Pago'),rows:D.rows(value.rows)};
    else if(name==='comparison'||name==='comparisonBars')contexts[name]={...value,rows:D.rows(value.rows)};
    schedule();
   }};

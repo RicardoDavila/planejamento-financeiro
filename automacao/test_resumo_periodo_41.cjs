@@ -28,3 +28,24 @@ const hostile={...ctx,source:'<img src=x>',rows:[row(50,'Despesa',12,'2026-11-01
 const yr=R.renderDocument(ctx,{...opt,preset:'year',from:'2026-01-01',to:'2026-12-31',granularity:'annual',graphs:false,details:false,compare:false});assert(yr.includes('Média mensal'));assert(yr.includes('01/01/2026 a 31/01/2026'));assert(yr.includes('01/12/2026 a 31/12/2026'));
 assert.equal(JSON.stringify(ctx),before);assert.equal(R.renderContent.toString().includes('PFPeriodReport'),false,'existing three-model renderer stays untouched');
 console.log('PASS41: advance/on-time/late bases; no mixed-date subtraction; 5 presets; weeks/leap/year/custom; filters/masks/status/overdue; separate investments; safe limits/zero/negative comparisons; partial equivalent cutoffs; annual12months; graphs/details/compare switches; static escaped output; immutable source.');
+
+// Mesma janela efetiva do gráfico mensal. A previsão continua no vencimento.
+{
+ const income=(id,value,paid,status='Recebido')=>row(id,'Receita',value,'2026-01-25',paid,{status});
+ const sample={...ctx,today:'2026-02-10',filter:{...ctx.filter,from:'2026-02-01',to:'2026-02-28'},
+  rows:[income(101,390,'2026-01-10'),income(102,850,'2026-01-20'),income(103,410,'2026-02-08'),
+  income(104,200,''),income(105,900,'2026-02-11'),income(106,300,'2026-02-08','Não Recebido'),
+  row(107,'Despesa',100,'2026-01-27','2026-02-07')]};
+ for(const to of ['2026-02-10','2026-02-28']){
+  const options={...opt,from:'2026-02-01',to};
+  const result=P.data(sample,options),item=result.comparison.rows.find(r=>r.key==='received');
+  assert.equal(result.comparison.range.from,'2026-01-01');
+  assert.equal(result.comparison.actualTo,'2026-01-10');
+  assert.equal(result.metrics.paidExpense,10000);
+  assert.equal(result.metrics.plannedIncome,0);
+  assert.equal(item.current,41000);assert.equal(item.previous,39000);
+  assert.equal(item.percent.toFixed(2),'5.13');
+  const doc=R.renderDocument(sample,options);
+  for(const text of ['10/01/2026','10/02/2026','5,13%'])assert(doc.includes(text),text);
+ }
+}

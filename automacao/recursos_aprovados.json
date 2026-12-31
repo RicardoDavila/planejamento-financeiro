@@ -1,4 +1,8 @@
 {
+  "comparacao_mensal_04_1": {
+    "regra": "Comparar recebimentos e despesas pagas por data efetiva até o corte. Preservar previsão por vencimento e dias fora da janela sem valor. Mostrar as duas janelas e manter os filtros nos detalhes.",
+    "teste": "automacao/test_acoes_graficos.cjs"
+  },
   "dividas_03_2": {
     "regra": "No card 02, Todas agrega pessoas sem reclassificar fichas. Manter conta e data de referência, distinguir zero de parcela ausente, usar as mesmas dívidas na lista, cronograma e relatório.",
     "teste": "automacao/test_analise_planejamento_relatorio.cjs"
