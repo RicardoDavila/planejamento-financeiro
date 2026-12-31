@@ -8,7 +8,7 @@
     "teste": "automacao/test_tema_compartilhado.py"
   },
   "graficos_09_1": {
-    "regra": "Na Visão Geral de Gráficos, títulos roxos e faixas de despesa, variação e recorrentes. Preservar legendas e filtros dos cartões.",
+    "regra": "Na Visão Geral de Gráficos, títulos roxos e faixas vermelha para despesa, ciano para variação e laranja para recorrentes, sem sobreposição do roxo. Preservar legendas e filtros dos cartões.",
     "teste": "automacao/test_tema_compartilhado.py"
   },
   "cadastro_09_1": {

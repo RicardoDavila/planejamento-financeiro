@@ -55,6 +55,8 @@ class TemaCompartilhado(unittest.TestCase):
             self.assertEqual(html.count(css.strip()), 1, page)
 
     def test_graficos_visao_geral(self):
+        # Uma regra mais específica anulava as três cores nos dois temas.
+        self.assertNotIn("--pfgo-edge:var(--pf16-v-purple)", (HERE / "graficos_visao_geral.css").read_text(encoding="utf8"))
         css = (HERE / "graficos_visao_geral.css").read_text(encoding="utf8")
         self.assertIn("#pfGraphicsPage .pfgo-section{color:var(--pf16-v-purple)", css)
         for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):

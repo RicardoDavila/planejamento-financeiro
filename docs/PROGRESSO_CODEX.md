@@ -1345,3 +1345,11 @@ Passaram 356 testes. Nas três páginas geradas, foram verificados cartões de r
 As três áreas compartilham a grade de atalhos. No desktop, as faixas são laranja em Ferramentas, vermelhas em Segurança e azuis em Ajuda. O destaque ciano de navegação se aplica aos atalhos habilitados.
 
 Passaram 357 testes. A geração oficial em pasta vazia confirmou os estilos e o código original dos comandos nos três HTMLs principais. No Chrome a 1600 × 1000, cartões simulados com os estilos gerados apresentaram as seis cores esperadas nos dois temas, faixas de 3 px e dimensões iguais entre os casos. A etapa 09.2 ainda requer conferência visual das telas completas, celular e impressão.
+
+## Rev6 — 09.2 — Conferência parcial dos componentes
+
+Comparação com b5d9d8a no Chrome a 1600 × 1000, usando cartões simulados das nove áreas nos dois temas. Os cartões medidos mantiveram dimensões e não tiveram transbordamento horizontal. A simulação não reproduz a navegação autenticada, os nomes dinâmicos de Segurança nem a composição integral das páginas.
+
+A regra roxa geral dos cartões de Gráficos anulava as cores por indicador. Removida a cor conflitante. O Chrome confirmou vermelho, ciano e laranja nos dois temas, com faixas ausentes a 390 × 844 e no modo de impressão. Passaram 357 testes e a geração em pasta vazia com conferência dos três HTMLs.
+
+Falta conferir as nove telas completas, filtros e totais integrados, celular real e relatórios impressos/PDF. Não incluir prévias ou dados simulados no pacote.
