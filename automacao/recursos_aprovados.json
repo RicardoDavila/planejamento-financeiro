@@ -1,4 +1,8 @@
 {
+  "lancamentos_09_1": {
+    "regra": "No desktop, faixas verdes para receitas e vermelhas para despesas nos quatro indicadores filtrados. Destaque ciano sem alterar os estados da tabela.",
+    "teste": "automacao/test_tema_compartilhado.py"
+  },
   "indicadores_09_1": {
     "regra": "Faixas dos indicadores pessoais usam a classificação financeira e as cores da paleta de tela. Preservar valores, texto e impressão.",
     "teste": "automacao/test_tema_compartilhado.py"

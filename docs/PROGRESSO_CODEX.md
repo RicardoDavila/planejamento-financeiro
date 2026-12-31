@@ -1315,3 +1315,9 @@ A geração oficial em pasta vazia confirmou uma definição do brilho em cada p
 Faixas laterais de tela no desktop usam a classificação da paleta semântica. Receitas em azul, despesas e vencidos em vermelho, investimentos em roxo, vencimentos de hoje e próximos em laranja e demais indicadores em ciano. A faixa não muda a cor do valor nem ocupa espaço no fluxo do cartão. A impressão não recebe essa regra.
 
 Nos três HTMLs da geração oficial, cinco exemplos simulados mantiveram nome e valor e receberam a classificação esperada. Conferência visual dos dois temas, monitor grande, celular e impressão pendente. Próxima tela prevista no plano para a padronização é o Painel de Lançamentos.
+
+## Rev6 — 09.1 — Painel de Lançamentos
+
+No desktop, os indicadores de receitas previstas e recebidas usam faixa verde. Despesas pagas e a pagar usam faixa vermelha. O destaque ciano reutiliza as variáveis de navegação da Home. As faixas são exclusivas da tela e usam a classificação já existente dos cartões. A tabela, os filtros e os cálculos permanecem inalterados.
+
+A geração em pasta vazia confirmou a folha incorporada e os quatro tipos nas três páginas principais. Falta conferir visualmente os dois temas e a impressão. A próxima tela do plano é Cadastro.

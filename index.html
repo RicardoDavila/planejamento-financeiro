@@ -27078,6 +27078,13 @@ body.pf-dashboard-shell[data-pf-dash-view=cadastro] #layout-workspace{display:no
 #pf-entries-kpis p{font:11px/1.5 'Space Grotesk',Arial;color:var(--dash-muted);margin:10px 0 0}
 #pf-entries-kpis .pf-entry-kpi-note{grid-column:1/-1;margin:0}
 #pf-entries-kpis article:hover{border-color:var(--dash-accent);box-shadow:0 0 12px #00e5ff33}
+@media screen {
+ #pf-entries-kpis .pf-entry-kpi{position:relative;--pf-entry-edge:var(--pf16-v-cyan)}
+ #pf-entries-kpis .pf-entry-kpi[data-pf34-kind="income"]{--pf-entry-edge:var(--pf16-v-green)}
+ #pf-entries-kpis .pf-entry-kpi[data-pf34-kind="expense"]{--pf-entry-edge:var(--pf16-v-red)}
+ #pf-entries-kpis .pf-entry-kpi::before{content:"";position:absolute;inset:14px auto 14px 0;width:3px;border-radius:3px;background:var(--pf-entry-edge);pointer-events:none}
+ #pf-entries-kpis .pf-entry-kpi:is(:hover,:focus-within){border-color:var(--pf-nav-edge,var(--dash-accent));box-shadow:var(--pf-nav-glow,0 0 12px #00e5ff33)}
+}
 #pf-entries-actions [data-entries-new]{margin-right:auto}
 }
 

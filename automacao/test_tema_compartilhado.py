@@ -30,3 +30,15 @@ class TemaCompartilhado(unittest.TestCase):
             html = (HERE.parent / page).read_text(encoding="utf8")
             self.assertEqual(html.count(".pdp-kpi[data-pdp-tone]::before"), 1, page)
             self.assertEqual(html.count("window.PFSemanticPalette?.classify?.(name)"), 1, page)
+
+    def test_faixas_lancamentos(self):
+        css = (HERE / "painel_lancamentos.css").read_text(encoding="utf8")
+        js = (HERE / "painel_lancamentos.js").read_text(encoding="utf8")
+        self.assertIn("data-pf34-kind=", js)
+        self.assertIn("box-shadow:var(--pf-nav-glow,", css)
+        for kind, color in (("income", "green"), ("expense", "red")):
+            selector = f'#pf-entries-kpis .pf-entry-kpi[data-pf34-kind="{kind}"]'
+            self.assertIn(selector + "{--pf-entry-edge:var(--pf16-v-" + color + ")}", css)
+        for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
+            html = (HERE.parent / page).read_text(encoding="utf8")
+            self.assertEqual(html.count("#pf-entries-kpis .pf-entry-kpi::before"), 1, page)
