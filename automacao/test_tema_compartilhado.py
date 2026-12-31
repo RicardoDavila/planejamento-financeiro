@@ -16,3 +16,17 @@ class TemaCompartilhado(unittest.TestCase):
             self.assertEqual(html.count("--pf-nav-glow:"), 1, page)
             self.assertEqual(html.count("box-shadow:var(--pf-nav-glow)!important"), 1, page)
             self.assertNotIn(".pf-dash-card:hover{transform:translateY", html, page)
+
+    def test_faixas_indicadores(self):
+        css = (HERE / "dashboard_pessoal.css").read_text(encoding="utf8")
+        js = (HERE / "dashboard_pessoal.js").read_text(encoding="utf8")
+        self.assertIn("window.PFSemanticPalette?.classify?.(name)", js)
+        colors = {"income": "blue", "expense": "red", "overdue": "red",
+                  "investment": "purple", "today": "orange", "upcoming": "orange"}
+        for kind, color in colors.items():
+            rule = css.split(f'[data-pdp-tone="{kind}"]', 1)[1].split("}", 1)[0]
+            self.assertIn(f"var(--pf16-v-{color})", rule)
+        for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
+            html = (HERE.parent / page).read_text(encoding="utf8")
+            self.assertEqual(html.count(".pdp-kpi[data-pdp-tone]::before"), 1, page)
+            self.assertEqual(html.count("window.PFSemanticPalette?.classify?.(name)"), 1, page)

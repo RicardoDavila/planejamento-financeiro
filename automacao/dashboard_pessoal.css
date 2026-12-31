@@ -1,6 +1,14 @@
 /* pf-desktop-only-v511 */
 @media (min-width:901px) and (pointer:fine) {
 /* Visual do Dashboard Pessoal, isolado dos componentes existentes. */
+@media screen {
+ #pfPersonalDashboard .pdp-kpi[data-pdp-tone]{position:relative;--pf-pdp-edge:var(--pf16-v-cyan)}
+ #pfPersonalDashboard .pdp-kpi[data-pdp-tone="income"]{--pf-pdp-edge:var(--pf16-v-blue)}
+ #pfPersonalDashboard .pdp-kpi:is([data-pdp-tone="expense"],[data-pdp-tone="overdue"]){--pf-pdp-edge:var(--pf16-v-red)}
+ #pfPersonalDashboard .pdp-kpi[data-pdp-tone="investment"]{--pf-pdp-edge:var(--pf16-v-purple)}
+ #pfPersonalDashboard .pdp-kpi:is([data-pdp-tone="today"],[data-pdp-tone="upcoming"]){--pf-pdp-edge:var(--pf16-v-orange)}
+ #pfPersonalDashboard .pdp-kpi[data-pdp-tone]::before{content:"";position:absolute;inset:14px auto 14px 0;width:3px;border-radius:3px;background:var(--pf-pdp-edge);pointer-events:none}
+}
 #pfPersonalDashboard[hidden]{display:none!important}
 #pfPersonalDashboard{color:var(--dash-ink);font-family:'Space Grotesk','DM Sans',Arial,sans-serif;min-width:0;padding-bottom:40px}
 #pfPersonalDashboard *{box-sizing:border-box}

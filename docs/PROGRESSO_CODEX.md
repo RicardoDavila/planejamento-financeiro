@@ -1309,3 +1309,9 @@ Sem alteração de dados financeiros ou chamada externa. Gemini opcional depende
 A paleta existente fornece fundo, superfície, bordas, texto e ações pelos grupos de variáveis pf16 e pf16-v. A Home define formato, espaçamento, títulos e transição em dashboard_referencia.css. O Dashboard pessoal mantém os próprios botões, indicadores e estados de seleção em dashboard_pessoal.css. O brilho de navegação usa a cor de hover da paleta e a sombra dos cartões do Dashboard pessoal. A Home deixa de subir 3 px ao passar o mouse. O escopo é tela desktop com ponteiro preciso.
 
 A geração oficial em pasta vazia confirmou uma definição do brilho em cada página e ausência do deslocamento anterior. Conferir visualmente mouse e Tab em ambos os temas, celular, monitor grande e impressão na etapa 09.2. Continuar o mapeamento de cores dos indicadores e das telas internas antes de considerar a etapa 09 concluída.
+
+## Rev6 — 09.1 — Indicadores do Dashboard pessoal
+
+Faixas laterais de tela no desktop usam a classificação da paleta semântica. Receitas em azul, despesas e vencidos em vermelho, investimentos em roxo, vencimentos de hoje e próximos em laranja e demais indicadores em ciano. A faixa não muda a cor do valor nem ocupa espaço no fluxo do cartão. A impressão não recebe essa regra.
+
+Nos três HTMLs da geração oficial, cinco exemplos simulados mantiveram nome e valor e receberam a classificação esperada. Conferência visual dos dois temas, monitor grande, celular e impressão pendente. Próxima tela prevista no plano para a padronização é o Painel de Lançamentos.

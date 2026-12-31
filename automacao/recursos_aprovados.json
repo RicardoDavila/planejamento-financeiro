@@ -1,4 +1,8 @@
 {
+  "indicadores_09_1": {
+    "regra": "Faixas dos indicadores pessoais usam a classificação financeira e as cores da paleta de tela. Preservar valores, texto e impressão.",
+    "teste": "automacao/test_tema_compartilhado.py"
+  },
   "tema_09_1": {
     "regra": "Home e Dashboard pessoal compartilham destaque ciano de navegação sem deslocar cartões, no mouse e teclado.",
     "teste": "automacao/test_tema_compartilhado.py"
