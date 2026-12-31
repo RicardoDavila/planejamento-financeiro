@@ -1124,3 +1124,18 @@ a recuperação de conta Supabase. Conferir perfis, RLS, armazenamento privado,
 console e fluxo real em ambiente autorizado. CSP preservada nesta etapa.
 Há manipuladores inline e dependências de eval em relatorios_modos.js,
 idiomas.js e moedas.js. Revisão de exibição segura e 05.2 ainda em aberto.
+
+## Rev6 — 05.1 | Exibição de lançamentos (anexo, página 7)
+
+Corrigida a inserção direta de dados na tabela editável, nos alertas, na
+previsão de 30 dias e no calendário. Reutilizada escaparHtml para campos
+textuais e atributos. Identificadores de edição e exclusão são serializados
+antes do escape do atributo em linhas e cartões. Sem alteração no cadastro,
+nos dados armazenados, nos cálculos, na política do navegador ou no CSS.
+
+Teste de regressão com registros fictícios e caracteres especiais nas três
+versões locais e geradas. Conferidos o texto produzido, os identificadores
+das ações da tabela e a preservação do objeto de origem. Não foram exercidos
+cliques reais, importação Excel, sincronização nem navegação no celular.
+Continuam pendentes as verificações de acesso no serviço autorizado e a
+manutenção 05.2. Para desfazer este conjunto, reverter o commit completo.

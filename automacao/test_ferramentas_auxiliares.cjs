@@ -25,6 +25,9 @@ for(const name of ['index.html','distribuicao/app.html','teste-gemini/app.html']
  const start=html.indexOf('let calendarioV45Data'),end=html.indexOf('function abrirLancamentoRapido',start);
  const calc=html.indexOf('window.abrirCalculadora = function'),wrapper=html.lastIndexOf('(function()',calc),finish=html.indexOf('})();',calc);
  assert(start>=0&&end>start&&wrapper>0&&finish>calc);
+ const escapeSource=html.match(/function escaparHtml\(valor\) \{[\s\S]*?\r?\n        \}/);
+ assert(escapeSource && escapeSource.index<start);
+ vm.runInContext(escapeSource[0],ctx);
  vm.runInContext(html.slice(start,end)+html.slice(wrapper,finish+5),ctx);
  ctx.abrirCalendarioFinanceiro();
  assert.equal(els.modalCalendarioFinanceiro['aria-hidden'],'false');

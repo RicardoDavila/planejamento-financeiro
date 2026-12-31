@@ -1,4 +1,8 @@
 {
+  "exibicao_lancamentos_05_1": {
+    "regra": "Tratar campos dos lançamentos como texto na tabela, nos alertas, no calendário e na previsão. Preservar IDs e valores ao editar.",
+    "teste": "automacao/test_exibicao_lancamentos.cjs"
+  },
   "recuperacao_local_05_1": {
     "regra": "Código somente em memória após envio, dez minutos, cinco tentativas e uso único. Cancelamento, reenvio e mudança de configuração invalidam o pedido. Não exibir nem registrar erros brutos.",
     "teste": "automacao/test_recuperacao_local.cjs"
