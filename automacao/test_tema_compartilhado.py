@@ -42,3 +42,14 @@ class TemaCompartilhado(unittest.TestCase):
         for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
             html = (HERE.parent / page).read_text(encoding="utf8")
             self.assertEqual(html.count("#pf-entries-kpis .pf-entry-kpi::before"), 1, page)
+
+    def test_atalhos_cadastro(self):
+        css = (HERE / "cadastro_formularios.css").read_text(encoding="utf8")
+        base = "#pfCadastroPage>.pf-dash-grid>[data-cadastro-open"
+        self.assertIn(base + "]{position:relative;--pf-cadastro-edge:var(--pf16-v-cyan)}", css)
+        self.assertIn(base + '="abrirGerenciarCadastros"]{--pf-cadastro-edge:var(--pf16-v-orange)}', css)
+        self.assertIn(base + "]:not(:disabled):is(:hover,:focus-visible)", css)
+        for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
+            html = (HERE.parent / page).read_text(encoding="utf8")
+            self.assertEqual(html.count(base + "]::before"), 1, page)
+            self.assertEqual(html.count(css.strip()), 1, page)

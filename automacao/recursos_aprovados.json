@@ -1,4 +1,8 @@
 {
+  "cadastro_09_1": {
+    "regra": "No Cadastro desktop, criação em ciano e gerenciamento em laranja. Brilho da Home no mouse e teclado apenas nos atalhos, sem mudar os formulários.",
+    "teste": "automacao/test_tema_compartilhado.py"
+  },
   "lancamentos_09_1": {
     "regra": "No desktop, faixas verdes para receitas e vermelhas para despesas nos quatro indicadores filtrados. Destaque ciano sem alterar os estados da tabela.",
     "teste": "automacao/test_tema_compartilhado.py"

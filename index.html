@@ -27298,6 +27298,10 @@ html body.pf-dashboard-shell[data-pf-dash-view=cadastro][data-pf-cadastro-editor
 html body.pf-dashboard-shell[data-pf-dash-view=cadastro][data-pf-cadastro-editor] #appConteudo,
 html body.pf-dashboard-shell[data-pf-dash-view=cadastro][data-pf-cadastro-editor] #pfCadastroPage{height:auto!important;max-height:none!important;overflow:visible!important}
 #pfCadastroPage.pf-cadastro-editando>.pf-dash-grid{display:none!important}
+#pfCadastroPage>.pf-dash-grid>[data-cadastro-open]{position:relative;--pf-cadastro-edge:var(--pf16-v-cyan)}
+#pfCadastroPage>.pf-dash-grid>[data-cadastro-open="abrirGerenciarCadastros"]{--pf-cadastro-edge:var(--pf16-v-orange)}
+#pfCadastroPage>.pf-dash-grid>[data-cadastro-open]::before{content:"";position:absolute;inset:14px auto 14px 0;width:3px;border-radius:3px;background:var(--pf-cadastro-edge);pointer-events:none}
+html body.pf-dashboard-shell #pfCadastroPage>.pf-dash-grid>[data-cadastro-open]:not(:disabled):is(:hover,:focus-visible){border-color:var(--pf-nav-edge,var(--dash-accent))!important;box-shadow:var(--pf-nav-glow,0 0 0 1px var(--dash-accent))!important}
 html body.pf-dashboard-shell[data-pf-dash-view=cadastro] #pfDashboardNavigation #pfCadastroBack:not([hidden]),
 html body.pf-dashboard-shell[data-pf-dash-view=cadastro] #pfDashboardNavigation #pfCadastroEntries:not([hidden]){display:inline-flex!important}
 #pfCadastroEditor{max-width:570px;width:100%;padding-bottom:30px}

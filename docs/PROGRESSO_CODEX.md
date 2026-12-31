@@ -1321,3 +1321,9 @@ Nos três HTMLs da geração oficial, cinco exemplos simulados mantiveram nome e
 No desktop, os indicadores de receitas previstas e recebidas usam faixa verde. Despesas pagas e a pagar usam faixa vermelha. O destaque ciano reutiliza as variáveis de navegação da Home. As faixas são exclusivas da tela e usam a classificação já existente dos cartões. A tabela, os filtros e os cálculos permanecem inalterados.
 
 A geração em pasta vazia confirmou a folha incorporada e os quatro tipos nas três páginas principais. Falta conferir visualmente os dois temas e a impressão. A próxima tela do plano é Cadastro.
+
+## Rev6 — 09.1 — Cadastro
+
+No desktop, Novo Lançamento, Nova Rubrica e Novo Sub-Item recebem faixa ciano. Gerenciar Cadastro recebe faixa laranja. Os quatro atalhos usam o brilho da Home no mouse e no foco pelo teclado. A regra se limita à grade de atalhos e preserva os formulários.
+
+Na geração oficial em pasta vazia, as três versões passaram nos testes de validação, duplicidade, cancelamento e renomeação com dados simulados. Falta conferir visualmente os dois temas. Próxima tela prevista no plano é Gráficos.
