@@ -1255,3 +1255,26 @@ trimestre, semestre e ano. Sem abertura do banco real.
 Próxima rodada: oito cards, origem dos movimentos, conciliação adicional,
 comparativos, conclusão e exportação Excel. Conferir visual nos dispositivos
 e PDF real. Para desfazer a rodada, reverter o commit completo.
+
+## Rev6 — 07.3 | Oito cartões de balanços e balancetes
+
+O resultado principal continua visível. A prévia contém oito seções
+recolhidas e a impressão recebe o documento completo sem controles.
+Os totais previstos são os fluxos realizados mais os pendentes. O saldo
+projetado só é mostrado com saldo final confirmado e sem movimentos
+patrimoniais em aberto. As médias dividem o valor do grupo pelos meses
+do recorte. As origens são consultadas pelo ID, datas e valores na própria
+seção, sem abrir um editor. As classificações de despesas podem se sobrepor.
+
+O comparativo usa o período anterior da mesma duração e o período
+equivalente do ano anterior, sem duplicar o anual. Nos períodos em curso
+alinha o corte por mês e dia. Variação percentual exige base positiva.
+Os objetivos são os do escopo cadastrado. Valores atuais são rotulados
+como atuais, sem inferir saldos históricos. A conclusão é local.
+
+Testes em versões geradas com dados fictícios, incluindo soma mensal,
+comparação, meses sem dados, origem, impressão simulada, privacidade e
+imutabilidade. Edge isolado com os scripts e CSS da versão pessoal em
+larguras de 340 e 1024 px, incluindo modo escuro na menor largura.
+Pendentes Excel, PDF real, revisão no aplicativo completo e dispositivos
+físicos. Não houve publicação. Para desfazer, reverter este commit.

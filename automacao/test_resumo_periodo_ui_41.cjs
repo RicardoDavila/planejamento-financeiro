@@ -44,10 +44,36 @@ plan.settings=[{account:'Todas',person:'PF',coveredMonths:['2026-01','2026-02','
 const balance=P.statement({...ctx,plan,rows:[...rows,row(10,'Investimentos',20,'2026-01-02'),row(11,'Receita',10,'2026-01-04',{natureza:'Resgate'})]},opt);
 assert.equal(balance.closing,2509000);assert.equal(balance.result,2500000);
 assert.equal(JSON.stringify(rows),snapshot);
-ctx.rows=rows;form.values=opt;
+const detail=P.statementDetails({...ctx,rows},opt,x);
+assert.equal(detail.months.length,3);
+assert.equal(detail.months[1].known,false);
+assert.equal(detail.months.at(-1).running,x.result);
+assert.equal(detail.due.length,2);
+assert.equal(detail.best.key,'2026-01');
+assert.equal(detail.prior[0].delta,null);
+for(const [span,n] of [['semester',6],['annual',12]]){
+ const options={...opt,span},snapshot={...ctx,rows};
+ const v=P.statementDetails(snapshot,options,P.statement(snapshot,options));
+ assert.equal(v.months.length,n);assert.equal(v.months.at(-1).running,P.statement(snapshot,options).result);
+ if(span==='annual'){assert.equal(v.prior.length,1);assert.equal(v.prior[0].prev.cut,'2025-11-30');}
+}
+const comparisonRows=[...rows,row(60,'Receita',50000,'2025-01-05',{vencimento:'2025-01-05'}),row(61,'Despesa',30000,'2025-03-05',{vencimento:'2025-03-05'})];
+const comparison=P.statementDetails({...ctx,rows:comparisonRows},opt,run(comparisonRows)).prior[1];
+assert.equal(comparison.delta,500000);assert.equal(comparison.percent,25);
+const tagged=rows.map(t=>t.id===2?{...t,categoria:'Casa',subItem:'Internet',descricao:'Mensal <exemplo> & teste',recorrente:true,classificacaoDespesa:{version:1,behavior:'fixed',frequency:'monthly',subscription:'yes'}}:t);
+const taggedSnapshot=JSON.stringify(tagged);
+const split=P.statementDetails({...ctx,rows:tagged},opt,run(tagged));
+for(const k of ['Fixas','Assinaturas','Recorrentes'])assert.equal(split.dimensions.find(d=>d.name===k).amount,7500000);
+assert.equal(split.expenses.reduce((v,g)=>v+g.paid+g.open,0),x.spent+x.payable);
+ctx.rows=tagged;form.values=opt;
 await handlers.submit({target:form,preventDefault(){}});
 assert(preview.innerHTML.includes('25.000,00')&&preview.innerHTML.includes('40.000,00'),status.textContent);
-await handlers.click(print);assert.equal(printed.length,2);assert(!/<input|<button|<select/.test(printed[1]));
+assert.equal((preview.innerHTML.match(/<details class="pfr-statement">/g)||[]).length,8);
+assert(preview.innerHTML.includes('Mensal &lt;exemplo&gt; &amp; teste'));
+assert(preview.innerHTML.includes('Sem dados'));assert(preview.innerHTML.includes('Origem'));
+await handlers.click(print);assert.equal(printed.length,2);assert(!/<input|<button|<select|<details|<summary|<exemplo>/.test(printed[1]));
+assert.equal((printed[1].match(/<section class="pfr-statement">/g)||[]).length,8);
+assert(printed[1].includes('Conclusão financeira'));assert.equal(JSON.stringify(tagged),taggedSnapshot);
 elements.span.value='semester';handlers.change({target:{form,name:'span'}});assert.equal(elements.part.value,'2');assert.equal(preview.innerHTML,'');
 await handlers.submit({target:form,preventDefault(){}});
 owner='B';await handlers.click(print);assert.equal(printed.length,2);assert.equal(panel.isConnected,false);

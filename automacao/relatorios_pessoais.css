@@ -88,3 +88,19 @@ body.light-mode #pfPersonalReports :is(input,select),body:not(.dark-mode) #pfPer
 
 /* Etapa41: existing paper/table layout, scoped new report only. */
 #pfPersonalReports .pfr-kind-period .pfr-period-section{margin:18px 0;min-width:0}#pfPersonalReports .pfr-kind-period .pfr-positive-result strong{color:#087443}#pfPersonalReports .pfr-kind-period .pfr-negative-result strong{color:#b4233a}
+/* Balanços: a impressão recebe seções estáticas em vez de controles. */
+#pfPersonalReports details.pfr-statement{margin:10px 0;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;padding:0 14px;min-width:0;overflow-wrap:anywhere}
+#pfPersonalReports .pfr-statement summary{cursor:pointer;font-weight:700;padding:14px 0}
+#pfPersonalReports .pfr-statement summary::marker{color:#087d91}
+#pfPersonalReports .pfr-statement summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#pfPersonalReports .pfr-statement[open]{padding-bottom:12px}
+#pfPersonalReports .pfr-statement h3{margin-top:18px}
+#pfPersonalReports .pfr-statement table{table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+#pfPersonalReports .pfr-statement :is(td,th){overflow-wrap:anywhere;white-space:normal;text-align:right}
+#pfPersonalReports .pfr-statement :is(td,th):first-child{text-align:left}
+html body #pfPersonalReports .pfr-document .pfr-statement tbody tr:nth-child(even) td{background:#f1f8fa!important;color:#17202a!important}
+#pfPersonalReports .pfr-statement svg{width:100%;height:auto}
+@media(max-width:680px){
+ #pfPersonalReports details.pfr-statement{padding-inline:9px}
+ #pfPersonalReports .pfr-statement :is(td,th){font-size:12px;padding:5px 3px}
+}

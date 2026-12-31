@@ -86,5 +86,61 @@ function statement(ctx,opt){
  if(![received,spent,receivable,payable,result,projected,applied,redeemed,withdrawn,opening,closing].every(n=>n===null||Number.isSafeInteger(n)))throw Error('Valores fora do intervalo permitido.');
  return {from,to,cut,person,received,spent,receivable,payable,result,projected,rate:received?100*result/received:null,opening,closing,actual,pending,capital,applied,redeemed,withdrawn,internal,issues,unlinked,partial,covered,months};
 }
-window.PFPeriodReport={statementRange,statement,title,labels,range,priorRange,scope,statusOK,metrics,select,buckets,data,configure,setRange,change,render};
+// 07.3 — todas as seções partem dos mesmos conjuntos validados no corte.
+function statementDetails(ctx,opt,x){
+ const scope={person:x.person,account:'Todas'},plan=ctx.plan||C.defaultPlan();
+ const covered=new Set(C.settings(plan,scope).coveredMonths||[]);
+ const total=(rows,type)=>C.sum(rows.filter(t=>t.tipo===type));
+ const actualSet=new Set(x.actual),lines=x.actual.concat(x.pending);
+ const monthRows=new Map(x.months.map(m=>[m,[]]));
+ for(const t of x.actual)monthRows.get(t.dataPg.slice(0,7)).push(t);
+ let running=0;
+ const months=x.months.map(key=>{
+  const rows=monthRows.get(key),received=total(rows,'Receita'),spent=total(rows,'Despesa'),result=received-spent;
+  running+=result;
+  const future=key>x.cut.slice(0,7),known=!future&&(rows.length>0||covered.has(key));
+  return {key,received,spent,result,running,known,future,rows};
+ });
+ const groups=type=>{
+  const grouped=new Map();
+  for(const t of lines){
+   if(t.tipo!==type)continue;
+   const labels=[C.rubric(t),t.subItem||'Sem subitem',t.descricao||'Sem descrição'];
+   const key=JSON.stringify(labels);
+   if(!grouped.has(key))grouped.set(key,{labels,paid:0,open:0,rows:[]});
+   const group=grouped.get(key);
+   group[actualSet.has(t)?'paid':'open']+=C.amount(t);
+   group.rows.push(t);
+  }
+  return [...grouped.values()].sort((a,b)=>(b.paid+b.open)-(a.paid+a.open));
+ };
+ const expenses=lines.filter(t=>t.tipo==='Despesa').map(t=>({t,p:C.expenseProfile(t)}));
+ const dimensions=[['Fixas',(_,p)=>p.behavior==='fixed'],['Variáveis',(_,p)=>p.behavior==='variable'],
+  ['Não classificadas',(_,p)=>p.behavior==='unknown'],['Recorrentes',t=>t.recorrente===true],
+  ['Eventuais',(_,p)=>p.frequency==='eventual'],['Assinaturas',(_,p)=>p.subscription==='yes'],
+  ['Temporárias',(_,p)=>p.frequency==='temporary']].map(([name,matches])=>{
+   const rows=expenses.filter(({t,p})=>matches(t,p)).map(({t})=>t);
+   return {name,count:rows.length,amount:C.sum(rows)};
+  });
+ const prior=[];
+ if(x.cut>=x.from){
+  const size=x.months.length;
+  for(const offset of new Set([size,12])){
+   const start=C.shiftMonths(x.from,-offset);
+   const other={...opt,year:start.slice(0,4),part:Math.floor((Number(start.slice(5,7))-1)/size)+1};
+   const end=statementRange(other.span,other.year,other.part).to;
+   const until=x.partial?C.shiftMonths(x.cut,-offset):end;
+   const prev=statement({...ctx,today:until},other);
+   const available=!!(prev.actual.length||prev.covered)&&!!(x.actual.length||x.covered)&&!prev.issues.length&&!x.issues.length;
+   const delta=available?x.result-prev.result:null;
+   prior.push({prev,delta,percent:available&&prev.result>0?delta/prev.result*100:null});
+  }
+ }
+ const goals=C.scoped(plan.goals||[],scope).filter(g=>g.date<=x.cut);
+ const earnings=x.actual.filter(t=>t.tipo==='Receita'&&['rendimento','rendimento de investimento','rendimentos'].includes(C.fold(t.natureza)));
+ const due=[...x.pending].sort((a,b)=>a.vencimento.localeCompare(b.vencimento));
+ const best=months.filter(m=>m.known).sort((a,b)=>b.result-a.result)[0];
+ return {months,income:groups('Receita'),expenses:groups('Despesa'),dimensions,due,goals,earnings,prior,best};
+}
+window.PFPeriodReport={statementDetails,statementRange,statement,title,labels,range,priorRange,scope,statusOK,metrics,select,buckets,data,configure,setRange,change,render};
 })();
