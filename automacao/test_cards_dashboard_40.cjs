@@ -15,6 +15,15 @@ function run(coarse,integrated=false){
  vm.runInContext(read('dashboard_pessoal.js'),env);
  if(coarse){assert(!window.PFPersonalDashboard);assert(!nodes.pfPersonalDashboard);assert.equal(nodes.pfMobileShell.innerHTML,'shell-original');return;}
  window.PFPersonalDashboard.show(true);const root=nodes.pfPersonalDashboard,visible=()=>root.panels.filter(n=>!n.hidden).map(n=>n.dataset.pdpPanel),click=(selector,node)=>root.events.click({target:{closest:s=>s===selector?node:null}});
+ assert(root.innerHTML.includes('Configurar gastos essenciais'));
+ assert(root.innerHTML.includes('Configure seus gastos essenciais para calcular a meta.'));
+ let openedSettings;
+ const oldAnalysis=window.PFPersonalAnalysis;
+ window.PFPersonalAnalysis={showEssentialSettings:(who,scope)=>{openedSettings={who,scope}}};
+ click('[data-pdp-essential]',{});
+ assert.equal(openedSettings.who,'A');
+ assert(openedSettings.scope.from&&openedSettings.scope.to);
+ window.PFPersonalAnalysis=oldAnalysis;
  assert.equal(root.cards.length,10);assert.deepEqual(visible(),[]);assert(root.innerHTML.indexOf('pdp-alert')<root.innerHTML.indexOf('id="pdp-overview"'));assert(root.innerHTML.indexOf('pdp-overview')<root.innerHTML.indexOf('id="pdp-section-1"'));
  click('[data-pdp-open]',nodes['pdp-card-ledger']);assert.deepEqual(visible(),['ledger']);assert(root.innerHTML.includes('data-pdp-ledger-group="02.1"'));
  if(integrated){

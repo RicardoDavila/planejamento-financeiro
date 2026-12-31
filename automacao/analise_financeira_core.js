@@ -65,6 +65,9 @@ function basisDate(t,f){return f.basis==='previsto'||f.dateMode==='vencimento'?t
 function excludesTransfer(t,f){return transfer(t)&&(f.excludeTransfers===true||f.excludeTransfers!==false&&(!f.account||f.account==='Todas'));}
 function validateCriteria(r){
  const extra={};
+ for(const key of ['reserveManualTarget','reservePreviousTarget']){
+  if(r[key]!==undefined)extra[key]=number(r[key],{nullable:true,min:1});
+ }
  if(r.classifications!==undefined){if(!Array.isArray(r.classifications)||r.classifications.length>1000)throw Error('Classificações inválidas.');const seen=new Set();extra.classifications=r.classifications.map(v=>{const rubric=text(v.rubric,200,true),subItem=text(v.subItem??'',200),key=JSON.stringify([rubric,subItem]);if(seen.has(key))throw Error('Classificação repetida.');seen.add(key);if(!['financial','nonfinancial','unknown'].includes(v.financial)||!['essential','nonessential','unknown'].includes(v.essential))throw Error('Classificação inválida.');return {rubric,subItem,financial:v.financial,essential:v.essential};});}
  if(r.coveredMonths!==undefined){if(!Array.isArray(r.coveredMonths)||r.coveredMonths.length>1200||r.coveredMonths.some(m=>typeof m!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)))throw Error('Cobertura mensal inválida.');extra.coveredMonths=[...new Set(r.coveredMonths)];}
  if(r.reserveGoalId!==undefined)extra.reserveGoalId=text(r.reserveGoalId,100);
@@ -87,13 +90,34 @@ function essentialStats(base,f,cfg,today){
  return {months,covered,unknown,rows:essential,total:sum(essential),confirmed:complete,monthly:complete?Math.round(sum(essential)/months.length):null,estimate:observed.length?Math.round(sum(essential)/observed.length):null,observed};
 }
 function reserveSelection(goals,id=''){const explicit=goals.find(g=>g.id===id)||null,selected=explicit||(goals.length===1?goals[0]:null);return {selected,multiple:goals.length>1&&!selected,stale:!!id&&!explicit&&!selected};}
+function reserveBasis(base,f,cfg,today,stats){
+ let source=stats;
+ // Sem mês fechado no recorte atual, conferir os três meses anteriores.
+ if(!stats.months.length&&f.from<=today&&today<=f.to&&(!f.months?.length||f.months.length===1&&f.months[0]===today.slice(0,7))){
+  const start=monthStart(today);
+  source=essentialStats(base,{...f,months:null,from:shiftMonths(start,-3),to:add(start,-1)},cfg,today);
+ }
+ const missing=source.months.filter(m=>!source.covered.includes(m)||!source.observed.includes(m));
+ const incomplete=base.some(t=>!hasKnownAmount(t)&&t.tipo==='Despesa'&&valid(t.dataPg)&&source.months.includes(t.dataPg.slice(0,7))&&accepts({...t,valor:0},f));
+ return {months:source.months,missing,unknown:source.unknown.length,incomplete,
+  monthly:!missing.length&&!incomplete&&source.confirmed&&source.monthly>=0?source.monthly:null};
+}
 function reserveState(plan,f,today,stats,legacy=null){
  const cfg=settings(plan,f),asOf=f.to<today?f.to:today,goals=scoped(plan.goals||[],f).filter(g=>g.kind==='reserve'&&g.date<=asOf),selection=reserveSelection(goals,cfg.reserveGoalId),{selected,multiple,stale}=selection,reconciled=!!selected&&legacy?.reserve!=null&&cfg.reserveReconciliation?.goalId===selected.id&&cfg.reserveReconciliation?.legacyReserve===legacy.reserve&&cfg.reserveReconciliation?.legacyMonths===legacy.months,conflict=!!selected&&legacy?.reserve!=null&&!reconciled,current=selected?selected.current:null;
- return {months:cfg.reserveMonths,selected,goals,multiple,stale,conflict,reconciled,legacy:legacy?.reserve??null,current,target:selected?.target??null,calculatedTarget:stats.monthly==null?null:Math.round(stats.monthly*cfg.reserveMonths),coverage:!conflict&&current!=null&&stats.monthly>0?current/stats.monthly:null,confirmed:!!selected&&!conflict&&!multiple&&!stale};
+ const confirmed=!!selected&&!conflict&&!multiple&&!stale;
+ const product=stats.monthly==null?null:stats.monthly*cfg.reserveMonths;
+ const calculatedTarget=Number.isSafeInteger(product)&&product>=0?product:null;
+ const manual=cfg.reserveManualTarget!=null,effectiveTarget=manual?cfg.reserveManualTarget:calculatedTarget;
+ const comparable=confirmed&&current!=null&&effectiveTarget>0;
+ return {months:cfg.reserveMonths,selected,goals,multiple,stale,conflict,reconciled,legacy:legacy?.reserve??null,current,target:selected?.target??null,
+  basis:stats,manual,calculatedTarget,effectiveTarget,previousTarget:cfg.reservePreviousTarget??null,
+  remaining:comparable?Math.max(0,effectiveTarget-current):null,progress:comparable?current/effectiveTarget*100:null,
+  coverage:confirmed&&current!=null&&stats.monthly>0?current/stats.monthly:null,confirmed};
+
 }
 function consultation(base,f,plan,today,legacy=null){
  const cfg=settings(plan,f),scope=base.filter(t=>accepts(t,f)),inside=d=>valid(d)&&d>=f.from&&d<=f.to&&(window.PFMonthSelection?.contains(f,d)??true),inferred=scope.filter(t=>settlement(t,today)==='inferred'&&inside(t.vencimento)&&matches(t,f)),unassigned=scope.filter(t=>settlement(t,today)==='inferred'&&!valid(t.vencimento)),future=scope.filter(t=>settlement(t,today)==='future'&&(inside(t.vencimento)||inside(t.dataPg))),actual=scope.filter(t=>settlement(t,today)==='confirmed'&&inside(t.dataPg)&&matches(t,f)),expenses=actual.filter(t=>t.tipo==='Despesa'),financial=expenses.filter(t=>classification(t,cfg).financial==='financial'),unclassified=expenses.filter(t=>!['financial','nonfinancial'].includes(classification(t,cfg).financial)),essential=essentialStats(base,f,cfg,today),excluded=base.filter(t=>transfer(t)&&accepts(t,{...f,excludeTransfers:false})&&(inside(t.dataPg)||inside(t.vencimento)));
- return {actualTotals:totals(actual),informedTotals:totals([...actual,...inferred]),inferred,inferredTotals:totals(inferred),unassigned,future,financial,financialTotal:sum(financial),financialComplete:!unclassified.length&&recordIdentity(base,expenses).confirmed,unclassified,essential,reserve:reserveState(plan,f,today,essential,legacy),excluded,excludedTotal:sum(excluded),transferMode:(f.excludeTransfers===true||f.excludeTransfers!==false&&(!f.account||f.account==='Todas'))?'Indicadores externos; transferências explícitas excluídas':'Movimentação incluindo transferências'};
+ return {actualTotals:totals(actual),informedTotals:totals([...actual,...inferred]),inferred,inferredTotals:totals(inferred),unassigned,future,financial,financialTotal:sum(financial),financialComplete:!unclassified.length&&recordIdentity(base,expenses).confirmed,unclassified,essential,reserve:reserveState(plan,f,today,reserveBasis(base,f,cfg,today,essential),legacy),excluded,excludedTotal:sum(excluded),transferMode:(f.excludeTransfers===true||f.excludeTransfers!==false&&(!f.account||f.account==='Todas'))?'Indicadores externos; transferências explícitas excluídas':'Movimentação incluindo transferências'};
 }
 function methodology(f,info){const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return '<details class="pdp-card pa-card pdpx-method"><summary>ℹ️ Metodologia e leitura dos dados</summary><div class="pdpx-method-body"><p><b>Receita realizada:</b> somente recebimentos identificados. Contas a receber não entram no caixa realizado.</p><p><b>Datas:</b> os realizados usam a data de pagamento. Quando falta uma data válida, o valor fica no subtotal inferido por status e não integra o realizado confirmado. Pendências usam vencimento.</p><p><b>Resultado:</b> receitas recebidas menos despesas pagas e aportes pagos. O acumulado parte de zero no recorte; não equivale a saldo bancário conciliado.</p><p><b>Classificação:</b> PF/PJ segue o cadastro. Natureza financeira e essencialidade usam classificação explícita; ausência permanece não classificada. Transferências próprias explicitamente identificadas ficam fora do consolidado; candidatos por texto não são excluídos automaticamente.</p><p><b>Informações ausentes:</b> renda fixa garantida, saldo bancário, reserva disponível e saldo/taxa/prazo de dívidas não são presumidos. Não informado é diferente de zero.</p><p><b>Simulações:</b> taxa e aportes são hipóteses editáveis, sem garantia de rendimento. Não gravam nem alteram lançamentos.</p>'+(info?'<p>'+esc(info.transferMode)+'</p>':'')+'<p class="pdp-note">Recorte atual: '+esc(f.from)+' a '+esc(f.to)+' · Pessoa: '+esc(f.person)+'. Os indicadores acompanham os filtros selecionados.</p></div></details>'}
 function contractNotice(info){
@@ -361,7 +385,7 @@ function model(base,f,plan,today,legacy=null){if(!valid(f.from)||!valid(f.to)||f
  const snapshots=scoped(plan.snapshots||[],f).filter(s=>s.date<=asOf).sort((a,b)=>a.date.localeCompare(b.date)),snapshot=snapshots.at(-1)||null,prevSnapshot=scoped(plan.snapshots||[],f).filter(s=>s.date<=priorRange.to&&s.date<=today).sort((a,b)=>a.date.localeCompare(b.date)).at(-1)||null;
  const debts=scopedDebts(plan.debts||[],f).filter(d=>d.date<=asOf).map(d=>({...d,progress:d.initial>0?(d.initial-d.balance)/d.initial*100:null,schedule:amortize(d)}));
  const goals=scoped(plan.goals||[],f).filter(g=>g.date<=asOf).map(g=>{const {gap,progress}=goalStatus(g),months= Math.max(1,(Number(g.deadline.slice(0,4))-Number(today.slice(0,4)))*12+Number(g.deadline.slice(5,7))-Number(today.slice(5,7)));return {...g,gap,progress,months,required:gap===0?0:g.deadline<today?null:Math.ceil(gap/months)};});
- const reserveGoals=goals.filter(g=>g.kind==='reserve'),reserve=contracts.reserve.confirmed?contracts.reserve.current:null,targetReserve=contracts.reserve.calculatedTarget,coverage=contracts.reserve.coverage,quick=scoped(plan.quickWins||[],f),quickTotal=quick.length?quick.reduce((n,q)=>n+q.monthly,0):null;
+ const reserveGoals=goals.filter(g=>g.kind==='reserve'),reserve=contracts.reserve.confirmed?contracts.reserve.current:null,targetReserve=contracts.reserve.effectiveTarget,coverage=contracts.reserve.coverage,quick=scoped(plan.quickWins||[],f),quickTotal=quick.length?quick.reduce((n,q)=>n+q.monthly,0):null;
  const history=[];for(let i=2;i>=0;i--){const start=shiftMonths(monthStart(asOf),-i),end=monthEnd(start)<asOf?monthEnd(start):asOf,v=totals(chosen(base,{...f,months:null,from:start,to:end,basis:'realizado',auto:priorAuto},today));history.push({from:start,to:end,...v});}
  const invalid=scope.filter(t=>!valid(paid(t)?day(t):t.vencimento)),fallback=contracts.inferred,conflicts=scope.filter(t=>valid(t.dataPg)&&['pendente','vencido','nao recebido','a vencer','a receber'].includes(fold(t.status))),futurePaid=scope.filter(t=>paid(t)&&valid(day(t))&&day(t)>today),missingAccount=scope.filter(t=>account(t)==='Não informada');
  const ids=new Map();scope.forEach(t=>{const k=String(t.id??'');ids.set(k,(ids.get(k)||0)+1);});

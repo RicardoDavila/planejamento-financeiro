@@ -30,3 +30,44 @@ function field(q,key){return q.supplemental.find(g=>g.id==='02.5').fields.find(f
  assert(ui.includes('Salvar configurações'));assert(!ui.includes('Salvar critérios'));assert(ui.includes("if(field)field.value='reserve'"),'Original goal form is preset to reserve');assert(ui.includes('Escolha uma reserva principal válida antes de salvar as configurações.'));
  console.log('PASS reserva principal: zero/uma/várias, nomes sem IDs, escopo, escolha válida, exclusão/recarregamento, persistência original, configurações preservadas e três consumidores com 50%.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+// Rev. 6, p.24. O mês corrente não substitui os meses fechados da média.
+(async()=>{
+ const p=plan();p.goals=[goal('primary')];
+ const months=['2026-09','2026-10','2026-11'];
+ p.settings[0].coveredMonths=months;
+ const rows=months.map((m,i)=>({id:i+1,tipo:'Despesa',categoria:'Casa',status:'Pago',dataPg:m+'-07',vencimento:m+'-05',valor:3000}));
+ const initial=JSON.stringify(rows);
+ for(const n of [3,6,9,12]){
+  p.settings[0].reserveMonths=n;
+  const a=C.model(rows,filter,p,today),d=D.model(rows,filter,today,p).contracts.reserve;
+  assert.equal(a.targetReserve,300000*n);
+  assert.equal(d.effectiveTarget,a.targetReserve);
+  assert.equal(d.basis.monthly,300000);
+  assert.equal(d.current,200000);
+  assert.equal(d.remaining,300000*n-200000);
+  assert.equal(d.coverage.toFixed(2),'0.67');
+  if(n===6)assert.equal(d.progress.toFixed(2),'11.11');
+ }
+ p.settings[0].reserveMonths=6;
+ const reserve=list=>C.consultation(list,filter,p,today).reserve;
+ assert.equal(reserve(rows.slice(1)).effectiveTarget,null);
+ assert.equal(reserve(rows.map(t=>({...t,valor:0}))).progress,null);
+ assert.equal(reserve(rows.map(t=>({...t,categoria:'Outra'}))).effectiveTarget,null);
+ assert.equal(reserve(rows.map(t=>({...t,valor:null}))).effectiveTarget,null);
+ assert.equal(reserve(rows).remaining,1600000);
+ assert.equal(C.consultation(rows,filter,p,today,{reserve:200000,months:6}).reserve.progress,null);
+ const store=S.memory();
+ p.settings[0].reserveManualTarget=100000;p.settings[0].reservePreviousTarget=1800000;
+ await store.change('A',()=>p);
+ const saved=(await store.read('A')).data;
+ const r=C.consultation(rows,filter,saved,today).reserve;
+ assert.equal(r.remaining,0);assert.equal(r.progress,200);assert.equal(r.previousTarget,1800000);
+ assert.equal(r.calculatedTarget,1800000);assert.equal(r.target,400000);
+ assert.equal(saved.goals.length,1);
+ assert.throws(()=>C.validatePlan({...p,settings:[{...p.settings[0],reserveManualTarget:0}]}));
+ await store.change('A',data=>{data.settings[0].reserveManualTarget=null;return data});
+ assert.equal(C.consultation(rows,filter,(await store.read('A')).data,today).reserve.effectiveTarget,1800000);
+ assert.equal(JSON.stringify(rows),initial);
+ console.log('PASS 04.3 meta automática e manual, meses completos, cobertura e saldo preservado');
+})().catch(e=>{console.error(e);process.exitCode=1});

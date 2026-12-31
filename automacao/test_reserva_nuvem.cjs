@@ -33,3 +33,14 @@ const record=d=>d.store.read('A'),amount=async d=>(await record(d)).data.goals.f
  await edit(clean,1).catch(()=>{});const failDevice=await device(plan());cloud.value=null;cloud.version++;let calls=0;const original=failDevice.io.store.change;failDevice.io.store.change=function(...args){calls++;if(calls===2)throw Error('quota');return original.apply(this,args)};await assert.rejects(()=>failDevice.engine.sync(),/quota/);assert.equal((await record(failDevice)).reserveSync.token,null);assert.equal(await amount(failDevice),200000);
  console.log('PASS reserva nuvem: PC/celular, fonte única, CAS, bases preservadas, offline, duas edições, decisões obsoletas, backups/restauração, troca de conta, payload inválido, campo removido, exclusão e falha de confirmação.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+{
+ const example=plan();
+ example.settings[0].reserveManualTarget=1800000;
+ example.settings[0].reservePreviousTarget=1500000;
+ const imported=X.merge(plan(),X.extract(example));
+ assert.equal(imported.settings[0].reserveManualTarget,1800000);
+ assert.equal(imported.settings[0].reservePreviousTarget,1500000);
+ example.settings[0].reserveManualTarget=null;
+ assert.equal(X.merge(imported,X.extract(example)).settings[0].reserveManualTarget,null);
+}

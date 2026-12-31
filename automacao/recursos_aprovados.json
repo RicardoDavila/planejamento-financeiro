@@ -1,4 +1,8 @@
 {
+  "reserva_04_3": {
+    "regra": "Usar o saldo da reserva principal confirmada, manter a conciliação do legado e calcular a meta com meses fechados, observados, cobertos e classificados. Configuração existente com prazo e meta manual opcionais. Preservar a meta anterior e impedir progresso sem base.",
+    "teste": "automacao/test_reserva_principal.cjs"
+  },
   "limites_04_2_04_5_06_2": {
     "regra": "Meu limite de gastos usa uma única cobertura por mês e rubrica. Previsto por vencimento, pago por data efetiva, valores sem cobertura separados. Não ratear. Preservar limites manuais e zero. Salvar lote confirmado no planejamento existente.",
     "teste": "automacao/test_orcamento_automatico.cjs"

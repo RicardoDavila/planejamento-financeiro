@@ -1058,3 +1058,31 @@ Edge isolado em 390 px e largura de computador com dados fictícios e persistên
 simulada. A validação do armazenamento em memória foi separada. Falta conferir
 o aplicativo completo nos aparelhos e a sincronização real. Para desfazer a
 mudança de código, reverter este commit sem alterar o planejamento.
+
+## Plano Mestre Rev. 6 — 04.3 (p. 24)
+
+Base f53278d. A consulta já calculava média de gastos essenciais por data
+efetiva, classificação confirmada e cobertura mensal atestada. O filtro
+do mês corrente podia não incluir mês encerrado. A decisão local foi usar
+os três meses anteriores completos quando o recorte atual não contém mês
+encerrado e não há seleção de outros meses. Em períodos com meses completos,
+mantém-se a seleção. O card identifica os meses e as lacunas. Ausência de
+despesas observadas no mês, valor desconhecido ou classificação pendente
+impedem a meta automática. Nenhum lançamento é criado ou reclassificado.
+
+Configurar gastos essenciais abre as configurações existentes no escopo
+do painel. A ficha oferece 3, 6, 9 e 12 meses e mantém prazos antigos.
+O ajuste manual opcional e a meta anterior ficam no planejamento existente,
+com confirmação. O retorno automático é explícito. A meta do objetivo de
+reserva permanece separada e intacta. O saldo é o da reserva principal
+confirmada, sem somar o legado nem resolver automaticamente divergências.
+
+Testes fictícios nas três versões geradas. Média mensal de R$ 3.000,00
+por seis meses, meta de R$ 18.000,00, reserva de R$ 2.000,00, faltam
+R$ 16.000,00, progresso de 11,11% e cobertura de 0,67 mês. Conferidos
+zero, ausência, prazo, conflito, persistência em memória, campos opcionais
+na sincronização simulada, cancelamento e retorno automático no Edge
+isolado. Faltam conferência visual no aplicativo completo e sincronização
+nos dispositivos reais. Não houve alteração no Supabase. Para desfazer o
+código, reverter este commit e preservar uma cópia do planejamento antes
+de abrir uma versão antiga que desconheça os campos opcionais.
