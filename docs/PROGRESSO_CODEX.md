@@ -1031,3 +1031,30 @@ Foram testados também filtros, virada do ano, ano bissexto, dia 31 e ausência
 de data efetiva. Pendente conferir visualmente a navegação e a impressão do
 modal do gráfico nos aparelhos reais. Para desfazer, reverter este commit e
 gerar novamente. O item 04.2 está ligado a 04.5 e 06.2 no plano.
+
+## Plano Mestre Rev. 6 — 04.2, 04.5 e 06.2 (pp. 6, 8 e 26–28)
+
+Base d90882d. Antes, uma única combinação mês/rubrica sem limite tornava
+indisponível a comparação inteira. A visão Meu limite de gastos usa o mesmo
+cálculo nos dois quadros, no gráfico e no relatório. O total cadastrado fica
+separado do limite aplicável. Os valores pagos e previstos sem cobertura são
+mostrados à parte. Mês incompleto ou filtro de conteúdo incompatível não gera
+rateio. O limite zero é válido, sem divisão por zero. O aviso de proximidade
+usa 80% dos pagamentos cobertos. Os saldos podem ser negativos.
+
+No formulário existente, a média considera os três meses fechados anteriores
+ao mês escolhido, até o último mês encerrado. Sem dados em um deles, o campo
+novo fica em branco. A edição individual continua em ajustes avançados.
+A lista preserva valores manuais e permite optar por meses seguintes, com
+uma confirmação que indica valores substituídos. Usa a transação existente
+do planejamento e a chave conta, pessoa, mês e rubrica. Não cria outra base.
+
+Cenários fictícios de 65%, 100%, 120%, zero, ausência, PF/PJ, limites parciais,
+dados de outro mês, edição, cancelamento, reutilização e conflito em lote.
+No exemplo de R$ 90.000,00 o saldo após pagamentos foi R$ 4.641,90, a sobra
+prevista R$ 5.390,04 e o uso 94,84%. Uma despesa de R$ 748,14 vencida no mês
+anterior reproduziu a diferença. Isso não identifica a causa nos dados reais.
+Edge isolado em 390 px e largura de computador com dados fictícios e persistência
+simulada. A validação do armazenamento em memória foi separada. Falta conferir
+o aplicativo completo nos aparelhos e a sincronização real. Para desfazer a
+mudança de código, reverter este commit sem alterar o planejamento.

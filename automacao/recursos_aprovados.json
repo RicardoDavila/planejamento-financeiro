@@ -1,4 +1,8 @@
 {
+  "limites_04_2_04_5_06_2": {
+    "regra": "Meu limite de gastos usa uma única cobertura por mês e rubrica. Previsto por vencimento, pago por data efetiva, valores sem cobertura separados. Não ratear. Preservar limites manuais e zero. Salvar lote confirmado no planejamento existente.",
+    "teste": "automacao/test_orcamento_automatico.cjs"
+  },
   "comparacao_mensal_04_1": {
     "regra": "Comparar recebimentos e despesas pagas por data efetiva até o corte. Preservar previsão por vencimento e dias fora da janela sem valor. Mostrar as duas janelas e manter os filtros nos detalhes.",
     "teste": "automacao/test_acoes_graficos.cjs"

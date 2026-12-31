@@ -166,10 +166,82 @@ function spendingData(base,f,plan,today){
  return {available:true,ledger,filter:effective,months,compatible,budgets,categories,income:incomeValue,planned,paid:paidValue,pending,limit,registeredSubtotal,limitState:!budgets.length?'absent':!compatible?'incompatible':!allCovered?'partial':'confirmed',uncovered:categories.filter(c=>!c.coverage).map(c=>c.label),surplus:incomeValue.applicable&&planned.applicable&&incomeValue.confirmed&&planned.confirmed?safe(incomeValue.value-planned.value):null,excess:limit!==null&&planned.confirmed?safe(Math.max(0,planned.value-limit)):null,remaining:limit!==null&&paidValue.confirmed?safe(limit-paidValue.value):null,budgetBalance:limit!==null&&planned.confirmed?safe(limit-planned.value):null,ratio:limit>0&&paidValue.confirmed?paidValue.value/limit*100:null,partialRows,unconfirmedSettlements,invalidDates,notes};
 }
 /* E04.03.03: referência sugerida não é limite salvo; o editor usa mês/rubrica completos. */
+// Limites do planejamento são únicos por conta, pessoa, mês e rubrica.
+function budgetCoverage(base,d){
+ const index=new Map(d.budgets.map(b=>[JSON.stringify([b.month,b.rubric]),b]));
+ const has=(m,r)=>index.has(JSON.stringify([m,r]));
+ const missing=d.categories.flatMap(c=>d.months.filter(m=>!has(m,c.label)).map(month=>({month,rubric:c.label})));
+ const registered=d.budgets.length?d.registeredSubtotal:null;
+ const limit=d.compatible&&index.size===d.budgets.length?registered:null;
+ function slice(measure,date,covered){
+  const matches=t=>has(t[date].slice(0,7),rubric(t))===covered;
+  const part=ledgerMeasure(base,measure.rows.filter(matches),measure.unknownRows.filter(matches));
+  if(!measure.applicable||!part.confirmed||part.rows.some(t=>d.partialRows.includes(t)))return null;
+  if(date==='vencimento'&&d.invalidDates.some(t=>d.months.some(m=>has(m,rubric(t))===covered)))return null;
+  return part.value;
+ }
+ const planned=limit===null?null:slice(d.planned,'vencimento',true);
+ const paidValue=limit===null?null:slice(d.paid,'dataPg',true);
+ const safe=n=>Number.isSafeInteger(n)?n:null;
+ const remaining=paidValue===null?null:safe(limit-paidValue);
+ const ratio=limit>0&&paidValue!==null?paidValue/limit*100:null;
+ const status=limit===null?'Orçamento não definido para este período':remaining===null?'Pagamento não confirmado':remaining<0?'Orçamento ultrapassado':remaining===0?'Limite atingido':ratio>=80?'Próximo do limite':'Dentro do orçamento';
+ return {limit,registered,planned,paid:paidValue,remaining,ratio,status,missing,
+  uncoveredPaid:d.compatible?slice(d.paid,'dataPg',false):null,
+  uncoveredPlanned:d.compatible?slice(d.planned,'vencimento',false):null,
+  excess:planned===null?null:safe(Math.max(0,planned-limit)),
+  balance:planned===null?null:safe(limit-planned)};
+}
+
+function budgetDraft(base,f,plan,today,month){
+ const start=month+'-01';
+ if(!valid(start))throw Error('Escolha um mês válido.');
+ const anchor=start<monthStart(today)?start:monthStart(today);
+ const history=[-3,-2,-1].map(n=>shiftMonths(anchor,n).slice(0,7));
+ const scope={account:f.account,person:f.person,type:'Despesa',excludeTransfers:f.excludeTransfers,rubric:f.auto?.rubric||f.rubric};
+ const saved=scoped(plan.budgets,f).filter(b=>b.month===month&&(!scope.rubric||b.rubric===scope.rubric));
+ const labels=new Set(saved.map(b=>b.rubric)),byLabel=new Map();
+ for(const t of base){
+  if(!accepts(hasKnownAmount(t)?t:{...t,valor:0},scope))continue;
+  const label=rubric(t),date=valid(t.dataPg)&&t.dataPg<=today?t.dataPg.slice(0,7):null;
+  if(valid(t.vencimento)&&t.vencimento.slice(0,7)===month||date===month)labels.add(label);
+  if(!history.includes(date))continue;
+  labels.add(label);
+  if(!byLabel.has(label))byLabel.set(label,history.map(()=>[]));
+  byLabel.get(label)[history.indexOf(date)].push(t);
+ }
+ const rows=[...labels].sort().map(label=>{
+  const totals=history.map((m,i)=>{
+   const items=byLabel.get(label)?.[i];
+   if(!items?.length||items.some(t=>!hasKnownAmount(t)||window.PFQuickDate?.partial?.(t)))return null;
+   const measured=ledgerMeasure(base,items);
+   return measured.confirmed?measured.value:null;
+  });
+  const sum=totals.reduce((v,x)=>v+x,0);
+  const average=totals.includes(null)||!Number.isSafeInteger(sum)||sum<0?null:Math.round(sum/3);
+  const record=saved.find(b=>b.rubric===label);
+  return {label,totals,average,record,initial:record?record.limit:average};
+ });
+ return {month,history,rows,account:f.account,person:f.person};
+}
+function applyBudgetBatch(plan,context,changes,id){
+ const next=validatePlan(plan),seen=new Set();
+ for(const change of changes){
+  const {month,label,limit,previous}=change;
+  const key=JSON.stringify([month,label]);
+  if(seen.has(key)||!Number.isSafeInteger(limit)||limit<0)throw Error('Confira os valores e as rubricas repetidas.');
+  seen.add(key);
+  const current=scoped(next.budgets,context).find(b=>b.month===month&&b.rubric===label);
+  if((current?.id??null)!==(previous?.id??null)||current?.limit!==previous?.limit)throw Error('Um limite mudou. Reabra o mês para conferir antes de salvar.');
+  if(current)current.limit=limit;
+  else next.budgets.push({id:id(),month,rubric:label,account:context.account,person:context.person,limit});
+ }
+ return validatePlan(next);
+}
 function spendingBudget(base,f,plan,today){
  const d=spendingData(base,f,plan,today);if(!d.available)return d;
  const reference=v=>v.applicable&&v.confirmed?v.value:null;
- return {...d,reference:d.budgets.length?null:reference(d.planned),origin:d.budgets.length?(d.limitState==='confirmed'?'personalized':'partial'):'automatic',categories:d.categories.map(c=>({...c,reference:c.saved.length?null:reference(c.planned),origin:c.saved.length?'personalized':'automatic'}))};
+ return {...d,covered:budgetCoverage(base,d),reference:d.budgets.length?null:reference(d.planned),origin:d.budgets.length?(d.limitState==='confirmed'?'personalized':'partial'):'automatic',categories:d.categories.map(c=>({...c,reference:c.saved.length?null:reference(c.planned),origin:c.saved.length?'personalized':'automatic'}))};
 }
 function budgetEditorContext(base,f,plan,today,selected={}){
  const from=f.auto?.from&&f.auto.from>f.from?f.auto.from:f.from,to=f.auto?.to&&f.auto.to<f.to?f.auto.to:f.to,first=window.PFMonthSelection?.list(f)?.find(m=>m>=from.slice(0,7)&&m<=to.slice(0,7)),month=selected.month??first??from.slice(0,7),scope={...f,from:month+'-01',to:month+'-01',months:null,type:'Despesa',rubric:'',subItem:'',status:'',search:'',min:null,max:null,auto:{}};
@@ -433,7 +505,7 @@ function chartWindows(from,to,today,actual){
  return {from:first,to:cutoff,priorFrom:first===start?priorStart:shiftMonths(first,-1),
   priorTo:full?priorEnd:shiftMonths(cutoff,-1),multi:!!from&&from<start};
 }
-window.PFAnalysisMath={effectivePayment,chartWindows,reportScope,accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,scopedDebts,debtSummary,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
+window.PFAnalysisMath={budgetDraft,applyBudgetBatch,effectivePayment,chartWindows,reportScope,accumulationScenarioSource,accumulationTarget,accumulationReserve,accumulationData,diagnosisGuidance,diagnosisData,spendingGuidance,spendingBudget,budgetEditorContext,spendingData,validateExpenseRules,expenseSuggestion,validateExpenseProfile,expenseProfile,economy,economyReduction,validateIndividual,goalStatus,savingAfter,incomeSource,groupsBy,ledgerMeasure,financialKind,integratedLedger,searchFields,searchMatches,settlement,basisDate,excludesTransfer,classification,essentialStats,reserveState,reserveSelection,consultation,contractNotice,methodology,recordIdentity,identityTotals,identityNotice,hasKnownAmount,isActiveRecord,isFutureSettlement,forecastReference,cashForecast,expensePatterns,valid,date,iso,add,diff,shiftMonths,monthStart,monthEnd,fold,amount,sum,paid,day,person,rubric,account,transfer,scoped,scopedDebts,debtSummary,settings,defaultPlan,validatePlan,accepts,matches,chosen,totals,previousRange,bucketBounds,cashFlow,groups,amortize,futureValue,model};
 })();
 
 })();
