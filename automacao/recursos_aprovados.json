@@ -1,4 +1,8 @@
 {
+  "balancetes_07_4": {
+    "regra": "Excel dos balancetes a partir da prévia autorizada, com oito abas, valores numéricos, recorte e ressalvas. Bloquear exportação após troca de conta. PDF sem controles.",
+    "teste": "automacao/test_resumo_periodo_ui_41.cjs"
+  },
   "balancetes_07_3": {
     "regra": "Oito cartões recolhidos na prévia, seções completas na impressão. Meses sem dados distintos de zero, grupos e origem, classificação sem dupla contagem, comparação em períodos equivalentes e conclusão local.",
     "teste": "automacao/test_resumo_periodo_ui_41.cjs"

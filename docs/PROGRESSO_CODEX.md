@@ -1278,3 +1278,20 @@ imutabilidade. Edge isolado com os scripts e CSS da versão pessoal em
 larguras de 340 e 1024 px, incluindo modo escuro na menor largura.
 Pendentes Excel, PDF real, revisão no aplicativo completo e dispositivos
 físicos. Não houve publicação. Para desfazer, reverter este commit.
+
+## Rev6 — 07.4 | Exportações de balanços
+
+O botão Exportar para Excel aparece na prévia dos balanços. A exportação
+revalida a conta e usa o mesmo documento estático da impressão. Oito abas
+incluem o recorte e a data de corte. Valores monetários e percentuais são
+numéricos na precisão mostrada na tela. Rótulos e IDs ficam como texto.
+Barras em caracteres na aba Evolução representam o resultado mensal sem
+exigir um complemento ou nova biblioteca. A planilha é uma fotografia
+da consulta, sem fórmulas. O XLSX depende da biblioteca já usada pelo app.
+
+PDF A4 em paisagem pelo diálogo de impressão. Não imprimir controles.
+Testes de geração e releitura da planilha com dados fictícios nos três
+canais e rotas simuladas de desktop e celular. Edge em página local isolada
+com a biblioteca real, gravação em memória e conferência dos totais.
+Abertura no Excel instalado, download no celular, impressão física e
+movimentações reais não foram testados. Para desfazer, reverter o commit.

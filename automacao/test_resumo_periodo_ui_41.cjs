@@ -68,6 +68,14 @@ assert.equal(split.expenses.reduce((v,g)=>v+g.paid+g.open,0),x.spent+x.payable);
 ctx.rows=tagged;form.values=opt;
 await handlers.submit({target:form,preventDefault(){}});
 assert(preview.innerHTML.includes('25.000,00')&&preview.innerHTML.includes('40.000,00'),status.textContent);
+assert(preview.innerHTML.includes('data-pfr-excel'));
+const excelButton={dataset:{},hasAttribute:k=>k==='data-pfr-excel'};
+const excelEvent={target:{closest:s=>s==='button'?excelButton:null}};
+await handlers.click(excelEvent);assert.match(status.textContent,/Excel indisponível/);assert.equal(excelButton.disabled,false);
+const cell=vm.runInContext('('+html.slice(html.indexOf('function statementCell('),html.indexOf('function statementWorkbook('))+')',env);
+assert.equal(cell('R$ 25.000,00','Valor').v,25000);assert.equal(cell('-R$ 5,50','Pago').v,-5.5);
+assert.equal(cell('25,00%','Variação').v,0.25);assert.equal(cell('=1+2','Origem'),'=1+2');
+assert.equal(cell('R$ 2,00','ID'),'R$ 2,00');assert.equal(cell('Sem dados','Recebido'),'Sem dados');
 assert.equal((preview.innerHTML.match(/<details class="pfr-statement">/g)||[]).length,8);
 assert(preview.innerHTML.includes('Mensal &lt;exemplo&gt; &amp; teste'));
 assert(preview.innerHTML.includes('Sem dados'));assert(preview.innerHTML.includes('Origem'));
@@ -76,7 +84,12 @@ assert.equal((printed[1].match(/<section class="pfr-statement">/g)||[]).length,8
 assert(printed[1].includes('Conclusão financeira'));assert.equal(JSON.stringify(tagged),taggedSnapshot);
 elements.span.value='semester';handlers.change({target:{form,name:'span'}});assert.equal(elements.part.value,'2');assert.equal(preview.innerHTML,'');
 await handlers.submit({target:form,preventDefault(){}});
-owner='B';await handlers.click(print);assert.equal(printed.length,2);assert.equal(panel.isConnected,false);
+owner='B';await handlers.click(print);assert.equal(panel.isConnected,false);
+owner='A';await handlers.click({target:{closest:s=>s==='[data-pf-reports]'?opener:null}});
+await handlers.click({target:{closest:s=>s==='button'?{dataset:{pfrKind:'statement'},hasAttribute:()=>false}:null}});
+await handlers.submit({target:form,preventDefault(){}});
+assert(panel.isConnected&&preview.innerHTML.includes('data-pfr-excel'));
+owner='B';let downloads=0;env.window.XLSX={utils:{},writeFile(){downloads++}};await handlers.click(excelEvent);assert.equal(downloads,0);assert.equal(printed.length,2);assert.equal(panel.isConnected,false);
 }
 console.log('PASS41 UI: new option after cash, before close; monthly default; Monday/Sunday; explicit custom dates; six embedded desktop/mobile routes; preview/print equality; no interactive markup; stale options invalidate; foreign owner blocks export.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
