@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.114",
-  "name": "V5.1.114",
+  "version": "V5.1.115",
+  "name": "V5.1.115",
   "channel": "distribuicao",
   "notes": [
-    "Fluxo de Caixa mostra data e valor do saldo inicial cadastrado, abre sua edição e simplifica os títulos sem alterar fórmulas ou dados."
+    "Melhorias na sincronização e recuperação de dados, na importação de Excel, nos filtros, gráficos e relatórios e na leitura pelo celular."
   ]
 }
