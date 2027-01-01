@@ -63,6 +63,19 @@ if(require.main===module)(async()=>{
    late.map.set(marker,'{}');assert.throws(()=>retry(remote),/J3/);late.map.delete(marker);
    assert(protection.janelaBloqueada());retry(remote);assert(!protection.janelaBloqueada());
    assert.equal(late.store.getItem(key),JSON.stringify(rows));
+   const due={id:1,tipo:'Despesa',valor:12,vencimento:'2026-12-31',status:'Vencido',idStatus:'Vencido'};
+   rows[0]=due;g.gerarIdTexto=(_,s)=>s;
+   g.atualizarStatusDespesasAutomaticamente=list=>list.forEach(t=>{t.status=t.idStatus='Vencido'});
+   const prior={...due,status:'Pendente',idStatus:'Pendente'};
+   for(const item of [{...prior,valor:13},{...prior,dataPg:'2027-01-01'},{...prior,id:2},{...prior,status:'Pago'},{...prior,idStatus:'errado'}]){
+    late.map.set(key,JSON.stringify([item]));
+    assert.throws(()=>late.store.setItem(key,'[]'));
+    assert.throws(()=>retry(remote),/J7/);
+   }
+   const text=JSON.stringify([prior]);late.map.set(key,text);retry(remote);
+   assert.equal(late.map.get(key),text);assert(!protection.janelaBloqueada());
+   late.map.set(key,JSON.stringify([Object.fromEntries(Object.entries(due).reverse())]));
+   assert.throws(()=>late.store.setItem(key,'[]'));retry(remote);
    account='B';assert.throws(()=>late.store.setItem(key,'[]'),/conta mudou/);
   }
   guard.bindMemory(()=>rows,v=>rows=v);guard.afterLoad();

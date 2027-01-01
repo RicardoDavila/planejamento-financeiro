@@ -48,6 +48,44 @@ function scheduleCheck(){
   finally{checking=false;if(binding?.blocked&&binding.retryable)scheduleCheck();}
  },[800,1600,3200,6400,12800][attempt++]);
 }
+// Comparação somente de leitura. Preserva ordem dos lançamentos e todos os campos.
+function mismatchReason(raw,rows){
+ let saved;
+ try{saved=JSON.parse(raw);}catch{return 'Formato local inválido.';}
+ if(!Array.isArray(saved))return 'A lista gravada não está disponível.';
+ if(saved.length!==rows.length)return 'Quantidades de lançamentos diferentes.';
+ const ids=new Set(rows.map(r=>r?.id));
+ if(saved.some((r,i)=>r?.id!==rows[i]?.id))
+  return ids.size===rows.length&&new Set(saved.map(r=>r?.id)).size===rows.length&&saved.every(r=>ids.has(r?.id))?'Ordem dos lançamentos diferente.':'Identificadores diferentes.';
+ const changed=keys=>saved.some((r,i)=>keys.some(k=>r?.[k]!==rows[i]?.[k]));
+ if(changed(['valor','tipo','dataPg','vencimento']))return 'Valor, tipo ou data divergente.';
+ if(changed(['tipoPessoa','tipoPessoaManual']))return 'Classificação de pessoa divergente.';
+ if(changed(['status','idStatus']))return 'Situação ou código de pagamento divergente.';
+ if(changed(['idRubrica','idSubItem','idDescricao','idTipo']))return 'Referências cadastrais diferentes.';
+ return 'Outros campos do lançamento diferem.';
+}
+function matchesStored(raw,rows){
+ let saved;
+ try{saved=JSON.parse(raw);}catch{return false;}
+ if(!Array.isArray(saved)||saved.length!==rows.length)return false;
+ const equal=(a,b)=>{
+  if(a===b)return true;
+  if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+  const keys=Object.keys(a);
+  return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]));
+ };
+ const open=t=>t?.tipo==='Despesa'&&!t.dataPg&&/^\d{4}-\d{2}-\d{2}$/.test(t.vencimento)&&
+  ['Pendente','Vencido','A Vencer'].includes(t.status)&&t.idStatus===gerarIdTexto('STA',t.status);
+ return saved.every((item,i)=>{
+  const row=rows[i];
+  if(equal(item,row))return true;
+  if(typeof atualizarStatusDespesasAutomaticamente!=='function'||typeof gerarIdTexto!=='function'||
+     !open(item)||!open(row))return false;
+  const a={...item},b={...row};
+  atualizarStatusDespesasAutomaticamente([a,b]);
+  return equal(a,b)&&(equal(a,item)||equal(b,row));
+ });
+}
 function clearBlock(){
  if(checkTimer!=null)window.clearTimeout(checkTimer);
  checkTimer=null;attempt=0;binding.retryable=false;
@@ -58,7 +96,7 @@ function clearBlock(){
 }
 function notice(message){reflectBlock();if(!window.document?.body||typeof document.getElementById!=='function'||typeof document.createElement!=='function')return;let n=document.getElementById('pf-audit-stale-window');if(n){if(message){const p=n.querySelector('p');if(p)p.textContent=message;}return;}n=document.createElement('section');n.id='pf-audit-stale-window';n.setAttribute('role','alert');n.style.cssText='position:fixed;inset:12px 12px auto;z-index:2147483647;padding:16px;background:#fff;color:#172b40;border:3px solid #9b2c2c;border-radius:8px';const p=document.createElement('p');p.textContent=message||'Esta janela foi bloqueada porque o banco mudou ou existe recuperação pendente. Nenhuma gravação nova desta janela será aceita. Recarregue para conferir a versão atual.';const b=document.createElement('button');b.type='button';b.style.cssText='background:#172b40!important;color:#fff!important;opacity:1!important;padding:6px 12px;border-radius:6px';b.textContent='Recarregar aplicativo';b.onclick=()=>location.reload();n.append(p,b);document.body.append(n);}
 function refuse(s,message){if(binding?.scope===s){const first=!binding.blocked;binding.blocked=true;const who=currentOwner();if(!binding.loading&&binding.owner&&binding.owner===who&&binding.savedMemory){try{binding.set(JSON.parse(binding.savedMemory));}catch{binding.memoryRestoreFailed=true;}}if(first){binding.retryable=!pending(s);notice(message);if(binding.retryable)scheduleCheck();}else notice();}throw Error(message);}
-function remember(){if(!binding||!ready)return;binding.raw=readStorage(binding.master);try{const rows=JSON.parse(binding.raw);binding.savedMemory=Array.isArray(rows)?JSON.stringify(rows):null;}catch{binding.savedMemory=null;}}
+function remember(verified){if(!binding||!ready)return;binding.raw=verified===undefined?readStorage(binding.master):verified;try{const rows=JSON.parse(binding.raw);binding.savedMemory=Array.isArray(rows)?JSON.stringify(rows):null;}catch{binding.savedMemory=null;}}
 const scope=k=>{k=String(k);if(testPrefix&&k.startsWith(testPrefix))return testScope;const m=k.match(/^(pfd:(?:gemini-teste:)?v1:[^:]+:local:)(.*)$/);return finance.test(m?m[2]:k)?m?m[1]:'pessoal':null;};
 const pending=s=>readStorage(markerPrefix+encodeURIComponent(s))!==null;
 function anyPending(includeTests=true){for(let i=0;i<backend.length;i++){const k=rawKey.call(backend,i);if(typeof k==='string'&&k.startsWith(markerPrefix)&&(includeTests||!k.slice(markerPrefix.length).startsWith('teste-')))return true;}return false;}
@@ -115,7 +153,8 @@ const api={
   const active=currentOwner();
   if(!owner||!active)stop('J4 — Conta ainda não confirmada na abertura.');
   if((binding.owner&&binding.owner!==owner)||active!==owner)stop('J5 — A conta mudou desde a abertura.');
-  if(!binding.owner){
+  const raw=readStorage(binding.master),different=raw!==JSON.stringify(rows);
+  if(!binding.owner||(different&&remote)){
    // A primeira identificação pode chegar depois da carga e do bloqueio.
    const base=typeof pfLerBaseFinanceiraConfirmada==='function'&&pfLerBaseFinanceiraConfirmada();
    if(!remote?.payload||!base||owner==='local'||base.user_id!==owner||
@@ -128,9 +167,10 @@ const api={
   }
   if(!Array.isArray(rows)||JSON.stringify(binding.get())!==JSON.stringify(rows))
    stop('J6 — Os lançamentos em memória diferem da cópia preparada para sincronizar.');
-  if(readStorage(binding.master)!==JSON.stringify(rows))
-   stop('J7 — A cópia gravada no dispositivo difere da cópia preparada para sincronizar.');
-  remember();binding.owner=owner;binding.blocked=false;
+  if(different&&(!remote||!matchesStored(raw,rows)))
+   stop('J7 — '+mismatchReason(raw,rows));
+  if(readStorage(binding.master)!==raw)stop('J7 — A cópia local mudou durante a conferência.');
+  remember(raw);binding.owner=owner;binding.blocked=false;
   clearBlock();
  },
  bindMemory(get,set){if(binding)return;const s=currentScope();binding={scope:s,master:(s==='pessoal'?'':s)+'planejamento_financeiro_banco_mestre_v1',get,set,raw:null,savedMemory:null,loading:true,blocked:false,owner:null};},

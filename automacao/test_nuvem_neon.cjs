@@ -5,3 +5,18 @@ button.id='confirmar';button.textContent='Confirmar';disabled=false;
 for(dark of [true,false]){
  const confirm=draw();assert.equal(confirm.color,'#ffffff');assert.equal(confirm['background-color'],'#172b40');
 }
+
+button.closest=selector=>selector.includes('#pfUpdateNotice');
+for(const label of ['Fechar','Agora não','Atualizar agora']){
+ button.textContent=label;
+ for(dark of [true,false]){const style=draw();assert.equal(style.color,'#ffffff');assert.equal(style['background-color'],'#172b40');}
+}
+
+{
+ const td={querySelectorAll:()=>[]},th={};
+ const area={querySelector:()=>true,querySelectorAll:q=>q.startsWith('.pfr-statement th')?[th]:[td]};
+ const part=text.slice(text.indexOf('function statementContrast()'),text.indexOf('function refresh(){if(running'));
+ vm.runInNewContext(part+';statementContrast()', {document:{querySelector:()=>area},set:(n,k,v)=>n[k]=v});
+ assert.equal(td.color,'#172b40');assert.equal(td['background-color'],'#ffffff');
+ assert.equal(th.color,'#ffffff');assert.equal(th['background-color'],'#172b40');
+}

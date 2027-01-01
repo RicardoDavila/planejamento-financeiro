@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.118",
-  "name": "V5.1.118",
+  "version": "V5.1.119",
+  "name": "V5.1.119",
   "channel": "distribuicao",
   "notes": [
-    "A conferência da janela é automática e os avisos de bloqueio têm prioridade sobre o estado da nuvem."
+    "Conferência de vencimentos no bloqueio J7 e melhor contraste nos botões do aviso de atualização."
   ]
 }

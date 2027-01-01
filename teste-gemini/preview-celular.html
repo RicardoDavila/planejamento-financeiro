@@ -423,7 +423,7 @@ function surfaces(){
 }
 function buttons(){for(const b of document.querySelectorAll('button,input[type="button"],input[type="submit"],input[type="reset"],a.pf-help-primary,.pf-help-manuals a')){
  if(b.id==='pfBackToTop')continue;
- if(b.closest?.('#pf-audit-stale-window')||/^(confirmar|recarregar aplicativo|confirm|recargar aplicacion)( |$)/.test(fold(b.textContent||''))){
+ if(b.closest?.('#pf-audit-stale-window,#pfUpdateNotice')||/^(confirmar|recarregar aplicativo|confirm|recargar aplicacion)( |$)/.test(fold(b.textContent||''))){
   for(const node of [b,...b.querySelectorAll('span,strong,small,b,p,label,i')])set(node,'color','#ffffff');
   set(b,'background-color','#172b40');set(b,'background-image','none');set(b,'border-color','#60a5fa');
   continue;
@@ -468,7 +468,21 @@ function chartColors(){
   });if(changed)c.update?.('none');
  }
 }
-function refresh(){if(running||!document.body)return;running=true;try{surfaces();buttons();statuses();chartColors();window.PFSurfaces34?.refresh();for(const n of touched.keys())if(!n.isConnected)touched.delete(n);}finally{running=false;}}
+function statementContrast(){
+ const area=document.querySelector('#pfPersonalReports #pfr-preview');
+ if(!area||!area.querySelector('.pfr-statement'))return;
+ // A prévia é uma folha branca, inclusive quando o painel usa o modo escuro.
+ for(const n of area.querySelectorAll('.pfr-statement,.pfr-statement summary,.pfr-statement td,.pfr-statement caption,.pfr-statement p,header p,header h1,header small')){
+  set(n,'background-color','#ffffff');set(n,'color','#172b40');
+  for(const child of n.querySelectorAll('span,strong,small,b,em,a')){
+   if(!child.closest('button,th,svg'))set(child,'color','#172b40');
+  }
+ }
+ for(const n of area.querySelectorAll('.pfr-statement th,.pfr-statement th :is(button,span,strong)')){
+  set(n,'background-color','#172b40');set(n,'color','#ffffff');
+ }
+}
+function refresh(){if(running||!document.body)return;running=true;try{surfaces();buttons();statuses();chartColors();window.PFSurfaces34?.refresh();statementContrast();for(const n of touched.keys())if(!n.isConnected)touched.delete(n);}finally{running=false;}}
 function cleanClone(copy){window.PFSurfaces34?.cleanClone(copy);for(const n of [copy,...copy.querySelectorAll('*')]){for(const p of ['color','background-color','border-color','border-top-color','background-image','fill','stroke'])if(n.style?.getPropertyValue(p).includes('--pf16-')||n.dataset?.pf16Action||n.dataset?.pf16Status)n.style?.removeProperty(p);for(const k of ['pf16Action','pf16Active','pf16Status','pf16Surface'])if(n.dataset?.[k])delete n.dataset[k];}return copy;}
 window.PFProjectTheme={refresh,cleanClone,actionKind,statusKind};
 })();
