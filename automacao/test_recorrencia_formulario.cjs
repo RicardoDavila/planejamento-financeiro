@@ -36,6 +36,10 @@ const click=key=>handlers.click({target:{closest:()=>({hasAttribute:k=>k==='data
 const change=(key,data)=>handlers.change({target:{hasAttribute:k=>k==='data-repeat-'+key,...data}});
 Object.assign(nodes,{descricao:{value:'Teste'},tipo:{value:'Despesa'},categoria:{value:'Casa'},subItem:{value:'Geral'},valor:{value:'25'}});
 original.subItem='Geral';nodes.editId.value='';
+nodes.vencimento.value='2026-12-30';check.checked=false;env.confirm=()=>false;
+const attempts=prevented;await events.submit(event());assert.equal(prevented,attempts+1);
+check.checked=true;await events.submit(event());assert.equal(env.transacoes.length,1);assert.equal(token,'antes');
+env.confirm=()=>true;
 await events.submit(event());assert(dialog.open);assert.equal(token,'antes');assert.equal(env.transacoes.length,1);await click('close');
 nodes.editId.value='17';controls.duration.value='11';
 await events.submit({...event(),submitter:reuse});assert(dialog.open);assert.equal(token,'antes');assert.equal(env.transacoes.length,1);await click('close');controls.duration.value='12';

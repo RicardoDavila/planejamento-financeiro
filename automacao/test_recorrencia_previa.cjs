@@ -7,6 +7,12 @@ for(const date of ['2026-01-31','2024-01-31']){const s=P.create({tipo:'Receita',
 for(const n of ['',0,-1,1.5,'3x',' 6','1e2',1201,Infinity])assert.throws(()=>P.duration(n));
 for(const vencimento of ['2026-02-31','2026-13-01',''])assert.throws(()=>P.create({tipo:'Despesa',vencimento,valor:10}));
 const disabled=P.create({tipo:'Despesa',vencimento:'2026-12-01',valor:10});check(P.controls(disabled.state()).includes('data-repeat-options hidden'));check(P.controls(disabled.state()).includes('value="12" selected'));check(P.preview(disabled.state())==='');
+{
+ const jan={id:1,tipo:'Despesa',valor:1190,vencimento:'2027-01-10',descricao:'Serviço',categoria:'Empresa',subItem:'Honorários',tipoPessoa:'PJ'};
+ const session=P.create(jan,[jan,{...jan,id:2,vencimento:'2027-02-11'},{...jan,id:3,vencimento:'2027-03-11',tipoPessoa:'PF'}]);
+ session.enable(true);const state=session.prepare(11);assert.equal(state.count,10);assert.equal(state.rows[0].selected,false);assert.equal(state.rows[1].selected,true);
+ assert.throws(()=>session.edit(1,{selected:true}));
+}
 const source={id:7,tipo:'Despesa',valor:100,vencimento:'2026-01-31',descricao:'Aluguel',categoria:'Casa',subItem:'A',tipoPessoa:'PF'},base=[{...source,id:8,recorrenciaOrigem:'7',vencimento:'2026-02-28',valor:90},{...source,id:9,vencimento:'2026-03-31'}],saved=JSON.stringify(base),conflict=P.create(source,base);conflict.enable(true);let cp=conflict.prepare(3);check(cp.rows[0].conflicts[0].kind==='series');check(cp.rows[1].conflicts[0].kind==='possible');check(cp.count===1&&cp.totalCents===10000);assert.throws(()=>conflict.edit(1,{selected:true}));check(P.preview(cp).includes('possível coincidência'));conflict.edit(2,{cents:10100});check(conflict.state().rows[1].conflicts.length===0);conflict.edit(2,{selected:true});check(conflict.state().count===2);check(JSON.stringify(base)===saved);conflict.cancel();check(JSON.stringify(base)===saved);
 const oldRoot={id:1,tipo:'Despesa',valor:10,vencimento:'2026-01-31'},oldCopy={...oldRoot,id:2,vencimento:'2026-02-28',recorrenciaOrigem:1},restored=P.create(oldCopy,[oldRoot,oldCopy]);restored.enable(true);check(restored.prepare(1).rows[0].due==='2026-03-31');check(restored.state().anchor===31);
 const code=fs.readFileSync(__dirname+'/recorrencia_previa.js','utf8');for(const unsafe of ['localStorage','indexedDB','fetch(','.setItem(', 'salvarLocalStorage','registrarHistorico','sincronizarAgoraNuvem'])check(!code.includes(unsafe));
