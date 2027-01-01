@@ -1,6 +1,6 @@
 {
   "mobile_09_2": {
-    "regra": "Manter contraste dos controles móveis no tema claro e adaptar os indicadores em telas estreitas sem reduzir a fonte nem cortar centavos.",
+    "regra": "Manter contraste dos controles móveis no tema claro e adaptar os indicadores em telas estreitas sem reduzir a fonte nem cortar centavos. Manter Notas legível, espaço para a nuvem e o seletor de pessoa livre do botão flutuante.",
     "teste": "automacao/test_tema_compartilhado.py"
   },
   "areas_09_1": {

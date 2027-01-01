@@ -1371,3 +1371,9 @@ A prévia local cobre somente a Visão Geral no desktop. Continuam pendentes a c
 Na simulação do painel móvel isolado do Chrome, os controles sobre superfícies escuras tinham pouco contraste no tema claro e R$ 1.300,00 quebrava entre os centavos a 320 px. Ajustados os controles e a grade de indicadores estreita, sem reduzir a fonte.
 
 Em 320, 350, 360, 375, 390 e 430 px, nos dois temas, a receita testada ocupou uma linha e não houve transbordamento horizontal da página. Em 36 combinações simuladas, os filtros PF, PJ e Todas exibiram respectivamente R$ 970, -R$ 120 e R$ 850. Passaram 359 testes e a geração oficial nas três versões. A 320 px o texto Desconectada ainda quebra dentro do botão. A simulação não inclui todos os controles da sessão autenticada. Conferir a barra com Notas, o botão flutuante e o filtro de pessoa no aparelho real.
+
+## Rev6 — 09.2 — Barra móvel e seletor de pessoa
+
+Até 430 px, a barra distribui os controles em três linhas e dá mais largura ao estado da nuvem. Notas recebe contraste claro e o seletor de pessoa reserva espaço para o assistente flutuante.
+
+No Chrome com painel isolado, botão Notas simulado e dados fictícios, sete larguras de 320 a 430 px em dois temas e três versões geradas totalizaram 42 combinações. Desconectada e Sem confirmação mantiveram palavras inteiras. Houve separação entre o seletor e o botão flutuante. Passaram 360 testes. Conferência autenticada no celular e sincronização com o PC seguem pendentes. Nenhuma operação no banco ou no SQL de notas.

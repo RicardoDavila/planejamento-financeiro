@@ -83,3 +83,15 @@
  body.pf-mobile-layout #pfMobileShell .kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%, 9rem),1fr))!important}
  body.pf-mobile-layout #pfMobileShell .kpi b{font-variant-numeric:tabular-nums}
 }
+
+@media screen and (max-width: 430px) {
+ html body.pf-mobile-layout #pfMobileShell>header.bar{
+  grid-template-columns:repeat(3,minmax(0,1fr)) minmax(80px,1fr)!important;
+  grid-template-areas:"title title title menu" "cloud cloud notices notices" "notes notes theme theme"!important;
+ }
+}
+@media screen and (max-width:900px), screen and (pointer:coarse) {
+ html body.pf-mobile-layout #pfMobileShell #pm-person-label{
+  box-sizing:border-box;padding-inline-end:56px!important;
+ }
+}

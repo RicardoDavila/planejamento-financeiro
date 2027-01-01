@@ -122,3 +122,11 @@ for(const [meanMonths,expected] of [[1,"1 mês"],[2,"2 meses"],[12,"12 meses"]])
             html = (HERE.parent / page).read_text(encoding="utf8")
             for source in (claro, mobile):
                 self.assertEqual(html.count(source.strip()), 1, page)
+
+    def test_barra_movel_estreita(self):
+        claro = (HERE / "modo_claro_legivel.css").read_text(encoding="utf8")
+        mobile = (HERE / "mobile_legibilidade.css").read_text(encoding="utf8")
+        self.assertIn("#pm-notices, #pfNotasBtn", claro)
+        self.assertIn('#pfMobileShell>header.bar{', mobile)
+        self.assertIn('"cloud cloud notices notices" "notes notes theme theme"', mobile)
+        self.assertRegex(mobile, r'#pm-person-label\s*\{[^}]*padding-inline-end:56px')
