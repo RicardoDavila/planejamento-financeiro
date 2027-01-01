@@ -1,6 +1,6 @@
 {
   "excel_10_2": {
-    "regra": "A planilha de lançamentos leva o nome da conta e o tipo de pessoa. Na importação, manter vínculos locais e aceitar planilhas antigas.",
+    "regra": "A planilha de lançamentos leva o nome da conta e o tipo de pessoa. Na importação, manter vínculos locais e aceitar planilhas antigas. Descartar a lista provisória se a gravação falhar. Avisar quando apenas a atualização da tela falhar.",
     "teste": "automacao/test_referencias_integridade.cjs"
   },
   "mobile_09_2": {

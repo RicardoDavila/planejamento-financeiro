@@ -4358,11 +4358,30 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                         processados++;
                     });
 
-                    transacoes = normalizarTransacoes(Array.from(porId.values()));
-                    atualizarStatusDespesasAutomaticamente(transacoes);
-                    salvarLocalStorage();
-                    popularSelectsDinamicos();
-                    renderTable();
+                    const anteriores = transacoes;
+                    const importadas = normalizarTransacoes(Array.from(porId.values()));
+                    atualizarStatusDespesasAutomaticamente(importadas);
+                    transacoes = importadas;
+                    try {
+                        salvarLocalStorage();
+                    } catch (erro) {
+                        // O gravador substitui a lista provisória após confirmar todas as chaves.
+                        if (transacoes === importadas) {
+                            transacoes = anteriores;
+                            throw erro;
+                        }
+                        alert('Confira os dados locais e a sincronização antes de repetir a importação.');
+                        event.target.value = '';
+                        return;
+                    }
+                    try {
+                        popularSelectsDinamicos();
+                        renderTable();
+                    } catch {
+                        alert('Importação gravada no dispositivo. Recarregue a página para atualizar a tela.');
+                        event.target.value = '';
+                        return;
+                    }
                     alert(`Importação Excel concluída. ${processados} lançamento(s) processado(s), sem duplicação de IDs.`);
                 } catch(err) {
                     const motivo = String(err?.message || '');

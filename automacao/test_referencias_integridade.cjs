@@ -85,3 +85,32 @@ for(const relative of ['index.html','distribuicao/app.html','teste-gemini/app.ht
  for(const row of rows){delete row.Conta;delete row.TipoPessoa}
  load();assert.deepEqual(read(),expected);
 }
+
+for(const file of ['index.html','distribuicao/app.html','teste-gemini/app.html']){
+ for(const failure of ['mestre','mensal','alteracao','pf_alteracao_token','render','sync','none']){
+  const {context:c,run,map,alerts}=environment(file);
+  run("transacoes=normalizarTransacoes([{id:10,tipo:'Despesa',categoria:'Casa',valor:15.25}])");
+  const before=run('transacoes');
+  for(const key of ['mestre','mensal'])map.set(key,JSON.stringify(before));
+  const initial=[...map];
+  let sync=0;
+  c.agendarSincronizacaoNuvem=()=>{sync++;if(failure==='sync')throw Error('sync')};
+  c.baixarBackupJSON=()=>{};
+  c.renderTable=()=>{if(failure==='render')throw Error('render')};
+  c.localStorage.removeItem=key=>{map.delete(key)};
+  c.localStorage.setItem=(key,value)=>{if(key===failure)throw Error('quota');map.set(key,String(value))};
+  c.FileReader=class{readAsArrayBuffer(){this.onload({target:{result:new ArrayBuffer(0)}})}};
+  c.XLSX.read=()=>({SheetNames:['Lancamentos_DB'],Sheets:{Lancamentos_DB:[{ID_Item:10,Valor:22.75},{ID_Item:11,Valor:90}]}});
+  c.importFromExcel({target:{files:[{}],value:'teste'}});
+  if(['render','sync','none'].includes(failure)){
+   assert.equal(sync,1);assert.deepEqual(run('transacoes.map(t=>t.valor)'),[22.75,90]);
+   for(const key of ['mestre','mensal'])assert.deepEqual(JSON.parse(map.get(key)),run('transacoes'));
+   assert.match(alerts.at(-1),failure==='sync'?/sincronização/:failure==='render'?/gravada.*recarregue/i:/concluída/);
+  }else{
+   assert.deepEqual([...map],initial);assert.equal(sync,0);
+   assert.deepEqual(run('transacoes'),before,file+' '+failure);
+   assert.doesNotMatch(alerts.at(-1),/concluída/i);
+  }
+ }
+ console.log('PASS Excel',file);
+}

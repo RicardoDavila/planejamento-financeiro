@@ -7,3 +7,7 @@
 5. Confira os totais e os filtros por conta, PF e PJ. Se houver IDs repetidos ou valores inválidos, corrija a planilha antes de tentar novamente.
 
 O Excel leva o nome da conta, sem reconstruir objetos de cadastro, histórico ou outras configurações do aplicativo.
+
+## Se a importação for interrompida
+
+Se o aplicativo informar que a importação foi gravada e a tela não atualizou, recarregue a página e confira os lançamentos antes de repetir a operação. Se houver um aviso sobre sincronização, confira a cópia local e o estado da nuvem antes de importar novamente. Mantenha o backup anterior até concluir a conferência.

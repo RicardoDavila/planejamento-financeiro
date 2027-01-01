@@ -1424,3 +1424,9 @@ A reimportação em uma base vazia perdia a conta e o tipo de pessoa. A planilha
 No Chrome, funções das três páginas geradas com SheetJS 0.18.5 e arquivos XLSX em memória passaram em cinco cenários por página. Mesma base, base vazia e planilha antiga sobre base preenchida preservaram três IDs e resultado de R$ 970. ID repetido e valor inválido foram rejeitados antes da chamada de gravação. Backup e gravação simulados. A suíte do projeto passou nos 360 testes. Nenhum dado pessoal foi usado. Permanecem pendentes o ciclo autenticado com armazenamento real e a validação entre aparelhos.
 
 Para reverter o código, reverta o commit desta etapa. A reversão não desfaz importações. Use backup JSON para recuperação dos dados.
+
+## Rev6 — 10.2 — Interrupção na importação de Excel
+
+Antes da correção, a falha na primeira gravação mantinha em memória o valor de R$ 22,75 e um lançamento novo, enquanto o armazenamento conservava o valor anterior de R$ 15,25. O importador agora descarta a lista provisória quando a gravação falha. Se a atualização da tela falhar após a confirmação, orienta a recarregar.
+
+Teste de referência nas três versões com interrupção em cada uma das quatro chaves, falha no agendamento, falha na tela e sucesso. Em perfil temporário do Chrome, as funções extraídas dos HTMLs gerados passaram por 18 cenários com XLSX e armazenamento local, incluindo falta de espaço simulada. Sessão, backup e agendamento de nuvem simulados. Passaram os 360 testes e a geração oficial em pasta vazia. Permanecem pendentes a sessão autenticada e a sincronização entre aparelhos. Para desfazer a alteração de código, reverta este commit.
