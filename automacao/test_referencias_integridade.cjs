@@ -64,3 +64,24 @@ for(const relative of ['index.html','distribuicao/app.html','teste-gemini/app.ht
  wb.Sheets.Lancamentos_DB.pop();wb.Sheets.Tabela_Descricoes.push({ID_Descricao:'DSC-1',Descricao:'Outro nome'});assert.throws(()=>b.run("pfLerLinhasExcel(wb,'Lancamentos_DB')"),/ambígua/);
  console.log('PASS: '+relative+' referências, backup, pacote de sincronização e rejeição de ambiguidades.');
 }
+
+for(const relative of ['index.html','distribuicao/app.html','teste-gemini/app.html']){
+ const {context:c,run,alerts}=environment(relative);
+ vm.runInContext(extract(fs.readFileSync(path.join(root,relative),'utf8'),'exportToExcel'),c);
+ let rows;
+ Object.assign(c.XLSX.utils,{book_new:()=>({}),json_to_sheet:x=>x,book_append_sheet:(wb,s,n)=>{if(n==='Lancamentos_DB')rows=s}});
+ c.XLSX.writeFile=()=>{};
+ c.XLSX.read=()=>({SheetNames:['Lancamentos_DB'],Sheets:{Lancamentos_DB:rows}});
+ c.FileReader=class{readAsArrayBuffer(){this.onload({target:{result:new ArrayBuffer(0)}})}};
+ c.baixarBackupJSON=c.salvarLocalStorage=()=>{};
+ c.seed=['conta','contaBancaria','bankAccount'].map((key,i)=>({id:i+1,tipo:'Despesa',valor:10.25,categoria:'Casa',subItem:'Água',descricao:'Exemplo',tipoPessoa:i?'PJ':'PF',[key]:i===1?{nome:'Banco B'}:'Banco A'}));
+ run('transacoes=normalizarTransacoes(seed);exportToExcel();true');
+ const load=()=>{run('importFromExcel({target:{files:[{}]}});true');assert.match(alerts.at(-1),/concluída/)};
+ run('transacoes=[]');load();
+ const read=()=>run('transacoes.map(t=>[t.id,t.conta,t.tipoPessoa,t.valor])');
+ const expected=[[1,'Banco A','PF',10.25],[2,'Banco B','PJ',10.25],[3,'Banco A','PJ',10.25]];
+ assert.deepEqual(read(),expected);
+ rows[0].Conta='Outra';rows[0].TipoPessoa='PJ';load();assert.deepEqual(read(),expected);
+ for(const row of rows){delete row.Conta;delete row.TipoPessoa}
+ load();assert.deepEqual(read(),expected);
+}

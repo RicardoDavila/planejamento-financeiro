@@ -2375,8 +2375,8 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
 <details class="pf-seguranca-menu" title="Abrir os recursos de segurança, backup, importação, exportação e sincronização.">
 <summary class="botao-acao" onclick="verificarAcessoSeguranca(event)"><i class="fa-solid fa-shield-halved"></i>SEGURANÇA <span aria-hidden="true">▾</span></summary>
 <div class="pf-seguranca-dropdown">
-<button type="button" class="botao-acao" onclick="exportToExcel()" title="Exportar o banco de dados completo para Excel, incluindo IDs e tabelas de referência."><i class="fa-solid fa-file-excel"></i>Exportar Excel (DB)</button>
-<button type="button" class="botao-acao" onclick="document.getElementById('inputImportExcel').click()" title="Importar e atualizar lançamentos a partir de uma planilha Excel. Faça um Backup antes da importação."><i class="fa-solid fa-file-arrow-up"></i>Importar Excel</button>
+<button type="button" class="botao-acao" onclick="exportToExcel()" title="Exportar lançamentos com IDs, conta, tipo de pessoa e tabelas de referência. Para uma cópia completa, use o Backup JSON."><i class="fa-solid fa-file-excel"></i>Exportar Excel (DB)</button>
+<button type="button" class="botao-acao" onclick="document.getElementById('inputImportExcel').click()" title="Faça um Backup JSON antes de importar. A planilha atualiza por ID e preserva a conta e o tipo de pessoa já preenchidos."><i class="fa-solid fa-file-arrow-up"></i>Importar Excel</button>
 <button type="button" class="botao-acao" onclick="exportToCSV()" title="Exportar os lançamentos financeiros para um arquivo CSV."><i class="fa-solid fa-download"></i>Exportar CSV</button>
 <button type="button" class="botao-acao" onclick="fazerBackup()" title="Criar uma cópia de segurança dos dados para preservação e recuperação futura."><i class="fa-solid fa-cloud-arrow-down"></i>Backup</button>
 <button type="button" class="botao-acao" onclick="abrirAlertaPreRestauracao()" title="Restaurar os dados a partir de um arquivo de Backup salvo anteriormente."><i class="fa-solid fa-cloud-arrow-up"></i>Restaurar</button>
@@ -4310,6 +4310,10 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 return;
             }
 
+            const nomeContaExcel = t => {
+                const conta = t.contaBancaria ?? t.conta ?? t.bankAccount;
+                return typeof conta === 'string' ? conta : (typeof conta?.nome === 'string' ? conta.nome : '');
+            };
             const dadosExcel = transacoes.map(t => ({
                 ID_Item: t.id,
                 Vencimento: t.vencimento || '',
@@ -4325,7 +4329,9 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                 Valor: t.valor ?? '',
                 ID_Status: gerarIdTexto('STA', t.status),
                 Status: t.status || '',
-                Observacao: t.observacao || ''
+                Observacao: t.observacao || '',
+                Conta: nomeContaExcel(t),
+                TipoPessoa: t.tipoPessoa || ''
             }));
 
             const refs = obterTabelasReferencia();
@@ -4396,6 +4402,15 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                             idDescricao: row.ID_Descricao || gerarIdTexto('DSC', descricao),
                             idStatus: row.ID_Status || gerarIdTexto('STA', row.Status || row.status || 'Pendente')
                         };
+                        // Planilhas antigas não trazem estes campos. Respeitar os vínculos locais.
+                        const contaExcel = String(row.Conta ?? '').trim();
+                        const pessoaExcel = String(row.TipoPessoa ?? '').trim();
+                        if (contaExcel && item.contaBancaria == null && item.conta == null && item.bankAccount == null) {
+                            item.conta = contaExcel;
+                        }
+                        if (!item.tipoPessoa && ['PF', 'PJ', 'Não classificado'].includes(pessoaExcel)) {
+                            item.tipoPessoa = pessoaExcel;
+                        }
                         porId.set(String(idNumerico), item);
                         maiorId = Math.max(maiorId, idNumerico);
                         processados++;

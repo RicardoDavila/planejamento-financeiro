@@ -1,4 +1,8 @@
 {
+  "excel_10_2": {
+    "regra": "A planilha de lançamentos leva o nome da conta e o tipo de pessoa. Na importação, manter vínculos locais e aceitar planilhas antigas.",
+    "teste": "automacao/test_referencias_integridade.cjs"
+  },
   "mobile_09_2": {
     "regra": "Manter contraste dos controles móveis no tema claro e adaptar os indicadores em telas estreitas sem reduzir a fonte nem cortar centavos. Manter Notas legível, espaço para a nuvem e o seletor de pessoa livre do botão flutuante.",
     "teste": "automacao/test_tema_compartilhado.py"

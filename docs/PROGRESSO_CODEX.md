@@ -1416,3 +1416,11 @@ A montagem do Analítico merece acompanhamento. O ensaio não isolou uma causa n
 ### Entrega e reversão
 
 Apenas este registro mudou no repositório nesta rodada. Nenhuma alteração de comportamento ou manual. Para desfazer o registro, reverta o commit de documentação. A validação local não autoriza publicar. Os ensaios, dados sintéticos e relatórios de teste ficam fora do pacote.
+
+## Rev6 — 10.2 — Transferência de lançamentos por Excel
+
+A reimportação em uma base vazia perdia a conta e o tipo de pessoa. A planilha agora inclui Conta e TipoPessoa. A importação mantém vínculos locais preenchidos. O guia está em docs/IMPORTACAO_EXCEL.md.
+
+No Chrome, funções das três páginas geradas com SheetJS 0.18.5 e arquivos XLSX em memória passaram em cinco cenários por página. Mesma base, base vazia e planilha antiga sobre base preenchida preservaram três IDs e resultado de R$ 970. ID repetido e valor inválido foram rejeitados antes da chamada de gravação. Backup e gravação simulados. A suíte do projeto passou nos 360 testes. Nenhum dado pessoal foi usado. Permanecem pendentes o ciclo autenticado com armazenamento real e a validação entre aparelhos.
+
+Para reverter o código, reverta o commit desta etapa. A reversão não desfaz importações. Use backup JSON para recuperação dos dados.
