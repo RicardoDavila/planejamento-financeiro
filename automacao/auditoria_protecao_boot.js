@@ -129,6 +129,19 @@ const transaction=ready&&window.PFAuditTransactionFactory?.create({
 function startRecovery(){if(recoveryStarted)return;recoveryStarted=true;const run=()=>{notice('Existe uma correção interrompida. A recuperação local está sendo verificada; não altere os dados.');transaction?.recoverBoot().then(()=>location.reload()).catch(()=>notice('Recuperação pendente. Feche as outras janelas do aplicativo e recarregue. Se continuar bloqueado, preserve os dados e solicite conferência das cópias.'));};if(window.document?.body)run();else window.document?.addEventListener('DOMContentLoaded',run,{once:true});}
 const api={
  blockRead,
+ writeMaster(storage,previous,value){
+  if(!ready||!binding||binding.loading||currentScope()!==binding.scope)throw Error('Banco indisponível para gravação.');
+  const key=binding.master;
+  check(key);
+  if(binding.raw!==previous)refuse(binding.scope,'A base mudou antes da gravação.');
+  if(storage!==backend&&!(binding.scope!=='pessoal'&&typeof pfdLocal!=='undefined'&&storage===pfdLocal))
+   throw Error('Armazenamento inesperado.');
+  const name='planejamento_financeiro_banco_mestre_v1';
+  if(value===null)storage.removeItem(name);else storage.setItem(name,value);
+  // Alguns adaptadores usam um método armazenado antes da instalação do monitor.
+  if(readStorage(key)!==value)throw Error('Gravação não confirmada.');
+  remember(value);
+ },
  failedSave(uncertain){
   if(!binding)return;
   if(uncertain||binding.blocked||readBlocked){

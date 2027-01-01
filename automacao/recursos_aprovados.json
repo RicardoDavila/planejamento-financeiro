@@ -516,7 +516,7 @@
       "Buscar descrições",
       "Usar descrição",
       "findDescriptions",
-      "useDescription"
+      "useDescription", "fillHistory"
     ],
     "pf-entry-classifier-style": [
       "#pfEntrySuggestion",
@@ -1226,7 +1226,7 @@
       "sem_sync_automatico_ao_abrir": true
     },
     "recorrencia_mensal_91": {
-      "revisao_03_1": "Exigir novo token ao salvar o original. Atualizar a prévia sem gravar apenas com a mesma conta e original, manter ajustes de datas compatíveis, desmarcar duplicações e exigir confirmação.",
+      "revisao_03_1": "Pausar leituras automáticas durante o cadastro e a prévia. Oferecer reutilização confirmada de original único sem gravar. Exigir novo token ao salvar o original. Atualizar a prévia sem gravar apenas com a mesma conta e original, manter ajustes de datas compatíveis, desmarcar duplicações e exigir confirmação.",
       "fonte": [
         "automacao/recorrencia_previa.js",
         "automacao/recorrencia_mensal_core.js",

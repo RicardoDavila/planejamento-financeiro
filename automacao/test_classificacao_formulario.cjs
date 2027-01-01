@@ -37,5 +37,10 @@ for(const app of ['index.html','distribuicao/app.html','teste-gemini/app.html'])
  // Run the real original save handler only on explicit submission. No helper storage path exists.
  const html=fs.readFileSync(path.join(dir,'..',app),'utf8'),save=html.match(/        function salvarLancamento\(event\) \{[\s\S]*?^        \}/m)[0];
  Object.assign(env,{validarValorLancamento:()=>true,obterDataLocalISO:()=> '2026-11-29',corrigirOrtografiaLancamento:s=>s,salvarLocalStorage:()=>{stores++},registrarHistorico(){},popularSelectsDinamicos(){},renderTable(){},atualizarPainelGerencial(){},atualizarInfoBanco(){},formatarMoeda:n=>String(n),closeModal:()=>modal.classes.add('hidden')});env.pfdLocal={};vm.runInContext(save,env);vm.runInContext('salvarLancamento({preventDefault(){}})',env);assert.equal(stores,1);assert.equal(history.length,4);assert.equal(history.at(-1).categoria,'ALIMENTAÇÃO');assert.equal(history.at(-1).subItem,'Mercado');assert.equal(history.at(-1).valor,321.99);assert.equal(history.at(-1).status,'A Vencer');assert.ok(box.innerHTML.includes('Nada foi salvo'));guard();assert.equal(box.hidden,true);
+ modal.classes.delete('hidden');get('editId').value='';get('valor').options=null;get('vencimento').value='2027-01-01';
+ history.push({id:123,descricao:'Modelo novo',tipo:'Despesa',categoria:'EMPRESA',subItem:'Contrato',vencimento:'2026-12-10',valor:555,dataPg:'2026-12-10',user_id:'A'});
+ form.dispatchEvent(new env.Event('reset'));input('Modelo novo');
+ assert.equal(get('valor').value,'555.00');assert.equal(get('categoria').value,'EMPRESA');assert.equal(get('dataPg').value,'');
+ get('valor').value='555.50';get('valor').dispatchEvent(new env.Event('input'));input('Outra inédita');assert.equal(get('valor').value,'555.50');
  console.log('PASS IA-04 '+app+': buscar/usar/corrigir/ignorar, rascunho, campos manuais, conta/bloqueio, referências, escape e salvamento original explícito.');
 }

@@ -76,7 +76,7 @@ def corrigir_sincronizacao(html, distribuicao=False):
     # Impedir que uma resposta atrasada atravesse a troca de conta.
     inicio=html.index(marker)
     pos=html.index('            await pfFilaEnvio;',inicio)
-    html=html[:pos]+"""            if(pfEdicaoPagamento())throw Error('Conclua a edição da data antes de sincronizar.');
+    html=html[:pos]+"""            if(pfEdicaoPagamento())throw Error('Conclua a edição ou a prévia antes de sincronizar.');
             const versaoLeitura=pfVersaoLeitura();
             const contaLeitura=pfIdContaSync();
             if(!contaLeitura)throw Error('Entre novamente na conta.');

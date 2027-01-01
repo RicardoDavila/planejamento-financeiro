@@ -11,7 +11,7 @@ try{self.addEventListener=function(type,listener,...args){if(type!=='fetch')retu
 /* pf-audit-worker-gate-end */
 
 /* Planejamento Financeiro - PWA V4.11.10 */
-const CACHE_NAME = 'planejamento-financeiro-v5-1-121';
+const CACHE_NAME = 'planejamento-financeiro-v5-1-122';
 
 const APP_SHELL = [
   './',

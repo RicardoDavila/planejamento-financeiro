@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.121",
-  "name": "V5.1.121",
+  "version": "V5.1.122",
+  "name": "V5.1.122",
   "channel": "pessoal",
   "notes": [
-    "A edição do pagamento pausa a atualização automática. Confira a baixa no dispositivo e na nuvem."
+    "O cadastro usa o histórico e permite revisar repetições sem duplicar o original."
   ]
 }

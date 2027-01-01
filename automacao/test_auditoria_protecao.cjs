@@ -3,6 +3,19 @@ function fixture(){const map=new Map(),calls=[];class Storage{get length(){retur
  const store=new Storage(),held=new Set(),env={window:null,Storage,localStorage:store,crypto,TextEncoder,Uint8Array,URL,location:{href:'https://example.invalid/index.html',pathname:'/index.html'},fetch:async(...a)=>{calls.push(a);return {ok:true}},navigator:{locks:{request:async(name,options,fn)=>{if(held.has(name))return fn(null);held.add(name);try{return await fn({name})}finally{held.delete(name)}}}}};env.window=env;vm.createContext(env);return {env,map,store,calls,install:()=>vm.runInContext(code,env)};}
 module.exports=fixture;
 if(require.main===module)(async()=>{
+ {
+  const f=fixture(),key='planejamento_financeiro_banco_mestre_v1';
+  f.store.setItem=f.store.setItem.bind(f.store);
+  f.map.set(key,'[]');f.install();
+  const guard=f.env.PFAuditProtection;
+  guard.bindMemory(()=>[],()=>{});guard.afterLoad();
+  guard.writeMaster(f.store,'[]','[{"id":1}]');
+  f.store.removeItem('pf_alteracao_token');
+  assert.equal(guard.janelaBloqueada(),false);
+  f.map.set(key,'[{"id":2}]');
+  assert.throws(()=>guard.writeMaster(f.store,'[{"id":1}]','[]'));
+  assert.equal(f.map.get(key),'[{"id":2}]');
+ }
  let cases=0;async function test(run){await run();cases++}
  await test(async()=>{const f=fixture();f.store.setItem('planejamento_financeiro_banco_mestre_v1','REAL-UNTOUCHED');f.install();const a=await f.env.PFAuditProtection.verify();for(const key of ['nativeGuardInstalled','temporaryStorage','capturedAliasBlocked','removeBlocked','clearBlocked','twoCopiesReadBack','lockApi','cleanup'])assert.equal(a[key],true,key);assert.equal(a.realCorrectionsEnabled,false);assert.equal(a.allWritersCoordinated,false);assert.equal(a.recoveryAfterBrowserRestart,false);assert.equal(f.map.size,1);assert.equal(f.store.getItem('planejamento_financeiro_banco_mestre_v1'),'REAL-UNTOUCHED');assert.equal(f.calls.length,0)});
  for(const prefix of ['','pfd:v1:A:local:','pfd:gemini-teste:v1:A:local:'])await test(async()=>{const f=fixture();f.install();const alias=f.store.setItem,namespace=prefix||'pessoal';f.store.setItem('pf_audit_pending_v1:'+encodeURIComponent(namespace),'{}');assert.throws(()=>alias.call(f.store,prefix+'planejamento_financeiro_banco_mestre_v1','[]'),/pendente/);assert.throws(()=>f.store.removeItem(prefix+'planejamento_financeiro_historico_v1'),/pendente/);assert.throws(()=>f.store.clear(),/pendente/);f.store.setItem(prefix+'tema','claro');assert.equal(f.store.getItem(prefix+'tema'),'claro');await assert.rejects(()=>f.env.fetch('https://example.invalid/rest/v1/planejamento_financeiro_sync',{method:'PATCH'}),/Envio financeiro/);await f.env.fetch('https://example.invalid/rest/v1/planejamento_financeiro_sync',{method:'GET'});await f.env.fetch('https://example.invalid/rest/v1/pf_notas',{method:'POST'});assert.equal(f.calls.length,2)});

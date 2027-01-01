@@ -15,7 +15,7 @@ function install(){const $=id=>document.getElementById(id),form=$('formLancament
   let html='<h3 id="pfEntrySuggestionTitle">'+label('Sugestões de descrição, rubrica e subitem')+'</h3><p class="pf-entry-note">'+label('Usa o histórico carregado da conta atual e o mesmo tipo de lançamento, sem limitar aos filtros da página. Nada é salvo automaticamente.')+'</p>';
   if(state==='locked'){box.innerHTML=html+'<p role="status">'+label('As sugestões ficam disponíveis após confirmar a conta e desbloquear a visualização dos dados. O preenchimento manual continua disponível.')+'</p>';return;}
   if(state==='blocked'){box.innerHTML=html+'<p role="status">'+label('A conta mudou. Feche e reabra o formulário antes de consultar sugestões.')+'</p>';return;}
-  html+='<p id="pfEntryDescriptionHelp">'+label('Ao digitar pelo menos duas letras, consulte descrições já usadas. Escolher uma descrição preenche somente esse campo; confira depois a rubrica e o subitem.')+'</p><button type="button" data-entry-action="descriptions">'+label('Buscar descrições')+'</button>';
+  html+='<p id="pfEntryDescriptionHelp">'+label('Ao digitar pelo menos duas letras, consulte descrições já usadas. Em novos lançamentos, uma descrição igual completa o cadastro pelo histórico. Confira os campos antes de salvar.')+'</p><button type="button" data-entry-action="descriptions">'+label('Buscar descrições')+'</button>';
   if(descriptionResult){html+='<div class="pf-entry-descriptions" aria-live="polite"><h4>'+label('Descrições do histórico')+'</h4>';
    if(!descriptionResult.suggestions.length)html+='<p>'+label('Nenhuma descrição semelhante encontrada. Você pode manter ou escrever uma nova descrição.')+'</p>';
    descriptionResult.suggestions.forEach((s,i)=>{const id='pfEntryDescription'+i,action='pfEntryDescriptionUse'+i;html+='<article class="pf-entry-candidate"><h4 id="'+id+'">'+user(s.description)+'</h4><p>'+label('Ocorrências no histórico:')+' '+s.count+' · '+label(s.match==='similar'?'Semelhança aproximada; confira o texto.':'Texto já utilizado; confira antes de usar.')+'</p><button type="button" data-entry-action="description-use" data-entry-index="'+i+'" aria-labelledby="'+action+' '+id+'"><span id="'+action+'">'+label('Usar descrição')+'</span></button></article>';});
@@ -34,7 +34,7 @@ function install(){const $=id=>document.getElementById(id),form=$('formLancament
  function guard(){if(closed()){boundOwner=null;clear();view='';box.hidden=true;box.innerHTML='';return false;}const who=owner();if(!visible()){clear();view='';box.hidden=true;box.innerHTML='';return false;}if(!who){clear();render('locked');return false;}if(boundOwner===null)boundOwner=who;if(boundOwner!==who){clear();render('blocked');return false;}if(result&&request!==key()||descriptionResult&&descriptionRequest!==key()){clear();message='Os campos mudaram. Busque novamente antes de usar uma sugestão.';render();}else if(!result&&!descriptionResult&&(view===''||['locked','blocked'].includes(mode)))render();return true;}
  function calculateDescriptions(who){return C.descriptions(rows(who),{description:description.value,type:type.value,editId:edit?.value||''});}
  function findDescriptions(){if(!guard())return;const who=owner();try{const next=calculateDescriptions(who);if(owner()!==who||boundOwner!==who){guard();return;}clear();descriptionResult=next;descriptionRequest=key();message='As descrições vêm do histórico. Nada será substituído sem sua escolha.';render('descriptions');}catch{clear();message='Não foi possível consultar as sugestões. O formulário continua disponível para preenchimento manual.';render();}}
- function useDescription(index){if(!guard()||!descriptionResult)return;const who=owner(),candidate=descriptionResult.suggestions[index];if(!candidate)return;try{const current=calculateDescriptions(who);if(owner()!==who||boundOwner!==who){guard();return;}if(descriptionRequest!==key()||JSON.stringify(current)!==JSON.stringify(descriptionResult)){clear();message='O histórico ou as referências mudaram. Busque novamente antes de usar uma sugestão.';render();return;}applying=true;try{description.value=candidate.description;description.dispatchEvent(new Event('input',{bubbles:true}));description.dispatchEvent(new Event('change',{bubbles:true}));}finally{applying=false;}clear();message='Descrição preenchida no rascunho. Rubrica e subitem não foram alterados. Confira os dados antes de salvar.';render('description-accepted');description.focus();}catch{clear();message='Não foi possível aplicar a sugestão. Confira os campos e classifique manualmente.';render();}}
+ function useDescription(index){if(!guard()||!descriptionResult)return;const who=owner(),candidate=descriptionResult.suggestions[index];if(!candidate)return;try{const current=calculateDescriptions(who);if(owner()!==who||boundOwner!==who){guard();return;}if(descriptionRequest!==key()||JSON.stringify(current)!==JSON.stringify(descriptionResult)){clear();message='O histórico ou as referências mudaram. Busque novamente antes de usar uma sugestão.';render();return;}applying=true;try{description.value=candidate.description;description.dispatchEvent(new Event('input',{bubbles:true}));description.dispatchEvent(new Event('change',{bubbles:true}));}finally{applying=false;}if(auto.size){description.focus();return;}clear();message='Descrição preenchida no rascunho. Rubrica e subitem não foram alterados. Confira os dados antes de salvar.';render('description-accepted');description.focus();}catch{clear();message='Não foi possível aplicar a sugestão. Confira os campos e classifique manualmente.';render();}}
  function calculate(who){return C.suggest(rows(who),{description:description.value,type:type.value,editId:edit?.value||'',categories:options(category),subItems:options(subItem)});}
  function find(){if(!guard())return;const who=owner();try{const next=calculate(who);if(owner()!==who||boundOwner!==who){guard();return;}result=next;request=key();message=next.mode==='short'?'Informe uma descrição de até 500 caracteres com palavras informativas.':next.suggestions.length?'Confira as alternativas e a origem. Usar apenas preenche o rascunho.':'Nenhuma sugestão segura foi encontrada. Mantenha os campos atuais ou classifique manualmente.';render('results');}catch{clear();message='Não foi possível consultar as sugestões. O formulário continua disponível para preenchimento manual.';render();}}
  function use(index){if(!guard()||!result)return;const who=owner(),candidate=result.suggestions[index];if(!candidate)return;
@@ -45,7 +45,80 @@ function install(){const $=id=>document.getElementById(id),form=$('formLancament
   }catch{clear();message='Não foi possível aplicar a sugestão. Confira os campos e classifique manualmente.';render();}
  }
  box.addEventListener('click',e=>{const b=e.target.closest?.('[data-entry-action]');if(!b||!guard())return;const action=b.dataset.entryAction;if(action==='descriptions')findDescriptions();else if(action==='description-use')useDescription(Number(b.dataset.entryIndex));else if(action==='find')find();else if(action==='use')use(Number(b.dataset.entryIndex));else if(action==='ignore'){clear();message='Sugestão ignorada. Os campos e os registros não foram alterados.';render('ignored');}else if(action==='correct'){const wasDescription=mode==='descriptions'||mode==='description-accepted';clear();message=wasDescription?'Edite a descrição no campo original. Nada foi salvo.':'Escolha a rubrica e o subitem nos campos originais. Nada foi aplicado ou salvo.';render('manual');(wasDescription?description:category).focus();}});
- function changed(e){if(applying||![description,type,category,subItem,edit].includes(e.target))return;if(!guard())return;if(result||request||descriptionResult){clear();message='Os campos mudaram. Busque novamente antes de usar uma sugestão.';render();}if(e.target===description&&e.type==='input')findDescriptions();}
+ const manual=new Set(),auto=new Map();
+ let filling=false;
+ const norm=v=>String(v??'').trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const individual='pfIndividual-entry-';
+ function put(id,value){
+  const el=$(id);
+  if(!el||manual.has(id)||value==null||el.options&&!options(el).includes(String(value)))return;
+  if(!auto.has(id))auto.set(id,el.value);
+  el.value=String(value);
+  el.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ function fillHistory(){
+  if(filling||edit?.value||!guard())return;
+  filling=true;
+  try{
+   for(const [id,value] of auto)put(id,value);
+   auto.clear();
+   const name=norm(description.value),due=$('vencimento')?.value;
+   if(name.length<2||name==='sem descricao')return;
+   const list=rows(boundOwner).filter(t=>norm(t.descricao)===name&&t.vencimento&&(!due||t.vencimento<=due)
+    &&(!manual.has('tipo')||type.value===t.tipo)
+    &&(!manual.has('categoria')||category.value===t.categoria)
+    &&(!manual.has('subItem')||subItem.value===t.subItem)
+    &&(!manual.has('desktop-edit-person')||$('desktop-edit-person').value===t.tipoPessoa))
+    .sort((a,b)=>String(b.vencimento).localeCompare(String(a.vencimento))||Number(b.id)-Number(a.id));
+   if(!list.length)return;
+   const last=list[0];
+   if(list.some(t=>t.tipo!==last.tipo||t.tipoPessoa&&last.tipoPessoa&&t.tipoPessoa!==last.tipoPessoa)){
+    clear();message='Há mais de um histórico. Escolha o tipo e a pessoa para completar.';render();return;
+   }
+   put('tipo',last.tipo);
+   put('categoria',last.categoria);
+   if(category.value===last.categoria)put('subItem',last.subItem);
+   put('desktop-edit-person',last.tipoPessoa);
+   if(Number(last.valor)>0)put('valor',Number(last.valor).toFixed(2));
+   put('observacao',last.observacao||'');
+   if(!manual.has('vencimento')&&due){
+    const [y,m]=due.split('-').map(Number);
+    const day=Math.min(Number(last.vencimento.slice(8,10)),new Date(y,m,0).getDate());
+    if(day)put('vencimento',due.slice(0,8)+String(day).padStart(2,'0'));
+   }
+   if(!manual.has('status')&&!$('dataPg')?.value)window.verificarStatusAutomaticoModal?.();
+   if(category.value===last.categoria&&subItem.value===last.subItem){
+    const same=list.filter(t=>t.categoria===last.categoria&&t.subItem===last.subItem);
+    const c=last.classificacaoIndividual;
+    if(c&&!manual.has(individual+'mode')&&!window.PFExpenseCriteria?.hasDraft?.('entry')){
+     put(individual+'mode','individual');
+     for(const k of ['financial','essential'])put(individual+k,c[k]);
+    }
+    if(last.tipo==='Despesa'){
+     const months=new Set(same.map(t=>t.vencimento.slice(0,7)));
+     const serial=[...months].map(x=>Number(x.slice(0,4))*12+Number(x.slice(5)));
+     const monthly=serial.length>=3&&serial[0]-serial[2]===2;
+     for(const k of ['behavior','subscription','frequency']){
+      let v=same.map(t=>t.classificacaoDespesa?.[k]).find(x=>x&&x!=='unknown');
+      if(!v&&monthly&&k==='frequency')v='monthly';
+      if(!v&&monthly&&k==='behavior')v=same.slice(0,3).every(t=>t.valor===last.valor)?'fixed':'variable';
+      if(v)put(individual+k,v);
+     }
+    }
+   }
+   clear();message='Dados do histórico preenchidos. Confira vencimento, valor e classificação antes de salvar.';render();
+  }finally{filling=false;}
+ }
+ function track(e){
+  if(filling||edit?.value)return;
+  const id=e.target.id;
+  if(id!=='descricao'&&id){manual.add(id);auto.delete(id);}
+  if(e.type==='change'&&['descricao','desktop-edit-person','tipo','categoria','subItem'].includes(id))fillHistory();
+ }
+ form.addEventListener('change',track);
+ form.addEventListener('input',e=>{track(e);if(e.target===description&&!applying&&!filling)fillHistory();});
+ form.addEventListener('reset',()=>{manual.clear();auto.clear();});
+ function changed(e){if(filling||applying||![description,type,category,subItem,edit].includes(e.target))return;if(!guard())return;if(result||request||descriptionResult){clear();message='Os campos mudaram. Busque novamente antes de usar uma sugestão.';render();}if(e.target===description&&e.type==='input')findDescriptions();}
  form.addEventListener('input',changed);form.addEventListener('change',changed);form.addEventListener('reset',()=>{boundOwner=owner();clear();view='';});
  new MutationObserver(guard).observe(modal,{attributes:true,attributeFilter:['class','hidden','style']});new MutationObserver(guard).observe(document.body,{attributes:true,attributeFilter:['class']});window.addEventListener?.('focus',guard);setInterval(guard,500);guard();
  window.PFEntryClassification={clear(){clear();view='';guard();}};

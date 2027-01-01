@@ -54,12 +54,27 @@ function install(){const form=$('formLancamento');if(!form||!$('vencimento'))ret
  const options=document.createElement('div');options.id='pfRepeatOptions';options.hidden=true;options.innerHTML='<label>Por quantos meses deseja repetir?<select data-repeat-duration>'+[3,6,12,24].map(n=>'<option value="'+n+'"'+(n===12?' selected':'')+'>'+n+' meses</option>').join('')+'<option value="custom">Personalizar período</option></select></label><label data-repeat-custom-label hidden>Meses adicionais<input type="number" data-repeat-custom min="1" max="1200" step="1" value="12"></label><p>Meses adicionais após o lançamento original. Salvar grava o original; cancelar a prévia não cria repetições.</p>';check.closest('label').after(options);const save=form.querySelector('[type="submit"]'),caption=save?.textContent;
  const refresh=()=>{options.hidden=!check.checked;const duration=options.querySelector('[data-repeat-duration]'),custom=options.querySelector('[data-repeat-custom]');duration.disabled=!check.checked;custom.disabled=!check.checked||duration.value!=='custom';options.querySelector('[data-repeat-custom-label]').hidden=duration.value!=='custom';if(save)save.textContent=check.checked?'Salvar original e revisar repetições':caption;};check.addEventListener('change',refresh);options.querySelector('[data-repeat-duration]').addEventListener('change',refresh);form.addEventListener('reset',()=>queueMicrotask(refresh));new MutationObserver(refresh).observe($('modal'),{attributes:true,attributeFilter:['class']});refresh();
  form.addEventListener('submit',async event=>{if(!check.checked)return;event.preventDefault();event.stopImmediatePropagation();if(saving)return;saving=true;if(save)save.disabled=true;try{permitted();const select=options.querySelector('[data-repeat-duration]'),months=P.duration(select.value==='custom'?options.querySelector('[data-repeat-custom]').value:select.value);if(!form.checkValidity()){form.reportValidity();return;}const who=owner();if(typeof window.ehAdministrador!=='function'||await window.ehAdministrador()!==true)throw Error('A geração de repetições exige perfil de Administrador. Desmarque a repetição para salvar normalmente.');permitted();if(owner()!==who)throw Error('A conta mudou. Reabra o formulário.');const before=new Set(transacoes.map(r=>String(r.id))),edit=$('editId').value;
- const tokenBefore=stamp().token;
+ const initial=stamp(),tokenBefore=initial.token;
+ if(!edit&&$('descricao')?.value.trim()){
+  const stored=JSON.parse(initial.raw||'[]');
+  const matches=stored.filter(t=>t.vencimento===$('vencimento').value&&t.tipo===$('tipo').value&&
+   t.descricao.trim().toLowerCase()===$('descricao').value.trim().toLowerCase()&&
+   Number(t.valor)===Number($('valor').value)&&t.categoria===($('categoria').value||'GERAL')&&
+   t.subItem===($('subItem').value||'Geral')&&(!$('desktop-edit-person')||t.tipoPessoa===$('desktop-edit-person').value));
+  if(matches.length){
+   if(matches.length!==1||window.PFAuditProtection?.janelaBloqueada?.()||JSON.stringify(transacoes)!==initial.raw)
+    throw Error('Já existe um original semelhante no dispositivo. Confira o painel antes de repetir. Nenhuma cópia criada.');
+   if(!confirm('Já existe um lançamento com esta descrição, vencimento, categoria e valor. Revisar repetições do registro salvo sem aplicar alterações do formulário?'))return;
+   if(owner()!==who||stamp().raw!==initial.raw||stamp().token!==initial.token)throw Error(changed());
+   returnFocus=save;open(matches[0],months);return;
+  }
+ }
+
  try{await window.salvarLancamento(event)}catch(e){throw Error('Falha ao salvar o original. '+e.message)}
  permitted();if(owner()!==who)throw Error('A conta mudou. Confira o original antes de continuar.');const saved=stamp();
  if(!saved.token||saved.token===tokenBefore)throw Error('O salvamento do original não foi confirmado. Confira o formulário.');
  const candidates=edit?transacoes.filter(r=>String(r.id)===edit):transacoes.filter(r=>!before.has(String(r.id)));if(candidates.length!==1)throw Error('O original não foi confirmado. Confira o formulário.');const original=candidates[0],persisted=JSON.parse(saved.raw||'null');if(!Array.isArray(persisted)||JSON.stringify(persisted.find(r=>String(r.id)===String(original.id)))!==JSON.stringify(original))throw Error('O salvamento do original não foi confirmado.');returnFocus=save;open(original,months);}catch(e){alert(e.message)}finally{saving=false;if(save)save.disabled=false;}},true);
- window.addEventListener('storage',()=>{if(session&&snapshot&&!current()){error(changed());dialog.querySelector('[data-repeat-confirm]').disabled=true;}});const privacy=()=>{if(snapshot&&(!owner()||owner()!==snapshot.owner)){epoch++;snapshot=null;session=null;operation=null;dialog.querySelector('[data-repeat-host]').replaceChildren();dialog.close();}};window.addEventListener('pagehide',privacy);new MutationObserver(privacy).observe(document.body,{attributes:true,attributeFilter:['class']});window.PFMonthlyRepeatUI={open,cancel};
+ window.addEventListener('storage',()=>{if(session&&snapshot&&!current()){error(changed());dialog.querySelector('[data-repeat-confirm]').disabled=true;}});const privacy=()=>{if(snapshot&&(!owner()||owner()!==snapshot.owner)){epoch++;snapshot=null;session=null;operation=null;dialog.querySelector('[data-repeat-host]').replaceChildren();dialog.close();}};window.addEventListener('pagehide',privacy);new MutationObserver(privacy).observe(document.body,{attributes:true,attributeFilter:['class']});window.PFMonthlyRepeatUI={open,cancel,editing:()=>saving||!!dialog?.open||(!$('modal').hidden&&!$('modal').classList.contains('hidden')&&!!form.getClientRects().length)};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();

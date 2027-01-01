@@ -254,6 +254,19 @@ const transaction=ready&&window.PFAuditTransactionFactory?.create({
 function startRecovery(){if(recoveryStarted)return;recoveryStarted=true;const run=()=>{notice('Existe uma correção interrompida. A recuperação local está sendo verificada; não altere os dados.');transaction?.recoverBoot().then(()=>location.reload()).catch(()=>notice('Recuperação pendente. Feche as outras janelas do aplicativo e recarregue. Se continuar bloqueado, preserve os dados e solicite conferência das cópias.'));};if(window.document?.body)run();else window.document?.addEventListener('DOMContentLoaded',run,{once:true});}
 const api={
  blockRead,
+ writeMaster(storage,previous,value){
+  if(!ready||!binding||binding.loading||currentScope()!==binding.scope)throw Error('Banco indisponível para gravação.');
+  const key=binding.master;
+  check(key);
+  if(binding.raw!==previous)refuse(binding.scope,'A base mudou antes da gravação.');
+  if(storage!==backend&&!(binding.scope!=='pessoal'&&typeof pfdLocal!=='undefined'&&storage===pfdLocal))
+   throw Error('Armazenamento inesperado.');
+  const name='planejamento_financeiro_banco_mestre_v1';
+  if(value===null)storage.removeItem(name);else storage.setItem(name,value);
+  // Alguns adaptadores usam um método armazenado antes da instalação do monitor.
+  if(readStorage(key)!==value)throw Error('Gravação não confirmada.');
+  remember(value);
+ },
  failedSave(uncertain){
   if(!binding)return;
   if(uncertain||binding.blocked||readBlocked){
@@ -5427,7 +5440,9 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                         throw Error('Os dados mudaram durante a gravação.');
                     }
                     gravados.push(item);
-                    armazenamento.setItem(item.chave, item.valor);
+                    if (item.chave === CHAVE_BANCO_MESTRE && window.PFAuditProtection?.writeMaster)
+                        window.PFAuditProtection.writeMaster(armazenamento, item.anterior, item.valor);
+                    else armazenamento.setItem(item.chave, item.valor);
                     if (armazenamento.getItem(item.chave) !== item.valor) throw Error('Gravação não confirmada.');
                 }
                 if (plano.some(item => armazenamento.getItem(item.chave) !== item.valor)) throw Error('Gravação incompleta.');
@@ -5445,7 +5460,9 @@ body.dark-mode .pf-html-manual-query{background:#182133;color:#f8fafc}
                         const atual = armazenamento.getItem(chave);
                         if (atual === anterior) continue;
                         if (atual !== valor) { incerta = true; break; }
-                        if (anterior === null) armazenamento.removeItem(chave);
+                        if (chave === CHAVE_BANCO_MESTRE && window.PFAuditProtection?.writeMaster)
+                            window.PFAuditProtection.writeMaster(armazenamento, valor, anterior);
+                        else if (anterior === null) armazenamento.removeItem(chave);
                         else armazenamento.setItem(chave, anterior);
                         if (armazenamento.getItem(chave) !== anterior) { incerta = true; break; }
                     } catch { incerta = true; break; }
@@ -24875,6 +24892,8 @@ catalogue.push(...[["Simulação calculada em", "Simulation calculated on", "Sim
 catalogue.push(["Simulação independente do período dos lançamentos.","Simulation independent of the entries period.","Simulación independiente del período de movimientos."]);
 catalogue.push(...[["Agrupar por", "Group by", "Agrupar por"], ["Exibição do saldo", "Balance display", "Visualización del saldo"], ["Opções avançadas do gráfico", "Advanced chart options", "Opciones avanzadas del gráfico"], ["Saldo inicial do período", "Period opening balance", "Saldo inicial del período"], ["Resultado do período", "Period result", "Resultado del período"], ["Saldo final estimado", "Estimated closing balance", "Saldo final estimado"], ["Movimentação acumulada (início em zero)", "Cumulative movement (starting at zero)", "Movimiento acumulado (inicio en cero)"], ["Recebimentos atrasados", "Overdue receipts", "Cobros atrasados"], ["Saldo inicial não confirmado para estes filtros. A movimentação acumulada começa em zero e não representa saldo bancário.", "Opening balance unconfirmed for these filters. Cumulative movement starts at zero and does not represent a bank balance.", "Saldo inicial no confirmado para estos filtros. El movimiento acumulado empieza en cero y no representa un saldo bancario."], ["Saldo inicial informado; confira a conciliação antes de usar como saldo bancário.", "Opening balance provided; check reconciliation before using it as a bank balance.", "Saldo inicial informado; compruebe la conciliación antes de usarlo como saldo bancario."], ["Valores previstos não representam dinheiro recebido.", "Forecast amounts do not represent received funds.", "Los importes previstos no representan dinero recibido."], ["Fluxo de Caixa com nomes simples, datas acessíveis e opções do gráfico recolhidas, preservando filtros e cálculos.", "Cash Flow with simple labels, accessible dates and collapsed chart options, preserving filters and calculations.", "Flujo de Caja con nombres simples, fechas accesibles y opciones del gráfico plegadas, preservando filtros y cálculos."]]);
 catalogue.push(...[["Informe o saldo inicial para estimar o saldo final.", "Enter an opening balance to estimate the closing balance.", "Informe el saldo inicial para estimar el saldo final."], ["Saldo informado; não equivale a saldo bancário conciliado.", "Provided balance; not a reconciled bank balance.", "Saldo informado; no equivale a un saldo bancario conciliado."], ["Receitas identificadas na base selecionada.", "Income identified in the selected records.", "Ingresos identificados en los registros seleccionados."], ["Sem registros financeiros identificados.", "No financial records identified.", "No se identificaron registros financieros."], ["Despesas e aportes sem dados neste período.", "No expense or investment contribution data for this period.", "Sin datos de gastos ni aportes de inversión en este período."], ["Entradas menos despesas e aportes em investimentos.", "Income minus expenses and investment contributions.", "Ingresos menos gastos y aportes de inversión."], ["Depende de saldo inicial informado.", "Requires a provided opening balance.", "Depende de un saldo inicial informado."], ["Sem movimentos identificados para estimar o fechamento.", "No identified movements to estimate a closing balance.", "Sin movimientos identificados para estimar el cierre."], ["Saldo inicial mais resultado do período.", "Opening balance plus the period result.", "Saldo inicial más resultado del período."], ["Recebidos e pagos confirmados", "Confirmed receipts and payments", "Cobros y pagos confirmados"], ["Confirmado e inferido, conforme a base selecionada", "Confirmed and inferred, according to the selected basis", "Confirmado e inferido según la base seleccionada"], ["Para ver a evolução do saldo, selecione mais de um mês.", "Select more than one month to see balance trends.", "Seleccione más de un mes para ver la evolución del saldo."], ["Sem dados financeiros para o período e os filtros selecionados. A ausência de registros não confirma movimentação zero.", "No financial data for the selected period and filters. Missing records do not confirm zero activity.", "Sin datos financieros para el período y los filtros seleccionados. La ausencia de registros no confirma movimientos cero."], ["Período parcial: os valores respeitam as datas selecionadas e a data de referência do realizado. A comparação percentual usa somente meses inteiros equivalentes.", "Partial period: values follow the selected dates and the actuals reference date. Percentage comparisons use equivalent whole months only.", "Período parcial: los valores respetan las fechas seleccionadas y la fecha de referencia de lo realizado. La comparación porcentual usa solo meses enteros equivalentes."], ["Períodos sem registros não comprovam ausência de movimentação; as lacunas não são ligadas no gráfico.", "Periods without records do not prove no activity; gaps are not connected in the chart.", "Los períodos sin registros no prueban ausencia de movimientos; los huecos no se conectan en el gráfico."], ["Fluxo de caixa diário", "Daily cash flow", "Flujo de caja diario"], ["Entradas e saídas do mês selecionado", "Income and outflows for the selected month", "Ingresos y salidas del mes seleccionado"], ["Fluxo de Caixa com cinco indicadores e gráfico adaptável ao período, distinguindo despesas, aportes e ausência de registros sem alterar os cálculos.", "Cash Flow with five indicators and a period-adaptive chart, distinguishing expenses, contributions and missing records without changing calculations.", "Flujo de Caja con cinco indicadores y un gráfico adaptable al período, distinguiendo gastos, aportes y ausencia de registros sin cambiar los cálculos."]]);
+catalogue.push(["Ao digitar pelo menos duas letras, consulte descrições já usadas. Em novos lançamentos, uma descrição igual completa o cadastro pelo histórico. Confira os campos antes de salvar.","Type two letters to look up descriptions. Exact matches fill new entries from history. Review before saving.","Escriba dos letras para buscar descripciones. Las coincidencias exactas completan nuevos registros. Revise antes de guardar."]);
+catalogue.push(["O cadastro usa o histórico e permite revisar repetições sem duplicar o original.", "Use previous entries and review repeats without duplicating the original.", "Use el historial y revise repeticiones sin duplicar el original."]);
 catalogue.push(["A edição do pagamento pausa a atualização automática. Confira a baixa no dispositivo e na nuvem.", "Payment editing pauses automatic refresh. Check the local and cloud payment dates.", "La edición del pago pausa la actualización automática. Consulte la fecha local y en la nube."]);
 catalogue.push(["Balanços e balancetes transportam o saldo final para a abertura do mês e do ano seguintes.", "Statements carry closing balances into the following month and year.", "Los balances trasladan el saldo final al mes y al año siguientes."]);
 catalogue.push(["Conferência de vencimentos no bloqueio J7 e melhor contraste nos botões do aviso de atualização.", "Due date checks for J7 and clearer update notice buttons.", "Verificación de vencimientos en J7 y botones de actualización más legibles."]);
@@ -30466,7 +30485,7 @@ function install(){const $=id=>document.getElementById(id),form=$('formLancament
   let html='<h3 id="pfEntrySuggestionTitle">'+label('Sugestões de descrição, rubrica e subitem')+'</h3><p class="pf-entry-note">'+label('Usa o histórico carregado da conta atual e o mesmo tipo de lançamento, sem limitar aos filtros da página. Nada é salvo automaticamente.')+'</p>';
   if(state==='locked'){box.innerHTML=html+'<p role="status">'+label('As sugestões ficam disponíveis após confirmar a conta e desbloquear a visualização dos dados. O preenchimento manual continua disponível.')+'</p>';return;}
   if(state==='blocked'){box.innerHTML=html+'<p role="status">'+label('A conta mudou. Feche e reabra o formulário antes de consultar sugestões.')+'</p>';return;}
-  html+='<p id="pfEntryDescriptionHelp">'+label('Ao digitar pelo menos duas letras, consulte descrições já usadas. Escolher uma descrição preenche somente esse campo; confira depois a rubrica e o subitem.')+'</p><button type="button" data-entry-action="descriptions">'+label('Buscar descrições')+'</button>';
+  html+='<p id="pfEntryDescriptionHelp">'+label('Ao digitar pelo menos duas letras, consulte descrições já usadas. Em novos lançamentos, uma descrição igual completa o cadastro pelo histórico. Confira os campos antes de salvar.')+'</p><button type="button" data-entry-action="descriptions">'+label('Buscar descrições')+'</button>';
   if(descriptionResult){html+='<div class="pf-entry-descriptions" aria-live="polite"><h4>'+label('Descrições do histórico')+'</h4>';
    if(!descriptionResult.suggestions.length)html+='<p>'+label('Nenhuma descrição semelhante encontrada. Você pode manter ou escrever uma nova descrição.')+'</p>';
    descriptionResult.suggestions.forEach((s,i)=>{const id='pfEntryDescription'+i,action='pfEntryDescriptionUse'+i;html+='<article class="pf-entry-candidate"><h4 id="'+id+'">'+user(s.description)+'</h4><p>'+label('Ocorrências no histórico:')+' '+s.count+' · '+label(s.match==='similar'?'Semelhança aproximada; confira o texto.':'Texto já utilizado; confira antes de usar.')+'</p><button type="button" data-entry-action="description-use" data-entry-index="'+i+'" aria-labelledby="'+action+' '+id+'"><span id="'+action+'">'+label('Usar descrição')+'</span></button></article>';});
@@ -30485,7 +30504,7 @@ function install(){const $=id=>document.getElementById(id),form=$('formLancament
  function guard(){if(closed()){boundOwner=null;clear();view='';box.hidden=true;box.innerHTML='';return false;}const who=owner();if(!visible()){clear();view='';box.hidden=true;box.innerHTML='';return false;}if(!who){clear();render('locked');return false;}if(boundOwner===null)boundOwner=who;if(boundOwner!==who){clear();render('blocked');return false;}if(result&&request!==key()||descriptionResult&&descriptionRequest!==key()){clear();message='Os campos mudaram. Busque novamente antes de usar uma sugestão.';render();}else if(!result&&!descriptionResult&&(view===''||['locked','blocked'].includes(mode)))render();return true;}
  function calculateDescriptions(who){return C.descriptions(rows(who),{description:description.value,type:type.value,editId:edit?.value||''});}
  function findDescriptions(){if(!guard())return;const who=owner();try{const next=calculateDescriptions(who);if(owner()!==who||boundOwner!==who){guard();return;}clear();descriptionResult=next;descriptionRequest=key();message='As descrições vêm do histórico. Nada será substituído sem sua escolha.';render('descriptions');}catch{clear();message='Não foi possível consultar as sugestões. O formulário continua disponível para preenchimento manual.';render();}}
- function useDescription(index){if(!guard()||!descriptionResult)return;const who=owner(),candidate=descriptionResult.suggestions[index];if(!candidate)return;try{const current=calculateDescriptions(who);if(owner()!==who||boundOwner!==who){guard();return;}if(descriptionRequest!==key()||JSON.stringify(current)!==JSON.stringify(descriptionResult)){clear();message='O histórico ou as referências mudaram. Busque novamente antes de usar uma sugestão.';render();return;}applying=true;try{description.value=candidate.description;description.dispatchEvent(new Event('input',{bubbles:true}));description.dispatchEvent(new Event('change',{bubbles:true}));}finally{applying=false;}clear();message='Descrição preenchida no rascunho. Rubrica e subitem não foram alterados. Confira os dados antes de salvar.';render('description-accepted');description.focus();}catch{clear();message='Não foi possível aplicar a sugestão. Confira os campos e classifique manualmente.';render();}}
+ function useDescription(index){if(!guard()||!descriptionResult)return;const who=owner(),candidate=descriptionResult.suggestions[index];if(!candidate)return;try{const current=calculateDescriptions(who);if(owner()!==who||boundOwner!==who){guard();return;}if(descriptionRequest!==key()||JSON.stringify(current)!==JSON.stringify(descriptionResult)){clear();message='O histórico ou as referências mudaram. Busque novamente antes de usar uma sugestão.';render();return;}applying=true;try{description.value=candidate.description;description.dispatchEvent(new Event('input',{bubbles:true}));description.dispatchEvent(new Event('change',{bubbles:true}));}finally{applying=false;}if(auto.size){description.focus();return;}clear();message='Descrição preenchida no rascunho. Rubrica e subitem não foram alterados. Confira os dados antes de salvar.';render('description-accepted');description.focus();}catch{clear();message='Não foi possível aplicar a sugestão. Confira os campos e classifique manualmente.';render();}}
  function calculate(who){return C.suggest(rows(who),{description:description.value,type:type.value,editId:edit?.value||'',categories:options(category),subItems:options(subItem)});}
  function find(){if(!guard())return;const who=owner();try{const next=calculate(who);if(owner()!==who||boundOwner!==who){guard();return;}result=next;request=key();message=next.mode==='short'?'Informe uma descrição de até 500 caracteres com palavras informativas.':next.suggestions.length?'Confira as alternativas e a origem. Usar apenas preenche o rascunho.':'Nenhuma sugestão segura foi encontrada. Mantenha os campos atuais ou classifique manualmente.';render('results');}catch{clear();message='Não foi possível consultar as sugestões. O formulário continua disponível para preenchimento manual.';render();}}
  function use(index){if(!guard()||!result)return;const who=owner(),candidate=result.suggestions[index];if(!candidate)return;
@@ -30496,7 +30515,80 @@ function install(){const $=id=>document.getElementById(id),form=$('formLancament
   }catch{clear();message='Não foi possível aplicar a sugestão. Confira os campos e classifique manualmente.';render();}
  }
  box.addEventListener('click',e=>{const b=e.target.closest?.('[data-entry-action]');if(!b||!guard())return;const action=b.dataset.entryAction;if(action==='descriptions')findDescriptions();else if(action==='description-use')useDescription(Number(b.dataset.entryIndex));else if(action==='find')find();else if(action==='use')use(Number(b.dataset.entryIndex));else if(action==='ignore'){clear();message='Sugestão ignorada. Os campos e os registros não foram alterados.';render('ignored');}else if(action==='correct'){const wasDescription=mode==='descriptions'||mode==='description-accepted';clear();message=wasDescription?'Edite a descrição no campo original. Nada foi salvo.':'Escolha a rubrica e o subitem nos campos originais. Nada foi aplicado ou salvo.';render('manual');(wasDescription?description:category).focus();}});
- function changed(e){if(applying||![description,type,category,subItem,edit].includes(e.target))return;if(!guard())return;if(result||request||descriptionResult){clear();message='Os campos mudaram. Busque novamente antes de usar uma sugestão.';render();}if(e.target===description&&e.type==='input')findDescriptions();}
+ const manual=new Set(),auto=new Map();
+ let filling=false;
+ const norm=v=>String(v??'').trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const individual='pfIndividual-entry-';
+ function put(id,value){
+  const el=$(id);
+  if(!el||manual.has(id)||value==null||el.options&&!options(el).includes(String(value)))return;
+  if(!auto.has(id))auto.set(id,el.value);
+  el.value=String(value);
+  el.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ function fillHistory(){
+  if(filling||edit?.value||!guard())return;
+  filling=true;
+  try{
+   for(const [id,value] of auto)put(id,value);
+   auto.clear();
+   const name=norm(description.value),due=$('vencimento')?.value;
+   if(name.length<2||name==='sem descricao')return;
+   const list=rows(boundOwner).filter(t=>norm(t.descricao)===name&&t.vencimento&&(!due||t.vencimento<=due)
+    &&(!manual.has('tipo')||type.value===t.tipo)
+    &&(!manual.has('categoria')||category.value===t.categoria)
+    &&(!manual.has('subItem')||subItem.value===t.subItem)
+    &&(!manual.has('desktop-edit-person')||$('desktop-edit-person').value===t.tipoPessoa))
+    .sort((a,b)=>String(b.vencimento).localeCompare(String(a.vencimento))||Number(b.id)-Number(a.id));
+   if(!list.length)return;
+   const last=list[0];
+   if(list.some(t=>t.tipo!==last.tipo||t.tipoPessoa&&last.tipoPessoa&&t.tipoPessoa!==last.tipoPessoa)){
+    clear();message='Há mais de um histórico. Escolha o tipo e a pessoa para completar.';render();return;
+   }
+   put('tipo',last.tipo);
+   put('categoria',last.categoria);
+   if(category.value===last.categoria)put('subItem',last.subItem);
+   put('desktop-edit-person',last.tipoPessoa);
+   if(Number(last.valor)>0)put('valor',Number(last.valor).toFixed(2));
+   put('observacao',last.observacao||'');
+   if(!manual.has('vencimento')&&due){
+    const [y,m]=due.split('-').map(Number);
+    const day=Math.min(Number(last.vencimento.slice(8,10)),new Date(y,m,0).getDate());
+    if(day)put('vencimento',due.slice(0,8)+String(day).padStart(2,'0'));
+   }
+   if(!manual.has('status')&&!$('dataPg')?.value)window.verificarStatusAutomaticoModal?.();
+   if(category.value===last.categoria&&subItem.value===last.subItem){
+    const same=list.filter(t=>t.categoria===last.categoria&&t.subItem===last.subItem);
+    const c=last.classificacaoIndividual;
+    if(c&&!manual.has(individual+'mode')&&!window.PFExpenseCriteria?.hasDraft?.('entry')){
+     put(individual+'mode','individual');
+     for(const k of ['financial','essential'])put(individual+k,c[k]);
+    }
+    if(last.tipo==='Despesa'){
+     const months=new Set(same.map(t=>t.vencimento.slice(0,7)));
+     const serial=[...months].map(x=>Number(x.slice(0,4))*12+Number(x.slice(5)));
+     const monthly=serial.length>=3&&serial[0]-serial[2]===2;
+     for(const k of ['behavior','subscription','frequency']){
+      let v=same.map(t=>t.classificacaoDespesa?.[k]).find(x=>x&&x!=='unknown');
+      if(!v&&monthly&&k==='frequency')v='monthly';
+      if(!v&&monthly&&k==='behavior')v=same.slice(0,3).every(t=>t.valor===last.valor)?'fixed':'variable';
+      if(v)put(individual+k,v);
+     }
+    }
+   }
+   clear();message='Dados do histórico preenchidos. Confira vencimento, valor e classificação antes de salvar.';render();
+  }finally{filling=false;}
+ }
+ function track(e){
+  if(filling||edit?.value)return;
+  const id=e.target.id;
+  if(id!=='descricao'&&id){manual.add(id);auto.delete(id);}
+  if(e.type==='change'&&['descricao','desktop-edit-person','tipo','categoria','subItem'].includes(id))fillHistory();
+ }
+ form.addEventListener('change',track);
+ form.addEventListener('input',e=>{track(e);if(e.target===description&&!applying&&!filling)fillHistory();});
+ form.addEventListener('reset',()=>{manual.clear();auto.clear();});
+ function changed(e){if(filling||applying||![description,type,category,subItem,edit].includes(e.target))return;if(!guard())return;if(result||request||descriptionResult){clear();message='Os campos mudaram. Busque novamente antes de usar uma sugestão.';render();}if(e.target===description&&e.type==='input')findDescriptions();}
  form.addEventListener('input',changed);form.addEventListener('change',changed);form.addEventListener('reset',()=>{boundOwner=owner();clear();view='';});
  new MutationObserver(guard).observe(modal,{attributes:true,attributeFilter:['class','hidden','style']});new MutationObserver(guard).observe(document.body,{attributes:true,attributeFilter:['class']});window.addEventListener?.('focus',guard);setInterval(guard,500);guard();
  window.PFEntryClassification={clear(){clear();view='';guard();}};
@@ -32244,12 +32336,27 @@ function install(){const form=$('formLancamento');if(!form||!$('vencimento'))ret
  const options=document.createElement('div');options.id='pfRepeatOptions';options.hidden=true;options.innerHTML='<label>Por quantos meses deseja repetir?<select data-repeat-duration>'+[3,6,12,24].map(n=>'<option value="'+n+'"'+(n===12?' selected':'')+'>'+n+' meses</option>').join('')+'<option value="custom">Personalizar período</option></select></label><label data-repeat-custom-label hidden>Meses adicionais<input type="number" data-repeat-custom min="1" max="1200" step="1" value="12"></label><p>Meses adicionais após o lançamento original. Salvar grava o original; cancelar a prévia não cria repetições.</p>';check.closest('label').after(options);const save=form.querySelector('[type="submit"]'),caption=save?.textContent;
  const refresh=()=>{options.hidden=!check.checked;const duration=options.querySelector('[data-repeat-duration]'),custom=options.querySelector('[data-repeat-custom]');duration.disabled=!check.checked;custom.disabled=!check.checked||duration.value!=='custom';options.querySelector('[data-repeat-custom-label]').hidden=duration.value!=='custom';if(save)save.textContent=check.checked?'Salvar original e revisar repetições':caption;};check.addEventListener('change',refresh);options.querySelector('[data-repeat-duration]').addEventListener('change',refresh);form.addEventListener('reset',()=>queueMicrotask(refresh));new MutationObserver(refresh).observe($('modal'),{attributes:true,attributeFilter:['class']});refresh();
  form.addEventListener('submit',async event=>{if(!check.checked)return;event.preventDefault();event.stopImmediatePropagation();if(saving)return;saving=true;if(save)save.disabled=true;try{permitted();const select=options.querySelector('[data-repeat-duration]'),months=P.duration(select.value==='custom'?options.querySelector('[data-repeat-custom]').value:select.value);if(!form.checkValidity()){form.reportValidity();return;}const who=owner();if(typeof window.ehAdministrador!=='function'||await window.ehAdministrador()!==true)throw Error('A geração de repetições exige perfil de Administrador. Desmarque a repetição para salvar normalmente.');permitted();if(owner()!==who)throw Error('A conta mudou. Reabra o formulário.');const before=new Set(transacoes.map(r=>String(r.id))),edit=$('editId').value;
- const tokenBefore=stamp().token;
+ const initial=stamp(),tokenBefore=initial.token;
+ if(!edit&&$('descricao')?.value.trim()){
+  const stored=JSON.parse(initial.raw||'[]');
+  const matches=stored.filter(t=>t.vencimento===$('vencimento').value&&t.tipo===$('tipo').value&&
+   t.descricao.trim().toLowerCase()===$('descricao').value.trim().toLowerCase()&&
+   Number(t.valor)===Number($('valor').value)&&t.categoria===($('categoria').value||'GERAL')&&
+   t.subItem===($('subItem').value||'Geral')&&(!$('desktop-edit-person')||t.tipoPessoa===$('desktop-edit-person').value));
+  if(matches.length){
+   if(matches.length!==1||window.PFAuditProtection?.janelaBloqueada?.()||JSON.stringify(transacoes)!==initial.raw)
+    throw Error('Já existe um original semelhante no dispositivo. Confira o painel antes de repetir. Nenhuma cópia criada.');
+   if(!confirm('Já existe um lançamento com esta descrição, vencimento, categoria e valor. Revisar repetições do registro salvo sem aplicar alterações do formulário?'))return;
+   if(owner()!==who||stamp().raw!==initial.raw||stamp().token!==initial.token)throw Error(changed());
+   returnFocus=save;open(matches[0],months);return;
+  }
+ }
+
  try{await window.salvarLancamento(event)}catch(e){throw Error('Falha ao salvar o original. '+e.message)}
  permitted();if(owner()!==who)throw Error('A conta mudou. Confira o original antes de continuar.');const saved=stamp();
  if(!saved.token||saved.token===tokenBefore)throw Error('O salvamento do original não foi confirmado. Confira o formulário.');
  const candidates=edit?transacoes.filter(r=>String(r.id)===edit):transacoes.filter(r=>!before.has(String(r.id)));if(candidates.length!==1)throw Error('O original não foi confirmado. Confira o formulário.');const original=candidates[0],persisted=JSON.parse(saved.raw||'null');if(!Array.isArray(persisted)||JSON.stringify(persisted.find(r=>String(r.id)===String(original.id)))!==JSON.stringify(original))throw Error('O salvamento do original não foi confirmado.');returnFocus=save;open(original,months);}catch(e){alert(e.message)}finally{saving=false;if(save)save.disabled=false;}},true);
- window.addEventListener('storage',()=>{if(session&&snapshot&&!current()){error(changed());dialog.querySelector('[data-repeat-confirm]').disabled=true;}});const privacy=()=>{if(snapshot&&(!owner()||owner()!==snapshot.owner)){epoch++;snapshot=null;session=null;operation=null;dialog.querySelector('[data-repeat-host]').replaceChildren();dialog.close();}};window.addEventListener('pagehide',privacy);new MutationObserver(privacy).observe(document.body,{attributes:true,attributeFilter:['class']});window.PFMonthlyRepeatUI={open,cancel};
+ window.addEventListener('storage',()=>{if(session&&snapshot&&!current()){error(changed());dialog.querySelector('[data-repeat-confirm]').disabled=true;}});const privacy=()=>{if(snapshot&&(!owner()||owner()!==snapshot.owner)){epoch++;snapshot=null;session=null;operation=null;dialog.querySelector('[data-repeat-host]').replaceChildren();dialog.close();}};window.addEventListener('pagehide',privacy);new MutationObserver(privacy).observe(document.body,{attributes:true,attributeFilter:['class']});window.PFMonthlyRepeatUI={open,cancel,editing:()=>saving||!!dialog?.open||(!$('modal').hidden&&!$('modal').classList.contains('hidden')&&!!form.getClientRects().length)};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
