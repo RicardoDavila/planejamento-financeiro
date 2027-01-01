@@ -31,13 +31,25 @@
                 throw error;
             }
         }
+        function pfEdicaoPagamento(){return !!window.PFQuickDate?.editing?.();}
+        function pfVersaoLeitura(){
+            return JSON.stringify([window.PFQuickDate?.revision?.()||0,
+                localStorage.getItem(CHAVE_ULTIMA_SINCRONIZACAO),
+                localStorage.getItem('pf_alteracao_token'),
+                typeof CHAVE_BANCO_MESTRE==='string'?localStorage.getItem(CHAVE_BANCO_MESTRE):null]);
+        }
+        function pfChecarLeitura(version){
+            if(pfEdicaoPagamento()||version!==pfVersaoLeitura())
+                throw Error('Consulta interrompida porque houve edição ou mudança da base. Confira a baixa.');
+        }
         let pfAtualizacaoAoRetornar=null;
         async function pfVerificarNuvemAoRetornar() {
-            if(document.hidden||document.body.classList.contains('auth-pendente'))return;
+            if(pfEdicaoPagamento()||document.hidden||document.body.classList.contains('auth-pendente'))return;
             if(pfAtualizacaoAoRetornar)return pfAtualizacaoAoRetornar;
             const operation=(async()=>{
                 try {
                     await pfSincronizarConta();
+                    if(pfEdicaoPagamento())return;
                     popularSelectsDinamicos();renderTable();atualizarPainelGerencial();atualizarInfoBanco();verificarContasVencendoHoje();
                 }catch(error){atualizarStatusNuvem('Falha na sincronização automática: '+error.message);}
             })();

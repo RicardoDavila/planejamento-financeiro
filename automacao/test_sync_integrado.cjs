@@ -37,6 +37,24 @@ async function test(file){
   console.log('PASS somente leitura e demonstração isolada',file);
   return;
  }
+ assert(!html.includes('aplicarPacoteNuvem(remoto.payload)'));
+ const readOriginal=env.carregarPacoteNuvem;
+ let draft=false,rev=0;
+ env.PFQuickDate={editing:()=>draft,revision:()=>rev};
+ draft=true;await assert.rejects(env.pfSincronizarConta(),/edição/);
+ draft=false;
+ for(const race of ['open','cancel','token']){
+  env.carregarPacoteNuvem=async()=>{
+   if(race==='open')draft=true;
+   if(race==='cancel')rev++;
+   if(race==='token')storage.setItem('pf_alteracao_token','later');
+   return structuredClone(row);
+  };
+  await assert.rejects(env.pfSincronizarConta(),/interrompida/);
+  assert.equal(storage.getItem('known'),null);assert.equal(calls,0);
+  draft=false;
+ }
+ storage.removeItem('pf_alteracao_token');env.carregarPacoteNuvem=readOriginal;
  const old='2026-01-01T00:00:00Z';storage.setItem('known',old);
  assert(env.pfSalvarBaseFinanceiraConfirmada(base,'A',old));
  local.transacoes.push({id:2,valor:10});row.payload.transacoes.push({id:3,valor:20});

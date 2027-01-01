@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.120",
-  "name": "V5.1.120",
+  "version": "V5.1.121",
+  "name": "V5.1.121",
   "channel": "distribuicao",
   "notes": [
-    "Balanços e balancetes transportam o saldo final para a abertura do mês e do ano seguintes."
+    "A edição do pagamento pausa a atualização automática. Confira a baixa no dispositivo e na nuvem."
   ]
 }

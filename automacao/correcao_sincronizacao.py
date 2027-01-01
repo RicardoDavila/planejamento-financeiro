@@ -44,12 +44,23 @@ def corrigir_sincronizacao(html, distribuicao=False):
     if html.count(old)!=1:
         raise ValueError('A regra de envio mudou; revise a reconciliação antes de publicar.')
     html=html.replace(old,new,1)
-    old='                    if (!pfTemAlteracoesLocais()) {'
-    new="                    if (pfTemAlteracoesLocais()) {\n                        await pfSincronizarConta();\n                        popularSelectsDinamicos();renderTable();atualizarPainelGerencial();atualizarInfoBanco();verificarContasVencendoHoje();\n                    } else {"
-    if html.count(old)!=1:
-        raise ValueError('A regra de atualização automática mudou.')
-    html=html.replace(old,new,1)
-    html=html.replace("} catch(e) { console.warn('Sincronização automática:', e); }", "} catch(e) { console.warn('Sincronização automática:', e); atualizarStatusNuvem('Falha na sincronização automática: '+e.message); }")
+    # O relógio não aplica diretamente uma leitura potencialmente antiga.
+    periodic=html.index('        // Atualização automática periódica:')
+    a=html.index('                const session = await obterSessaoNuvem();',periodic)
+    b=html.index('            } catch(e)',a)
+    html=html[:a]+"""                if(pfEdicaoPagamento()||document.hidden||document.body.classList.contains('auth-pendente'))return;
+                const session=await obterSessaoNuvem();
+                if(!session||pfEdicaoPagamento()||pfEnviosPendentes)return;
+                const conta=pfIdContaSync(),inicio=pfVersaoLeitura();
+                const remoto=await carregarPacoteNuvem();
+                if(!remoto?.payload||!conta||conta!==pfIdContaSync()||pfEdicaoPagamento()||inicio!==pfVersaoLeitura())return;
+                const known=localStorage.getItem(CHAVE_ULTIMA_SINCRONIZACAO)||'';
+                if(remoto.updated_at&&!pfMesmaVersao(remoto.updated_at,known)&&!pfEnviosPendentes)
+                    await pfVerificarNuvemAoRetornar();
+""".replace('localStorage',storage)+html[b:]
+    apply='        function aplicarPacoteNuvem(payload) {'
+    if html.count(apply)!=1:raise ValueError('Aplicação da nuvem não localizada.')
+    html=html.replace(apply,apply+"\n            if(window.PFQuickDate?.editing?.())throw Error('Conclua a edição da data antes de receber dados.');",1)
     # Na interface móvel, conexão da sessão não comprova sincronização dos dados.
     old="el('cloud').classList.toggle('online',sessionConnected);el('cloud').textContent=/sincronizando/i.test(raw)?'↻ Sincronizando':sessionConnected?'● Conectada':'○ Desconectada';"
     new="const synced=sessionConnected&&raw==='Online';el('cloud').classList.toggle('online',synced);el('cloud').textContent=/sincronizando/i.test(raw)?'↻ Sincronizando':/falha|erro|pendente|expirada/i.test(raw)?'● Sincronização pendente':synced?'● Sincronizada':'○ Sem confirmação';"
@@ -65,7 +76,9 @@ def corrigir_sincronizacao(html, distribuicao=False):
     # Impedir que uma resposta atrasada atravesse a troca de conta.
     inicio=html.index(marker)
     pos=html.index('            await pfFilaEnvio;',inicio)
-    html=html[:pos]+"""            const contaLeitura=pfIdContaSync();
+    html=html[:pos]+"""            if(pfEdicaoPagamento())throw Error('Conclua a edição da data antes de sincronizar.');
+            const versaoLeitura=pfVersaoLeitura();
+            const contaLeitura=pfIdContaSync();
             if(!contaLeitura)throw Error('Entre novamente na conta.');
 """+html[pos:]
     envio="headers.Prefer='return=representation';"
@@ -79,7 +92,8 @@ def corrigir_sincronizacao(html, distribuicao=False):
 """.replace('localStorage',storage)+html[pos:]
     anchor="            if(!remote?.payload){await salvarPacoteNuvem();return 'enviado';}"
     if html.count(anchor)!=1:raise ValueError('Leitura da conta não localizada.')
-    html=html.replace(anchor,"""            pfValidarLeituraSync(remote,contaLeitura);
+    html=html.replace(anchor,"""            pfChecarLeitura(versaoLeitura);
+            pfValidarLeituraSync(remote,contaLeitura);
 """+anchor+"""
             pfRevalidarJanelaSync(remote);
             const referencia=pfLerBaseFinanceiraConfirmada();

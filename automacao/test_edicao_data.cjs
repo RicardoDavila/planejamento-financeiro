@@ -14,6 +14,19 @@ function fixture(frame=false){let owner='cloud-A',serial=0;const metrics={sync:0
  vm.runInContext(frame?read('edicao_data_pagamento.js').replaceAll('localStorage','pfdLocal'):read('edicao_data_pagamento.js'),env);
  return {env,events,Q:env.PFQuickDate,metrics,values,current,fail:k=>{fail=frame?'cloud-A:'+k:k;},owner:id=>{owner=id;}};
 }
+(async()=>{
+ for(const frame of [false,true]){
+  const {env,Q,current}=fixture(frame),d=Q.begin(2),snapshot=current.getItem('master');
+  const copy=JSON.parse(snapshot);
+  env.pfIdContaSync=()=>d.owner;env.pfValidarLeituraSync=()=>{};
+  env.carregarPacoteNuvem=async()=>({payload:{transacoes:copy}});
+  assert.match(await Q.inspectDate(d),/sem data de pagamento/);
+  const paid=copy.find(t=>t.id===2);paid.status='Pago';paid.dataPg='2026-12-10';
+  assert.match(await Q.inspectDate(d),/Na nuvem: 10.12.2026/);
+  assert.equal(current.getItem('master'),snapshot);
+  env.pfIdContaSync=()=>'other';await assert.rejects(Q.inspectDate(d),/conta/);
+ }
+})().catch(e=>{console.error(e);process.exitCode=1});
 for(const frame of [false,true]){
  const {env,Q,metrics,current}=fixture(frame),before=structuredClone(env.transacoes[0]);assert.equal(Q.parse('29/02/2024'),'2024-02-29');for(const date of ['29/02/2025','31/04/2026','20/13/2026','2026-02-31'])assert.throws(()=>Q.parse(date));
  const d=Q.begin('1');assert.equal(current.getItem('pf_alteracao_token'),'original');assert.equal(JSON.stringify(env.transacoes[0]),JSON.stringify(before));const result=Q.save(d,'10/12/2026');assert(result.changed);assert.equal(env.transacoes[0].status,'Recebido');assert.equal(env.transacoes[0].id,1);for(const k of Object.keys(before))if(!['dataPg','status','idStatus'].includes(k))assert.deepEqual(env.transacoes[0][k],before[k]);assert.equal(metrics.sync,0);assert.equal(metrics.render,0);assert.equal(JSON.parse(current.getItem('master'))[0].dataPg,'2026-12-10');const history=JSON.parse(current.getItem('history'));assert.equal(history.length,1);assert.equal(JSON.parse(history[0].detalhes).antes.dataPg,'');assert.equal(JSON.parse(history[0].detalhes).depois.status,'Recebido');Q.flush(result);assert.equal(metrics.sync,1);assert.equal(metrics.render,1);assert.throws(()=>Q.save(d,'11/12/2026'));
