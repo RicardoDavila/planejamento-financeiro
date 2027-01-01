@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.115",
-  "name": "V5.1.115",
+  "version": "V5.1.116",
+  "name": "V5.1.116",
   "channel": "distribuicao",
   "notes": [
-    "Melhorias na sincronização e recuperação de dados, na importação de Excel, nos filtros, gráficos e relatórios e na leitura pelo celular."
+    "O aviso de bloqueio agora identifica o motivo da falha ao revalidar a janela."
   ]
 }

@@ -22,10 +22,12 @@ if(require.main===module)(async()=>{
   guard.bindMemory(()=>rows,v=>rows=v);guard.afterLoad();
   f.map.set(marker,'{}');
   assert.throws(()=>f.store.setItem(key,'[]'),/pendente/);
-  assert.throws(()=>guard.revalidarJanela('A',rows));
+  assert.throws(()=>guard.revalidarJanela('A',rows),/J3/);
   f.map.delete(marker);
-  assert.throws(()=>guard.revalidarJanela('B',rows));
-  f.map.set(key,'[]');assert.throws(()=>guard.revalidarJanela('A',rows));
+  assert.throws(()=>guard.revalidarJanela('B',rows),/J5/);
+  assert.throws(()=>guard.revalidarJanela(null,rows),/J4/);
+  assert.throws(()=>guard.revalidarJanela('A',[]),/J6/);
+  f.map.set(key,'[]');assert.throws(()=>guard.revalidarJanela('A',rows),/J7/);
   assert(guard.janelaBloqueada());
   f.map.set(key,JSON.stringify(rows));guard.revalidarJanela('A',rows);
   assert(!guard.janelaBloqueada());f.store.setItem(key,'[]');

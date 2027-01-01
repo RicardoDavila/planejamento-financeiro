@@ -10,7 +10,7 @@ try{self.addEventListener=function(type,listener,...args){if(type!=='fetch')retu
 })();
 /* pf-audit-worker-gate-end */
 /* Distribuição: o cache guarda somente arquivos públicos desta pasta. */
-const CACHE='pf-distribuicao-v5-1-115';
+const CACHE='pf-distribuicao-v5-1-116';
 const BASE=new URL(self.registration.scope);
 const FILES=['./','index.html','app.html','graficos.html','conta.js','isolamento.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));

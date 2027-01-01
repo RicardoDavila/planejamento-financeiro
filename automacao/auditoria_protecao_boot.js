@@ -15,7 +15,7 @@ function readStorage(key){
 }
 const currentScope=()=>typeof window.pfdAssert==='function'?(location.pathname.includes('/teste-gemini/')?'pfd:gemini-teste:v1:':'pfd:v1:')+window.pfdAssert()+':local:':'pessoal';
 const currentOwner=()=>{try{return window.PFPersonalAnalysis?.authenticatedOwner?.()||null}catch{return null}};
-function notice(message){if(!window.document?.body||typeof document.getElementById!=='function'||typeof document.createElement!=='function')return;let n=document.getElementById('pf-audit-stale-window');if(n){if(message){const p=n.querySelector('p');if(p)p.textContent=message;}return;}n=document.createElement('section');n.id='pf-audit-stale-window';n.setAttribute('role','alert');n.style.cssText='position:fixed;inset:12px 12px auto;z-index:2147483647;padding:16px;background:#fff;color:#172b40;border:3px solid #9b2c2c;border-radius:8px';const p=document.createElement('p');p.textContent=message||'Esta janela foi bloqueada porque o banco mudou ou existe recuperação pendente. Nenhuma gravação nova desta janela será aceita. Recarregue para conferir a versão atual.';const b=document.createElement('button');b.type='button';b.textContent='Recarregar aplicativo';b.onclick=()=>location.reload();n.append(p,b);document.body.append(n);}
+function notice(message){if(!window.document?.body||typeof document.getElementById!=='function'||typeof document.createElement!=='function')return;let n=document.getElementById('pf-audit-stale-window');if(n){if(message){const p=n.querySelector('p');if(p)p.textContent=message;}return;}n=document.createElement('section');n.id='pf-audit-stale-window';n.setAttribute('role','alert');n.style.cssText='position:fixed;inset:12px 12px auto;z-index:2147483647;padding:16px;background:#fff;color:#172b40;border:3px solid #9b2c2c;border-radius:8px';const p=document.createElement('p');p.textContent=message||'Esta janela foi bloqueada porque o banco mudou ou existe recuperação pendente. Nenhuma gravação nova desta janela será aceita. Recarregue para conferir a versão atual.';const b=document.createElement('button');b.type='button';b.style.cssText='background:#172b40;color:#fff;padding:6px 12px;border-radius:6px';b.textContent='Recarregar aplicativo';b.onclick=()=>location.reload();n.append(p,b);document.body.append(n);}
 function refuse(s,message){if(binding?.scope===s){binding.blocked=true;const who=currentOwner();if(!binding.loading&&binding.owner&&binding.owner===who&&binding.savedMemory){try{binding.set(JSON.parse(binding.savedMemory));}catch{binding.memoryRestoreFailed=true;}}notice();}throw Error(message);}
 function remember(){if(!binding||!ready)return;binding.raw=readStorage(binding.master);try{const rows=JSON.parse(binding.raw);binding.savedMemory=Array.isArray(rows)?JSON.stringify(rows):null;}catch{binding.savedMemory=null;}}
 const scope=k=>{k=String(k);if(testPrefix&&k.startsWith(testPrefix))return testScope;const m=k.match(/^(pfd:(?:gemini-teste:)?v1:[^:]+:local:)(.*)$/);return finance.test(m?m[2]:k)?m?m[1]:'pessoal':null;};
@@ -62,11 +62,21 @@ const api={
  },
  janelaBloqueada:()=>readBlocked||!!binding?.blocked,
  revalidarJanela(owner,rows){
-  if(readBlocked||!ready||!binding?.blocked||binding.loading||binding.memoryRestoreFailed||!owner||
-     binding.scope!==currentScope()||binding.owner!==owner||currentOwner()!==owner||pending(binding.scope)||
-     !Array.isArray(rows)||JSON.stringify(binding.get())!==JSON.stringify(rows)||
-     rawGet.call(backend,binding.master)!==JSON.stringify(rows))
-      throw Error('A janela continua bloqueada. Recarregue e confira a recuperação pendente.');
+  const stop=reason=>{
+   const message='A janela continua bloqueada. '+reason+' Gravações suspensas.';
+   notice(message);
+   throw Error(message);
+  };
+  if(readBlocked||!ready||!binding?.blocked||binding.loading||binding.memoryRestoreFailed)
+   stop('J1 — Leitura local incompleta.');
+  if(binding.scope!==currentScope())stop('J2 — O ambiente de dados mudou.');
+  if(pending(binding.scope))stop('J3 — Existe uma recuperação pendente.');
+  if(!owner||!binding.owner||!currentOwner())stop('J4 — Conta ainda não confirmada na abertura.');
+  if(binding.owner!==owner||currentOwner()!==owner)stop('J5 — A conta mudou desde a abertura.');
+  if(!Array.isArray(rows)||JSON.stringify(binding.get())!==JSON.stringify(rows))
+   stop('J6 — Os lançamentos em memória diferem da cópia preparada para sincronizar.');
+  if(readStorage(binding.master)!==JSON.stringify(rows))
+   stop('J7 — A cópia gravada no dispositivo difere da cópia preparada para sincronizar.');
   remember();binding.blocked=false;
   window.document?.getElementById?.('pf-audit-stale-window')?.remove();
  },

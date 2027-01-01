@@ -107,7 +107,7 @@
   "sincronizacao_por_registro": {
     "retomada_02_3": "Validar conta e versão antes de aplicar ou enviar. Se o pacote inteiro já coincide após perda da resposta, confirmar sem repetir o envio. Teste em test_sync_integrado.cjs.",
     "regra": "Conciliar por ID com base confirmada da conta, exclusão registrada, backup relido e versão condicional. Preservar conflitos e botões individuais.",
-    "janela": "Exigir conta, versão, conteúdo local e remoto coincidentes e ausência de recuperação pendente antes de revalidar."
+    "janela": "Exigir conta, versão, conteúdo local e remoto coincidentes e ausência de recuperação pendente antes de revalidar. Distinguir falhas J1 a J7 sem expor dados pessoais."
   },
   "aplicativos": [
     "index.html",
