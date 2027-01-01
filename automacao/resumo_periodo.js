@@ -46,7 +46,11 @@ function statementRange(kind,year,part){
  return {from,to};
 }
 function statement(ctx,opt){
- const {from,to}=statementRange(opt.span,opt.year,opt.part),today=ctx.today,person=opt.person;
+ const {from,to}=statementRange(opt.span,opt.year,opt.part);
+ return statementInterval(ctx,opt.person,from,to,true);
+}
+function statementInterval(ctx,person,from,to,carry){
+ const today=ctx.today;
  if(!C.valid(today)||!['Todas','PF','PJ'].includes(person))throw Error('Confira a data e o tipo de pessoa.');
  const cut=to<today?to:today,scope={account:'Todas',person},plan=ctx.plan||C.defaultPlan();
  const inside=d=>C.valid(d)&&d>=from&&d<=to;
@@ -80,11 +84,15 @@ function statement(ctx,opt){
  const coverage=C.settings(plan,scope).coveredMonths||[];
  const months=[];for(let d=from;d<=to;d=C.add(C.monthEnd(d),1))months.push(d.slice(0,7));
  const covered=months.every(m=>coverage.includes(m)),partial=today<to;
- const opening=C.scoped(plan.openings||[],scope).find(o=>o.date===from)?.balance??null;
+ const anchor=C.scoped(plan.openings||[],scope).filter(o=>C.valid(o.date)&&o.date<=from&&o.date<=today).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const prior=carry&&anchor&&anchor.date<from&&from<=today?statementInterval(ctx,person,anchor.date,C.add(from,-1),false):null;
+ const opening=prior?prior.closing:anchor?.date===from?anchor.balance:null;
+ const transported=!!prior;
  const complete=covered&&!partial&&!issues.length&&!unlinked.length&&!internal.length;
- const closing=complete&&opening!==null?opening+result+redeemed-applied-withdrawn:null;
+ const closing=opening!==null?opening+result+redeemed-applied-withdrawn:null;
+ const confirmed=closing!==null&&complete&&(!prior||prior.confirmed);
  if(![received,spent,receivable,payable,result,projected,applied,redeemed,withdrawn,opening,closing].every(n=>n===null||Number.isSafeInteger(n)))throw Error('Valores fora do intervalo permitido.');
- return {from,to,cut,person,received,spent,receivable,payable,result,projected,rate:received?100*result/received:null,opening,closing,actual,pending,capital,applied,redeemed,withdrawn,internal,issues,unlinked,partial,covered,months};
+ return {from,to,cut,person,received,spent,receivable,payable,result,projected,rate:received?100*result/received:null,opening,closing,confirmed,transported,actual,pending,capital,applied,redeemed,withdrawn,internal,issues,unlinked,partial,covered,months};
 }
 // 07.3 — todas as seções partem dos mesmos conjuntos validados no corte.
 function statementDetails(ctx,opt,x){
@@ -94,12 +102,17 @@ function statementDetails(ctx,opt,x){
  const actualSet=new Set(x.actual),lines=x.actual.concat(x.pending);
  const monthRows=new Map(x.months.map(m=>[m,[]]));
  for(const t of x.actual)monthRows.get(t.dataPg.slice(0,7)).push(t);
- let running=0;
+ let running=0,balance=x.opening;
  const months=x.months.map(key=>{
   const rows=monthRows.get(key),received=total(rows,'Receita'),spent=total(rows,'Despesa'),result=received-spent;
   running+=result;
   const future=key>x.cut.slice(0,7),known=!future&&(rows.length>0||covered.has(key));
-  return {key,received,spent,result,running,known,future,rows};
+  const opening=future?null:balance;
+  const capital=x.capital.filter(t=>C.valid(t.dataPg)&&t.dataPg<=x.cut&&t.dataPg.slice(0,7)===key)
+   .reduce((sum,t)=>sum+(C.fold(t.natureza)==='resgate'?1:-1)*C.amount(t),0);
+  balance=opening===null?null:opening+result+capital;
+  if(balance!==null&&!Number.isSafeInteger(balance))throw Error('Valores fora do intervalo permitido.');
+  return {key,received,spent,result,running,known,future,rows,opening,closing:balance,capital};
  });
  const groups=type=>{
   const grouped=new Map();

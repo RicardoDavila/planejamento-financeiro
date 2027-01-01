@@ -333,7 +333,7 @@ function statementCell(value,column){
  if(['Participação','Variação'].includes(column)&&/^-?[\d.]+(?:,\d+)?%$/.test(normalized))
   return {t:'n',v:Number(normalized.slice(0,-1).replace(/\./g,'').replace(',','.'))/100,z:'0.00%'};
  const currency=/^(-?)R\$ *([\d.]+,\d\d)$/.exec(normalized);
- if(currency&&['Valor','Total','Recebido','Pago','Pendente','Média mensal','Resultado','Acumulado','Valor atual','Meta atual','Resultado anterior','Diferença'].includes(column))
+ if(currency&&['Saldo inicial','Saldo final','Movimento patrimonial','Valor','Total','Recebido','Pago','Pendente','Média mensal','Resultado','Acumulado','Valor atual','Meta atual','Resultado anterior','Diferença'].includes(column))
   return {t:'n',v:Number(currency[1]+currency[2].replace(/\./g,'').replace(',','.')),z:'"R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00'};
  return String(value);
 }
@@ -434,6 +434,8 @@ function statementCards(ctx,opt,x,summary){
  };
  const known=d.months.filter(m=>m.known);
  const evolution=(known.length?chart('Resultado mensal',known.map(m=>[label(m.key),m.result]),false):'')+
+  paragraph('O saldo final de cada mês passa para o mês seguinte. O movimento patrimonial soma resgates e desconta aplicações e retiradas. Meses futuros ficam em aberto.')+
+  table(['Mês','Saldo inicial','Resultado','Movimento patrimonial','Saldo final'],d.months.map(m=>[label(m.key),money(m.opening),m.future?'—':money(m.result),m.future?'—':money(m.capital),money(m.closing)]))+
   table(['Mês','Recebido','Pago','Resultado','Acumulado'],d.months.map(m=>[label(m.key),...(m.known?[m.received,m.spent,m.result,m.running].map(money):[m.future?'Futuro':'Sem dados','—','—','—'])]))+
   paragraph('O acumulado considera somente os movimentos registrados. Meses sem dados não confirmam saldo zero.');
  const pending=paragraph('Data de corte '+dt(x.cut)+'. Cada conta aparece pelo vencimento, mesmo quando a quitação ocorreu depois.')+
@@ -466,7 +468,9 @@ function statementReport(ctx,opt){
  if(x.issues.length)notices.push(x.issues.length+' registro(s) para conferir. Datas, valores, identificadores ou situações inconsistentes podem deixar os totais incompletos.');
  if(x.internal.length)notices.push(x.internal.length+' transferência(s) interna(s) identificada(s) fora do resultado. Confira as contrapartidas.');
  if(x.unlinked.length)notices.push('Resultado bruto. Há movimentos sem vínculo confirmado que foram mantidos no cálculo.');
- if(x.closing===null)notices.push('Saldo final indisponível. É preciso saldo inicial no primeiro dia, período encerrado, cobertura e movimentos conciliados.');
+ if(x.opening===null)notices.push('Saldo indisponível. Confira o saldo inicial até o início do período para a mesma seleção de pessoa e todas as contas.');
+ if(x.transported)notices.push('Saldo inicial transportado do fechamento anterior.');
+ if(x.closing!==null&&!x.confirmed)notices.push('Saldos calculados até o corte com os registros disponíveis. Conciliação pendente.');
  const observed=x.actual.length||x.pending.length||x.capital.length||x.covered;
  const text=observed?summary:'Sem lançamentos confirmados';
  const rate=observed&&x.rate!==null?x.rate.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%':'Indisponível';
@@ -474,7 +478,7 @@ function statementReport(ctx,opt){
  return '<header><h1>'+statementNames[opt.span]+' · '+label+'</h1><p>'+dt(x.from)+' a '+dt(x.to)+' · Corte em '+dt(x.cut)+'</p><p>Relatório gerencial. O resultado financeiro não representa lucro contábil.</p></header>'+
  notices.map(n=>'<p>'+esc(n)+'</p>').join('')+
  '<div class="pfr-kpi'+tone+'"><span>'+text+'</span><strong>'+(observed?money(x.result):'Indisponível')+'</strong><small>Resultado sobre receitas recebidas · '+rate+'</small></div>'+
- statementCards(ctx,opt,x,table(['Resumo financeiro','Valor'],[['Saldo inicial',money(x.opening)],['Receitas previstas no fluxo',x.received+x.receivable],['Despesas previstas no fluxo',x.spent+x.payable],['Receitas recebidas',x.received],['Despesas pagas',x.spent],['Resultado realizado',x.result],['Receitas a receber',x.receivable],['Despesas a pagar',x.payable],['Resultado projetado',x.projected],['Aplicações realizadas',x.applied],['Resgates realizados',x.redeemed],['Retiradas identificadas',x.withdrawn],['Saldo final',money(x.closing)],['Saldo projetado sem novos movimentos patrimoniais',money(x.closing===null||x.capital.some(t=>!t.dataPg||t.dataPg>x.cut)?null:x.closing+x.receivable-x.payable)]].map(([k,v])=>[k,typeof v==='number'?(observed?money(v):'Indisponível'):v])))+
+ statementCards(ctx,opt,x,table(['Resumo financeiro','Valor'],[['Saldo inicial',money(x.opening)],['Receitas previstas no fluxo',x.received+x.receivable],['Despesas previstas no fluxo',x.spent+x.payable],['Receitas recebidas',x.received],['Despesas pagas',x.spent],['Resultado realizado',x.result],['Receitas a receber',x.receivable],['Despesas a pagar',x.payable],['Resultado projetado',x.projected],['Aplicações realizadas',x.applied],['Resgates realizados',x.redeemed],['Retiradas identificadas',x.withdrawn],[x.confirmed||x.closing===null?'Saldo final':'Saldo final calculado até o corte',money(x.closing)],['Saldo projetado sem novos movimentos patrimoniais',money(x.closing===null||x.capital.some(t=>!t.dataPg||t.dataPg>x.cut)?null:x.closing+x.receivable-x.payable)]].map(([k,v])=>[k,typeof v==='number'?(observed?money(v):'Indisponível'):v])))+
  '<p>O realizado usa a data efetiva. A projeção soma as receitas pendentes e desconta as despesas pendentes por vencimento. Movimentos patrimoniais identificados ficam separados.</p>';
 }
 function menu(){panel.innerHTML='<h2>📑 Relatórios</h2><p>Escolha o relatório para configurar o período e conferir a prévia.</p><div class="pfr-actions">'+Object.entries(names).filter(([k])=>k!=='period'||origin==='dashboard'||document.body?.classList?.contains('pf-mobile-layout')).map(([k,n])=>'<button data-pfr-kind="'+k+'">'+n+'</button>').join('')+'<button data-pfr-kind="statement">Balanços e Balancetes</button><button data-pfr-close>Recolher relatórios</button></div>';}

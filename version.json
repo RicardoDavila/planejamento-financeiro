@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.119",
-  "name": "V5.1.119",
+  "version": "V5.1.120",
+  "name": "V5.1.120",
   "channel": "pessoal",
   "notes": [
-    "Conferência de vencimentos no bloqueio J7 e melhor contraste nos botões do aviso de atualização."
+    "Balanços e balancetes transportam o saldo final para a abertura do mês e do ano seguintes."
   ]
 }

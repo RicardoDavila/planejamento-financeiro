@@ -48,7 +48,7 @@
     "teste": "automacao/test_resumo_periodo_ui_41.cjs"
   },
   "balancetes_07_1_2": {
-    "regra": "Consulta gerencial única de trimestre, semestre e ano, com PF, PJ e consolidado. Realizado por data efetiva, pendências por vencimento no corte, projeção e saldo distintos. Não alterar a base.",
+    "regra": "Transportar o fechamento anterior entre meses e anos, separando saldos calculados de conciliados e preservando a abertura cadastrada. Consulta gerencial única de trimestre, semestre e ano, com PF, PJ e consolidado. Realizado por data efetiva, pendências por vencimento no corte, projeção e saldo distintos. Não alterar a base.",
     "teste": "automacao/test_resumo_periodo_ui_41.cjs"
   },
   "diagnosticos_impressao_05_2": {

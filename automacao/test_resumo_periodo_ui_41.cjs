@@ -42,6 +42,25 @@ assert.equal(run(rows,{part:'4'}).partial,true);
 const plan=C.defaultPlan();plan.openings=[{account:'Todas',person:'PF',date:'2026-01-01',balance:10000}];
 plan.settings=[{account:'Todas',person:'PF',coveredMonths:['2026-01','2026-02','2026-03']}];
 const balance=P.statement({...ctx,plan,rows:[...rows,row(10,'Investimentos',20,'2026-01-02'),row(11,'Receita',10,'2026-01-04',{natureza:'Resgate'})]},opt);
+{
+ const carryPlan=C.defaultPlan();
+ carryPlan.openings=[{account:'Todas',person:'PF',date:'2026-01-01',balance:100000}];
+ const sample={...ctx,today:'2027-01-01',plan:carryPlan,rows:[
+  row(201,'Receita',100,'2026-01-25'),row(202,'Despesa',30,'2026-02-19'),
+  row(203,'Investimentos',20,'2026-12-31'),row(204,'Receita',10,'2026-12-15',{natureza:'Resgate'}),
+  row(205,'Despesa',99),row(206,'Receita',777,'2026-01-05',{tipoPessoa:'PJ'}),
+  row(207,'Despesa',2,'2027-01-01',{vencimento:'2027-01-01'})]};
+ const annual={...opt,span:'annual',part:'1',year:'2026',person:'PF'};
+ const y=P.statement(sample,annual),m=P.statementDetails(sample,annual,y).months;
+ assert.equal(m[0].opening,100000);assert.equal(m[0].closing,110000);assert.equal(m[1].closing,107000);
+ for(let i=1;i<12;i++)assert.equal(m[i].opening,m[i-1].closing);
+ assert.equal(m[11].closing,106000);assert.equal(y.closing,106000);assert.equal(y.confirmed,false);
+ const next=P.statement(sample,{...annual,year:'2027'});
+ assert.equal(next.opening,y.closing);assert.equal(next.closing,105800);
+ assert.equal(P.statement(sample,{...annual,person:'PJ',year:'2027'}).opening,null);
+ assert.equal(P.statement(sample,{...annual,span:'quarter',part:'2'}).opening,107000);
+ assert.equal(carryPlan.openings.length,1);
+}
 assert.equal(balance.closing,2509000);assert.equal(balance.result,2500000);
 assert.equal(JSON.stringify(rows),snapshot);
 const detail=P.statementDetails({...ctx,rows},opt,x);
