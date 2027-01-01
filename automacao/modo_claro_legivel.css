@@ -228,3 +228,17 @@
     outline-offset: 2px;
   }
 }
+
+/* Controles móveis sobre as barras e o cartão de saldo escuros. */
+@media screen and (max-width:900px), screen and (pointer:coarse) {
+  html body.pf-mobile-layout:not(.dark-mode) #pfMobileShell :is(
+    header.bar > :is(#pm-menu, #pm-cloud, #pm-theme, #pm-notices),
+    .balance #pm-toggleValues, .nav button:not(.plus)
+  ):not(:disabled) {
+    background-color: #eff6ff !important;
+    color: #17212b !important;
+  }
+  html body.pf-mobile-layout:not(.dark-mode) #pfMobileShell .nav button:not(.plus):not(:disabled) small {
+    color: #17212b !important;
+  }
+}

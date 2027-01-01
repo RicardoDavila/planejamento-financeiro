@@ -111,3 +111,14 @@ for(const [meanMonths,expected] of [[1,"1 mês"],[2,"2 meses"],[12,"12 meses"]])
  require("assert/strict").equal(label({meanMonths}),expected);
 }
 """, encoding="utf8", check=True)
+
+    def test_legibilidade_movel(self):
+        claro = (HERE / "modo_claro_legivel.css").read_text(encoding="utf8")
+        mobile = (HERE / "mobile_legibilidade.css").read_text(encoding="utf8")
+        self.assertIn("#pm-menu, #pm-cloud, #pm-theme, #pm-notices", claro)
+        self.assertIn(".balance #pm-toggleValues", claro)
+        self.assertIn("minmax(min(100%, 9rem),1fr)", mobile)
+        for page in ("index.html", "distribuicao/app.html", "teste-gemini/app.html"):
+            html = (HERE.parent / page).read_text(encoding="utf8")
+            for source in (claro, mobile):
+                self.assertEqual(html.count(source.strip()), 1, page)

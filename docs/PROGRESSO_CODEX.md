@@ -1365,3 +1365,9 @@ O fluxo indicou saldos não informados com transferências excluídas. Na base d
 Na Visão Geral isolada com dados fictícios, dezembro mostrou R$ 1.480 e o filtro Moradia reduziu o total para R$ 910. Após limpar, novembro mostrou R$ 1.490 e novembro com dezembro apresentou média de R$ 1.485. A seleção permaneceu ao voltar e o foco retornou ao atalho. Conferidos modos escuro e claro a 1600 × 1000. Corrigida a legenda para 1 mês. Geração verificada em três páginas e 358 testes aprovados.
 
 A prévia local cobre somente a Visão Geral no desktop. Continuam pendentes a conferência das telas autenticadas e do celular real.
+
+## Rev6 — 09.2 — Contraste e indicadores móveis
+
+Na simulação do painel móvel isolado do Chrome, os controles sobre superfícies escuras tinham pouco contraste no tema claro e R$ 1.300,00 quebrava entre os centavos a 320 px. Ajustados os controles e a grade de indicadores estreita, sem reduzir a fonte.
+
+Em 320, 350, 360, 375, 390 e 430 px, nos dois temas, a receita testada ocupou uma linha e não houve transbordamento horizontal da página. Em 36 combinações simuladas, os filtros PF, PJ e Todas exibiram respectivamente R$ 970, -R$ 120 e R$ 850. Passaram 359 testes e a geração oficial nas três versões. A 320 px o texto Desconectada ainda quebra dentro do botão. A simulação não inclui todos os controles da sessão autenticada. Conferir a barra com Notas, o botão flutuante e o filtro de pessoa no aparelho real.

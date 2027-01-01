@@ -78,3 +78,8 @@
  body.pf-mobile-layout #pfMobileShell header.bar>.cloud-state,body.pf-mobile-layout #pfMobileShell header.bar>.pill-btn,body.pf-mobile-layout #pfMobileShell header.bar>#pm-theme{font-size:14px!important}
  body.pf-mobile-layout #pfMobileShell .balance strong{font-size:32px!important}
 }
+
+@media screen and (max-width:375px) {
+ body.pf-mobile-layout #pfMobileShell .kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%, 9rem),1fr))!important}
+ body.pf-mobile-layout #pfMobileShell .kpi b{font-variant-numeric:tabular-nums}
+}

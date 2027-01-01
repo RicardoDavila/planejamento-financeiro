@@ -11219,6 +11219,11 @@ svg.pf-fin-icon[data-pf-kind="balance"]{color:#1d4ed8}
  body.pf-mobile-layout #pfMobileShell .balance strong{font-size:32px!important}
 }
 
+@media screen and (max-width:375px) {
+ body.pf-mobile-layout #pfMobileShell .kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%, 9rem),1fr))!important}
+ body.pf-mobile-layout #pfMobileShell .kpi b{font-variant-numeric:tabular-nums}
+}
+
 </style>
 <style id="pf-dynamic-filters-style">
 .pf-dynamic-item{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
@@ -25270,6 +25275,20 @@ html body.dark-mode #modal #formLancamento > div:last-child {
   html body:not(.dark-mode) #appConteudo :is(input, select, button, a):focus-visible {
     outline: 2px solid #1d4ed8 !important;
     outline-offset: 2px;
+  }
+}
+
+/* Controles móveis sobre as barras e o cartão de saldo escuros. */
+@media screen and (max-width:900px), screen and (pointer:coarse) {
+  html body.pf-mobile-layout:not(.dark-mode) #pfMobileShell :is(
+    header.bar > :is(#pm-menu, #pm-cloud, #pm-theme, #pm-notices),
+    .balance #pm-toggleValues, .nav button:not(.plus)
+  ):not(:disabled) {
+    background-color: #eff6ff !important;
+    color: #17212b !important;
+  }
+  html body.pf-mobile-layout:not(.dark-mode) #pfMobileShell .nav button:not(.plus):not(:disabled) small {
+    color: #17212b !important;
   }
 }
 

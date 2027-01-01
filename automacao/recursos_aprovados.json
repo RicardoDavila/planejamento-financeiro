@@ -1,4 +1,8 @@
 {
+  "mobile_09_2": {
+    "regra": "Manter contraste dos controles móveis no tema claro e adaptar os indicadores em telas estreitas sem reduzir a fonte nem cortar centavos.",
+    "teste": "automacao/test_tema_compartilhado.py"
+  },
   "areas_09_1": {
     "regra": "Faixas dos atalhos no desktop em laranja para Ferramentas, vermelho para Segurança e azul para Ajuda. Manter ícones, comandos originais e destaque ciano dos atalhos ativos.",
     "teste": "automacao/test_tema_compartilhado.py"
