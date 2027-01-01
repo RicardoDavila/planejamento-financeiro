@@ -1377,3 +1377,42 @@ Em 320, 350, 360, 375, 390 e 430 px, nos dois temas, a receita testada ocupou um
 Até 430 px, a barra distribui os controles em três linhas e dá mais largura ao estado da nuvem. Notas recebe contraste claro e o seletor de pessoa reserva espaço para o assistente flutuante.
 
 No Chrome com painel isolado, botão Notas simulado e dados fictícios, sete larguras de 320 a 430 px em dois temas e três versões geradas totalizaram 42 combinações. Desconectada e Sem confirmação mantiveram palavras inteiras. Houve separação entre o seletor e o botão flutuante. Passaram 360 testes. Conferência autenticada no celular e sincronização com o PC seguem pendentes. Nenhuma operação no banco ou no SQL de notas.
+
+## Rev6 — 10.1 e 10.2 — Validação local parcial
+
+Base local 3bd4e98, versão V5.1.114. Recursos preservados, 360 testes aprovados e saída em pasta vazia conferida nas três páginas principais e nos service workers. Sem publicação ou modificação dos dados pessoais.
+
+### Medições no notebook
+
+Tempos em milissegundos. Cinco repetições por cenário. A abertura mede o carregamento local até a tela protegida, em Chrome com rede externa bloqueada. A primeira série de abertura foi descartada porque uma leitura ocorreu antes do fim do carregamento. Nenhuma medição de login real. Celular emulado em 390 × 844, sem limitação de CPU para representar um aparelho físico.
+
+| Cenário | Mediana | Cinco amostras |
+|---|---:|---|
+| Abertura local até o acesso protegido | 492 | 719, 492, 479, 472, 519 |
+| Abertura com celular simulado | 335 | 350, 320, 335, 315, 340 |
+| Abrir Visão Geral dos Gráficos | 127 | 55, 55, 140, 139, 127 |
+| Aplicar ou remover filtro de Moradia | 103 | 126, 47, 112, 58, 103 |
+| Alternar PF e PJ no painel móvel | 32 | 32, 33, 31, 33, 31 |
+| Gerencial · concentrado | 893 | 961, 797, 915, 893, 856 |
+| Gerencial · distribuído | 663 | 564, 588, 663, 1337, 782 |
+| Analítico · concentrado | 1877 | 1840, 1877, 1835, 2170, 1944 |
+| Analítico · distribuído | 1859 | 2516, 1842, 1859, 1776, 1988 |
+| Fluxo de Caixa · concentrado | 1470 | 1467, 1410, 1473, 1470, 1661 |
+| Fluxo de Caixa · distribuído | 1159 | 1465, 1123, 1159, 1072, 1196 |
+
+Gráficos e painel móvel isolados com 1.200 registros sintéticos e uma rodada de aquecimento. Medição até dois quadros de animação após a ação. Relatórios medidos no Node pelo tempo de montagem do HTML de novembro, sem a conversão para PDF. A primeira base concentra 1.200 registros em cinco dias de novembro. A segunda distribui 100 por mês de 2026. A comparação serializada confirmou que os lançamentos permaneceram iguais, inclusive IDs e valores.
+
+A montagem do Analítico merece acompanhamento. O ensaio não isolou uma causa nem demonstrou que uma alteração específica traria melhora. Não houve otimização nesta rodada, portanto não há comparação após alteração.
+
+### Evidências e limites
+
+- Leitura, gravação segura, edição, exclusão, recuperação e desfazer passaram nos testes locais de proteção e edição. Nenhum lançamento real foi excluído.
+- Backup e restauração transacional do planejamento passaram em ambiente isolado. Histórico completo e lixeira não foram percorridos na sessão real.
+- Conflitos, falhas de transporte, operação offline e recuperação têm cobertura automatizada. Não houve interrupção de gravação, restauração ou conflito provocado no banco pessoal.
+- Filtros, temas, gráficos e relatórios foram exercitados em componentes isolados. As evidências de PDF e navegação estão na etapa 09.2. Importação e exportação de Excel pela interface autenticada ainda precisam de conferência.
+- Login real, recuperação por e-mail, permissões de perfis e navegação autenticada não foram exercitados nesta rodada. Os ensaios usaram um perfil temporário sem credenciais.
+- Sincronização no PC e no celular real, retomada sem rede e reconexão continuam pendentes de acesso aos aparelhos. Não foi aplicado nem testado SQL de notas no Supabase nesta rodada.
+
+### Entrega e reversão
+
+Apenas este registro mudou no repositório nesta rodada. Nenhuma alteração de comportamento ou manual. Para desfazer o registro, reverta o commit de documentação. A validação local não autoriza publicar. Os ensaios, dados sintéticos e relatórios de teste ficam fora do pacote.
