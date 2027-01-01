@@ -117,5 +117,5 @@
             if(!base||!pfMesmaVersao(base.version,remote.updated_at)||
                !pfDadosFinanceirosIguais(local,base.financeiro)||!pfDadosFinanceirosIguais(local,remote.payload))
                 throw Error('Janela desatualizada. Recarregue para conferir a cópia local.');
-            guard.revalidarJanela(base.user_id,local.transacoes);
+            guard.revalidarJanela(base.user_id,local.transacoes,remote);
         }

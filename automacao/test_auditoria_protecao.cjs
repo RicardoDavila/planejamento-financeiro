@@ -19,6 +19,28 @@ if(require.main===module)(async()=>{
   let rows=[{id:1}];f.env.PFPersonalAnalysis={authenticatedOwner:()=> 'A'};
   f.map.set(key,JSON.stringify(rows));f.install();
   const guard=f.env.PFAuditProtection;
+  {
+   const late=fixture(),g=late.env,local={transacoes:rows},remote={payload:local,updated_at:'1'};
+   let account=null;
+   g.PFPersonalAnalysis={authenticatedOwner:()=>account};
+   late.map.set(key,'[]');late.install();
+   const protection=g.PFAuditProtection;
+   protection.bindMemory(()=>rows,()=>{});protection.afterLoad();
+   late.map.set(key,JSON.stringify(rows));
+   assert.throws(()=>late.store.setItem(key,'[]'),/banco mudou/);
+   Object.assign(g,{pfLerBaseFinanceiraConfirmada:()=>({user_id:'A',version:'1',financeiro:local}),
+    pfMesmaVersao:(a,b)=>a===b,coletarPacoteNuvem:()=>local,pfDadosFinanceirosIguais:(a,b)=>JSON.stringify(a)===JSON.stringify(b)});
+   const retry=r=>protection.revalidarJanela('A',rows,r);
+   assert.throws(()=>retry(remote),/J4/);
+   account='B';assert.throws(()=>retry(remote),/J5/);
+   account='A';assert.throws(()=>retry(null),/J4/);
+   assert.throws(()=>retry({...remote,updated_at:'2'}),/J4/);
+   assert.throws(()=>retry({...remote,payload:{transacoes:[]}}),/J4/);
+   late.map.set(marker,'{}');assert.throws(()=>retry(remote),/J3/);late.map.delete(marker);
+   assert(protection.janelaBloqueada());retry(remote);assert(!protection.janelaBloqueada());
+   assert.equal(late.store.getItem(key),JSON.stringify(rows));
+   account='B';assert.throws(()=>late.store.setItem(key,'[]'),/conta mudou/);
+  }
   guard.bindMemory(()=>rows,v=>rows=v);guard.afterLoad();
   f.map.set(marker,'{}');
   assert.throws(()=>f.store.setItem(key,'[]'),/pendente/);

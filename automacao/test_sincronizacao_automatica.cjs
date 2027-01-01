@@ -39,7 +39,7 @@ function setup(fail=false){
  assert.deepEqual(restored,{owner:'user',local,remote});
  assert.throws(()=>ctx.pfBackupConciliacao('other',local,remote));
  let releases=0;
- ctx.window.PFAuditProtection={janelaBloqueada:()=>true,revalidarJanela:()=>releases++};
+ ctx.window.PFAuditProtection={janelaBloqueada:()=>true,revalidarJanela:(owner,rows,remote)=>{assert.equal(remote.payload,local);releases++}};
  ctx.pfLerBaseFinanceiraConfirmada=()=>({user_id:'user',version:'1',financeiro:local});
  ctx.pfMesmaVersao=(x,y)=>x===y;
  ctx.coletarPacoteNuvem=()=>local;
