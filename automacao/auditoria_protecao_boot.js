@@ -142,7 +142,13 @@ const api={
   if(readStorage(key)!==value)throw Error('Gravação não confirmada.');
   remember(value);
  },
- failedSave(uncertain){
+ clearSaveFailure(){
+  if(binding&&!binding.blocked&&!readBlocked&&!pending(binding.scope)&&readStorage(binding.master)===binding.raw){
+   const node=window.document?.getElementById?.('pf-audit-stale-window');
+   if(node?.querySelector('p')?.textContent?.startsWith('A alteração não foi salva.'))clearBlock();
+  }
+ },
+ failedSave(uncertain,reason){
   if(!binding)return;
   if(uncertain||binding.blocked||readBlocked){
    binding.blocked=true;binding.retryable=false;
@@ -150,7 +156,7 @@ const api={
    return;
   }
   if(binding.savedMemory&&binding.owner&&binding.owner===currentOwner())binding.set(JSON.parse(binding.savedMemory));
-  notice('A alteração não foi salva. Confira o espaço disponível e recarregue para ver os lançamentos salvos.');
+  notice(reason==='QuotaExceededError'?'A alteração não foi salva. Espaço local insuficiente. Preserve os dados do aplicativo.':'A alteração não foi salva. A gravação local falhou. Confira o registro antes de tentar de novo.');
  },
  janelaBloqueada:()=>readBlocked||!!binding?.blocked,
  revalidarJanela(owner,rows,remote){

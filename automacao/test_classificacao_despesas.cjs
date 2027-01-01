@@ -39,6 +39,10 @@ vm.runInContext(read('classificacao_despesas_formulario.js'),env);const flush=()
  authOwner='A';plan.settings=plan.settings.slice(0,1);$('modal').classList.add('hidden');trigger('modal');$('v43Tipo').value='Despesa';$('v43Categoria').value='Casa';$('v43SubItem').value='Lazer';$('modalLancamentoRapidoV43').classList.add('aberto');$('modalLancamentoRapidoV43').setAttribute('aria-hidden','false');trigger('modalLancamentoRapidoV43');await flush();assert.equal($(Q+'-essential').value,'nonessential');assert.equal($('v43Descricao').insertedBefore,$(Q));
  plan={invalid:true};await env.window.PFExpenseCriteria.refresh();assert.equal($(Q+'-financial').value,'unknown');assert($(Q+'-status').textContent.includes('Não foi possível'));
  plan=C.defaultPlan();await env.window.PFExpenseCriteria.refresh();assert.equal($(Q+'-financial').value,'unknown');assert($(Q+'-status').textContent.includes('Defina o padrão aqui'));
+ const general={account:'Todas',person:'Todas'},pj={account:'Todas',person:'PJ'};
+ const pick=env.window.PFExpenseCriteria.preferredScope;
+ assert.equal(pick(C.defaultPlan(),[general,pj],'Todas','PJ','Empresa','Honorários'),pj);
+ assert.equal(pick(C.defaultPlan(),[general,pj],'Todas','PF','Empresa','Honorários'),general);
  // No additional write path, timer, network client or form field submitted to the legacy saver.
  const code=read('classificacao_despesas_formulario.js');assert(!/setInterval|setTimeout|localStorage|indexedDB|\.change\(|\.upsert\(|fetch\(/.test(code));assert(!code.includes('.name='));assert(reads>0);
  console.log('PASS 14-B: Novo/Editar e Rápido, fonte oficial, Sub-Item, herança, ausência, receita, escopo exato, escolha ambígua, resposta tardia, conta/bloqueio e consulta sem gravação automática e editor habilitado.');

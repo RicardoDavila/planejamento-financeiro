@@ -12,8 +12,33 @@ window.PFAuditTransactionFactory={create(io){
  const scope=()=>io.scope(),marker=s=>markerPrefix+encodeURIComponent(s),base=(s,owner)=>journalPrefix+encodeURIComponent(s)+':'+encodeURIComponent(owner),physical=s=>s==='pessoal'?'':s;
  const values=keys=>Object.fromEntries(keys.map(k=>[k,io.read(k)]));
  function keysValid(j){const p=physical(j.scope),allowed=[p+'planejamento_financeiro_banco_mestre_v1',p+'planejamento_financeiro_historico_v1',p+'planejamento_financeiro_ultima_alteracao_local',p+'pf_alteracao_token'];if(j.version===3)allowed.push(p+'planejamento_financeiro_lixeira_v1');const count=j.version===3?6:5;if(![2,3].includes(j.version)||j.scope!==scope()||typeof j.owner!=='string'||!j.owner||!Array.isArray(j.keys)||j.keys.length!==count||new Set(j.keys).size!==count||!allowed.every(k=>j.keys.includes(k)))throw Error('Escopo do diário inválido.');const monthly=j.keys.filter(k=>!allowed.includes(k));if(monthly.length!==1||!new RegExp('^'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'planejamento_financeiro_\\d{4}_\\d{2}$').test(monthly[0]))throw Error('Mês do diário inválido.');for(const part of ['before','after'])if(!j[part]||!same(Object.keys(j[part]).sort(),[...j.keys].sort())||Object.values(j[part]).some(v=>v!==null&&typeof v!=='string'))throw Error('Cópia do diário inválida.');if(!Number.isInteger(j.done)||j.done<0||j.done>j.keys.length||j.pending!==null&&j.pending!==j.done)throw Error('Progresso inválido.');if(!['prepared','applying','committed','restoring','recovered','blocked'].includes(j.state))throw Error('Estado do diário inválido.');if(j.state==='restoring'&&(!j.restoreBase||!Number.isInteger(j.restored)||j.restored<0||j.restored>j.keys.length||j.restorePending!==null&&j.restorePending!==j.restored||!same(Object.keys(j.restoreBase).sort(),[...j.keys].sort())))throw Error('Estado de recuperação inválido.');return j;}
- async function envelope(body,generation){const payload=JSON.stringify({generation,body});return JSON.stringify({payload,sha256:await hash(payload)});}
- async function readJournal(jbase){const raw=[io.read(jbase+':0'),io.read(jbase+':1')],valid=[];for(const value of raw)if(value!==null){try{const e=JSON.parse(value);if(await hash(e.payload)!==e.sha256)continue;const p=JSON.parse(e.payload);if(!Number.isSafeInteger(p.generation)||p.generation<1)continue;keysValid(p.body);if(base(p.body.scope,p.body.owner)!==jbase)continue;valid.push({...p,raw:value});}catch{}}if(!valid.length&&raw.some(v=>v!==null))throw Error('As cópias do diário não puderam ser validadas. Dados preservados; recuperação bloqueada.');valid.sort((a,b)=>b.generation-a.generation);return valid[0]||null;}
+ async function unpack(p){
+  if(p.codec!=='gzip')return p;
+  const bytes=Uint8Array.from(atob(p.data),c=>c.charCodeAt(0));
+  const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+  const decoder=new TextDecoder('utf-8',{fatal:true});let text='',size=0;
+  for(;;){
+   const {value,done}=await reader.read();if(done)break;
+   size+=value.length;if(size>33554432){await reader.cancel();throw Error('Diário grande demais.');}
+   text+=decoder.decode(value,{stream:true});
+  }
+  return {generation:p.generation,body:JSON.parse(text+decoder.decode())};
+ }
+ async function envelope(body,generation){
+  let payload=JSON.stringify({generation,body});
+  if(payload.length>65536&&typeof CompressionStream==='function'&&typeof DecompressionStream==='function'){
+   const source=new Blob([JSON.stringify(body)]);
+   if(source.size<=33554432){
+    const bytes=new Uint8Array(await new Response(source.stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    let binary='';
+    for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    const packed={generation,codec:'gzip',data:btoa(binary)};
+    if(!same((await unpack(packed)).body,body))throw Error('Falha na conferência do diário.');
+    if(JSON.stringify(packed).length<payload.length)payload=JSON.stringify(packed);
+   }
+  }
+  return JSON.stringify({payload,sha256:await hash(payload)});}
+ async function readJournal(jbase){const raw=[io.read(jbase+':0'),io.read(jbase+':1')],valid=[];for(const value of raw)if(value!==null){try{const e=JSON.parse(value);if(await hash(e.payload)!==e.sha256)continue;const p=await unpack(JSON.parse(e.payload));if(!Number.isSafeInteger(p.generation)||p.generation<1)continue;keysValid(p.body);if(base(p.body.scope,p.body.owner)!==jbase)continue;valid.push({...p,raw:value});}catch{}}if(!valid.length&&raw.some(v=>v!==null))throw Error('As cópias do diário não puderam ser validadas. Dados preservados; recuperação bloqueada.');valid.sort((a,b)=>b.generation-a.generation);return valid[0]||null;}
  function store(jbase,entry){const p=JSON.parse(JSON.parse(entry).payload),k=jbase+':'+p.generation%2;io.write(k,entry);if(io.read(k)!==entry)throw Error('Persistência do diário não confirmada.');}
  function write(k,v){if(v===null)io.remove(k);else io.write(k,v);if(io.read(k)!==v)throw Error('Gravação local não confirmada.');}
  function permitted(j,current){return j.keys.every((k,i)=>{if(j.state==='restoring')return current[k]===(i<j.restored?j.before[k]:j.restoreBase[k])||i===j.restorePending&&current[k]===j.before[k];if(j.state==='prepared'||j.state==='recovered')return current[k]===j.before[k];if(j.state==='committed')return current[k]===j.after[k];return current[k]===(i<j.done?j.after[k]:j.before[k])||i===j.pending&&current[k]===j.after[k];});}

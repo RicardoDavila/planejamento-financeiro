@@ -4,6 +4,20 @@ const tests=`
 function repeatFixture(frame=false){const f=fixture();for(const n of ['recorrencia_previa.js','recorrencia_mensal_core.js','auditoria_mutacoes.js'])vm.runInContext(read(n),f.env);const remove=f.io.remove;f.io.remove=k=>{if(f.state.failKey===k&&!f.state.failed){f.state.failed=true;throw Error('Quota simulada')}return remove(k)};const prefix=frame?'pfd:v1:A:local:':'';if(frame){for(const [k,v]of [...f.map]){f.map.delete(k);f.map.set(prefix+k,v)}f.io.scope=()=>prefix;}
 f.io.build=(rows,req,ctx)=>f.env.PFAuditMutation.build(rows,req,{...ctx,derive:(p,v)=>p+':'+v});f.io.checkUndo=async()=>{if(f.state.remoteChanged)throw Error('Conflito remoto')};f.io.assertMutationSafe=()=>{if(f.state.inSync)throw Error('Sincronização em andamento')};f.api=f.env.PFAuditTransactionFactory.create(f.io);const full=prefix+master,raw=f.map.get(full),original=JSON.parse(raw)[0];f.request=()=>({owner:'A',raw,token:f.map.get(prefix+token),request:{kind:'repeat',id:original.id,original,months:6,selections:Array.from({length:6},(_,i)=>({offset:i+1,cents:140240,description:'Futuro '+(i+1)}))},isCurrent:()=>f.state.current});return {...f,prefix,full,original};}
 (async()=>{let cases=0;
+{
+ const f=repeatFixture();Object.assign(f.env,{CompressionStream,DecompressionStream,TextDecoder,Blob,Response,btoa,atob});
+ const req=f.request(),rows=JSON.parse(req.raw);
+ for(let i=3;i<=513;i++)rows.push({...row(i),descricao:'Outra despesa '+i});
+ req.raw=JSON.stringify(rows);f.map.set(master,req.raw);
+ req.request.months=11;req.request.selections=Array.from({length:11},(_,i)=>({offset:i+1,cents:140240,description:'Futuro '+(i+1)}));
+ const result=await f.api.commit(req);assert.equal(result.created,11);
+ assert.equal(JSON.parse(f.map.get(master)).length,524);
+ const entries=[...f.map.entries()].filter(([k])=>k.startsWith('pf_audit_journal_v2:'));
+ assert.equal(entries.length,2);assert(entries.every(([,v])=>JSON.parse(JSON.parse(v).payload).codec==='gzip'));
+ const backup=await f.api.backup();assert.equal(backup.operation.before[master],req.raw);
+ assert.equal(backup.operation.after[master],f.map.get(master));cases++;
+}
+
 for(const frame of [false,true]){const f=repeatFixture(frame),before=f.map.get(f.full),r=await f.api.commit(f.request()),rows=JSON.parse(f.map.get(f.full));assert(r.confirmed);assert.equal(r.created,6);assert.equal(rows.length,8);assert.deepEqual(rows.slice(0,2),JSON.parse(before));assert.equal(new Set(rows.map(x=>String(x.id))).size,8);assert(rows.slice(2).every(x=>x.status==='Pendente'&&x.dataPg===''&&!('valorPago'in x)&&x.recorrenciaOrigem===1));assert.equal(rows.slice(2).reduce((s,x)=>s+Math.round(x.valor*100),0),841440);assert.equal(f.state.sync,1);assert.equal(JSON.parse(f.map.get(f.prefix+history))[0].acao,'RECORRÊNCIA MENSAL');const b=await f.api.backup();assert.equal(b.operation.id,r.operationId);assert.equal(b.operation.before[f.full],before);assert.equal(b.operation.after[f.full],f.map.get(f.full));await assert.rejects(()=>f.api.commit(f.request()));cases++;}
 for(const key of [master,'planejamento_financeiro_2026_12',history,'planejamento_financeiro_ultima_alteracao_local',token,'planejamento_financeiro_lixeira_v1']){const f=repeatFixture();f.state.failKey=key;const before=f.map.get(master);await assert.rejects(()=>f.api.commit(f.request()));assert.equal(f.map.get(master),before);assert.equal(f.state.sync,0);assert(![...f.map.keys()].some(k=>k.startsWith('pf_audit_pending_v1:')));cases++;}
 for(const flag of ['remoteChanged','inSync','single','admin','allowed','online','current']){const f=repeatFixture();f.state[flag]=['remoteChanged','inSync'].includes(flag);const before=f.map.get(master);await assert.rejects(()=>f.api.commit(f.request()));assert.equal(f.map.get(master),before);assert.equal(f.state.sync,0);cases++;}
@@ -14,4 +28,4 @@ for(const flag of ['remoteChanged','inSync','single','admin','allowed','online',
 {const f=repeatFixture(),source={...f.original,vencimento:'2024-02-29',recorrenciaDiaOriginal:31,dataPg:'2024-02-01',valorPago:10,pagamentos:[{valor:10}],classificacaoIndividual:{version:1,financial:'financial'}};const req={kind:'repeat',id:source.id,original:source,months:3,selections:[{offset:1,cents:1,description:'Março'}]};const p=f.env.PFMonthlyRecurrence.build([source],req,{owner:'A'}),n=p.rows[1];assert.equal(n.vencimento,'2024-03-31');assert.equal(n.dataPg,'');for(const k of ['valorPago','pagamentos','classificacaoIndividual'])assert(!(k in n));assert.equal(JSON.stringify(p.rows[0]),JSON.stringify(source));cases++;}
 console.log('PASS lote recorrente: '+cases+' cenários; IO pessoal/distribuição, histórico, IDs/status, seis pontos de falha, reinício de todos os snapshots, conflito, conta e sincronização após confirmação. Storage/SW/HTTP simulados.');
 })().catch(e=>{console.error(e);process.exitCode=1});`;
-vm.runInNewContext(harness+tests,{require,__dirname,console,process,setImmediate,setTimeout,clearTimeout,TextEncoder,Uint8Array});
+vm.runInNewContext(harness+tests,{require,__dirname,console,process,setImmediate,setTimeout,clearTimeout,TextEncoder,Uint8Array,CompressionStream,DecompressionStream,TextDecoder,Blob,Response,btoa,atob});
