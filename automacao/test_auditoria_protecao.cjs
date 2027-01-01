@@ -18,6 +18,30 @@ if(require.main===module)(async()=>{
   const f=fixture(),key='planejamento_financeiro_banco_mestre_v1',marker='pf_audit_pending_v1:pessoal';
   let rows=[{id:1}];f.env.PFPersonalAnalysis={authenticatedOwner:()=> 'A'};
   f.map.set(key,JSON.stringify(rows));f.install();
+  {
+   const retry=fixture(),g=retry.env,queue=[],badge={textContent:'Online'};
+   const remote={payload:{transacoes:rows},updated_at:'1'};
+   let reads=0,owner=null;
+   Object.assign(g,{document:{body:{},getElementById:id=>id==='statusNuvemBadge'?badge:null},
+    setTimeout:fn=>queue.push(fn),PFPersonalAnalysis:{authenticatedOwner:()=>owner},
+    pfIdContaSync:()=>owner,pfLerBaseFinanceiraConfirmada:()=>({user_id:'A',version:'1',financeiro:remote.payload}),
+    pfMesmaVersao:(a,b)=>a===b,pfDadosFinanceirosIguais:(a,b)=>a===b,coletarPacoteNuvem:()=>remote.payload,
+    carregarPacoteNuvem:async()=>{reads++;return remote},pfValidarLeituraSync:(_,who)=>assert.equal(who,'A'),
+    pfRevalidarJanelaSync:r=>g.PFAuditProtection.revalidarJanela('A',rows,r),
+    atualizarStatusNuvem:(_,ok)=>{assert(ok);badge.textContent='Online'}});
+   retry.map.set(key,'[]');retry.install();
+   const guard=g.PFAuditProtection;guard.bindMemory(()=>rows,()=>{});guard.afterLoad();
+   retry.map.set(key,JSON.stringify(rows));
+   assert.throws(()=>retry.store.setItem(key,'[]'),/banco mudou/);
+   assert.equal(badge.textContent,'Gravação bloqueada');
+   await queue.shift()();assert.equal(reads,0);
+   owner='A';await queue.shift()();assert.equal(reads,1);assert.equal(queue.length,0);
+   assert.equal(badge.textContent,'Online');assert(!guard.janelaBloqueada());
+   owner='B';assert.throws(()=>retry.store.setItem(key,'[]'),/conta mudou/);
+   for(let i=0;i<5;i++)await queue.shift()();
+   assert.equal(queue.length,0);assert.equal(reads,1);assert(guard.janelaBloqueada());
+   assert.equal(retry.store.getItem(key),JSON.stringify(rows));
+  }
   const guard=f.env.PFAuditProtection;
   {
    const late=fixture(),g=late.env,local={transacoes:rows},remote={payload:local,updated_at:'1'};

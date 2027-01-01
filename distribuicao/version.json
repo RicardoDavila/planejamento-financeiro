@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.117",
-  "name": "V5.1.117",
+  "version": "V5.1.118",
+  "name": "V5.1.118",
   "channel": "distribuicao",
   "notes": [
-    "A janela pode confirmar a conta após a abertura quando a versão e as cópias financeiras coincidem."
+    "A conferência da janela é automática e os avisos de bloqueio têm prioridade sobre o estado da nuvem."
   ]
 }
