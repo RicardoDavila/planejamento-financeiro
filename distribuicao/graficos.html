@@ -1126,7 +1126,10 @@ function lightScheme(scheme,kind,active,dark,disabled=false){
 if(typeof module!=='undefined'&&module.exports)module.exports={actionKind,statusKind,styles,activeStyles,lightScheme};
 if(typeof document==='undefined')return;
 const touched=new Map();let running=false;
-function set(node,property,value){if(!node?.style)return;if(!touched.has(node))touched.set(node,new Set());touched.get(node).add(property);if(node.style.getPropertyValue(property)!==value||node.style.getPropertyPriority(property)!=='important')node.style.setProperty(property,value,'important');}
+// O balanço tem papel claro nos dois temas. Respeitar as cores do relatório.
+function set(node,property,value){
+ if(!node?.style||node.closest?.('.pfr-document header:has(~ .pfr-statement-totals),.pfr-statement-totals,.pfr-statement,.pfr-closing-proof,.pfr-cautions,.pfr-critical'))return;
+ if(!touched.has(node))touched.set(node,new Set());touched.get(node).add(property);if(node.style.getPropertyValue(property)!==value||node.style.getPropertyPriority(property)!=='important')node.style.setProperty(property,value,'important');}
 const ink=(n,key='ink')=>set(n,'color','var(--pf16-'+key+')');
 const bg=(n,key='card')=>set(n,'background-color',key==='transparent'?'transparent':'var(--pf16-'+key+')');
 const border=(n,key='border')=>{if(n.matches?.('.pf-dash-card[data-dash-action]')){set(n,'border-color','var(--pf16-hover-border,var(--pf16-v-line,var(--pf16-border)))');set(n,'border-top-color','var(--pf16-hover-border,var(--pf16-v-module,var(--pf16-border)))');return;}const uniform=document.body.classList.contains('dark-mode')&&(n.matches?.('button,input[type="button"],input[type="submit"],input[type="reset"],a.pf-help-primary,.pf-help-manuals a')||n.matches?.(cards));set(n,'border-color','var(--pf16-hover-border,'+(uniform?'var(--pf18-contour)':'var(--pf16-'+key+')')+')');};

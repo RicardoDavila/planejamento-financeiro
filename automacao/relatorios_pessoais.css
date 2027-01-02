@@ -147,3 +147,8 @@ html body #pfPersonalReports .pfr-statement :is(.pfr-overdue summary,.pfr-audit-
  body:has(#pfPersonalReports .pfr-month-flow) #pfQuickTools:not(:hover):not(:focus-within){opacity:.55;transform:scale(.85);transform-origin:right bottom}
 }
 @media print{#pfIndicadores,#pfMostrarIndicadores,#pfQuickTools{display:none!important}}
+
+html body #pfPersonalReports #pfr-preview .pfr-document .pfr-statement table th button[data-auto-header],
+html body #pfPersonalReports .pfr-document .pfr-statement table th button[data-auto-header]{
+ background:#155e75!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important
+}

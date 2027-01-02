@@ -1,6 +1,6 @@
 {
   "balanco_indicadores": {
-    "regra": "Preservar eixo zero, tabela mensal única, identificação auditável e listas de vencidos por tipo. Manter quatro blocos de resumo, alertas críticos visíveis e ressalvas expansíveis na tela e abertas na impressão. Exibir resultado, percentual, recebido, pago, a receber e saldo final com composição e contraste no balanço e nos balancetes.",
+    "regra": "Não sobrescrever o contraste do papel do balanço com a paleta dinâmica. Preservar eixo zero, tabela mensal única, identificação auditável e listas de vencidos por tipo. Manter quatro blocos de resumo, alertas críticos visíveis e ressalvas expansíveis na tela e abertas na impressão. Exibir resultado, percentual, recebido, pago, a receber e saldo final com composição e contraste no balanço e nos balancetes.",
     "teste": "automacao/test_resumo_periodo_ui_41.cjs"
   },
   "cadastro_simples_125": {

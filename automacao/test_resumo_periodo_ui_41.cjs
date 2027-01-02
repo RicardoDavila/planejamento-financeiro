@@ -2,6 +2,14 @@ const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('ass
 (async()=>{
 for(const file of ['index.html','distribuicao/app.html','teste-gemini/app.html'])for(const mobile of [false,true]){
 const html=fs.readFileSync(path.resolve(process.argv[2]||path.join(__dirname,'..'),file),'utf8'),handlers={},printed=[],status={textContent:''},preview={innerHTML:''};let owner='A',panel;
+const theme=html.match(/<script id="pf-project-theme-script">([\s\S]*?)<\/script>/)[1];
+const applyStyle=vm.runInNewContext('('+theme.slice(theme.indexOf('function set('),theme.indexOf('const ink=')).trim()+')',{touched:new Map()});
+for(const area of ['.pfr-document header:has(~ .pfr-statement-totals)','.pfr-statement-totals','.pfr-statement','.pfr-closing-proof','.pfr-cautions','.pfr-critical','.pa-card']){
+ let writes=0;
+ const node={closest:selector=>selector.split(',').includes(area),style:{getPropertyValue:()=>'',setProperty:()=>writes++}};
+ applyStyle(node,'color','var(--pf16-ink)');
+ assert.equal(writes,area==='.pa-card'?1:0,area);
+}
 const wrapper=()=>({firstChild:{textContent:''},after(){},remove(){}}),elements={};
 for(const k of ['kind','preset','from','to','granularity','status','graphs','details','comments','compare'])elements[k]={name:k,value:k==='kind'?'period':'',closest:()=>wrapper(),querySelector:()=>({textContent:''})};
 const form={id:'pfr-form',elements,values:{kind:'period',preset:'month',from:'2026-11-01',to:'2026-11-30',granularity:'weekly',status:'all',type:'',graphs:'on',details:'on',compare:'on'}};
