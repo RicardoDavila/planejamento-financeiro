@@ -14,7 +14,7 @@ class CadastroFormulariosTests(unittest.TestCase):
                 self.assertEqual(re.search('<'+tag+' id="'+ident+'">([\s\S]*?)</'+tag+'>',html)[1],(ROOT/'automacao'/file).read_text(encoding='utf-8'))
             if name!='teste-gemini/app.html':
                 self.assertTrue('desktop-edit-person' in html)
-                self.assertTrue('desktop-edit-recurring' in html)
+                self.assertNotIn('desktop-edit-recurring',html)
 
     def test_validacoes_reais_sem_prompt_e_sem_alterar_lancamentos(self):
         subprocess.run(['node',str(Path(__file__).with_suffix('.cjs'))],check=True)

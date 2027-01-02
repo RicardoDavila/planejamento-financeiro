@@ -24,6 +24,6 @@ def aplicar_auditoria_banco(html):
         if name=='auditoria_banco.js' and './isolamento.js' in html:code=code.replace('localStorage','pfdLocal').replace('sessionStorage','pfdSession')
         html=re.sub(r'<'+tag+' id="'+ident+r'">[\s\S]*?</'+tag+r'>\n?','',html)
         blocks.append('<'+tag+' id="'+ident+'">'+code+'</'+tag+'>\n')
-    anchor=re.search(r'<script id="pf-individual-criteria-script">[\s\S]*?</script>\n?',html)
+    anchor=re.search(r'<script id="pf-quick-date-script">[\s\S]*?</script>\n?',html)
     if not anchor:raise ValueError('Ponto de integração dos ativos da auditoria não localizado.')
     return aplicar_protecao_auditoria(html[:anchor.end()]+''.join(blocks)+html[anchor.end():])

@@ -34,7 +34,7 @@ test('recorte parcial não extrapola, previsão declarada e só pagos no histór
  const d=detect(rows,{rows:[rows.at(-1)],effective:t=>C.paid(t)?C.day(t):t.vencimento,includePending:true,today:'2026-07-15'});assert.equal(d.basis,'forecast');assert.equal(d.monthly[0].value,30000);assert.equal(d.monthly[0].confidence,'low');assert.equal(d.monthly[0].partial,true);
 });
 test('recorrência explícita, observada e limites de critérios',()=>{
- const d=detect([...prior([100,100,100]),row('2026-07-05',300,{recorrente:true})]);assert.equal(d.monthly[0].recurrence,'marked');
+ const d=detect([...prior([100,100,100]),row('2026-07-05',300,{recorrente:true})]);assert.equal(d.monthly[0].recurrence,'observed');
  for(const parameters of [{minMonths:2},{minMonths:3.5},{zLimit:0},{minPercent:-1},{duplicateDays:15},{minDifference:NaN}])assert.throws(()=>detect([],{parameters}));
  assert.throws(()=>detect([],{from:'bad'}));
 });

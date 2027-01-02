@@ -9,7 +9,7 @@ for(const patch of [{},{person:'PF'},{person:'PJ'},{type:'Receita'},{type:'Despe
  assert(method.includes('Metodologia e leitura dos dados'));assert(method.includes('subtotal inferido'));assert(method.includes(m.contracts.transferMode));
  assert.equal(env.window.PFPersonalReview.methodology(f,m.contracts),method,'Dashboard reuses the shared component');
  if(m.contracts.reserve.conflict)assert(notice.includes('Conciliação pendente'));
- if(!m.contracts.financialComplete)assert(notice.includes('classificação incompleta'));
+ assert(!notice.includes('classificação incompleta'));
 }
 const inferred={...fixture.rows[0],dataPg:'',status:'Recebido',id:'<bad>',descricao:'<script>bad</script>'},info=C.consultation([inferred],fixture.filter,fixture.plan,fixture.today);
 assert(C.contractNotice(info).includes('Inferido por status'));assert(!C.contractNotice(info).includes('<script>'));assert(C.contractNotice(info).includes('&lt;script&gt;'));

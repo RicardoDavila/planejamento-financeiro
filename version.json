@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.124",
-  "name": "V5.1.124",
+  "version": "V5.1.125",
+  "name": "V5.1.125",
   "channel": "pessoal",
   "notes": [
-    "O cadastro avisa sobre possíveis duplicações no mesmo mês, mesmo com vencimentos diferentes."
+    "Cadastro simplificado sem classificação avançada ou repetição mensal. O histórico foi preservado."
   ]
 }

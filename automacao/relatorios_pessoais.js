@@ -454,7 +454,7 @@ function statementCards(ctx,opt,x,summary){
   (x.issues.length||!x.covered||x.partial||x.unlinked.length||x.internal.length?paragraph('Confira as ressalvas do período antes de interpretar os resultados.'):'');
  return card('01 · Resumo financeiro',summary)+card('02 · Evolução mensal',evolution)+
   card('03 · Receitas detalhadas',categories(d.income,'Recebido'))+
-  card('04 · Despesas detalhadas',paragraph('Os grupos podem se sobrepor. Não some as linhas entre si.')+table(['Classificação','Quantidade','Total'],d.dimensions.map(v=>[v.name,v.count,money(v.amount)]))+categories(d.expenses,'Pago'))+
+  card('04 · Despesas detalhadas',categories(d.expenses,'Pago'))+
   card('05 · Contas pendentes',pending)+card('06 · Investimentos e reservas',capital)+card('07 · Comparativo',compare)+card('08 · Conclusão financeira',conclusion);
 }
 function statementReport(ctx,opt){

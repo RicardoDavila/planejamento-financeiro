@@ -13,10 +13,11 @@ class ClassificacaoNuvemTests(unittest.TestCase):
   project=Path(__file__).resolve().parents[1]
   for app in ['index.html','distribuicao/app.html','teste-gemini/app.html']:
    html=(project/app).read_text(encoding='utf-8-sig')
-   for name,ident in [('classificacao_nuvem_core.js','pf-classification-cloud-core'),('classificacao_nuvem.js','pf-classification-cloud-ui')]:
-    found=re.findall('<script id="'+ident+'">([\s\S]*?)</script>',html)
+   for name,ident in [('classificacao_nuvem_core.js','pf-classification-cloud-core')]:
+    found=re.findall(r'<script id="'+ident+'">([\s\S]*?)</script>',html)
     self.assertEqual(len(found),1)
     expected=(project/'automacao'/name).read_text(encoding='utf-8-sig')
     if app!='index.html':expected=expected.replace('localStorage','pfdLocal').replace('sessionStorage','pfdSession')
     self.assertEqual(found[0].strip(),expected.strip())
-   self.assertIn('data-classification-sync',html)
+   self.assertNotIn('data-classification-sync',html)
+   self.assertNotIn('id="pf-classification-cloud-ui"',html)

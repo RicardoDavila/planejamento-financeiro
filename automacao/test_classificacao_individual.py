@@ -14,6 +14,4 @@ class ClassificacaoIndividualTests(unittest.TestCase):
   for app in ['index.html','distribuicao/app.html','teste-gemini/app.html']:
    html=(root/app).read_text(encoding='utf-8-sig')
    blocks=re.findall(r'<script id="pf-individual-criteria-script">([\s\S]*?)</script>',html)
-   self.assertEqual(len(blocks),1)
-   expected=source if app=='index.html' else source.replace('localStorage','pfdLocal').replace('sessionStorage','pfdSession')
-   self.assertEqual(blocks[0].strip(),expected.strip())
+   self.assertEqual(blocks,[])

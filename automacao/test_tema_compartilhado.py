@@ -63,7 +63,7 @@ class TemaCompartilhado(unittest.TestCase):
             html = (HERE.parent / page).read_text(encoding="utf8")
             self.assertEqual(html.count(css.strip()), 1, page)
             for tone, color, count in (("expense", "red", 1), ("range", "cyan", 1),
-                                       ("recurring", "orange", 2)):
+                                       ("recurring", "orange", 0)):
                 attr = f'data-pfgo-tone="{tone}"'
                 self.assertEqual(html.count("<button " + attr), count, page)
                 self.assertIn(attr + "]){--pfgo-edge:var(--pf16-v-" + color + ")}", css)

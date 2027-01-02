@@ -4,11 +4,11 @@ harness=harness.replace("if(s==='header.bar')","if(s.startsWith('#pa-inner-card-
 const checks=`
  const api=window.PFPersonalAnalysis,original=JSON.stringify(await store.read('A')),ledgerBefore=JSON.stringify(env.transacoes),filterBefore=JSON.stringify((await api.reportContext()).filter);
  click({paOpen:'investments'});click({paInnerArea:'investments',paInner:'investment-quick'});
- assert.equal((root.innerHTML.match(/data-pa-inner-area="economy"/g)||[]).length,5);
+ assert.equal((root.innerHTML.match(/data-pa-inner-area="economy"/g)||[]).length,4);
  assert(!root.innerHTML.includes('id="pa-quick-savings-form"'));assert(!root.innerHTML.includes('name="quick0"'));
- for(const key of ['summary','spending','comparison','simulation','suggestions']){click({paInnerArea:'economy',paInner:key});assert(root.innerHTML.includes('data-pa-inner-panel="economy:'+key+'" role="region"'));assert(root.innerHTML.includes('aria-controls="pa-inner-content-economy-'+key+'" aria-expanded="true"'));assert.equal(JSON.stringify((await api.reportContext()).filter),filterBefore);}
+ for(const key of ['summary','spending','comparison','suggestions']){click({paInnerArea:'economy',paInner:key});assert(root.innerHTML.includes('data-pa-inner-panel="economy:'+key+'" role="region"'));assert(root.innerHTML.includes('aria-controls="pa-inner-content-economy-'+key+'" aria-expanded="true"'));assert.equal(JSON.stringify((await api.reportContext()).filter),filterBefore);}
  click({paEconomyRubric:'0'});assert(root.innerHTML.includes('id="pa-economy-detail"'));assert.equal(JSON.stringify((await api.reportContext()).filter),filterBefore);click({},s=>s==='[data-pa-economy-close]');assert(!root.innerHTML.includes('id="pa-economy-detail"'));
- root.events.input({target:{id:'pa-economy-percent',value:'30'}});click({paInnerArea:'economy',paInner:'summary'});assert(root.innerHTML.includes('value="30" aria-label="Redução hipotética de despesas variáveis"'));assert(root.innerHTML.includes('30,00%'));
+ assert(!root.innerHTML.includes('pa-economy-percent'));
  assert.equal((root.innerHTML.match(/id="pa-scenario-form"/g)||[]).length,1);assert.equal((root.innerHTML.match(/data-pa-form="quickWins"/g)||[]).length,1);assert.equal(JSON.stringify(await store.read('A')),original);assert.equal(JSON.stringify(env.transacoes),ledgerBefore);
  const stable=root.innerHTML;timers[0]();assert.equal(root.innerHTML,stable);env.protecaoAutenticada=false;timers[0]();assert(root.hidden);assert.equal(root.innerHTML,'');
  console.log('PASS Economia UI '+(mobile?'mobile':'desktop')+': cinco cards, três campos retirados, drilldown/filtros, percentual, cenários e store intactos, privacidade.');

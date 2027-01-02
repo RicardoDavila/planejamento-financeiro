@@ -15,39 +15,39 @@ function run(coarse,integrated=false){
  vm.runInContext(read('dashboard_pessoal.js'),env);
  if(coarse){assert(!window.PFPersonalDashboard);assert(!nodes.pfPersonalDashboard);assert.equal(nodes.pfMobileShell.innerHTML,'shell-original');return;}
  window.PFPersonalDashboard.show(true);const root=nodes.pfPersonalDashboard,visible=()=>root.panels.filter(n=>!n.hidden).map(n=>n.dataset.pdpPanel),click=(selector,node)=>root.events.click({target:{closest:s=>s===selector?node:null}});
- assert(root.innerHTML.includes('Configurar gastos essenciais'));
- assert(root.innerHTML.includes('Configure seus gastos essenciais para calcular a meta.'));
- let openedSettings;
- const oldAnalysis=window.PFPersonalAnalysis;
- window.PFPersonalAnalysis={showEssentialSettings:(who,scope)=>{openedSettings={who,scope}}};
- click('[data-pdp-essential]',{});
- assert.equal(openedSettings.who,'A');
- assert(openedSettings.scope.from&&openedSettings.scope.to);
- window.PFPersonalAnalysis=oldAnalysis;
- assert.equal(root.cards.length,10);assert.deepEqual(visible(),[]);assert(root.innerHTML.indexOf('pdp-alert')<root.innerHTML.indexOf('id="pdp-overview"'));assert(root.innerHTML.indexOf('pdp-overview')<root.innerHTML.indexOf('id="pdp-section-1"'));
+ assert(!root.innerHTML.includes('Configurar gastos essenciais'));assert(!root.innerHTML.includes('id="pdp-section-7"'));
+
+
+
+
+
+
+
+
+ assert.equal(root.cards.length,9);assert.deepEqual(visible(),[]);assert(root.innerHTML.indexOf('pdp-alert')<root.innerHTML.indexOf('id="pdp-overview"'));assert(root.innerHTML.indexOf('pdp-overview')<root.innerHTML.indexOf('id="pdp-section-1"'));
  click('[data-pdp-open]',nodes['pdp-card-ledger']);assert.deepEqual(visible(),['ledger']);assert(root.innerHTML.includes('data-pdp-ledger-group="02.1"'));
  if(integrated){
   const html=root.innerHTML;
   const groupsHtml=[...html.matchAll(/<section class="pdp-navigation-group"[^>]*>([\s\S]*?)<\/section>/g)];
   const pairs=groupsHtml.map(m=>[...m[1].matchAll(/data-pdp-open="([^"]+)"/g)].map(c=>c[1]));
-  assert.deepEqual(pairs,[['1','ledger'],['2','9'],['3','6'],['4','5'],['7','8']]);
+  assert.deepEqual(pairs,[['1','ledger'],['2','9'],['3','6'],['4','5'],['8']]);
   const positions=[[0,0,2],[2,0,2],[0,1],[0,2],[1,1],[1,2],[2,1],[2,2],[3,1],[3,2]];
   root.cards.forEach((c,i)=>{
    const [left,top,width=1]=positions[i];
    c.getBoundingClientRect=()=>({left:left*100,top:top*80,width:width*100,height:70});
   });
-  for(const [from,key,to] of [['1','ArrowRight','ledger'],['3','ArrowDown','6'],['6','ArrowRight','5'],['7','ArrowUp','ledger'],['8','ArrowRight','9'],['9','End','8']]){
+  for(const [from,key,to] of [['1','ArrowRight','ledger'],['3','ArrowDown','6'],['6','ArrowRight','5'],['8','ArrowUp','ledger'],['9','End','8']]){
    root.events.keydown({key,target:{closest:()=>nodes['pdp-card-'+from]},preventDefault(){}});
    assert.equal(focus.at(-1),'pdp-card-'+to);
   }
   const links=[...html.matchAll(/data-pdp-open="([^"]+)"[^>]*aria-controls="([^"]+)"/g)];
-  assert.equal(new Set(links.map(m=>m[1])).size,10);
+  assert.equal(new Set(links.map(m=>m[1])).size,9);
   for(const [,id,target] of links){
    assert.equal(target,'pdp-section-'+id);
    assert(html.includes('id="'+target+'"'));
   }
   const groups=[...html.matchAll(/data-pdp-ledger-group="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(groups,Array.from({length:9},(_,i)=>'02.'+(i+1)));
+  assert.deepEqual(groups,[1,2,3,5,6,7,8,9].map(i=>'02.'+i));
   const picks=[...html.matchAll(/data-ledger-pick="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(picks).size,picks.length);
   for(const group of groups)assert(picks.some(k=>k.startsWith(group+':')),group);
@@ -63,7 +63,7 @@ function run(coarse,integrated=false){
   assert(html.includes('data-ledger-print="pdf"'));
  }
  const before=JSON.stringify(financial),context=JSON.stringify(window.PFPersonalDashboard.reportContext()),initialWrites=writes;
- for(let n=1;n<=9;n++){click('[data-pdp-open]',nodes['pdp-card-'+n]);assert.deepEqual(visible(),[String(n)]);assert.equal(nodes['pdp-card-'+n]['aria-expanded'],'true');assert.equal(focus.at(-1),'pdp-heading-'+n);}
+ for(const n of [1,2,3,4,5,6,8,9]){click('[data-pdp-open]',nodes['pdp-card-'+n]);assert.deepEqual(visible(),[String(n)]);assert.equal(nodes['pdp-card-'+n]['aria-expanded'],'true');assert.equal(focus.at(-1),'pdp-heading-'+n);}
  assert.equal(writes,initialWrites,'section navigation must not rebuild DOM or recalculate');click('[data-pdp-close-section]',{});assert.deepEqual(visible(),[]);assert.equal(focus.at(-1),'pdp-card-9');assert.equal(JSON.stringify(window.PFPersonalDashboard.reportContext()),context);assert.equal(JSON.stringify(financial),before);
  let prevented=false;root.events.keydown({key:'Home',target:{closest:s=>s==='[data-pdp-open]'?nodes['pdp-card-9']:null},preventDefault(){prevented=true;}});assert(prevented);assert.equal(focus.at(-1),'pdp-card-1');
  click('[data-pdp-open]',nodes['pdp-card-3']);root.events.change({target:{name:'',id:'',dataset:{pdpType:'1'},value:'colunas',matches:s=>s==='[data-pdp-type]'}});assert(root.innerHTML.includes('value="colunas" selected'));assert.deepEqual(visible(),['3']);

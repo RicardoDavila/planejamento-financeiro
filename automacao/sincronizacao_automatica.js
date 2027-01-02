@@ -31,7 +31,7 @@
                 throw error;
             }
         }
-        function pfEdicaoPagamento(){return !!window.PFQuickDate?.editing?.()||!!window.PFMonthlyRepeatUI?.editing?.();}
+        function pfEdicaoPagamento(){return !!window.PFQuickDate?.editing?.()||!!window.PFEntryGuard?.editing?.();}
         function pfVersaoLeitura(){
             return JSON.stringify([window.PFQuickDate?.revision?.()||0,
                 localStorage.getItem(CHAVE_ULTIMA_SINCRONIZACAO),

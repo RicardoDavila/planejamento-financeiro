@@ -8,7 +8,7 @@ async function run(mode){
  const host={dataset:{ledgerHost:'dashboard'},set innerHTML(v){nodes.pfPersonalDashboard.innerHTML=v;}};
  async function click(attrs){const b={dataset:{ledgerMode:attrs.mode,ledgerPick:attrs.pick},hasAttribute:n=>Boolean(attrs[n]),closest:()=>host};for(const fn of clicks)await fn({target:{closest:s=>s==='[data-ledger-host] button'?b:null}});}
  await click({mode:'bank'});assert(nodes.pfPersonalDashboard.innerHTML.includes('Banco completo — todos os períodos'),mode+': botão apagou o quadro por divergência entre dono da consulta e dono do relatório');
- await click({'data-ledger-expand':true});assert.equal((nodes.pfPersonalDashboard.innerHTML.match(/data-pdp-ledger-group="[^"]+" open/g)||[]).length,9,mode);
+ await click({'data-ledger-expand':true});assert.equal((nodes.pfPersonalDashboard.innerHTML.match(/data-pdp-ledger-group="[^"]+" open/g)||[]).length,8,mode);
  await click({pick:'02.1:actual'});assert(nodes.pfPersonalDashboard.innerHTML.includes('data-ledger-result'),mode);assert(nodes.pfPersonalDashboard.innerHTML.includes('Receita fictícia'));
  await click({'data-ledger-all':true});assert(nodes.pfPersonalDashboard.innerHTML.includes('Lançamentos da consulta — somente leitura'));
  // A troca real de dono continua a invalidar a consulta; nunca aceitar um dono diferente.

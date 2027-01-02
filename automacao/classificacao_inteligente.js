@@ -48,7 +48,6 @@ function install(){const $=id=>document.getElementById(id),form=$('formLancament
  const manual=new Set(),auto=new Map();
  let filling=false;
  const norm=v=>String(v??'').trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const individual='pfIndividual-entry-';
  function put(id,value){
   const el=$(id);
   if(!el||manual.has(id)||value==null||el.options&&!options(el).includes(String(value)))return;
@@ -87,26 +86,7 @@ function install(){const $=id=>document.getElementById(id),form=$('formLancament
     if(day)put('vencimento',due.slice(0,8)+String(day).padStart(2,'0'));
    }
    if(!manual.has('status')&&!$('dataPg')?.value)window.verificarStatusAutomaticoModal?.();
-   if(category.value===last.categoria&&subItem.value===last.subItem){
-    const same=list.filter(t=>t.categoria===last.categoria&&t.subItem===last.subItem);
-    const c=last.classificacaoIndividual;
-    if(c&&!manual.has(individual+'mode')&&!window.PFExpenseCriteria?.hasDraft?.('entry')){
-     put(individual+'mode','individual');
-     for(const k of ['financial','essential'])put(individual+k,c[k]);
-    }
-    if(last.tipo==='Despesa'){
-     const months=new Set(same.map(t=>t.vencimento.slice(0,7)));
-     const serial=[...months].map(x=>Number(x.slice(0,4))*12+Number(x.slice(5)));
-     const monthly=serial.length>=3&&serial[0]-serial[2]===2;
-     for(const k of ['behavior','subscription','frequency']){
-      let v=same.map(t=>t.classificacaoDespesa?.[k]).find(x=>x&&x!=='unknown');
-      if(!v&&monthly&&k==='frequency')v='monthly';
-      if(!v&&monthly&&k==='behavior')v=same.slice(0,3).every(t=>t.valor===last.valor)?'fixed':'variable';
-      if(v)put(individual+k,v);
-     }
-    }
-   }
-   clear();message='Dados do histórico preenchidos. Confira vencimento, valor e classificação antes de salvar.';render();
+   clear();message='Dados do histórico preenchidos. Confira vencimento, valor e rubrica antes de salvar.';render();
   }finally{filling=false;}
  }
  function track(e){

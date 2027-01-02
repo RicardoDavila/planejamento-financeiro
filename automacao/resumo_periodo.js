@@ -127,14 +127,14 @@ function statementDetails(ctx,opt,x){
   }
   return [...grouped.values()].sort((a,b)=>(b.paid+b.open)-(a.paid+a.open));
  };
- const expenses=lines.filter(t=>t.tipo==='Despesa').map(t=>({t,p:C.expenseProfile(t)}));
- const dimensions=[['Fixas',(_,p)=>p.behavior==='fixed'],['Variáveis',(_,p)=>p.behavior==='variable'],
-  ['Não classificadas',(_,p)=>p.behavior==='unknown'],['Recorrentes',t=>t.recorrente===true],
-  ['Eventuais',(_,p)=>p.frequency==='eventual'],['Assinaturas',(_,p)=>p.subscription==='yes'],
-  ['Temporárias',(_,p)=>p.frequency==='temporary']].map(([name,matches])=>{
-   const rows=expenses.filter(({t,p})=>matches(t,p)).map(({t})=>t);
-   return {name,count:rows.length,amount:C.sum(rows)};
-  });
+ const dimensions=[];
+
+
+
+
+
+
+
  const prior=[];
  if(x.cut>=x.from){
   const size=x.months.length;

@@ -41,21 +41,21 @@ function field(q,key){return q.supplemental.find(g=>g.id==='02.5').fields.find(f
  for(const n of [3,6,9,12]){
   p.settings[0].reserveMonths=n;
   const a=C.model(rows,filter,p,today),d=D.model(rows,filter,today,p).contracts.reserve;
-  assert.equal(a.targetReserve,300000*n);
+  assert.equal(a.targetReserve,400000);
   assert.equal(d.effectiveTarget,a.targetReserve);
-  assert.equal(d.basis.monthly,300000);
+  assert.equal(d.basis.monthly,null);
   assert.equal(d.current,200000);
-  assert.equal(d.remaining,300000*n-200000);
-  assert.equal(d.coverage.toFixed(2),'0.67');
-  if(n===6)assert.equal(d.progress.toFixed(2),'11.11');
+  assert.equal(d.remaining,200000);
+  assert.equal(d.coverage,null);
+  if(n===6)assert.equal(d.progress.toFixed(2),'50.00');
  }
  p.settings[0].reserveMonths=6;
  const reserve=list=>C.consultation(list,filter,p,today).reserve;
- assert.equal(reserve(rows.slice(1)).effectiveTarget,null);
- assert.equal(reserve(rows.map(t=>({...t,valor:0}))).progress,null);
- assert.equal(reserve(rows.map(t=>({...t,categoria:'Outra'}))).effectiveTarget,null);
- assert.equal(reserve(rows.map(t=>({...t,valor:null}))).effectiveTarget,null);
- assert.equal(reserve(rows).remaining,1600000);
+ assert.equal(reserve(rows.slice(1)).effectiveTarget,400000);
+ assert.equal(reserve(rows.map(t=>({...t,valor:0}))).progress,50);
+ assert.equal(reserve(rows.map(t=>({...t,categoria:'Outra'}))).effectiveTarget,400000);
+ assert.equal(reserve(rows.map(t=>({...t,valor:null}))).effectiveTarget,400000);
+ assert.equal(reserve(rows).remaining,200000);
  assert.equal(C.consultation(rows,filter,p,today,{reserve:200000,months:6}).reserve.progress,null);
  const store=S.memory();
  p.settings[0].reserveManualTarget=100000;p.settings[0].reservePreviousTarget=1800000;
@@ -63,11 +63,11 @@ function field(q,key){return q.supplemental.find(g=>g.id==='02.5').fields.find(f
  const saved=(await store.read('A')).data;
  const r=C.consultation(rows,filter,saved,today).reserve;
  assert.equal(r.remaining,0);assert.equal(r.progress,200);assert.equal(r.previousTarget,1800000);
- assert.equal(r.calculatedTarget,1800000);assert.equal(r.target,400000);
+ assert.equal(r.calculatedTarget,null);assert.equal(r.target,400000);
  assert.equal(saved.goals.length,1);
  assert.throws(()=>C.validatePlan({...p,settings:[{...p.settings[0],reserveManualTarget:0}]}));
  await store.change('A',data=>{data.settings[0].reserveManualTarget=null;return data});
- assert.equal(C.consultation(rows,filter,(await store.read('A')).data,today).reserve.effectiveTarget,1800000);
+ assert.equal(C.consultation(rows,filter,(await store.read('A')).data,today).reserve.effectiveTarget,400000);
  assert.equal(JSON.stringify(rows),initial);
  console.log('PASS 04.3 meta automática e manual, meses completos, cobertura e saldo preservado');
 })().catch(e=>{console.error(e);process.exitCode=1});

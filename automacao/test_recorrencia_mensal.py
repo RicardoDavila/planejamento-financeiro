@@ -15,7 +15,6 @@ class MonthlyRepeatTests(unittest.TestCase):
   from aplicar_recorrencia import aplicar_recorrencia
   for n in ['index.html','distribuicao/app.html','teste-gemini/app.html']:
    s=(ROOT/n).read_text(encoding='utf-8');self.assertEqual(aplicar_recorrencia(s),s)
-   for ident,name in [('pf-monthly-preview','recorrencia_previa.js'),('pf-monthly-core','recorrencia_mensal_core.js'),('pf-monthly-ui','recorrencia_mensal.js')]:
-    code=(ROOT/'automacao'/name).read_text(encoding='utf-8')
-    if n!='index.html':code=code.replace('localStorage','pfdLocal')
-    self.assertEqual(re.findall('<script id="'+ident+'">([\s\S]*?)</script>',s),[code])
+   for ident in ('pf-monthly-preview','pf-monthly-core','pf-monthly-ui','desktop-edit-recurring'):
+    self.assertNotIn('id="'+ident+'"',s)
+   self.assertEqual(re.findall(r'<script id="pf-entry-guard">([\s\S]*?)</script>',s),[(ROOT/'automacao/cadastro_simples.js').read_text(encoding='utf-8')])

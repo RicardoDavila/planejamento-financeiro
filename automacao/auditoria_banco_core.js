@@ -46,8 +46,8 @@ function analyze(input,today,context={}){if(!Array.isArray(input)||typeof today!
   if(validDate&&pending.includes(fold(text(t.status))))add(i,'dates','attention','Data de liquidação informada com status pendente.','Conferir a combinação de data e status no registro original.');
   if(!text(t.status).trim())add(i,'blank','attention','Status não informado.','Revisar sem presumir pago ou pendente.');
   else if(!paidByStatus&&!pending.includes(fold(text(t.status)))&&!fold(text(t.status)).includes('parcial'))add(i,'dates','attention','Status fora dos rótulos usuais.','Revisar o significado sem reclassificar automaticamente.');
-  try{C.validateExpenseProfile(t.classificacaoDespesa)}catch{add(i,'integrity','error','Classificação de despesa inválida ou incompatível.');}
-  try{C.validateIndividual(t.classificacaoIndividual)}catch{add(i,'integrity','error','Classificação individual inválida ou incompatível.','Conferir a versão do aplicativo e o cadastro original.');}
+
+
   if(window.PFQuickDate?.partial?.({...t,status:text(t.status)}))add(i,'integrity','attention','Registro possui informação de liquidação parcial.','Usar o editor completo; não aplicar baixa ou correção automática.');
   for(const field of ['descricao','categoria','subItem'])if(typeof t[field]==='string'&&t[field].trim()){
    const scope=[C.person({...t,tipoPessoa:text(t.tipoPessoa)}),C.account(t),field];if(field==='subItem')scope.push(variantKey(text(t.categoria)));if(field==='descricao')scope.push(text(t.tipo),variantKey(text(t.categoria)),variantKey(text(t.subItem)));
@@ -78,12 +78,12 @@ function buildCorrection(rows,request,derive,normalizeText){
  const id=text(request.id).trim(),matches=rows.filter(t=>idKey(t)===id);if(!id||matches.length!==1)throw Error('ID ausente ou repetido.');
  const before=matches[0],patch=request.patch,allowed=['descricao','categoria','subItem','valor'];
  if(!patch||typeof patch!=='object'||Array.isArray(patch)||!Object.keys(patch).length||Object.keys(patch).some(k=>!allowed.includes(k)))throw Error('Campos não permitidos.');
- C.validateIndividual(before.classificacaoIndividual);C.validateExpenseProfile(before.classificacaoDespesa);
+
  const after=JSON.parse(JSON.stringify(before));for(const field of Object.keys(patch)){
   if(field==='valor'){const v=patch[field];if(typeof v!=='number'||!C.hasKnownAmount({valor:v})||Math.abs(v*100-Math.round(v*100))>0.000001)throw Error('Informe um valor válido com até dois decimais.');if(window.PFQuickDate?.partial?.({...before,status:text(before.status)}))throw Error('Liquidação parcial: use o editor completo para revisar o valor.');after.valor=v;}
   else{if(typeof patch[field]!=='string')throw Error('Texto inválido.');let v=patch[field].trim();if(normalizeText)v=normalizeText(v);if(typeof v!=='string')throw Error('Normalização de texto indisponível.');after[field]=v||(field==='descricao'?'Sem descrição':field==='categoria'?'GERAL':'Geral');}
  }
- const context=['categoria','subItem'].some(k=>after[k]!==before[k]);if(context&&before.classificacaoIndividual!==undefined&&!['preserve','clear'].includes(request.exceptionPolicy))throw Error('Escolha manter ou retirar a classificação individual.');if(context&&request.exceptionPolicy==='clear')delete after.classificacaoIndividual;
+
  for(const [field,prefix,idField]of [['descricao','DSC','idDescricao'],['categoria','RUB','idRubrica'],['subItem','SUB','idSubItem']])if(field in patch&&derive){const v=derive(prefix,after[field]);if(typeof v!=='string'||!v)throw Error('Identificador relacional indisponível.');after[idField]=v;}
  const next=rows.map(t=>t===before?after:t);return {id,before,after,rows:next,changed:JSON.stringify(before)!==JSON.stringify(after)};
 }
@@ -119,10 +119,10 @@ function create(io){let snapshot=null,cloudSnapshot=null,epoch=0,running=false;
   const backup=await io.lastOperation();await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Prévia cancelada.');fresh(s.owner,s);const j=backup?.operation,request=candidate||{kind:'undo',operationId:j?.id};
   const plan=window.PFAuditMutation.build(JSON.parse(s.raw),request,{previous:j});
   for(const [suffix,value]of [['pf_alteracao_token',s.token],['planejamento_financeiro_historico_v1',s.historyRaw],['planejamento_financeiro_lixeira_v1',s.trashRaw]]){const key=j.keys.find(k=>k.endsWith(suffix));if(key&&value!==undefined&&j.after[key]!==value)throw Error('O estado mudou após a operação. Desfazer bloqueado.');}
-  const fields=t=>t?{id:text(t.id),descricao:text(t.descricao),categoria:text(t.categoria),subItem:text(t.subItem),valor:known(t)?C.amount(t)/100:null,classificacaoIndividual:t.classificacaoIndividual===undefined?'Ausente':'Presente'}:null;
+  const fields=t=>t?{id:text(t.id),descricao:text(t.descricao),categoria:text(t.categoria),subItem:text(t.subItem),valor:known(t)?C.amount(t)/100:null}:null;
   return {simulation:true,canApply:false,reference:s.reference,count:1,kind:'undo',before:fields(plan.before),after:fields(plan.after),request:{kind:'undo',operationId:j.id,id:plan.id}};
  }
- async function decisionPreview(request){const s=snapshot;if(!s||!window.PFAuditDecisions)throw Error('Analise a ocorrência antes de registrar uma decisão.');await view();const D=window.PFAuditDecisions,rows=JSON.parse(s.raw),entry=await D.prepare(rows,s.report,request,s,io.hash),before=D.current(D.read(s.decisionRaw,s.owner),entry),action=({keep:'keep',ignore:'ignore',clearDecision:'clear'})[request.kind];if(!action)throw Error('Decisão não permitida.');await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Prévia cancelada.');fresh(s.owner,s);const row=rows[s.report.issues[request.issueIndex].line-1],fields={id:text(row.id),descricao:text(row.descricao),categoria:text(row.categoria),subItem:text(row.subItem),valor:known(row)?C.amount(row)/100:null,classificacaoIndividual:row.classificacaoIndividual===undefined?'Ausente':'Presente'};return {simulation:true,canApply:false,reference:s.reference,count:1,kind:request.kind,before:fields,after:{...fields},decision:{reason:entry.reason,before:before.label,after:D.labels[action]},decisionFingerprint:entry.fingerprint};}
+ async function decisionPreview(request){const s=snapshot;if(!s||!window.PFAuditDecisions)throw Error('Analise a ocorrência antes de registrar uma decisão.');await view();const D=window.PFAuditDecisions,rows=JSON.parse(s.raw),entry=await D.prepare(rows,s.report,request,s,io.hash),before=D.current(D.read(s.decisionRaw,s.owner),entry),action=({keep:'keep',ignore:'ignore',clearDecision:'clear'})[request.kind];if(!action)throw Error('Decisão não permitida.');await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Prévia cancelada.');fresh(s.owner,s);const row=rows[s.report.issues[request.issueIndex].line-1],fields={id:text(row.id),descricao:text(row.descricao),categoria:text(row.categoria),subItem:text(row.subItem),valor:known(row)?C.amount(row)/100:null};return {simulation:true,canApply:false,reference:s.reference,count:1,kind:request.kind,before:fields,after:{...fields},decision:{reason:entry.reason,before:before.label,after:D.labels[action]},decisionFingerprint:entry.fingerprint};}
  async function preview(input){
   const request=JSON.parse(JSON.stringify(input)),s=snapshot;
   if(request.kind==='undo')return undoPreview(request);
@@ -139,11 +139,11 @@ function create(io){let snapshot=null,cloudSnapshot=null,epoch=0,running=false;
    if('valor' in patch&&(typeof patch.valor!=='number'||!C.hasKnownAmount({valor:patch.valor})||Math.abs(patch.valor*100-Math.round(patch.valor*100))>0.000001))throw Error('Informe um valor numérico válido.');
    if('valor' in patch&&window.PFQuickDate?.partial?.({...before,status:text(before.status)}))throw Error('Liquidação parcial: use o editor completo para revisar o valor.');
    const context=['categoria','subItem'].some(k=>k in patch&&patch[k]!==before[k]);
-   if(context&&before.classificacaoIndividual!==undefined&&!['preserve','clear'].includes(request.exceptionPolicy))throw Error('Escolha manter ou retirar a classificação individual nesta simulação.');
-   Object.assign(after,patch);if(context&&request.exceptionPolicy==='clear')delete after.classificacaoIndividual;
+
+   Object.assign(after,patch);
   }else if(Object.keys(patch).length)throw Error('Campos incompatíveis com a operação.');
-  if(request.kind==='edit'){const plan=buildCorrection(rows,request,io.derive,io.normalizeText);Object.assign(after,plan.after);if(!('classificacaoIndividual'in plan.after))delete after.classificacaoIndividual;}
-  const fields=t=>({id:idKey(t),descricao:text(t.descricao),categoria:text(t.categoria),subItem:text(t.subItem),valor:known(t)?C.amount(t)/100:null,classificacaoIndividual:t.classificacaoIndividual===undefined?'Ausente':'Presente'});
+  if(request.kind==='edit'){const plan=buildCorrection(rows,request,io.derive,io.normalizeText);Object.assign(after,plan.after);}
+  const fields=t=>({id:idKey(t),descricao:text(t.descricao),categoria:text(t.categoria),subItem:text(t.subItem),valor:known(t)?C.amount(t)/100:null});
   await guard(s.owner);if(snapshot!==s||s.epoch!==epoch)throw Error('Análise cancelada.');fresh(s.owner,s);
   return {simulation:true,canApply:false,reference:s.reference,count:1,kind:request.kind,before:fields(before),after:request.kind==='delete'?null:fields(after)};
  }

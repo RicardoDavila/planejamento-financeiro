@@ -82,7 +82,7 @@ assert.equal(comparison.delta,500000);assert.equal(comparison.percent,25);
 const tagged=rows.map(t=>t.id===2?{...t,categoria:'Casa',subItem:'Internet',descricao:'Mensal <exemplo> & teste',recorrente:true,classificacaoDespesa:{version:1,behavior:'fixed',frequency:'monthly',subscription:'yes'}}:t);
 const taggedSnapshot=JSON.stringify(tagged);
 const split=P.statementDetails({...ctx,rows:tagged},opt,run(tagged));
-for(const k of ['Fixas','Assinaturas','Recorrentes'])assert.equal(split.dimensions.find(d=>d.name===k).amount,7500000);
+assert.equal(split.dimensions.length,0);
 assert.equal(split.expenses.reduce((v,g)=>v+g.paid+g.open,0),x.spent+x.payable);
 ctx.rows=tagged;form.values=opt;
 await handlers.submit({target:form,preventDefault(){}});

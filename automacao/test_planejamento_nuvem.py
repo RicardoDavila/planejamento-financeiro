@@ -15,4 +15,5 @@ class PlanningCloudTests(unittest.TestCase):
     source=(root/'automacao'/name).read_text(encoding='utf-8')
     if page!='index.html':source=source.replace('localStorage','pfdLocal').replace('sessionStorage','pfdSession')
     self.assertEqual(blocks[0].strip(),source.strip())
-   for key in ['data-planning-sync','data-planning-resolve','data-reserve-sync','data-classification-sync']:self.assertIn(key,text)
+   for key in ['data-planning-sync','data-planning-resolve','data-reserve-sync']:self.assertIn(key,text)
+   self.assertNotIn('data-classification-sync',text)

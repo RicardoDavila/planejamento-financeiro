@@ -11,6 +11,5 @@ class ExpenseProfileTests(unittest.TestCase):
   source=(ROOT/'automacao/classificacao_individual.js').read_text(encoding='utf-8')
   self.assertNotRegex(source,r'setInterval|setTimeout|indexedDB|fetch\(')
   for name in ['index.html','distribuicao/app.html','teste-gemini/app.html']:
-   blocks=re.findall('<script id="pf-individual-criteria-script">([\s\S]*?)</script>',(ROOT/name).read_text(encoding='utf-8'))
-   expected=source if name=='index.html'else source.replace('localStorage','pfdLocal').replace('sessionStorage','pfdSession')
-   self.assertEqual(blocks,[expected])
+   blocks=re.findall(r'<script id="pf-individual-criteria-script">([\s\S]*?)</script>',(ROOT/name).read_text(encoding='utf-8'))
+   self.assertEqual(blocks,[])

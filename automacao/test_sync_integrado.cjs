@@ -126,10 +126,10 @@ async function testarCentral(){
   pfTemAlteracoesLocais:()=>false,pfEnviosPendentes:0,window:{PFPlanningCloudRuntime:modulo('plano'),PFReserveCloudRuntime:modulo('reserva'),PFClassificationCloudRuntime:modulo('classes'),PFPersonalAnalysis:{reloadPlanning:async()=>{}}}};
  vm.runInNewContext(etapa,env);
  await Promise.all([env.sincronizarTudo(),env.sincronizarTudo()]);
- assert.deepEqual(passos,['conta','plano','reserva','classes']);
+ assert.deepEqual(passos,['conta','plano','reserva']);
  assert.equal(mensagens.at(-1),'Sincronizado');
  pendente=true;await env.sincronizarTudo();assert.match(mensagens.at(-1),/pendentes/);
  env.navigator.onLine=false;await env.sincronizarTudo();assert.equal(mensagens.at(-1),'Aguardando conexão');
- assert.equal(passos.length,8);
+ assert.equal(passos.length,6);
 }
 testarCentral().catch(e=>{console.error(e);process.exitCode=1});

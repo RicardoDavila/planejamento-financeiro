@@ -12,6 +12,5 @@ class ClassificacaoDespesasTests(unittest.TestCase):
    original=(project/n).read_text(encoding='utf-8-sig');s=aplicar_classificacao_despesas(original)
    self.assertEqual(aplicar_classificacao_despesas(s),s)
    self.assertEqual(aplicar_dashboard(s),s)
-   self.assertEqual(s.count('<script id="pf-expense-criteria-script">'),1)
-   code=re.search(r'<script id="pf-expense-criteria-script">([\s\S]*?)</script>',s)[1]
-   self.assertEqual(code.strip(),(project/'automacao/classificacao_despesas_formulario.js').read_text(encoding='utf-8-sig').strip())
+   self.assertNotIn('id="pf-expense-criteria-script"',s)
+   self.assertIn('id="pf-entry-guard"',s)

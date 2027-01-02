@@ -1,4 +1,9 @@
 {
+  "cadastro_simples_125": {
+    "regra": "Substitui as regras de classificação avançada, pré-classificação e repetição mensal anteriores. Preservar campos antigos somente para compatibilidade e recuperação. Manter aviso de duplicidade, histórico por rubrica, PF/PJ e gravação original.",
+    "fonte": "automacao/cadastro_simples.js",
+    "teste": "automacao/test_cadastro_simples.py"
+  },
   "excel_10_2": {
     "regra": "A planilha de lançamentos leva o nome da conta e o tipo de pessoa. Na importação, manter vínculos locais e aceitar planilhas antigas. Descartar a lista provisória se a gravação falhar. Avisar quando apenas a atualização da tela falhar.",
     "teste": "automacao/test_referencias_integridade.cjs"
@@ -265,7 +270,7 @@
       "matchesAuto",
       "data-go-advanced",
       "data-go-pick",
-      "Compromissos fixos recorrentes",
+      "Padrão semanal de gastos",
       "defaults(Number(today().slice(0,4)),true)"
     ],
     "pf-graphics-evolution-script": [
@@ -662,12 +667,11 @@
       "#tabelaCorpo .pf-pay-editor",
       "@media print"
     ],
-    "pf-expense-criteria-script": [
-      "PFExpenseCriteria",
-      "planningSnapshot",
-      "saveEntryClassification",
-      "Salvar classificação",
-      "form.addEventListener('submit'"
+    "pf-entry-guard": [
+      "PFEntryGuard",
+      "monthMatches",
+      "checkSingle",
+      "Possível duplicidade"
     ],
     "pf-reserve-cloud-core": [
       "PFReserveCloud",
