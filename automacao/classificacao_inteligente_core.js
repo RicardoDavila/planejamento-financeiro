@@ -43,5 +43,46 @@ function descriptions(rows,{description='',type='',editId=''}={}){
  const ranked=[...groups.values()].sort((a,b)=>b.rank-a.rank||b.count-a.count||a.description.localeCompare(b.description));
  out.omitted=Math.max(0,ranked.length-6);out.suggestions=ranked.slice(0,6).map(({rank,...s})=>({...s,match:rank===4?'exact':rank===3?'prefix':rank===2?'contains':'similar'}));return out;
 }
-window.PFEntryClassifier={suggest,normalize,descriptions};
+// Vigência apenas para sugestões de novas despesas. Nunca altera o histórico.
+const officeStart='2027-01-01';
+const officeNames=['IPTU Escritório','Parcelamento IPTU Escritório I','Parcelamento IPTU Escritório II','Condomínio Escritório'];
+const officeKey=t=>[t.categoria,t.subItem,t.descricao].map(normalize).join('|');
+const formerOffice=new Set([
+ 'despesas familia pai|iptu|iptu escritorio pai',
+ ...['1','2','i','ii'].map(n=>'despesas familia pai|iptu|parcelamento iptu escritorio pai '+n),
+ 'despesas familia pai|condominio|condominio escritorio pai',
+ 'empresa|condominio|condominio do escritorio','empresa|iptu|iptu do escritorio','empresa|luz|luz escritorio'
+]);
+function officeRule(description,due,type,editId){
+ if(type!=='Despesa'||editId||!/^\d{4}-\d\d-\d\d$/.test(due)||due<officeStart)return null;
+ const index=officeNames.findIndex(name=>normalize(name)===normalize(description));
+ return index<0?null:{category:'EMPRESA',subItem:index===3?'Condomínio':'IPTU',description:officeNames[index]};
+}
+function officeHistory(rows,due,type,editId){
+ if(!officeRule(officeNames[0],due,type,editId))return rows;
+ return rows.filter(t=>t?.tipo!=='Despesa'||(!formerOffice.has(officeKey(t))&&
+  !(officeRule(t.descricao,due,type,editId)&&!(t.vencimento>=officeStart))));
+}
+function officeOptions(rows,params){
+ const {due,type,editId,description}=params,history=officeHistory(rows,due,type,editId);
+ const out=descriptions(history,params),q=normalize(description);
+ if(history===rows||q.length<2)return out;
+ const choices=officeNames.filter(name=>normalize(name).includes(q)&&!out.suggestions.some(s=>normalize(s.description)===normalize(name)));
+ out.suggestions.unshift(...choices.map(description=>({description,rule:true})));
+ out.omitted+=Math.max(0,out.suggestions.length-6);out.suggestions.length=Math.min(6,out.suggestions.length);
+ return out;
+}
+function officeReview(rows,due,description,type,editId){
+ const rule=officeRule(description,due,type,editId);
+ if(!rule)return [];
+ return rows.filter(t=>t.tipo==='Despesa'&&!t.deleted&&!t.excluido&&!t.cancelado&&t.vencimento>=officeStart&&
+  normalize(t.categoria)==='empresa'&&normalize(t.subItem)===normalize(rule.subItem)&&
+  (rule.subItem==='IPTU'?t.vencimento.slice(0,4)===due.slice(0,4):t.vencimento.slice(0,7)===due.slice(0,7))&&
+  (officeRule(t.descricao,due,type,editId)||formerOffice.has(officeKey(t))));
+}
+
+function officeEnabled(rows){
+ return rows.some(t=>t?.tipo==='Despesa'&&t.vencimento?.startsWith?.('2026-')&&formerOffice.has(officeKey(t)));
+}
+window.PFEntryClassifier={suggest,normalize,descriptions,officeRule,officeHistory,officeOptions,officeReview,officeEnabled};
 })();

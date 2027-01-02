@@ -18,6 +18,19 @@ const days=matches=>matches.map(t=>t.vencimento.split('-').reverse().join('/')).
 function checkSingle(event,quick){
  const edit=quick?'':$('editId')?.value;
  const matches=monthMatches(transacoes,quick).filter(t=>String(t.id)!==edit);
+ const classifier=window.PFEntryClassifier,owner=window.PFPersonalAnalysis?.sessionOwner?.();
+ if(!edit&&owner&&classifier?.officeReview&&!matches.length){
+  const rows=transacoes.filter(t=>t&&(!t.user_id||String(t.user_id)===String(owner)));
+  const get=(main,short)=>$(quick?'v43'+short:main)?.value;
+  const due=get('vencimento','Data'),name=get('descricao','Descricao'),type=get('tipo','Tipo');
+  const rule=classifier.officeRule(name,due,type,edit);
+  if(rule&&classifier.officeEnabled(rows)&&foldEntry(get('categoria','Categoria'))===foldEntry(rule.category)&&foldEntry(get('subItem','SubItem'))===foldEntry(rule.subItem)){
+   const review=classifier.officeReview(rows,due,name,type,edit);
+   if(review.length&&!confirm('Confira os vencimentos de '+rule.subItem+' já cadastrados em Empresa: '+days(review)+'. É outra obrigação ou parcela confirmada? Cancele para revisar.')){
+    event.preventDefault();event.stopImmediatePropagation();
+   }
+  }
+ }
  if(!matches.length)return;
  if(!confirm('Possível duplicidade. Já existe lançamento semelhante com o mesmo valor em '+days(matches)+'. Confirma que é outra movimentação? Cancele para conferir.')){
   event.preventDefault();event.stopImmediatePropagation();

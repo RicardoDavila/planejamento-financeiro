@@ -35,3 +35,27 @@ test('evidência sem valores, observações ou mutações, inclusive entrada con
  const r=Object.freeze(row('Mercado bairro','ALIMENTAÇÃO','Mercado',{valor:9999,observacao:'Privado'})),rows=Object.freeze([r]);const out=suggest(rows,'Mercado bairro');assert.ok(!JSON.stringify(out).includes('Privado'));assert.ok(!JSON.stringify(out).includes('9999'));assert.equal(rows[0],r);
 });
 console.log(n+' cenários do classificador aprovados');
+
+{
+ const old=['IPTU Escritório Pai','Parcelamento IPTU Escritório Pai 1','Parcelamento IPTU Escritório Pai 2','Condomínio Escritório Pai','Condomínio do Escritório','IPTU do Escritório','Luz Escritório'];
+ const base=old.map((name,i)=>row(name,i<4?'DESPESAS FAMÍLIA PAI':'EMPRESA',i===6?'Luz':i===3||i===4?'Condomínio':'IPTU',{vencimento:'2026-12-31',dataPg:'2027-01-06'}));
+ const untouched=row('Luz Escritório Pai','DESPESAS FAMÍLIA PAI','Luz',{vencimento:'2026-11-01'});
+ base.push(untouched);
+ const due='2027-01-01',type='Despesa',snapshot=JSON.stringify(base);
+ assert(C.officeEnabled(base));
+ assert.equal(C.officeHistory(base,'2026-12-31',type,''),base);
+ assert.equal(C.officeHistory(base,due,type,'1'),base);
+ assert.equal(C.officeHistory(base,due,type,'').length,1);
+ assert.equal(C.officeHistory(base,due,type,'')[0],untouched);
+ for(const description of ['IPTU Escritório','Parcelamento IPTU Escritório I','Parcelamento IPTU Escritório II','Condomínio Escritório']){
+  assert.equal(C.officeRule(description,due,type,'').category,'EMPRESA');
+  assert.equal(C.officeRule(description,'2026-12-31',type,''),null);
+  assert.equal(C.officeRule(description,due,'Receita',''),null);
+ }
+ const params={description:'iptu',type,due,editId:''};
+ assert.equal(C.officeOptions(base,params).suggestions.length,3);
+ assert.deepEqual(C.officeOptions(base,params),C.officeOptions(base,params));
+ const installment=row('Parcelamento IPTU Escritório II','EMPRESA','IPTU',{vencimento:'2027-03-01'});
+ assert.equal(C.officeReview([...base,installment],due,'IPTU Escritório',type,'')[0],installment);
+ assert.equal(JSON.stringify(base),snapshot);
+}

@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.127",
-  "name": "V5.1.127",
+  "version": "V5.1.128",
+  "name": "V5.1.128",
   "channel": "distribuicao",
   "notes": [
-    "Valores e títulos dos balanços e balancetes legíveis nos temas claro e escuro."
+    "Sugestões de despesas do escritório por vencimento a partir de 2027, com aviso de possíveis duplicidades e sem gerar cobranças."
   ]
 }
