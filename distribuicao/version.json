@@ -1,8 +1,8 @@
 {
-  "version": "V5.1.125",
-  "name": "V5.1.125",
+  "version": "V5.1.126",
+  "name": "V5.1.126",
   "channel": "distribuicao",
   "notes": [
-    "Cadastro simplificado sem classificação avançada ou repetição mensal. O histórico foi preservado."
+    "Balanços e balancetes com resumo em quatro blocos, evolução mensal e consulta de contas vencidas."
   ]
 }

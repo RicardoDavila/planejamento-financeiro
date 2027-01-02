@@ -104,3 +104,46 @@ html body #pfPersonalReports .pfr-document .pfr-statement tbody tr:nth-child(eve
  #pfPersonalReports details.pfr-statement{padding-inline:9px}
  #pfPersonalReports .pfr-statement :is(td,th){font-size:12px;padding:5px 3px}
 }
+
+/* Balanços e balancetes sobre o papel branco dos dois temas. */
+#pfPersonalReports .pfr-statement-totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pfPersonalReports .pfr-statement-totals .pfr-kpi:first-child{grid-column:span 2}
+html body #pfPersonalReports .pfr-document :is(.pfr-statement-totals .pfr-kpi,.pfr-statement-totals .pfr-kpi *,.pfr-closing-proof,.pfr-statement h3[data-pf-i18n-skip],.pfr-statement .pfr-origin h4){
+ color:#17202a!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;text-shadow:none!important;overflow-wrap:anywhere
+}
+html body #pfPersonalReports .pfr-document .pfr-statement-totals .pfr-kpi{background:#f8fafc!important}
+html body #pfPersonalReports .pfr-document .pfr-statement-totals .pfr-kpi strong{display:block;font-size:clamp(15px,2vw,21px)}
+html body #pfPersonalReports .pfr-document .pfr-statement-totals .pfr-kpi.pfr-income strong{color:#08603c!important}
+html body #pfPersonalReports .pfr-document .pfr-statement-totals .pfr-kpi.pfr-expense strong{color:#a51e34!important}
+@media screen and (max-width:700px){#pfPersonalReports .pfr-statement-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#pfPersonalReports .pfr-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+#pfPersonalReports .pfr-summary-block{min-width:0}
+html body #pfPersonalReports .pfr-document :is(.pfr-critical,.pfr-critical p,.pfr-cautions,.pfr-cautions summary,.pfr-cautions li){color:#17324a!important;-webkit-text-fill-color:currentColor!important}
+#pfPersonalReports .pfr-cautions,#pfPersonalReports .pfr-critical{margin:10px 0;padding:10px 14px;border-radius:8px;background:#eef8fa}
+#pfPersonalReports .pfr-critical{background:#fff4dc;border-left:4px solid #b45309}
+#pfPersonalReports .pfr-cautions summary{cursor:pointer;font-weight:700}
+
+#pfPersonalReports .pfr-zero{margin:1em 0;overflow:auto;background:white}
+html body #pfPersonalReports .pfr-zero :is(text,figcaption){color:#17202a!important;fill:#17202a!important;font-weight:600}
+html body #pfPersonalReports .pfr-document .pfr-zero svg{display:block;background:#fff!important;height:auto!important;max-height:none!important}
+#pfPersonalReports .pfr-month-flow{overflow-x:auto}
+#pfPersonalReports .pfr-month-flow tbody tr:last-child{font-weight:700}
+#pfPersonalReports .pfr-statement .pfr-audit-id summary{padding:2px;font-size:12px}
+html body #pfPersonalReports .pfr-statement :is(.pfr-overdue summary,.pfr-audit-id,.pfr-audit-id summary){color:#075e73!important;background:#eff9fb!important;text-decoration:underline}
+@media screen and (max-width:700px){
+ #pfPersonalReports .pfr-zero svg{width:620px}
+ #pfPersonalReports .pfr-month-flow table{display:table;width:max-content;min-width:100%;table-layout:auto}
+ #pfPersonalReports .pfr-month-flow thead{display:table-header-group!important;position:static!important;clip-path:none!important;clip:auto!important;width:auto!important;height:auto!important;overflow:visible!important}
+ #pfPersonalReports .pfr-month-flow table :is(th,td){padding:7px 10px!important;text-align:right}
+ #pfPersonalReports .pfr-month-flow table :is(th,td):first-child{position:sticky;left:0;z-index:1}
+ #pfPersonalReports .pfr-month-flow td::before{display:none!important}
+ #pfPersonalReports .pfr-month-flow tbody{display:table-row-group}
+ #pfPersonalReports .pfr-month-flow tr{display:table-row}
+ #pfPersonalReports .pfr-month-flow :is(th,td){display:table-cell;white-space:nowrap}
+}
+@media screen{
+ body:has(#pfPersonalReports .pfr-month-flow) #pfIndicadores:not(:hover):not(:focus-within){width:7em!important;right:auto!important;overflow:hidden;height:24px}
+ body:has(#pfPersonalReports .pfr-month-flow) #pfQuickTools:not(:hover):not(:focus-within){opacity:.55;transform:scale(.85);transform-origin:right bottom}
+}
+@media print{#pfIndicadores,#pfMostrarIndicadores,#pfQuickTools{display:none!important}}

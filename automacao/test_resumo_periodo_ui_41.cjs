@@ -7,7 +7,7 @@ for(const k of ['kind','preset','from','to','granularity','status','graphs','det
 const form={id:'pfr-form',elements,values:{kind:'period',preset:'month',from:'2026-11-01',to:'2026-11-30',granularity:'weekly',status:'all',type:'',graphs:'on',details:'on',compare:'on'}};
 const doc={body:{classList:{contains:()=>mobile}},addEventListener:(k,v)=>handlers[k]=v,getElementById:k=>k==='pfr-status'?status:k==='pfr-preview'?preview:null,createElement:tag=>tag==='label'?{innerHTML:'',className:''}:{innerHTML:'',isConnected:true,closest:()=>null,querySelector:()=>form,remove(){this.isConnected=false;}}};
 const env={window:{},document:doc,setInterval(){},Date,Intl,console,FormData:class{constructor(f){this.v=f.values;}*[Symbol.iterator](){yield*Object.entries(this.v);}getAll(k){return k==='accounts'?[]:[];}has(k){return Object.hasOwn(this.v,k);}}};vm.createContext(env);
-for(const id of ['pf-analysis-core-script','pf-period-report-script','pf-personal-reports-script']){const code=html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'));assert(code,file+' '+id);vm.runInContext(code[1],env);}
+for(const id of ['pf-analysis-core-script','pf-period-report-script','pf-personal-reports-script']){const code=html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'));assert(code,file+' '+id);vm.runInContext(code[1].replace('function statementReport(ctx,opt,lists={}){','window.renderPreview=statementPreview;window.renderStatement=statementReport;function statementReport(ctx,opt,lists={}){'),env);}
 const C=env.window.PFAnalysisMath,ctx={page:mobile?'analysis':'dashboard',owner:'A',today:'2026-11-30',filter:{from:'2026-11-01',to:'2026-11-30',person:'Todas',account:'Todas',auto:{}},source:'Fixture',plan:C.defaultPlan(),rows:[{id:1,tipo:'Receita',valor:100,vencimento:'2026-11-05',dataPg:'2026-10-30',status:'Recebido',categoria:'Nome do usuário',conta:'A',tipoPessoa:'PF'}]};
 env.window.PFPersonalDashboard={reportContext:()=>({...ctx,page:'dashboard',owner})};env.window.PFPersonalAnalysis={reportContext:()=>({...ctx,page:'analysis',owner})};env.window.open=()=>({closed:false,document:{open(){},write:s=>printed.push(s),close(){}},focus(){},print(){},close(){this.closed=true;}});
 const origin=mobile?'analysis':'dashboard',opener={dataset:{pfReports:origin},closest:()=>({after:p=>panel=p})};await handlers.click({target:{closest:s=>s==='[data-pf-reports]'?opener:null}});assert(panel.innerHTML.indexOf('data-pfr-kind="period"')>panel.innerHTML.indexOf('data-pfr-kind="cash"'));assert(panel.innerHTML.indexOf('data-pfr-kind="period"')<panel.innerHTML.indexOf('data-pfr-close'));
@@ -51,6 +51,34 @@ const balance=P.statement({...ctx,plan,rows:[...rows,row(10,'Investimentos',20,'
   row(205,'Despesa',99),row(206,'Receita',777,'2026-01-05',{tipoPessoa:'PJ'}),
   row(207,'Despesa',2,'2027-01-01',{vencimento:'2027-01-01'})]};
  const annual={...opt,span:'annual',part:'1',year:'2026',person:'PF'};
+ const demo={...sample,rows:[row(301,'Receita',1716835.35,'2026-01-05'),row(302,'Despesa',1352277.23,'2026-10-01',{categoria:'RETIRADA',subItem:'Pro Labore'}),row(303,'Receita',88539.40),row(304,'Investimentos',2000,'2026-12-01')]};
+ const proof=env.window.renderStatement(demo,annual);
+ const batch={...demo,rows:[
+  row(401,'Despesa',33715.14,'2026-10-10',{descricao:'Outubro'}),
+  row(402,'Receita',50000,'2026-11-01'),
+  ...[1,2,3].map(id=>row(410+id,'Receita',10,'',{cliente:'Cliente '+id})),
+  row(420,'Despesa',20,'',{descricao:'Conta <xyz>'})]};
+ const lists={},docAnnual=env.window.renderStatement(batch,annual,lists);
+ const screen=env.window.renderPreview(docAnnual,lists);
+ assert(screen.includes('3 recebimentos vencidos')&&screen.includes('1 pagamento vencido'));
+ assert(screen.includes('Ver ID')&&screen.includes('ID 401'));
+ assert(!docAnnual.includes('<details')&&!docAnnual.includes('tabindex='));
+ assert(lists.Receita.includes('Cliente 1')&&!lists.Receita.includes('Conta'));
+ assert(lists.Despesa.includes('Conta &lt;xyz&gt;')&&!lists.Despesa.includes('Cliente 1'));
+ const bars=[...docAnnual.matchAll(/<rect x="[^"]+" y="([^"]+)" width="[^"]+" height="([^"]+)" fill="[^"]+"><title>([^<]+)/g)];
+ assert.equal(bars.length,2);assert.equal(Number(bars[0][1]),120);assert(bars[0][3].includes('33.715,14'));
+ assert.equal(Number(bars[1][1])+Number(bars[1][2]),120);
+ const flow=docAnnual.split('class="pfr-month-flow"')[1].split('</div>')[0];
+ assert.equal((flow.match(/<table>/g)||[]).length,1);assert.equal((flow.match(/<tr>/g)||[]).length,14);
+ assert(flow.includes('16.284,86')&&flow.includes('17.284,86'));
+ const totals=proof.split('pfr-statement-totals')[1].split('<details')[0];
+ for(const amount of ['1.716.835,35','1.352.277,23','364.558,12','21,23%','88.539,40','363.558,12','1.000,00','2.000,00'])assert(totals.includes(amount),amount);
+ for(const [income,expense,label,rate] of [[0,12,'Faltou','Não aplicável'],[10,10,'Equilíbrio','0%'],[50,30,'Sobrou','40%']]){
+  const data={...demo,rows:[row(310,'Despesa',expense,'2026-05-01')]};
+  if(income)data.rows.push(row(311,'Receita',income,'2026-05-02'));
+  const head=env.window.renderStatement(data,annual).split('pfr-statement-totals')[1].split('<details')[0];
+  assert(head.includes(label)&&head.includes(rate),head);
+ }
  const y=P.statement(sample,annual),m=P.statementDetails(sample,annual,y).months;
  assert.equal(m[0].opening,100000);assert.equal(m[0].closing,110000);assert.equal(m[1].closing,107000);
  for(let i=1;i<12;i++)assert.equal(m[i].opening,m[i-1].closing);
@@ -96,11 +124,15 @@ assert.equal(cell('R$ 25.000,00','Valor').v,25000);assert.equal(cell('-R$ 5,50',
 assert.equal(cell('25,00%','Variação').v,0.25);assert.equal(cell('=1+2','Origem'),'=1+2');
 assert.equal(cell('R$ 2,00','ID'),'R$ 2,00');assert.equal(cell('Sem dados','Recebido'),'Sem dados');
 assert.equal((preview.innerHTML.match(/<details class="pfr-statement">/g)||[]).length,8);
+const cautions=preview.innerHTML.match(/<details class="pfr-cautions"><summary>([0-9]+) [^<]+<\/summary>(.*?)<\/details>/);
+assert(cautions);assert.equal(Number(cautions[1]),(cautions[2].match(/<li>/g)||[]).length);
+assert(preview.innerHTML.includes('class="pfr-critical" role="alert"'));
+assert.equal((preview.innerHTML.match(/class="pfr-summary-block"/g)||[]).length,4);
 assert(preview.innerHTML.includes('Mensal &lt;exemplo&gt; &amp; teste'));
 assert(preview.innerHTML.includes('Sem dados'));assert(preview.innerHTML.includes('Origem'));
 await handlers.click(print);assert.equal(printed.length,2);assert(!/<input|<button|<select|<details|<summary|<exemplo>/.test(printed[1]));
 assert.equal((printed[1].match(/<section class="pfr-statement">/g)||[]).length,8);
-assert(printed[1].includes('Conclusão financeira'));assert.equal(JSON.stringify(tagged),taggedSnapshot);
+assert(printed[1].includes(cautions[2]));assert.equal((printed[1].match(/class="pfr-summary-block"/g)||[]).length,4);assert(printed[1].includes('pfr-statement-totals'));assert(printed[1].includes('Conclusão financeira'));assert.equal(JSON.stringify(tagged),taggedSnapshot);
 elements.span.value='semester';handlers.change({target:{form,name:'span'}});assert.equal(elements.part.value,'2');assert.equal(preview.innerHTML,'');
 await handlers.submit({target:form,preventDefault(){}});
 owner='B';await handlers.click(print);assert.equal(panel.isConnected,false);
